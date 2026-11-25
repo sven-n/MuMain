@@ -38,19 +38,21 @@ TEST_CASE("Helper data of a new configuration leaves the unused bytes empty [dat
                       [](BYTE value) { return value == 0; }));
 }
 
-// OpenMU stores the minimum socket count of its pickup option in byte 30 of the data, the first unused one here.
-TEST_CASE("Helper data keeps the server's setting in byte 30 [data][helper]")
+// Byte 30 of the data is the minimum socket count of the pickup option, which OpenMU also reads for offline leveling.
+// The client owns it now, so it goes through the setting instead of the unused bytes, and a load and save keep it.
+TEST_CASE("Helper data keeps the minimum socket count in byte 30 [data][helper]")
 {
-    constexpr size_t ServerSettingByte = 30;
+    constexpr size_t MinimumSocketsByte = 30;
     constexpr BYTE MinimumSockets = 3;
-    static_assert(offsetof(PRECEIVE_MUHELPER_DATA, _UnusedPadding) == ServerSettingByte);
+    static_assert(offsetof(PRECEIVE_MUHELPER_DATA, PickSocketMinimum) == MinimumSocketsByte);
     PRECEIVE_MUHELPER_DATA received{};
-    reinterpret_cast<BYTE*>(&received)[ServerSettingByte] = MinimumSockets;
+    reinterpret_cast<BYTE*>(&received)[MinimumSocketsByte] = MinimumSockets;
 
     MUHelper::ConfigData config;
     MUHelper::ConfigDataSerDe::Deserialize(received, config);
+    CHECK(config.iPickSocketMinimum == MinimumSockets);
     PRECEIVE_MUHELPER_DATA saved{};
     MUHelper::ConfigDataSerDe::Serialize(config, saved);
 
-    CHECK(reinterpret_cast<const BYTE*>(&saved)[ServerSettingByte] == MinimumSockets);
+    CHECK(reinterpret_cast<const BYTE*>(&saved)[MinimumSocketsByte] == MinimumSockets);
 }
