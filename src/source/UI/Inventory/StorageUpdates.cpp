@@ -18,6 +18,9 @@ void ContainerListed(std::span<const ContainerItem> items)
     }
     else if (UI::Windows::IsVisible(mu::ui::window::INTERFACE_STORAGE))
     {
+        // The list is everything the vault holds, as the shop's is: what the grids showed before goes.
+        g_pStorageInventory->GetInventoryCtrl()->RemoveAllItems();
+        g_pStorageInventoryExt->GetInventoryCtrl()->RemoveAllItems();
         for (const ContainerItem& item : items)
         {
             if (item.slot < MAX_SHOP_INVENTORY)
