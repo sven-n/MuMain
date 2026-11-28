@@ -4398,6 +4398,7 @@
         "pt": "Espada/Maça/Lança"
       },
       "tags": ["gambleItem"],
+      "buyPrice": 1000000,
       "description": [
         {
           "text": "@itemSkillLuckOptionWillBeRandomlyAdded"
@@ -4429,6 +4430,7 @@
         "pt": "Bastão"
       },
       "tags": ["gambleItem"],
+      "buyPrice": 1000000,
       "description": [
         {
           "text": "@itemSkillLuckOptionWillBeRandomlyAdded"
@@ -4460,6 +4462,7 @@
         "pt": "Arco/Besta"
       },
       "tags": ["gambleItem"],
+      "buyPrice": 1000000,
       "description": [
         {
           "text": "@itemSkillLuckOptionWillBeRandomlyAdded"
@@ -4491,6 +4494,7 @@
         "pt": "Cetro"
       },
       "tags": ["gambleItem"],
+      "buyPrice": 1000000,
       "description": [
         {
           "text": "@itemSkillLuckOptionWillBeRandomlyAdded"
@@ -4522,6 +4526,7 @@
         "pt": "Cajado"
       },
       "tags": ["gambleItem"],
+      "buyPrice": 1000000,
       "description": [
         {
           "text": "@itemSkillLuckOptionWillBeRandomlyAdded"
