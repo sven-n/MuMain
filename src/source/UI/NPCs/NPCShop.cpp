@@ -169,7 +169,7 @@ bool mu::ui::window::CNPCShop::UpdateMouseEvent()
                     cfg.onPrimary = []
                     {
                         GambleSystem& gambleSys = GambleSystem::Instance();
-                        if (gambleSys.IsGambleShop() && BuyCost != 0)
+                        if (gambleSys.IsGambleShop() && BuyCost == 0)
                         {
                             const auto& itemInfo = gambleSys.GetBuyItemInfoConst();
                             SocketClient->ToGameServer()->SendBuyItemFromNpcRequest(itemInfo.ItemIndex);
