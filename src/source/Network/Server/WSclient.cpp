@@ -2155,6 +2155,12 @@ void ReceiveNotice(const BYTE* ReceiveBuffer)
     CMultiLanguage::ConvertFromUtf8(Text, Data->Notice);
     g_ConsoleDebug->Write(MCD_RECEIVE, L"0x0D [ReceiveNotice(%ls)]", Text);
 
+    // A system line also answers a refused item use. A filter hides the line, not that answer.
+    if (Data->Result == 1 && CHARACTER_SCENE != SceneFlag)
+    {
+        EnableUse = 0;
+    }
+
     const UI::Chat::IncomingKind kind = Data->Result == 1   ? UI::Chat::IncomingKind::System
                                         : Data->Result == 2 ? UI::Chat::IncomingKind::Guild
                                                             : UI::Chat::IncomingKind::Banner;
@@ -2172,7 +2178,6 @@ void ReceiveNotice(const BYTE* ReceiveBuffer)
         if (CHARACTER_SCENE != SceneFlag)
         {
             UI::Chat::PostSystem(Text, mu::ui::window::TYPE_SYSTEM_MESSAGE);
-            EnableUse = 0;
         }
         else
         {
