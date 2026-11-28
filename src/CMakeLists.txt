@@ -1038,10 +1038,12 @@ if (DOTNET_EXECUTABLE)
   # Optional texts of a distribution or a fork: .resx files whose entries replace or add to the ones of
   # the same name in Localization/, so those stay unedited (docs/translation-system.md).
   set(MU_LOCALIZATION_OVERLAY_DIR "" CACHE PATH "Folder of .resx files that override src/Localization")
-  set(RESX_OVERLAY_FILES "")
+  set(RESX_OVERLAY_DEPENDS "")
   set(RESX_OVERLAY_ARGS "")
   if(MU_LOCALIZATION_OVERLAY_DIR)
-    file(GLOB RESX_OVERLAY_FILES CONFIGURE_DEPENDS "${MU_LOCALIZATION_OVERLAY_DIR}/*.resx")
+    include("${CMAKE_CURRENT_SOURCE_DIR}/../cmake/ResxOverlay.cmake")
+    mu_resx_overlay_depends("${MU_LOCALIZATION_OVERLAY_DIR}" "${CMAKE_BINARY_DIR}/Generated/resx_overlay_files.txt"
+                            RESX_OVERLAY_DEPENDS)
     mu_native_path("${MU_LOCALIZATION_OVERLAY_DIR}" RESX_OVERLAY_DIR_NATIVE)
     set(RESX_OVERLAY_ARGS --overlay "${RESX_OVERLAY_DIR_NATIVE}")
   endif()
@@ -1091,7 +1093,7 @@ if (DOTNET_EXECUTABLE)
               "${DOTNET_EXECUTABLE}" run --project "${RESXGEN_PROJ_NATIVE}" -c Release
               -- --input "${RESX_INPUT_DIR_NATIVE}" --output "${RESX_OUTPUT_DIR_NATIVE}"
               --wide-groups Game,Dialog --item-text-groups Game,Dialog ${RESX_OVERLAY_ARGS}
-      DEPENDS ${RESX_FILES} ${RESX_OVERLAY_FILES} ${RESXGEN_SOURCES} "${RESXGEN_PROJ}"
+      DEPENDS ${RESX_FILES} ${RESX_OVERLAY_DEPENDS} ${RESXGEN_SOURCES} "${RESXGEN_PROJ}"
       COMMENT "ResxGen: regenerating C++ I18N accessors from .resx"
       VERBATIM
     )
