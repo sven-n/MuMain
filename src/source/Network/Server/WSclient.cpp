@@ -19,6 +19,7 @@
 #include "UI/MuHelper/MuHelperUpdates.h"
 #include "UI/Windows/LoginSceneUpdates.h"
 #include "UI/Core/WindowAccess.h"
+#include "UI/Core/NpcWindowHandlers.h"
 #include "UI/Social/SocialUpdates.h"
 #include <memory>
 #include <vector>
@@ -6545,6 +6546,13 @@ BOOL ReceiveTalk(const BYTE* ReceiveBuffer, BOOL bEncrypted)
     auto Data = (LPPHEADER_DEFAULT)ReceiveBuffer;
 
     UI::Windows::HideAll();
+
+    if (UI::NpcWindowHandlers::Handle(Data->Value))
+    {
+        PlayBuffer(SOUND_CLICK01);
+        PlayBuffer(SOUND_INTERFACE01);
+        return (TRUE);
+    }
 
     switch (Data->Value)
     {
