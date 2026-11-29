@@ -13880,6 +13880,11 @@ void RemakeMonstersWhoseFilesArrived()
             {
                 // A model whose file was missing before the pack came is tried again.
                 Data::Monsters::ModelLoader::ForgetMissingFiles();
+                if (monster.respawn)
+                {
+                    monster.respawn(*standIn);
+                    return;
+                }
                 CreateMonster(static_cast<EMonsterType>(monster.number), standIn->PositionX, standIn->PositionY,
                               monster.key);
             }

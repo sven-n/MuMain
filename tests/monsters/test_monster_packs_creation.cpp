@@ -90,6 +90,42 @@ TEST_CASE("A monster whose pack failed is made again as the unknown monsters' lo
     CHECK(FindCharacterByKey(key)->MonsterIndex == number);
 }
 
+TEST_CASE("A transformed player or a summon keeps who it is when its monster's pack arrives [monsters][packs]")
+{
+    MonsterRecorder::CreationScope scope(0);
+    constexpr int number = MONSTER_BULL_FIGHTER + 1;
+    const int ownModel = scope.CreatedModel(number);
+    REQUIRE(ownModel != MODEL_BULL_FIGHTER);
+
+    for (const auto path : {MonsterRecorder::CreationPath::TransformNew, MonsterRecorder::CreationPath::SummonNew})
+    {
+        CAPTURE(MonsterRecorder::Describe(path));
+        FakePacks packs(GameLogic::Monsters::Packs::PackOf(number), State::Pending);
+        CHARACTER* standIn = scope.Create(number, path);
+        REQUIRE(standIn != nullptr);
+        REQUIRE(standIn->Object.Type == MODEL_BULL_FIGHTER);
+        const std::wstring name = standIn->ID;
+        const std::wstring owner = standIn->OwnerID;
+        const auto playerClass = standIn->Class;
+        const bool changed = standIn->Change;
+        const int x = standIn->PositionX;
+
+        packs.state = State::Ready;
+        RemakeMonstersWhoseFilesArrived();
+
+        CHARACTER* remade = FindCharacterByKey(MonsterRecorder::CreationScope::KeyOf(path));
+        REQUIRE(remade != nullptr);
+        CHECK(remade->Object.Type == ownModel);
+        CHECK(remade->Object.Kind == KIND_PLAYER);
+        CHECK(std::wstring(remade->ID) == name);
+        CHECK(std::wstring(remade->OwnerID) == owner);
+        CHECK(remade->Class == playerClass);
+        CHECK(remade->Change == changed);
+        CHECK(remade->PositionX == x);
+        remade->Object.Live = false;
+    }
+}
+
 TEST_CASE("A stand-in whose slot holds another monster by then is not remade [monsters][packs]")
 {
     MonsterRecorder::CreationScope scope(0);

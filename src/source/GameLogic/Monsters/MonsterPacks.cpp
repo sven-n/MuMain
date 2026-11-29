@@ -31,13 +31,14 @@ std::string PackOf(int number)
 
 bool ReadyToCreate(int number, int key)
 {
+    // A new spawn of the key retires what waited for it, whatever its own pack says: that monster is gone.
+    std::erase_if(g_waiting, [key](const Waiting& waiting) { return waiting.key == key; });
+
     const Content::PackStatus status = Content::RequestPack(PackOf(number));
     switch (status.state)
     {
     case Content::PackStatus::State::Pending:
-        // The same key spawned again replaces its entry.
-        std::erase_if(g_waiting, [key](const Waiting& waiting) { return waiting.key == key; });
-        g_waiting.push_back({number, key});
+        g_waiting.push_back({number, key, {}});
         return false;
     case Content::PackStatus::State::Failed:
         LogFailure(number, status.error);
@@ -46,6 +47,17 @@ bool ReadyToCreate(int number, int key)
         break;
     }
     return true;
+}
+
+void SetRespawn(int key, std::function<void(const CHARACTER& standIn)> respawn)
+{
+    for (Waiting& waiting : g_waiting)
+    {
+        if (waiting.key == key)
+        {
+            waiting.respawn = std::move(respawn);
+        }
+    }
 }
 
 void Pump(const std::function<void(const Waiting&)>& remake)

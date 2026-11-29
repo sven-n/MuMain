@@ -122,6 +122,20 @@ TEST_CASE("each waiting monster follows its own pack, and the same key replaces 
     CHECK(Packs::WaitingCount() == 1);
 }
 
+TEST_CASE("a new spawn of a key retires what waited for it, also when its pack is ready [monster packs]")
+{
+    FakePacks packs(State::Pending);
+    Remade remade;
+    CHECK_FALSE(Packs::ReadyToCreate(7, 100));
+
+    // The first monster despawned, the pack arrived and the key spawned again before the pump ran.
+    packs.state = State::Ready;
+    CHECK(Packs::ReadyToCreate(7, 100));
+    CHECK(Packs::WaitingCount() == 0);
+    Packs::Pump(remade.Callback());
+    CHECK(remade.keys.empty());
+}
+
 TEST_CASE("a torn down session drops the waiting monsters [monster packs]")
 {
     FakePacks packs(State::Pending);
