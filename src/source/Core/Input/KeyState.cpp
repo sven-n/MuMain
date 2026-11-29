@@ -162,7 +162,13 @@ bool IsKeyDown(int virtualKey)
     if (g_keyPressEdges[sc])
         return true;
     const bool* state = SDL_GetKeyboardState(nullptr);
-    return state != nullptr && state[sc];
+    if (state != nullptr && state[sc])
+        return true;
+
+    // Windows reports the keypad Enter as VK_RETURN too, so it counts as Enter here.
+    if (virtualKey == VK_RETURN)
+        return g_keyPressEdges[SDL_SCANCODE_KP_ENTER] || (state != nullptr && state[SDL_SCANCODE_KP_ENTER]);
+    return false;
 }
 
 #ifdef _EDITOR
