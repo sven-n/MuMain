@@ -67,7 +67,8 @@ std::wstring_view TrimLeft(std::wstring_view text)
 bool IsSpaceSeparatedWordCharacter(wchar_t character)
 {
     return (character >= L'0' && character <= L'9') || (character >= L'A' && character <= L'Z') ||
-           (character >= L'a' && character <= L'z') || (character >= 0x00C0 && character <= 0x024F) ||
+           (character >= L'a' && character <= L'z') || (character >= 0x00C0 && character <= 0x00D6) ||
+           (character >= 0x00D8 && character <= 0x00F6) || (character >= 0x00F8 && character <= 0x024F) ||
            (character >= 0x0400 && character <= 0x04FF);
 }
 } // namespace
