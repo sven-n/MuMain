@@ -4,6 +4,7 @@
 #include "OrbitalCamera.h"
 #include "CameraManager.h"
 #include "Core/Input/KeyState.h"
+#include "Data/GameData/CameraData/PlayerZoom.h"
 #include "Render/Textures/ZzzOpenglUtil.h"
 #include "Engine/Object/ZzzCharacter.h"
 #include <cmath>
@@ -475,12 +476,8 @@ void OrbitalCamera::HandleInput()
         const int wheel = MouseWheel;
         MouseWheel = 0;
 
-#ifdef MU_ZOOM_WITH_CTRL_WHEEL
-        // Only Ctrl + wheel zooms, as in the default camera.
-        const bool zoomKeyHeld = Core::Input::IsKeyDown(VK_CONTROL);
-#else
-        const bool zoomKeyHeld = true;
-#endif
+        const bool zoomKeyHeld =
+            !Data::CameraData::CurrentPlayerZoom().wheelNeedsCtrl || Core::Input::IsKeyDown(VK_CONTROL);
         if (!CameraManager::Instance().IsZoomLocked() && zoomKeyHeld)
         {
             // 150 units/tick is intentionally a touch faster than the

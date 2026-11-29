@@ -405,17 +405,6 @@ if(MSVC)
   target_compile_options(MuClient PRIVATE $<$<CONFIG:Release>:/Z7>)
 endif()
 target_compile_definitions(MuClient PUBLIC GLM_FORCE_DEPTH_ZERO_TO_ONE)
-# A longer zoom-out ladder (up to 2000 instead of 1700), for a distribution whose players expect an
-# overview of the spot; the far plane, culling and fog follow the camera out.
-option(MU_EXTENDED_ZOOM_OUT "Let the player pull the camera back to 2000" OFF)
-if(MU_EXTENDED_ZOOM_OUT)
-  target_compile_definitions(MuClient PUBLIC MU_EXTENDED_ZOOM_OUT)
-endif()
-# Zoom with Ctrl + wheel only, and start with the zoom unlocked (F10 still locks it).
-option(MU_ZOOM_WITH_CTRL_WHEEL "Zoom the camera with Ctrl + wheel, unlocked from the start" OFF)
-if(MU_ZOOM_WITH_CTRL_WHEEL)
-  target_compile_definitions(MuClient PUBLIC MU_ZOOM_WITH_CTRL_WHEEL)
-endif()
 target_link_libraries(MuClient PUBLIC SDL3::SDL3 glm::glm spdlog::spdlog)
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND MU_LINK_SDL_PLATFORM_BACKENDS)
   # SDL dlopen()s libvulkan.so.1 even with this option. Linking the loader into Main (below)

@@ -67,6 +67,10 @@ public:
      * @brief Flips the zoom-lock flag (F10 key).
      */
     void ToggleZoomLock() { m_ZoomLocked = !m_ZoomLocked; }
+    void SetZoomLocked(bool locked)
+    {
+        m_ZoomLocked = locked;
+    }
 
     /**
      * @brief Resets the active camera's user-facing view (F11 key).
@@ -87,12 +91,7 @@ private:
 
     CameraMode m_CurrentMode;
     ICamera* m_pActiveCamera;
-#ifdef MU_ZOOM_WITH_CTRL_WHEEL
-    // The wheel needs Ctrl to zoom, so it cannot zoom by accident: start unlocked. F10 still locks.
-    bool m_ZoomLocked = false;
-#else
     bool m_ZoomLocked = true;  // F10 toggles; default = locked
-#endif
 
     // Camera instances
     std::unique_ptr<ICamera> m_pDefaultCamera;

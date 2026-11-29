@@ -4,6 +4,7 @@
   "Data/Audio/SoundFiles.json",
   "Data/Buffs/BuffTexts.json",
   "Data/Buffs/Buffs.json",
+  "Data/Camera/PlayerZoom.json",
   "Data/Effect/!SwordEff.OZJ",
   "Data/Effect/BowE.OZJ",
   "Data/Effect/Bugbear_R.OZJ",

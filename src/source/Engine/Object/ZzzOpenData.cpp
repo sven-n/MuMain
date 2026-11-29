@@ -1,4 +1,7 @@
 ﻿#include "stdafx.h"
+#include "Camera/CameraManager.h"
+#include "Data/DataHandler/CameraData/PlayerZoomStorage.h"
+#include "Data/GameData/CameraData/PlayerZoom.h"
 #include "Core/Platform/Quit.h"
 #include "Core/Platform/UserFolder.h"
 #include "Core/Content/ContentStore.h"
@@ -397,6 +400,18 @@ static void OpenBuffData()
     {
         StopOnDataError("Buff data error", errorMessage);
     }
+}
+
+// Loads the camera's zoom settings (Data/Camera/PlayerZoom.json); errors stop
+// the game.
+static void OpenCameraData()
+{
+    std::string errorMessage;
+    if (!Data::CameraData::LoadPlayerZoom(errorMessage))
+    {
+        StopOnDataError("Camera data error", errorMessage);
+    }
+    CameraManager::Instance().SetZoomLocked(Data::CameraData::CurrentPlayerZoom().lockedAtStart);
 }
 
 // Loads the master skills' buff parts (Data/Skills/MasterSkills.json), after the
@@ -2245,6 +2260,7 @@ static void OpenBasicDataStep9()
     OpenMonsterData();
     OpenMapData();
     OpenBuffData();
+    OpenCameraData();
 
     mu_swprintf(Text, L"Data\\Local\\%ls\\Quest_%ls.bmd", g_strSelectedML.c_str(), g_strSelectedML.c_str());
     g_csQuest.OpenQuestScript(Text);
