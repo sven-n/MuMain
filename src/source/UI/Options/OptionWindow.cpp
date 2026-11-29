@@ -655,9 +655,8 @@ void mu::ui::window::COptionWindow::BindRmlModel(Rml::DataModelConstructor& c, O
     c.BindEventCallback("option_toggle_enhanced_movement",
                         [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&)
                         { RmlToggleEnhancedMovement(); });
-    c.BindEventCallback("option_toggle_wasd_movement",
-                        [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&)
-                        { RmlToggleWasdMovement(); });
+    c.BindEventCallback("option_toggle_wasd_movement", [this](Rml::DataModelHandle, Rml::Event&,
+                                                              const Rml::VariantList&) { RmlToggleWasdMovement(); });
     c.BindEventCallback("option_toggle_enhanced_feature",
                         [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList& arguments)
                         {

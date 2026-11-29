@@ -88,27 +88,23 @@ bool CanHeroWalkByKeyboard(const CHARACTER* c, const OBJECT* o)
     if (o->Teleport == TELEPORT_BEGIN || o->Teleport == TELEPORT || o->Alpha < 0.7f)
         return false;
 
-    if (g_isCharacterBuff(const_cast<OBJECT*>(o), eDeBuff_Stun)
-        || g_isCharacterBuff(const_cast<OBJECT*>(o), eDeBuff_Sleep)
-        || g_isCharacterBuff(const_cast<OBJECT*>(o), eDeBuff_Harden)
-        || g_isCharacterBuff(const_cast<OBJECT*>(o), eDeBuff_CursedTempleRestraint))
+    if (g_isCharacterBuff(const_cast<OBJECT*>(o), eDeBuff_Stun) ||
+        g_isCharacterBuff(const_cast<OBJECT*>(o), eDeBuff_Sleep) ||
+        g_isCharacterBuff(const_cast<OBJECT*>(o), eDeBuff_Harden) ||
+        g_isCharacterBuff(const_cast<OBJECT*>(o), eDeBuff_CursedTempleRestraint))
     {
         return false;
     }
 
-    if (g_pNewUISystem && g_pNewUISystem->IsImpossibleSendMoveInterface())
-        return false;
-
     const bool isAllowedAction =
-        (o->CurrentAction != PLAYER_SHOCK
-         && !Engine::Object::IsAttackAction(o->CurrentAction)
-         && (o->CurrentAction < PLAYER_SKILL_SLEEP || o->CurrentAction > PLAYER_SKILL_LIGHTNING_SHOCK)
-         && o->CurrentAction != PLAYER_RECOVER_SKILL
-         && (o->CurrentAction < PLAYER_SKILL_THRUST || o->CurrentAction > PLAYER_SKILL_HP_UP_OURFORCES))
-        || (o->CurrentAction >= PLAYER_STOP_TWO_HAND_SWORD_TWO && o->CurrentAction <= PLAYER_RUN_TWO_HAND_SWORD_TWO)
-        || (o->CurrentAction >= PLAYER_DARKLORD_STAND && o->CurrentAction <= PLAYER_RUN_RIDE_HORSE)
-        || (o->CurrentAction >= PLAYER_FENRIR_RUN && o->CurrentAction <= PLAYER_FENRIR_WALK_ONE_LEFT)
-        || (o->CurrentAction >= PLAYER_RAGE_FENRIR_WALK && o->CurrentAction <= PLAYER_RAGE_FENRIR_STAND_ONE_LEFT);
+        (o->CurrentAction != PLAYER_SHOCK && !Engine::Object::IsAttackAction(o->CurrentAction) &&
+         (o->CurrentAction < PLAYER_SKILL_SLEEP || o->CurrentAction > PLAYER_SKILL_LIGHTNING_SHOCK) &&
+         o->CurrentAction != PLAYER_RECOVER_SKILL &&
+         (o->CurrentAction < PLAYER_SKILL_THRUST || o->CurrentAction > PLAYER_SKILL_HP_UP_OURFORCES)) ||
+        (o->CurrentAction >= PLAYER_STOP_TWO_HAND_SWORD_TWO && o->CurrentAction <= PLAYER_RUN_TWO_HAND_SWORD_TWO) ||
+        (o->CurrentAction >= PLAYER_DARKLORD_STAND && o->CurrentAction <= PLAYER_RUN_RIDE_HORSE) ||
+        (o->CurrentAction >= PLAYER_FENRIR_RUN && o->CurrentAction <= PLAYER_FENRIR_WALK_ONE_LEFT) ||
+        (o->CurrentAction >= PLAYER_RAGE_FENRIR_WALK && o->CurrentAction <= PLAYER_RAGE_FENRIR_STAND_ONE_LEFT);
 
     return isAllowedAction;
 }
@@ -171,10 +167,8 @@ bool UpdateWasdWalk(CHARACTER* c, OBJECT* o)
         return false;
     }
 
-    const bool textInputActive =
-        InputEnable
-        || RmlUiRuntime::Instance().IsTextInputActive()
-        || (g_pNewUISystem && g_pNewUISystem->IsVisible(mu::ui::window::INTERFACE_CHATINPUTBOX));
+    const bool textInputActive = InputEnable || RmlUiRuntime::Instance().IsTextInputActive() ||
+                                 (g_pNewUISystem && g_pNewUISystem->IsVisible(mu::ui::window::INTERFACE_CHATINPUTBOX));
 
     const bool modifierHeld = Core::Input::IsKeyDown(VK_CONTROL) || Core::Input::IsKeyDown(VK_MENU);
 
@@ -186,12 +180,24 @@ bool UpdateWasdWalk(CHARACTER* c, OBJECT* o)
 
     int forward = 0;
     int strafe = 0;
-    if (Core::Input::IsKeyDown('W')) forward += 1;
-    if (Core::Input::IsKeyDown('S')) forward -= 1;
-    if (Core::Input::IsKeyDown('D')) strafe += 1;
-    if (Core::Input::IsKeyDown('A')) strafe -= 1;
+    if (Core::Input::IsKeyDown('W'))
+        forward += 1;
+    if (Core::Input::IsKeyDown('S'))
+        forward -= 1;
+    if (Core::Input::IsKeyDown('D'))
+        strafe += 1;
+    if (Core::Input::IsKeyDown('A'))
+        strafe -= 1;
 
     if (forward == 0 && strafe == 0)
+    {
+        StopWasdWalk(c);
+        return false;
+    }
+
+    // A window that forbids moving (an NPC reply can open one mid-walk) also ends the route
+    // already queued: MoveHero would walk it to the end, and releasing the key would not stop it.
+    if (g_pNewUISystem && g_pNewUISystem->IsImpossibleSendMoveInterface())
     {
         StopWasdWalk(c);
         return false;

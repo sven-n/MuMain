@@ -253,7 +253,8 @@ bool mu::ui::window::CHotKey::UpdateKeyEvent()
         PlayBuffer(SOUND_CLICK01);
         return false;
     }
-    else if (!Engine::Characters::WasdMovementEnabled() && gMapManager.InChaosCastle() == false && mu::ui::window::IsPress('D'))
+    else if (!Engine::Characters::WasdMovementEnabled() && gMapManager.InChaosCastle() == false &&
+             mu::ui::window::IsPress('D'))
     {
         ToggleCommandWindow();
         return false;
