@@ -52,6 +52,15 @@ planes, and for Orbital the zoom distance and how far you have rotated it.
 - **Eight Default zoom rungs** (was five). The ladder now adds three
   closer-in steps below the previous floor; the starting rung sits one
   step in from the original middle. F11 returns you to that starting rung.
+- **Longer zoom-out, opt-in.** Configuring with `-DMU_EXTENDED_ZOOM_OUT=ON`
+  makes the top three rungs 1550, 1750 and 2000 instead of 1500, 1600 and
+  1700. In the main scene the far plane, object and terrain culling and fog
+  then scale with the rung, so the ground reaches the screen edge. Off (the
+  default), the ladder and the far plane are unchanged.
+- **Ctrl + wheel zoom, opt-in.** `-DMU_ZOOM_WITH_CTRL_WHEEL=ON` makes the
+  Default and Orbital cameras zoom only while Ctrl is held, and starts with
+  the zoom unlocked (F10 still locks it). Off, the wheel zooms on its own
+  once F10 unlocks it, as before.
 - **Per-map camera overrides removed.** Castle Siege, PK Field, the
   6th-character home, and a few others used to forcibly clamp or reposition
   the camera. They now all share the same Default-camera zoom range.

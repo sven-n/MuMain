@@ -83,9 +83,19 @@ namespace
         { 1200.f, 1.00f },  // 2
         { 1300.f, 1.00f },  // 3 — default (F11 reset target)
         { 1400.f, 1.04f },  // 4
+#ifndef MU_EXTENDED_ZOOM_OUT
         { 1500.f, 1.08f },  // 5
         { 1600.f, 1.23f },  // 6
         { 1700.f, 1.33f },  // 7
+#else
+        // MU_EXTENDED_ZOOM_OUT (src/CMakeLists.txt): the top three rungs reach 2000 instead of
+        // 1700, for a distribution whose players expect an overview of the spot. The far plane,
+        // culling and fog scale with them (see CalculateCameraViewFar), so the ground does not
+        // end short of the screen edge.
+        { 1550.f, 1.12f },  // 5
+        { 1750.f, 1.33f },  // 6
+        { 2000.f, 1.50f },  // 7
+#endif
     };
     constexpr int PLAYER_ZOOM_LEVEL_DEFAULT = 3;
     constexpr int PLAYER_ZOOM_LEVEL_COUNT   = static_cast<int>(std::size(PLAYER_ZOOM_LADDER));
@@ -438,6 +448,25 @@ void DefaultCamera::CalculateCameraViewFar()
         return;
     }
 
+#ifdef MU_EXTENDED_ZOOM_OUT
+    // Past 1700 the far plane alone is not enough: the object and terrain culling and the fog
+    // would still stop where they did, leaving bare ground at the screen edge. Scale them from the main scene's own defaults (not from m_Config, which this writes).
+    if (SceneFlag == MAIN_SCENE)
+    {
+        const CameraConfig mainDefault = CameraConfig::ForMainSceneDefaultCamera();
+        const float mult = (g_shCameraLevel >= 0 && g_shCameraLevel < PLAYER_ZOOM_LEVEL_COUNT)
+                               ? PLAYER_ZOOM_LADDER[g_shCameraLevel].viewFarMult
+                               : 1.0f;
+        m_Config.farPlane = mainDefault.farPlane * mult;
+        m_Config.objectCullRange = mainDefault.objectCullRange * mult;
+        m_Config.terrainCullRange = m_Config.farPlane * RENDER_DISTANCE_MULTIPLIER;
+        m_Config.fogStart = m_Config.farPlane * 1.0f;
+        m_Config.fogEnd = m_Config.farPlane * 1.25f;
+        m_State.ViewFar = m_Config.farPlane;
+        return;
+    }
+#endif
+
     if (g_shCameraLevel >= 0 && g_shCameraLevel < PLAYER_ZOOM_LEVEL_COUNT)
         m_State.ViewFar = baseFarPlane * PLAYER_ZOOM_LADDER[g_shCameraLevel].viewFarMult;
     else
@@ -723,6 +752,11 @@ void DefaultCamera::HandleWheelZoom()
 
     if (CameraManager::Instance().IsZoomLocked())
         return;
+#ifdef MU_ZOOM_WITH_CTRL_WHEEL
+    // Only Ctrl + wheel zooms; the plain wheel does nothing to the camera.
+    if (!Core::Input::IsKeyDown(VK_CONTROL))
+        return;
+#endif
 
     // Wheel up (positive ticks) zooms in -> lower index. MouseWheel is
     // already normalized to ticks in Winmain (HIWORD / WHEEL_DELTA), so a
