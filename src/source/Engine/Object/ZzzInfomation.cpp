@@ -983,7 +983,7 @@ int64_t ItemValue(const ITEM* ip, int goldType)
 
     if (GameLogic::Items::IsGambleItem(ip))
     {
-        Gold = 2000000;
+        Gold = (p->iZen != 0) ? p->iZen : 1000000;
     }
 
     if (GameLogic::Items::IsDarkLordPet(ip))
