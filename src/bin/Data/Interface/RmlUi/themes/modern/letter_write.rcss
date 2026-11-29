@@ -52,8 +52,6 @@ button { font-family: "token(font-body)"; font-size: 10dp; color: token(text-sec
 #window_controls { position: absolute; right: -2dp; top: 17dp; z-index: 10; pointer-events: auto; }
 #window_controls button { display: inline-block; box-sizing: border-box; width: 16dp; height: 16dp; margin-left: 4dp; padding: 0; line-height: 14dp; text-align: center; font-size: 12dp; color: token(text-muted); background-color: token(surface-control); border: 1dp token(border-inner); }
 #window_controls button:hover { color: token(text-primary); border-color: token(border-hover); }
-#btn_minimize:before { content: "-"; }
-#btn_close_x:before { content: "x"; }
 #btn_close_x:hover { color: token(accent-crimson-hover); border-color: token(accent-crimson); }
 
 .btn { position: relative; display: inline-block; box-sizing: border-box; width: auto; height: 18dp; padding: 0 3dp; line-height: 16dp; vertical-align: top; text-align: center; overflow: hidden; pointer-events: auto; background-color: token(surface-raised); border: 1dp token(border-inner); decorator: none; }

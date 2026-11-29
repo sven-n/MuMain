@@ -56,7 +56,7 @@ div { display: block; }
 button { font-family: "token(font-body)"; font-size: 1rem; color: token(text-primary); cursor: pointer; pointer-events: auto; }
 
 #window_controls { position: absolute; right: -4dp; top: 8dp; z-index: 10; pointer-events: auto; }
-#window_controls button { display: inline-block; width: 9dp; height: 9dp; margin-left: 5dp; padding: 0; box-sizing: border-box; }
+#window_controls button { display: inline-block; width: 9dp; height: 9dp; margin-left: 5dp; padding: 0; box-sizing: border-box; color: transparent; }
 #btn_minimize { decorator: image(cr-minimize); }
 #btn_maximize { decorator: image(cr-maximize); }
 #btn_maximize.restore { decorator: image(cr-restore); }
@@ -78,7 +78,6 @@ button { font-family: "token(font-body)"; font-size: 1rem; color: token(text-pri
 
 .line { padding: 0 4dp; }
 .speaker { display: inline-block; color: rgb(255, 200, 50); }
-.speaker:after { content: ": "; }
 .say { display: inline-block; color: rgb(239, 220, 205); }
 /* CUISimpleChatListBox::RenderDataLine()'s own colour table. */
 .say.t0 { color: rgb(0, 0, 0); background-color: rgb(255, 200, 50); }
