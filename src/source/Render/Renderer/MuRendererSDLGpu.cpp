@@ -362,6 +362,8 @@ static void CountPresentedFrame()
         mu::log::Get("render")->info("PERF: presented fps={:.1f} low1={:.1f} frames={} skipped={} work_ms={:.2f}",
                                      report->fps, report->lowFps, report->presented, report->skipped, report->workMs);
     }
+}
+
 // Where frames may not wait, a readback's download stays here until a later frame finds its fence signaled.
 struct DeferredFramePixelDownload
 {
