@@ -405,6 +405,12 @@ if(MSVC)
   target_compile_options(MuClient PRIVATE $<$<CONFIG:Release>:/Z7>)
 endif()
 target_compile_definitions(MuClient PUBLIC GLM_FORCE_DEPTH_ZERO_TO_ONE)
+# A distribution whose players expect to walk with W/A/S/D turns the option on for new configs;
+# a config.ini that already has [Render] WasdMovement keeps its own value.
+option(MU_DEFAULT_WASD_MOVEMENT "WASD movement on by default" OFF)
+if(MU_DEFAULT_WASD_MOVEMENT)
+  target_compile_definitions(MuClient PUBLIC MU_DEFAULT_WASD_MOVEMENT)
+endif()
 target_link_libraries(MuClient PUBLIC SDL3::SDL3 glm::glm spdlog::spdlog)
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND MU_LINK_SDL_PLATFORM_BACKENDS)
   # SDL dlopen()s libvulkan.so.1 even with this option. Linking the loader into Main (below)

@@ -130,6 +130,13 @@ window writes to these sections:
     mount lean, stride matching, slope lean, foot placement or pose fades);
     see [`characters/animation-pipeline.md`](characters/animation-pipeline.md).
     It takes effect on the next frame.
+  - `WasdMovement` (default `0`; `MU_DEFAULT_WASD_MOVEMENT` at configure time
+    makes it `1`): the "WASD movement" checkbox in the Gameplay tab. On,
+    W/A/S/D walk the hero forward, back and sideways relative to the camera
+    (snapped to the 8 tile directions, sliding along a wall on a diagonal), and
+    the hotkeys on those letters (A master tree, D commands, S personal shop,
+    W item slot) do nothing. Typing in the chat or a text box, holding Ctrl or
+    Alt, or a window that forbids moving stops it. It takes effect at once.
   - `DisableEffects`, `DisableParticles`, `DisableSkillEffectModels`,
     `DisableBoids`, `DisableBodyShadows`, `DisableWingShadow`: the Graphics
     tab's toggles. A toggle another one already covers shows ticked and

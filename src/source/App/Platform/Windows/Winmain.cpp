@@ -78,6 +78,7 @@
 #include "Core/Platform/BundledFonts.h"
 #include "Engine/Pathing/ZzzPath.h"
 #include "Engine/Object/EnhancedMovement.h"
+#include "Engine/Object/WasdMovement.h"
 #include "App/Platform/Windows/Local.h"
 #include "GameLogic/Items/PersonalShopTitleImp.h"
 
@@ -2462,6 +2463,7 @@ bool StartClient(char* szCmdLine)
     g_MonsterDataHandler.SetNamesChangedCallback(&GameLogic::Monsters::Names::RefreshShownNames);
     g_MonsterDataHandler.SetMonstersChangedCallback(&World::Monsters::ApplyLiveSetup);
     Engine::Characters::SetEnhancedMovementEnabled(GameConfig::GetInstance().GetEnhancedMovement());
+    Engine::Characters::SetWasdMovementEnabled(GameConfig::GetInstance().GetWasdMovement());
 
 #ifdef _EDITOR
     // Initialize MU Editor with the live SDL GPU window.
