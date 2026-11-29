@@ -63,21 +63,22 @@ float4 main(FSInput input) : SV_Target
     shadow.x *= 1.0 - sunShadowParameters.x * (1.0 - sunVisible);
     // A cloud takes away direct sunlight only, where the sun reaches.
     const float cloud = sunShadows ? CloudLight(input.worldPosition.xy, cloudParameters, cloudOffset.xy) : 1.0;
-    float3 ground = input.color.rgb * shadow.x;
+    float3 ground = PaintedColor(input.color.rgb) * shadow.x;
     if (cloud < 1.0 && lightingParameters.y > 0.0)
     {
         // Cell centres: the terrain's 256 cells of 100 world units (TERRAIN_SIZE, TERRAIN_SCALE).
         const float2 cellUv = (input.worldPosition.xy / 100.0 + 0.5) / 256.0;
         // A branch that isn't uniform: Sample's implicit derivatives are undefined here, and WGSL rejects them.
-        const float3 direct = terrainSunLight.SampleLevel(terrainSunSampler, cellUv, 0).rgb;
+        const float3 direct = PaintedColor(terrainSunLight.SampleLevel(terrainSunSampler, cellUv, 0).rgb);
         ground = max(ground - direct * sunVisible * (1.0 - cloud), 0.0);
     }
     // Shade, from shadows and clouds, turns towards the sky's blue.
     const float3 skyShade = lerp(float3(1.0, 1.0, 1.0), skyFill.rgb, skyFill.w * (1.0 - sunVisible * cloud));
     // Darkening that outweighed the ground's own light takes from the point lights it was added after.
     const float3 pointLight = max(WorldDynamicLighting(input.worldPosition) * shadow.y + input.darkening, 0.0);
-    const float3 light = saturate(ground * skyShade + pointLight);
-    float4 color = float4(texel.rgb * light, texel.a * input.color.a);
+    const float3 summed = ground * skyShade + pointLight;
+    const float3 light = KeepsLightAboveOne() ? summed : saturate(summed);
+    float4 color = float4(DrawColor(TexelColor(texel.rgb) * light), texel.a * input.color.a);
     if (alphaToCoverage)
     {
         // Anti-aliased cutout, as in basic_textured.frag: coverage keeps the

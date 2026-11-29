@@ -23,6 +23,7 @@
 #include "Render/PostProcessing/EdgeSmoothing.h"
 #include "Render/PostProcessing/RenderScale.h"
 #include "Render/Renderer/Antialiasing.h"
+#include "Render/Renderer/FrameExtension.h"
 #include "Render/Look/LookTuning.h"
 #include "Core/Text/Utf8.h"
 #include "Core/Text/NumberParse.h"
@@ -113,6 +114,10 @@ namespace
 bool CheckDeveloperLookCommand(const std::wstring& command)
 {
     if (Render::Look::HandleDeveloperCommand(command) || Render::Look::HandleFeatureOverrideCommand(command))
+    {
+        return true;
+    }
+    if (mu::HandleFrameExtensionCommand(command))
     {
         return true;
     }
