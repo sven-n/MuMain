@@ -25,8 +25,8 @@
     <div id="frame_fill"></div>
     <div id="drag_strip"></div>
     <div id="window_controls">
-        <button id="btn_minimize" data-event-click="letter_action('minimize')"></button>
-        <button id="btn_close_x" data-event-click="letter_action('close')"></button>
+        <button id="btn_minimize" data-event-click="letter_action('minimize')">-</button>
+        <button id="btn_close_x" data-event-click="letter_action('close')">x</button>
     </div>
     <div id="header">{{header}}</div>
     <div id="body_pane" class="scroll-pane">
