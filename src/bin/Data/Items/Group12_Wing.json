@@ -1761,6 +1761,7 @@
         "pl": "Kryształ: Destruction",
         "pt": "Cristal da destruição"
       },
+      "tags": ["needsHeroStatusQuest"],
       "width": 1,
       "height": 1,
       "level": 100,
@@ -1781,6 +1782,7 @@
         "pl": "Kryształ: Multi-Shot",
         "pt": "Cristal de multidisparo"
       },
+      "tags": ["needsHeroStatusQuest"],
       "width": 1,
       "height": 1,
       "level": 100,
@@ -1801,6 +1803,7 @@
         "pl": "Kryształ: Recovery",
         "pt": "Cristal da recuperação"
       },
+      "tags": ["needsHeroStatusQuest"],
       "width": 1,
       "height": 1,
       "statProfile": "orb",

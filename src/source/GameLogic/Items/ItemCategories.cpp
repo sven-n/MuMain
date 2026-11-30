@@ -316,6 +316,11 @@ namespace GameLogic::Items
         return HasTag(pItem, ItemTag::ThirdClassQuestItem);
     }
 
+    bool NeedsHeroStatusQuest(const ITEM* pItem)
+    {
+        return HasTag(pItem, ItemTag::NeedsHeroStatusQuest);
+    }
+
     bool IsDivineArchangelWeapon(const ITEM* pItem)
     {
         return HasTag(pItem, ItemTag::DivineArchangelWeapon);

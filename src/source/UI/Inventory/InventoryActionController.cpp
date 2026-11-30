@@ -902,14 +902,10 @@ bool CInventoryActionController::TryConsumeItem(CInventoryCtrl* targetControl, I
     {
         bool bReadBookGem = true;
 
-        if (pItem->Type == ITEM_SCROLL_OF_NOVA || pItem->Type == ITEM_SCROLL_OF_WIZARDRY_ENHANCE ||
-            pItem->Type == ITEM_CRYSTAL_OF_MULTI_SHOT || pItem->Type == ITEM_CRYSTAL_OF_RECOVERY ||
-            pItem->Type == ITEM_CRYSTAL_OF_DESTRUCTION)
+        if (GameLogic::Items::NeedsHeroStatusQuest(pItem) &&
+            g_csQuest.getQuestState2(QUEST_CHANGE_UP_3) != QUEST_END)
         {
-            if (g_csQuest.getQuestState2(QUEST_CHANGE_UP_3) != QUEST_END)
-            {
-                bReadBookGem = false;
-            }
+            bReadBookGem = false;
         }
 
         if (pItem->Type == ITEM_SCROLL_OF_CHAOTIC_DISEIER)
