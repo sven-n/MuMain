@@ -746,6 +746,32 @@ and are in the code (`GameLogic/Items/TradeRestrictions.cpp`,
 These checks only decide what the client allows. The server has its own
 checks; the design document lists how the flags map to OpenMU.
 
+### The trade change warning
+
+The trade window remembers some of the items the partner offers. When the
+partner takes one out and puts in a worse copy of the same type, the window
+marks it in red and the confirm button asks first (`CTrade::BackUpYourInven`,
+`CTrade::AlertYourTradeInven`). Which items it remembers is an item rule in
+`GameLogic/Items/TradeChangeWarning.cpp`:
+
+- the pets (13,0) to (13,4), up to the Dark Horse, and the Horn of Fenrir;
+- the Jewels of Bless, Soul, Life, Guardian and Chaos, and every packed
+  jewel or stone;
+- the wings (12,0) to (12,6) and (12,36) to (12,43), the capes (12,49) and
+  (12,50), and the Cape of Lord;
+- weapons and armor from +5;
+- anything with excellent options.
+
+Potions, boxes, tickets and the other items of groups 13 to 15 are not
+remembered. The original client compared with `>=` on two lines meant for
+one item each (the Jewel of Guardian and the Cape of Lord), so it
+remembered every item from (13,30) on and warned about a smaller stack of
+potions (#671).
+
+"Worse" is `CompareItem`: it compares the level, then the skill, the
+excellent options, the special options, the additional option, and last
+the durability.
+
 ## Item stats by level
 
 `Stats/ItemStats.json` says what an item's + level, excellent options and

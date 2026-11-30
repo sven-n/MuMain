@@ -77,7 +77,7 @@ mu_add_test(
     NAME trade_change_warning_tests
     SOURCES
         test_trade_change_warning.cpp
-        ${CMAKE_SOURCE_DIR}/src/source/UI/Inventory/TradeChangeWarning.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/GameLogic/Items/TradeChangeWarning.cpp
 )
 
 mu_add_test(

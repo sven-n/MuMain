@@ -3,7 +3,7 @@
 #include "I18N/All.h"
 
 #include "UI/Inventory/Trade.h"
-#include "UI/Inventory/TradeChangeWarning.h"
+#include "GameLogic/Items/TradeChangeWarning.h"
 #include "UI/Inventory/HeldItemPlacement.h"
 #include "UI/Inventory/TradeWorseOffers.h"
 #include "Engine/Object/CompareItemResult.h"
@@ -14,7 +14,6 @@
 #include "UI/Dialogs/CustomMessageBox.h"
 #include "UI/Dialogs/GenericConfirmDialog.h"
 
-#include "GameLogic/Items/CComGem.h"
 #include "Audio/DSPlaySound.h"
 #include "GameLogic/Items/TradeRestrictions.h"
 
@@ -782,8 +781,12 @@ void CTrade::ProcessToReceiveYourItemDelete(BYTE byYourInvenIndex)
 
 void CTrade::BackUpYourInven(ITEM* pYourItemObj)
 {
-    if (UI::Inventory::IsTrackedForChangeWarning(pYourItemObj->Type, pYourItemObj->Level, pYourItemObj->ExcellentFlags,
-                                                 COMGEM::isCompiledGem(pYourItemObj)))
+    // FindItem gives nullptr for an empty slot or an index outside the trade grid.
+    if (pYourItemObj == nullptr)
+        return;
+
+    if (GameLogic::Items::IsTrackedForTradeChangeWarning(
+            {.type = pYourItemObj->Type, .level = pYourItemObj->Level, .excellentFlags = pYourItemObj->ExcellentFlags}))
     {
         int nCompareValue;
         bool bSameItem = false;
