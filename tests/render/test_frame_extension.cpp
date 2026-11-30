@@ -1,5 +1,6 @@
 #include <doctest.h>
 
+#include "Render/Renderer/FrameDescription.h"
 #include "Render/Renderer/FrameExtension.h"
 
 #include <vector>
@@ -27,7 +28,8 @@ public:
         : m_lane(lane), m_value(value), m_command(command)
     {
     }
-    void AdjustDrawParameters(bool, mu::BlendMode, mu::DrawParameters& parameters) const override
+    void AdjustDrawParameters(const mu::FrameDescription&, bool, mu::BlendMode,
+                              mu::DrawParameters& parameters) const override
     {
         parameters[m_lane] = parameters[m_lane] * 2.0f + m_value;
     }
@@ -56,29 +58,35 @@ struct Unregister
 };
 
 constexpr auto kAnyMode = static_cast<mu::BlendMode>(1);
+const mu::FrameDescription kFrame{};
+const mu::FrameDescription kHdrFrame = []
+{
+    mu::FrameDescription frame;
+    frame.hdrScene = true;
+    return frame;
+}();
 } // namespace
 
-TEST_CASE("without frame extensions only post-processing makes the scene HDR [render][frame_extension]")
+TEST_CASE("without frame extensions nothing asks for the HDR scene [render][frame_extension]")
 {
     CHECK(mu::FrameExtensions().empty());
-    CHECK_FALSE(mu::NeedsHdrScene(false, mu::FrameExtensions()));
-    CHECK(mu::NeedsHdrScene(true, mu::FrameExtensions()));
-    CHECK(mu::DrawParametersFor(true, kAnyMode, mu::FrameExtensions()) == mu::DrawParameters{});
+    CHECK_FALSE(mu::AnyNeedsHdrScene(mu::FrameExtensions()));
+    CHECK(mu::DrawParametersFor(kFrame, true, kAnyMode, mu::FrameExtensions()) == mu::DrawParameters{});
     CHECK_FALSE(mu::HandleFrameExtensionCommand(L"$anything"));
 }
 
-TEST_CASE("any frame extension can ask for the HDR scene with post-processing off [render][frame_extension]")
+TEST_CASE("any frame extension can ask for the HDR scene [render][frame_extension]")
 {
     HdrExtension hdr(true);
     HdrExtension plain(false);
     Unregister unregister{{&hdr, &plain}};
     mu::RegisterFrameExtension(&plain);
-    CHECK_FALSE(mu::NeedsHdrScene(false, mu::FrameExtensions()));
+    CHECK_FALSE(mu::AnyNeedsHdrScene(mu::FrameExtensions()));
     mu::RegisterFrameExtension(&hdr);
-    CHECK(mu::NeedsHdrScene(false, mu::FrameExtensions()));
+    CHECK(mu::AnyNeedsHdrScene(mu::FrameExtensions()));
     mu::UnregisterFrameExtension(&hdr);
     CHECK(mu::FrameExtensions().size() == 1);
-    CHECK_FALSE(mu::NeedsHdrScene(false, mu::FrameExtensions()));
+    CHECK_FALSE(mu::AnyNeedsHdrScene(mu::FrameExtensions()));
 }
 
 TEST_CASE("frame extensions run by order, then registration, once each [render][frame_extension]")
@@ -98,7 +106,7 @@ TEST_CASE("frame extensions run by order, then registration, once each [render][
     CHECK(extensions[1] == &late);
     CHECK(extensions[2] == &second);
     // Lane 0: early writes 3, late doubles it and adds 1; lane 1 is second's alone.
-    CHECK(mu::DrawParametersFor(true, kAnyMode, extensions) == mu::DrawParameters{7.0f, 5.0f});
+    CHECK(mu::DrawParametersFor(kFrame, true, kAnyMode, extensions) == mu::DrawParameters{7.0f, 5.0f});
     CHECK(mu::HandleFrameExtensionCommand(L"$second"));
     CHECK_FALSE(mu::HandleFrameExtensionCommand(L"$other"));
 }
@@ -110,9 +118,10 @@ TEST_CASE("frame extensions set the composite's tone-map parameters in order [re
     {
     public:
         explicit ToneMapExtension(float value) : m_value(value) {}
-        void AdjustToneMapParameters(bool hdrScene, mu::ToneMapParameters& parameters) const override
+        void AdjustToneMapParameters(const mu::FrameDescription& frame,
+                                     mu::ToneMapParameters& parameters) const override
         {
-            if (hdrScene)
+            if (frame.hdrScene)
             {
                 parameters[0] = m_value;
             }
@@ -123,25 +132,25 @@ TEST_CASE("frame extensions set the composite's tone-map parameters in order [re
         float m_value;
     };
 
-    CHECK(mu::ToneMapParametersFor(true, mu::FrameExtensions()) == mu::ToneMapParameters{});
+    CHECK(mu::ToneMapParametersFor(kHdrFrame, mu::FrameExtensions()) == mu::ToneMapParameters{});
     ToneMapExtension first(1.0f);
     ToneMapExtension second(3.0f);
     Unregister unregister{{&first, &second}};
     mu::RegisterFrameExtension(&first);
     mu::RegisterFrameExtension(&second);
-    CHECK(mu::ToneMapParametersFor(true, mu::FrameExtensions()) == mu::ToneMapParameters{3.0f, 5.0f, 0.0f, 0.0f});
-    CHECK(mu::ToneMapParametersFor(false, mu::FrameExtensions()) == mu::ToneMapParameters{0.0f, 5.0f, 0.0f, 0.0f});
+    CHECK(mu::ToneMapParametersFor(kHdrFrame, mu::FrameExtensions()) == mu::ToneMapParameters{3.0f, 5.0f, 0.0f, 0.0f});
+    CHECK(mu::ToneMapParametersFor(kFrame, mu::FrameExtensions()) == mu::ToneMapParameters{0.0f, 5.0f, 0.0f, 0.0f});
 }
 
 TEST_CASE("a frame extension's defaults leave the frame as it is [render][frame_extension]")
 {
     mu::FrameExtension defaults;
     mu::DrawParameters parameters{};
-    defaults.AdjustDrawParameters(true, kAnyMode, parameters);
+    defaults.AdjustDrawParameters(kFrame, true, kAnyMode, parameters);
     CHECK_FALSE(defaults.NeedsHdrScene());
     CHECK(parameters == mu::DrawParameters{});
     mu::ToneMapParameters toneMap{};
-    defaults.AdjustToneMapParameters(true, toneMap);
+    defaults.AdjustToneMapParameters(kHdrFrame, toneMap);
     CHECK(toneMap == mu::ToneMapParameters{});
     CHECK_FALSE(defaults.HandleDeveloperCommand(L"$look linear on"));
 }

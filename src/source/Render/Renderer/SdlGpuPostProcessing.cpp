@@ -385,9 +385,11 @@ void SdlGpuPostProcessing::ForgetBloom()
 }
 
 void SdlGpuPostProcessing::DrawComposite(SDL_GPUCommandBuffer* commandBuffer, SDL_GPURenderPass* pass,
-                                         SdlGpuTargetSize size, const PostProcessingLook& look, PostProcessingView view,
-                                         SDL_GPUTexture* ambientOcclusion, SdlGpuCompositeTarget target)
+                                         SdlGpuTargetSize size, const PostProcessingLook& look,
+                                         const FrameDescription& frame, SDL_GPUTexture* ambientOcclusion,
+                                         SdlGpuCompositeTarget target)
 {
+    const PostProcessingView view = frame.view;
     SDL_GPUGraphicsPipeline* const pipeline =
         target == SdlGpuCompositeTarget::Image ? m_compositeImagePipeline : m_compositePipeline;
     if (!IsAvailable() || !pipeline || !m_sceneTexture || size.width == 0u || size.height == 0u)
@@ -450,7 +452,7 @@ void SdlGpuPostProcessing::DrawComposite(SDL_GPUCommandBuffer* commandBuffer, SD
     // One step of the 8-bit target: enough to break up banding in the smooth HDR gradients.
     constexpr float DitherAmount = 1.0f / 255.0f;
     const bool hdr = IsHdrScene() && view == PostProcessingView::Scene;
-    const mu::ToneMapParameters toneMap = mu::ToneMapParametersFor(hdr, mu::FrameExtensions());
+    const mu::ToneMapParameters toneMap = mu::ToneMapParametersFor(frame, mu::FrameExtensions());
     const SdlGpuCompositeUniform uniform{
         {1.0f / static_cast<float>(size.width), 1.0f / static_cast<float>(size.height)},
         bloomScale,

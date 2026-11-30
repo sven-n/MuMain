@@ -8,11 +8,13 @@
 // A graphics feature kept out of the renderer's own code: the renderer asks every registered
 // extension, in order, at fixed points of the frame. With none registered (the default) every frame is
 // drawn as before. An extension registers itself once at startup, from its own source file (a static
-// registrar; MuClient links as a whole archive, so the file is kept).
+// registrar; MuClient links as a whole archive, so the file is kept). Every hook but NeedsHdrScene gets the
+// frame's mu::FrameDescription, so an extension never assumes an HDR scene or a feature the frame lacks.
 namespace mu
 {
 
 enum class BlendMode : std::uint8_t;
+struct FrameDescription;
 struct SceneLightingUniform;
 struct DynamicLightsUniform;
 
@@ -34,15 +36,16 @@ public:
     // After the frame's scene lighting (sun shadow included) and point lights are fully packed, just
     // before the shaders get them: may change the values they carry
     // and set the lanes the shaders leave unused (SceneLightingUniform::lightingParameters x).
-    virtual void AdjustSceneLighting(SceneLightingUniform& /*lighting*/) const {}
-    virtual void AdjustDynamicLights(DynamicLightsUniform& /*lights*/) const {}
+    virtual void AdjustSceneLighting(const FrameDescription& /*frame*/, SceneLightingUniform& /*lighting*/) const {}
+    virtual void AdjustDynamicLights(const FrameDescription& /*frame*/, DynamicLightsUniform& /*lights*/) const {}
     // Sets the lanes of a draw's parameters it owns, from the draw's blend state. They start at 0.
-    virtual void AdjustDrawParameters(bool /*blendEnabled*/, BlendMode /*mode*/, DrawParameters& /*parameters*/) const
+    virtual void AdjustDrawParameters(const FrameDescription& /*frame*/, bool /*blendEnabled*/, BlendMode /*mode*/,
+                                      DrawParameters& /*parameters*/) const
     {
     }
-    // Sets the lanes of the composite's tone-map parameters it owns. hdrScene: the composite shows the
-    // HDR scene (not a debug view). They start at 0.
-    virtual void AdjustToneMapParameters(bool /*hdrScene*/, ToneMapParameters& /*parameters*/) const {}
+    // Sets the lanes of the composite's tone-map parameters it owns. They start at 0. The composite shows
+    // the HDR scene when frame.hdrScene and frame.view is PostProcessingView::Scene.
+    virtual void AdjustToneMapParameters(const FrameDescription& /*frame*/, ToneMapParameters& /*parameters*/) const {}
     // A developer `$` command the extension owns; false for any other text.
     [[nodiscard]] virtual bool HandleDeveloperCommand(std::wstring_view /*command*/)
     {
@@ -57,13 +60,14 @@ void UnregisterFrameExtension(FrameExtension* extension);
 // The registered extensions, in the order they run.
 [[nodiscard]] std::span<FrameExtension* const> FrameExtensions();
 
-// Whether the frame's scene is HDR: post-processing on, or an extension asks for it.
-[[nodiscard]] bool NeedsHdrScene(bool postProcessing, std::span<FrameExtension* const> extensions);
+// Whether any extension asks for the HDR scene (FrameRequest::extensionNeedsHdrScene).
+[[nodiscard]] bool AnyNeedsHdrScene(std::span<FrameExtension* const> extensions);
 // A draw's parameters: zeros, then each extension's adjustment in order.
-[[nodiscard]] DrawParameters DrawParametersFor(bool blendEnabled, BlendMode mode,
+[[nodiscard]] DrawParameters DrawParametersFor(const FrameDescription& frame, bool blendEnabled, BlendMode mode,
                                                std::span<FrameExtension* const> extensions);
 // The composite's tone-map parameters: zeros, then each extension's adjustment in order.
-[[nodiscard]] ToneMapParameters ToneMapParametersFor(bool hdrScene, std::span<FrameExtension* const> extensions);
+[[nodiscard]] ToneMapParameters ToneMapParametersFor(const FrameDescription& frame,
+                                                     std::span<FrameExtension* const> extensions);
 // Offers a developer command to each extension in order; true once one owns it.
 [[nodiscard]] bool HandleFrameExtensionCommand(std::wstring_view command);
 

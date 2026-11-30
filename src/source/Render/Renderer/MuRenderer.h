@@ -9,6 +9,7 @@
 //   - No #ifdef _WIN32 in game logic — cross-platform via stubs.
 #pragma once
 
+#include "FrameDescription.h"
 #include "FramePixelReadback.h"
 #include "SceneLighting.h"
 
@@ -514,6 +515,13 @@ public:
     // Per-frame lifecycle. Called from the MuMain.cpp game loop.
     virtual void BeginFrame() {}
     virtual void EndFrame() {}
+    // How the current frame is drawn, decided in BeginFrame (FrameDescription.h); the last frame's
+    // between frames.
+    [[nodiscard]] virtual const FrameDescription& Frame() const
+    {
+        static const FrameDescription none;
+        return none;
+    }
     virtual void SetStatsEnabled(bool /*enabled*/) {}
     [[nodiscard]] virtual RendererStats GetFrameStats() const
     {

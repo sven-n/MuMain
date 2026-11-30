@@ -122,9 +122,10 @@ public:
     // table at the look's grading strength when one is set. The diagnostic
     // views show the bloom source or the bloom instead, ungraded.
     // `ambientOcclusion` (SdlGpuAmbientOcclusion, or null for none) darkens the scene at the look's
-    // strength. `target` says what kind of pass `pass` is.
+    // strength. `frame` gives the view shown and what the frame extensions see. `target` says what kind
+    // of pass `pass` is.
     void DrawComposite(SDL_GPUCommandBuffer* commandBuffer, SDL_GPURenderPass* pass, SdlGpuTargetSize size,
-                       const PostProcessingLook& look, PostProcessingView view, SDL_GPUTexture* ambientOcclusion,
+                       const PostProcessingLook& look, const FrameDescription& frame, SDL_GPUTexture* ambientOcclusion,
                        SdlGpuCompositeTarget target = SdlGpuCompositeTarget::FramePass);
 
     // Replaces the grading table (Render::PostProcessing::LoadGradingTable's
