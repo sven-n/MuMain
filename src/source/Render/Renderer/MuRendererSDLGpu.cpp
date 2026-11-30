@@ -56,6 +56,7 @@
 #include "Core/Utilities/Log/MuLogger.h"
 #include "Render/PostProcessing/BloomSource.h"
 #include "Render/PostProcessing/EdgeSmoothing.h"
+#include "Render/Renderer/FrameExtension.h"
 #include "Render/PostProcessing/RenderScale.h"
 #include "Render/PostProcessing/SceneBoundary.h"
 #include "Render/Lighting/SunShadow.h"
@@ -1326,6 +1327,14 @@ static void ReplayDrawCommand(const RenderCmd& command, SDL_GPUGraphicsPipeline*
             static_cast<std::uint32_t>(Render::ShadowPass::CoverageOf(ShadowPassTraits(command))) - 1u;
         PushReplayFragmentUniforms(coverage, state);
     }
+    else if (const auto extensions = mu::FrameExtensions(); !extensions.empty())
+    {
+        FogUniform uniforms = command.fogUniform;
+        const mu::DrawParameters parameters =
+            mu::DrawParametersFor(command.blendEnabled, command.blendMode, extensions);
+        std::copy(parameters.begin(), parameters.end(), uniforms.fogPadding);
+        PushReplayFragmentUniforms(uniforms, state);
+    }
     else
         PushReplayFragmentUniforms(command.fogUniform, state);
 
@@ -2567,8 +2576,14 @@ public:
 
     [[nodiscard]] static bool IsPostProcessingActive()
     {
-        return Render::PostProcessing::UsesPostProcessedFrame(s_postProcessingEnabled, FinalPasses().Any()) &&
+        return Render::PostProcessing::UsesPostProcessedFrame(UsesHdrSceneLook(), FinalPasses().Any()) &&
                s_postProcessing.IsAvailable();
+    }
+
+    // Post-processing, or a frame extension that needs the HDR scene (mu::FrameExtension).
+    [[nodiscard]] static bool UsesHdrSceneLook()
+    {
+        return mu::NeedsHdrScene(s_postProcessingEnabled, mu::FrameExtensions());
     }
 
     [[nodiscard]] static Render::PostProcessing::FrameSize WindowSize()
@@ -5809,6 +5824,11 @@ public:
             s_sceneLightingUniform.sunShadowParameters[2] = texel;
             s_sceneLightingUniform.sunShadowParameters[3] = sun.box.size * texel;
         }
+        // Last, so extensions see and can change the whole uniform, sun shadow included.
+        for (const mu::FrameExtension* extension : mu::FrameExtensions())
+        {
+            extension->AdjustSceneLighting(s_sceneLightingUniform);
+        }
     }
 
     [[nodiscard]] bool SunShadowsAvailable() const override
@@ -5858,6 +5878,10 @@ public:
     void SetDynamicLights(const DynamicLightsUniform& lights) override
     {
         s_dynamicLightsUniform = lights;
+        for (const mu::FrameExtension* extension : mu::FrameExtensions())
+        {
+            extension->AdjustDynamicLights(s_dynamicLightsUniform);
+        }
     }
 
     [[nodiscard]] bool SetEnhancedLighting(bool enabled) override
@@ -7542,12 +7566,13 @@ private:
     }
 
     // The HDR scene this frame: its pipelines, and with anti-aliasing its multisampled target.
-    // The scene texture's format for a post-processed frame: HDR with post-processing itself on and
-    // the HDR pipelines there; the frame's own (INVALID) when only edge smoothing takes the frame.
+    // The scene texture's format for a post-processed frame: HDR with post-processing itself on (or a
+    // frame extension that needs it) and the HDR pipelines there; the frame's own (INVALID) when only
+    // edge smoothing takes the frame.
     [[nodiscard]] static SDL_GPUTextureFormat PostProcessedSceneFormat()
     {
-        // The flag first: UsesHdrScene creates the HDR multisampled target, which only post-processing reads.
-        return s_postProcessingEnabled && UsesHdrScene() ? kHdrSceneFormat : SDL_GPU_TEXTUREFORMAT_INVALID;
+        // The look first: UsesHdrScene creates the HDR multisampled target, which only an HDR scene reads.
+        return UsesHdrSceneLook() && UsesHdrScene() ? kHdrSceneFormat : SDL_GPU_TEXTUREFORMAT_INVALID;
     }
 
     [[nodiscard]] static bool UsesHdrScene()

@@ -10,6 +10,7 @@ cbuffer FogUniforms : register(b0, space3)
     uint alphaToCoverage; // 1: the pipeline turns alpha into multisample coverage
     float fogStart;
     float fogEnd;
+    float2 fogPadding; // mu::DrawParameters from frame extensions; zeros without one
     float4 fogColor;
 };
 cbuffer SceneLighting : register(b1, space3)
@@ -38,4 +39,5 @@ float EnhancedFogAmount(float eyeDepth)
     const float scaledDistance = max(eyeDepth - sceneFogParameters.x, 0.0) * sceneFogParameters.z;
     return saturate(1.0 - exp(-scaledDistance * scaledDistance));
 }
+#include "color_roles.hlsli"
 #endif
