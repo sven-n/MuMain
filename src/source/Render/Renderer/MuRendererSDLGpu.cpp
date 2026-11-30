@@ -673,6 +673,9 @@ static mu::SdlGpuPostProcessing s_postProcessing;
 static bool s_postProcessingEnabled = false;
 static mu::PostProcessingLook s_postProcessingLook{};
 static mu::PostProcessingView s_postProcessingView = mu::PostProcessingView::Scene;
+// How this frame is drawn, decided at the end of BeginFrame (ResolveThisFrame) and read unchanged until
+// the next one: the settings above take effect from the frame after they change.
+static mu::FrameDescription s_frame;
 // The passes between the composite and the UI: edge smoothing (FXAA), and FSR 1's upscale from the
 // render scale and sharpening. They take the post-processed path too, with a composite that changes
 // nothing when post-processing itself is off.
@@ -1331,7 +1334,7 @@ static void ReplayDrawCommand(const RenderCmd& command, SDL_GPUGraphicsPipeline*
     {
         FogUniform uniforms = command.fogUniform;
         const mu::DrawParameters parameters =
-            mu::DrawParametersFor(command.blendEnabled, command.blendMode, extensions);
+            mu::DrawParametersFor(s_frame, command.blendEnabled, command.blendMode, extensions);
         std::copy(parameters.begin(), parameters.end(), uniforms.fogPadding);
         PushReplayFragmentUniforms(uniforms, state);
     }
@@ -2540,6 +2543,7 @@ public:
         CreateOrResizeMainColorTarget(s_swapW, s_swapH);
 
         ResolveFrameColorTarget();
+        s_frame = ResolveThisFrame();
 
         // Deferred rendering: do NOT begin the render pass here.
         // Draw calls record RenderCmds into s_renderCmds during the frame.
@@ -2574,46 +2578,43 @@ public:
         return s_sampleCount != Render::Antialiasing::OffSampleCount;
     }
 
-    [[nodiscard]] static bool IsPostProcessingActive()
-    {
-        return Render::PostProcessing::UsesPostProcessedFrame(UsesHdrSceneLook(), FinalPasses().Any()) &&
-               s_postProcessing.IsAvailable();
-    }
-
-    // Post-processing, or a frame extension that needs the HDR scene (mu::FrameExtension).
-    [[nodiscard]] static bool UsesHdrSceneLook()
-    {
-        return mu::NeedsHdrScene(s_postProcessingEnabled, mu::FrameExtensions());
-    }
-
     [[nodiscard]] static Render::PostProcessing::FrameSize WindowSize()
     {
         return {s_swapW, s_swapH};
     }
 
-    // The passes this frame takes between the composite and the UI: the chosen ones that are available.
-    [[nodiscard]] static Render::PostProcessing::FinalPassPlan FinalPasses()
+    // This frame's description from the settings as they stand and what the renderer can draw now (after
+    // BeginFrame applied the sample count and sized the frame's targets). An HDR scene that cannot get
+    // its multisampled target is drawn in the frame's format instead.
+    [[nodiscard]] static mu::FrameDescription ResolveThisFrame()
     {
         using Pass = mu::SdlGpuFinalPasses::Pass;
-        if (!s_postProcessing.CanCompositeToImage())
-        {
-            return {};
-        }
-        const Render::PostProcessing::FrameSize window = WindowSize();
-        Render::PostProcessing::FinalPassPlan plan = Render::PostProcessing::PlanFinalPasses(
-            s_edgeSmoothingEnabled, Render::PostProcessing::ScaledSize(window, s_renderScalePercent), window,
-            s_sharpnessPercent);
-        plan.edgeSmoothing = plan.edgeSmoothing && s_finalPasses.IsAvailable(Pass::EdgeSmoothing);
-        plan.upscale = plan.upscale && s_finalPasses.IsAvailable(Pass::Upscale);
-        plan.sharpen = plan.sharpen && s_finalPasses.IsAvailable(Pass::Sharpen);
-        return plan;
-    }
+        mu::FrameRequest request;
+        request.postProcessing = s_postProcessingEnabled;
+        request.extensionNeedsHdrScene = mu::AnyNeedsHdrScene(mu::FrameExtensions());
+        request.view = s_postProcessingView;
+        request.edgeSmoothing = s_edgeSmoothingEnabled;
+        request.renderScalePercent = s_renderScalePercent;
+        request.sharpnessPercent = s_sharpnessPercent;
+        request.enhancedLighting = s_enhancedLightingEnabled;
 
-    // The size a post-processed frame's scene is drawn at: the render size while it is upscaled.
-    [[nodiscard]] static Render::PostProcessing::FrameSize SceneSize()
-    {
-        return FinalPasses().upscale ? Render::PostProcessing::ScaledSize(WindowSize(), s_renderScalePercent)
-                                     : WindowSize();
+        mu::FrameCapabilities capabilities;
+        capabilities.window = WindowSize();
+        capabilities.postProcessing = s_postProcessing.IsAvailable();
+        capabilities.compositeToImage = s_postProcessing.CanCompositeToImage();
+        capabilities.edgeSmoothing = s_finalPasses.IsAvailable(Pass::EdgeSmoothing);
+        capabilities.upscale = s_finalPasses.IsAvailable(Pass::Upscale);
+        capabilities.sharpen = s_finalPasses.IsAvailable(Pass::Sharpen);
+        capabilities.hdrScenePipelines = !s_hdrScenePipelines.empty();
+        capabilities.enhancedLighting = s_enhancedLightingAvailable;
+
+        mu::FrameDescription frame = mu::ResolveFrame(request, capabilities);
+        if (frame.postProcessed && frame.hdrScene && IsMultisampled() &&
+            !EnsureSceneMultisampleColorTexture(kHdrSceneFormat, frame.sceneSize))
+        {
+            frame.hdrScene = false;
+        }
+        return mu::WithRevision(frame, s_frame);
     }
 
     [[nodiscard]] static mu::SdlGpuTargetSize TargetSize(Render::PostProcessing::FrameSize size)
@@ -2647,7 +2648,7 @@ public:
     // The look this frame's composite applies: none of it while only edge smoothing is on.
     [[nodiscard]] static mu::PostProcessingLook CompositedLook()
     {
-        return Render::PostProcessing::CompositedLook(s_postProcessingEnabled, s_postProcessingLook);
+        return Render::PostProcessing::CompositedLook(s_frame.compositeLook, s_postProcessingLook);
     }
 
     // The pipeline a bloom source replays with into the bloom pass, or null for
@@ -2982,9 +2983,9 @@ public:
             return ScenePassDepth();
         }
         FRAME_PROFILE(SceneDepth);
-        const bool scaled = SceneSize() != WindowSize();
+        const bool scaled = s_frame.sceneSize != WindowSize();
         SDL_GPUTexture* const depth =
-            scaled ? EnsureDepthTexture(s_scaledSingleSampleDepth, SceneSize(), SDL_GPU_SAMPLECOUNT_1)
+            scaled ? EnsureDepthTexture(s_scaledSingleSampleDepth, s_frame.sceneSize, SDL_GPU_SAMPLECOUNT_1)
                    : SingleSamplePassDepth();
         if (!depth || !s_sceneDepthPipelines[0] || !s_sceneDepthPipelines[1] ||
             (s_renderPass = BeginDepthOnlyPass(depth)) == nullptr)
@@ -3131,23 +3132,23 @@ public:
         {
             return nullptr;
         }
-        if (!s_hdrScenePass && SceneSize() == WindowSize())
+        if (!s_hdrScenePass && s_frame.sceneSize == WindowSize())
         {
             return s_multisampleColorTexture;
         }
         const SDL_GPUTextureFormat format =
             s_hdrScenePass ? kHdrSceneFormat : SDL_GetGPUSwapchainTextureFormat(s_device, s_window);
-        return EnsureSceneMultisampleColorTexture(format, SceneSize()) ? s_sceneMultisampleColorTexture : nullptr;
+        return EnsureSceneMultisampleColorTexture(format, s_frame.sceneSize) ? s_sceneMultisampleColorTexture : nullptr;
     }
 
     // The depth of the scene's passes: the frame's own, or its own at the render size.
     [[nodiscard]] static SDL_GPUTexture* ScenePassDepth()
     {
-        if (SceneSize() == WindowSize())
+        if (s_frame.sceneSize == WindowSize())
         {
             return s_depthTexture;
         }
-        return EnsureDepthTexture(s_scaledSceneDepth, SceneSize(),
+        return EnsureDepthTexture(s_scaledSceneDepth, s_frame.sceneSize,
                                   mu::GetSdlGpuSampleCount(s_sampleCount).value_or(SDL_GPU_SAMPLECOUNT_1));
     }
 
@@ -3217,10 +3218,10 @@ public:
         const mu::PostProcessingLook look = CompositedLook();
         RenderSunShadowMap(sceneEnd, boneDataReady);
         // The scene's passes draw at the render size, into targets of that size.
-        const bool scaled = SceneSize() != WindowSize();
-        s_replayTargetSize = scaled ? SceneSize() : Render::PostProcessing::FrameSize{};
-        RenderGroundShadowMask(sceneEnd, boneDataReady, SceneSize());
-        const bool sceneView = s_postProcessingView == mu::PostProcessingView::Scene;
+        const bool scaled = s_frame.sceneSize != WindowSize();
+        s_replayTargetSize = scaled ? s_frame.sceneSize : Render::PostProcessing::FrameSize{};
+        RenderGroundShadowMask(sceneEnd, boneDataReady, s_frame.sceneSize);
+        const bool sceneView = s_frame.view == mu::PostProcessingView::Scene;
         s_hdrScenePass = s_postProcessing.IsHdrScene();
 
         // Its depth stays for the bloom and UI passes, which test against it as
@@ -3247,8 +3248,8 @@ public:
         SDL_GPUTexture* const sceneDepth =
             look.ambientOcclusionStrength > 0.0f && sceneView ? RenderSceneDepth(sceneEnd, boneDataReady) : nullptr;
         SDL_GPUTexture* const ambientOcclusion =
-            sceneDepth ? s_ambientOcclusion.Render(s_cmdBuf, sceneDepth, TargetSize(SceneSize()), s_sceneProjection,
-                                                   look.ambientOcclusionRadius)
+            sceneDepth ? s_ambientOcclusion.Render(s_cmdBuf, sceneDepth, TargetSize(s_frame.sceneSize),
+                                                   s_sceneProjection, look.ambientOcclusionRadius)
                        : nullptr;
         s_replayTargetSize = {};
         const bool finalPasses = sceneView && RunFinalPasses(look, ambientOcclusion);
@@ -3273,7 +3274,7 @@ public:
         }
         else
         {
-            s_postProcessing.DrawComposite(s_cmdBuf, s_renderPass, TargetSize(WindowSize()), look, s_postProcessingView,
+            s_postProcessing.DrawComposite(s_cmdBuf, s_renderPass, TargetSize(WindowSize()), look, s_frame,
                                            ambientOcclusion);
         }
         ReplayCommands(sceneEnd, s_renderCmds.size(), boneDataReady, ReplaySelection::AllCommands, view);
@@ -3286,14 +3287,14 @@ public:
     // pass then composites itself.
     [[nodiscard]] static bool RunFinalPasses(const mu::PostProcessingLook& look, SDL_GPUTexture* ambientOcclusion)
     {
-        const Render::PostProcessing::FinalPassPlan plan = FinalPasses();
+        const Render::PostProcessing::FinalPassPlan plan = s_frame.finalPasses;
         return plan.Any() && CompositeToImage(look, ambientOcclusion) &&
-               s_finalPasses.RunAllButLast(s_cmdBuf, plan, SceneSize(), WindowSize(), s_sharpnessPercent);
+               s_finalPasses.RunAllButLast(s_cmdBuf, plan, s_frame.sceneSize, WindowSize(), s_frame.sharpnessPercent);
     }
 
     [[nodiscard]] static bool CompositeToImage(const mu::PostProcessingLook& look, SDL_GPUTexture* ambientOcclusion)
     {
-        SDL_GPUTexture* const image = s_finalPasses.EnsureCompositeImage(SceneSize());
+        SDL_GPUTexture* const image = s_finalPasses.EnsureCompositeImage(s_frame.sceneSize);
         if (!image)
         {
             return false;
@@ -3309,8 +3310,8 @@ public:
         {
             return false;
         }
-        s_postProcessing.DrawComposite(s_cmdBuf, pass, TargetSize(SceneSize()), look, s_postProcessingView,
-                                       ambientOcclusion, mu::SdlGpuCompositeTarget::Image);
+        s_postProcessing.DrawComposite(s_cmdBuf, pass, TargetSize(s_frame.sceneSize), look, s_frame, ambientOcclusion,
+                                       mu::SdlGpuCompositeTarget::Image);
         SDL_EndGPURenderPass(pass);
         return true;
     }
@@ -3689,18 +3690,18 @@ public:
         s_renderReplayBeginTime = std::chrono::steady_clock::now();
         std::optional<FrameProfiler::Scope> replayScope(std::in_place, FrameProfiler::Pass::RendererReplay);
         const Render::PostProcessing::FrameSplit split =
-            s_sceneBoundary.Split(s_renderCmds.size(), IsPostProcessingActive());
+            s_sceneBoundary.Split(s_renderCmds.size(), s_frame.postProcessed);
         // Passes that will not run this frame free their targets, whichever way the frame is drawn.
         {
-            const bool scene = split.postProcessed && s_postProcessingView == mu::PostProcessingView::Scene;
+            const bool scene = split.postProcessed && s_frame.view == mu::PostProcessingView::Scene;
             if (!scene || CompositedLook().ambientOcclusionStrength <= 0.0f)
                 s_ambientOcclusion.ReleaseTargets();
             // The bloom views show the bloom too.
             if (!split.postProcessed || !NeedsBloomSource(CompositedLook(), scene))
                 s_postProcessing.ReleaseBloomTargets();
-            if (!scene || !FinalPasses().Any())
+            if (!scene || !s_frame.finalPasses.Any())
                 s_finalPasses.ReleaseImages();
-            if (!split.postProcessed || SceneSize() == WindowSize())
+            if (!split.postProcessed || s_frame.sceneSize == WindowSize())
                 ReleaseScaledSceneDepths();
         }
         if (s_mainColorPassOpenedThisFrame && frameColorTexture == FrameColorTexture())
@@ -3710,7 +3711,7 @@ public:
             renderPassCompleted = ContinueFlushedFrame(frameColorTexture, boneDataReady);
         }
         else if (split.postProcessed &&
-                 s_postProcessing.EnsureTargets(TargetSize(SceneSize()), PostProcessedSceneFormat()))
+                 s_postProcessing.EnsureTargets(TargetSize(s_frame.sceneSize), PostProcessedSceneFormat()))
         {
             renderPassCompleted = ReplayPostProcessedFrame(frameColorTexture, split.sceneEnd, boneDataReady);
         }
@@ -5836,7 +5837,7 @@ public:
         // Last, so extensions see and can change the whole uniform, sun shadow included.
         for (const mu::FrameExtension* extension : mu::FrameExtensions())
         {
-            extension->AdjustSceneLighting(s_sceneLightingUniform);
+            extension->AdjustSceneLighting(s_frame, s_sceneLightingUniform);
         }
     }
 
@@ -5889,8 +5890,13 @@ public:
         s_dynamicLightsUniform = lights;
         for (const mu::FrameExtension* extension : mu::FrameExtensions())
         {
-            extension->AdjustDynamicLights(s_dynamicLightsUniform);
+            extension->AdjustDynamicLights(s_frame, s_dynamicLightsUniform);
         }
+    }
+
+    [[nodiscard]] const mu::FrameDescription& Frame() const override
+    {
+        return s_frame;
     }
 
     [[nodiscard]] bool SetEnhancedLighting(bool enabled) override
@@ -6256,7 +6262,7 @@ private:
 
     [[nodiscard]] static bool UsesEnhancedLighting()
     {
-        return s_enhancedLightingEnabled && s_enhancedLightingAvailable;
+        return s_frame.enhancedLighting;
     }
 
     [[nodiscard]] SDL_GPUGraphicsPipeline* GetActive3DPipeline() const
@@ -7580,14 +7586,7 @@ private:
     // edge smoothing takes the frame.
     [[nodiscard]] static SDL_GPUTextureFormat PostProcessedSceneFormat()
     {
-        // The look first: UsesHdrScene creates the HDR multisampled target, which only an HDR scene reads.
-        return UsesHdrSceneLook() && UsesHdrScene() ? kHdrSceneFormat : SDL_GPU_TEXTUREFORMAT_INVALID;
-    }
-
-    [[nodiscard]] static bool UsesHdrScene()
-    {
-        return !s_hdrScenePipelines.empty() &&
-               (!IsMultisampled() || EnsureSceneMultisampleColorTexture(kHdrSceneFormat, SceneSize()));
+        return s_frame.hdrScene ? kHdrSceneFormat : SDL_GPU_TEXTUREFORMAT_INVALID;
     }
 
     // The scene's own multisampled colour target in `format` at `size`, recreated when any of them or

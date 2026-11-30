@@ -119,8 +119,10 @@ mu_add_test(
         test_edge_smoothing.cpp
         test_render_scale.cpp
         test_frame_extension.cpp
+        test_frame_description.cpp
         ${CMAKE_SOURCE_DIR}/src/source/Render/PostProcessing/BloomSource.cpp
         ${CMAKE_SOURCE_DIR}/src/source/Render/Renderer/FrameExtension.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/Render/Renderer/FrameDescription.cpp
         ${CMAKE_SOURCE_DIR}/src/source/Render/PostProcessing/EdgeSmoothing.cpp
         ${CMAKE_SOURCE_DIR}/src/source/Render/PostProcessing/RenderScale.cpp
         ${CMAKE_SOURCE_DIR}/src/source/Core/Text/NumberParse.cpp

@@ -60,28 +60,28 @@ std::span<FrameExtension* const> FrameExtensions()
     return Ordered();
 }
 
-bool NeedsHdrScene(bool postProcessing, std::span<FrameExtension* const> extensions)
+bool AnyNeedsHdrScene(std::span<FrameExtension* const> extensions)
 {
-    return postProcessing ||
-           std::ranges::any_of(extensions, [](const FrameExtension* e) { return e->NeedsHdrScene(); });
+    return std::ranges::any_of(extensions, [](const FrameExtension* e) { return e->NeedsHdrScene(); });
 }
 
-DrawParameters DrawParametersFor(bool blendEnabled, BlendMode mode, std::span<FrameExtension* const> extensions)
+DrawParameters DrawParametersFor(const FrameDescription& frame, bool blendEnabled, BlendMode mode,
+                                 std::span<FrameExtension* const> extensions)
 {
     DrawParameters parameters{};
     for (const FrameExtension* extension : extensions)
     {
-        extension->AdjustDrawParameters(blendEnabled, mode, parameters);
+        extension->AdjustDrawParameters(frame, blendEnabled, mode, parameters);
     }
     return parameters;
 }
 
-ToneMapParameters ToneMapParametersFor(bool hdrScene, std::span<FrameExtension* const> extensions)
+ToneMapParameters ToneMapParametersFor(const FrameDescription& frame, std::span<FrameExtension* const> extensions)
 {
     ToneMapParameters parameters{};
     for (const FrameExtension* extension : extensions)
     {
-        extension->AdjustToneMapParameters(hdrScene, parameters);
+        extension->AdjustToneMapParameters(frame, parameters);
     }
     return parameters;
 }

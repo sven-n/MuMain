@@ -1,0 +1,70 @@
+#pragma once
+
+#include "Render/PostProcessing/RenderScale.h"
+
+#include <cstdint>
+
+// How one frame is drawn, decided once at the start of the frame (BeginFrame) from the settings
+// requested so far and what the renderer can do, and read unchanged by everything that draws it.
+// A setting changed during a frame applies from the next one.
+namespace mu
+{
+
+enum class PostProcessingView : std::uint8_t;
+
+// The player's and developer's settings as they stand when the frame starts.
+struct FrameRequest
+{
+    bool postProcessing = false;
+    // A registered frame extension asks for the HDR scene (mu::NeedsHdrScene).
+    bool extensionNeedsHdrScene = false;
+    PostProcessingView view{}; // Scene
+    bool edgeSmoothing = false;
+    int renderScalePercent = Render::PostProcessing::MaxRenderScalePercent;
+    int sharpnessPercent = Render::PostProcessing::MinSharpnessPercent;
+    bool enhancedLighting = false;
+};
+
+// What the renderer can draw this frame.
+struct FrameCapabilities
+{
+    Render::PostProcessing::FrameSize window;
+    bool postProcessing = false;   // the scene texture and composite pipelines
+    bool compositeToImage = false; // the composite can draw into an image for the final passes
+    bool edgeSmoothing = false;
+    bool upscale = false;
+    bool sharpen = false;
+    bool hdrScenePipelines = false; // the HDR twins of the scene pipelines
+    bool enhancedLighting = false;
+};
+
+struct FrameDescription
+{
+    Render::PostProcessing::FrameSize windowSize;
+    // The size the 3D scene is drawn at: the render size while it is upscaled, else the window's.
+    Render::PostProcessing::FrameSize sceneSize;
+    // The scene is drawn into the scene texture and composited.
+    bool postProcessed = false;
+    // The composite applies the look (bloom, grading, ambient occlusion); false while only final passes
+    // take the frame.
+    bool compositeLook = false;
+    // The scene is drawn in the HDR format: the frame is post-processed, post-processing or an
+    // extension wants it and the HDR pipelines exist. The renderer clears it before publishing when
+    // it cannot allocate the HDR multisampled target.
+    bool hdrScene = false;
+    PostProcessingView view{}; // Scene
+    Render::PostProcessing::FinalPassPlan finalPasses;
+    // The sharpening's strength while finalPasses.sharpen.
+    int sharpnessPercent = Render::PostProcessing::MinSharpnessPercent;
+    bool enhancedLighting = false;
+    // Bumped whenever any value above changes: the key for anything cached from the description.
+    std::uint32_t revision = 0u;
+
+    friend bool operator==(const FrameDescription&, const FrameDescription&) = default;
+};
+
+[[nodiscard]] FrameDescription ResolveFrame(const FrameRequest& request, const FrameCapabilities& capabilities);
+// `next` with its revision: the previous one, bumped when any decision differs from `previous`.
+[[nodiscard]] FrameDescription WithRevision(FrameDescription next, const FrameDescription& previous);
+
+} // namespace mu
