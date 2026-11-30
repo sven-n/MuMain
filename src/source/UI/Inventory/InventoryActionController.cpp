@@ -908,14 +908,6 @@ bool CInventoryActionController::TryConsumeItem(CInventoryCtrl* targetControl, I
             bReadBookGem = false;
         }
 
-        if (pItem->Type == ITEM_SCROLL_OF_CHAOTIC_DISEIER)
-        {
-            if (CharacterAttribute->Level < 220)
-            {
-                bReadBookGem = false;
-            }
-        }
-
         if (bReadBookGem)
         {
             const WORD wStrength = CharacterAttribute->Strength + CharacterAttribute->AddStrength;

@@ -172,6 +172,14 @@ TEST_CASE("Scrolls and crystals need the hero status quest by their tag [data][i
     CHECK_FALSE(NeedsHeroStatusQuest(&nova));
 }
 
+// The inventory has no check of its own for it any more.
+TEST_CASE("The Scroll of Chaotic Diseier asks for level 220 in the data [data][items][rules]")
+{
+    ShippedItemsWithHero items;
+
+    CHECK(g_ItemDatabase.Find(ITEM_SCROLL_OF_CHAOTIC_DISEIER)->requirements.level == 220);
+}
+
 TEST_CASE("Item level variants have their own rules [data][items][rules]")
 {
     ShippedItemsWithHero items;
