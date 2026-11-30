@@ -9301,12 +9301,17 @@ namespace Render::Effects::Behaviors
         return true;
     }
 
-    // The character a skill's owner is aiming at, or nullptr when it has none or it isn't in view
-    // (FindCharacterIndex's "not found" is MAX_CHARACTERS_CLIENT).
+    // The character a skill's owner is aiming at, or nullptr when there is none: no target index, FindCharacterIndex's
+    // "not found" (MAX_CHARACTERS_CLIENT), or a slot whose character is gone. Only the index is stored, so a slot that
+    // another character has taken since still gives that character.
+    // Callers guard only what they create at the target with it; their sounds and LifeTime steps run without one.
     static CHARACTER* SkillTargetOf(const OBJECT* owner)
     {
         const int index = owner->m_sTargetIndex;
-        return index >= 0 && index < MAX_CHARACTERS_CLIENT ? &CharactersClient[index] : nullptr;
+        if (index < 0 || index >= MAX_CHARACTERS_CLIENT || !CharactersClient[index].Object.Live)
+            return nullptr;
+
+        return &CharactersClient[index];
     }
 
     // BITMAP_SBUMB
@@ -9315,17 +9320,16 @@ namespace Render::Effects::Behaviors
     {
         if (o->LifeTime < 17)
         {
-            vec3_t vLight, vPosition;
-            Vector(1.0f, 1.0f, 1.0f, vLight);
-            const CHARACTER* target = SkillTargetOf(o->Owner);
-            if (target == nullptr)
-                return true;
-
-            VectorCopy(target->Object.Position, vPosition);
-            Vector(vPosition[0] + Random::Rand() % 80 - 40, vPosition[1] + Random::Rand() % 80 - 40,
-                   vPosition[2] + Random::Rand() % 120 + 30, vPosition);
-            float Scale = 1.5f + (Random::Rand() % 10 * 0.02f);
-            CreateParticleFpsChecked(BITMAP_SBUMB, vPosition, o->Angle, vLight, 0, Scale * o->Scale, o->Owner);
+            if (const CHARACTER* target = SkillTargetOf(o->Owner))
+            {
+                vec3_t vLight, vPosition;
+                Vector(1.0f, 1.0f, 1.0f, vLight);
+                VectorCopy(target->Object.Position, vPosition);
+                Vector(vPosition[0] + Random::Rand() % 80 - 40, vPosition[1] + Random::Rand() % 80 - 40,
+                       vPosition[2] + Random::Rand() % 120 + 30, vPosition);
+                float Scale = 1.5f + (Random::Rand() % 10 * 0.02f);
+                CreateParticleFpsChecked(BITMAP_SBUMB, vPosition, o->Angle, vLight, 0, Scale * o->Scale, o->Owner);
+            }
         }
         if ((int)o->LifeTime == 15 || (int)o->LifeTime == 9 || (int)o->LifeTime == 6)
         {
@@ -9440,8 +9444,9 @@ namespace Render::Effects::Behaviors
         Vector(1.f, 1.f, 1.f, Light);
         vec3_t Angle;
     {
-        if (o->Owner->AnimationFrame > Models[o->Owner->Type].Actions[PLAYER_SKILL_GIANTSWING].NumAnimationKeys)
-            o->Live = false;
+        // Marked dead as the last step: the effects created below could otherwise take this slot (see the fists).
+        const bool finished =
+            o->Owner->AnimationFrame > Models[o->Owner->Type].Actions[PLAYER_SKILL_GIANTSWING].NumAnimationKeys;
 
         BMD* b = &Models[o->Owner->Type];
         vec3_t _StartPos, _EndPos;
@@ -9463,10 +9468,9 @@ namespace Render::Effects::Behaviors
             CreateEffectFpsChecked(MODEL_SHOCKWAVE01, position, Angle, Light, 0, o->Owner, -1, 0, 0, 0, 1.0f);
             CreateEffectFpsChecked(MODEL_WOLF_HEAD_EFFECT2, o->Position, o->Angle, o->Light, 3, o->Owner);
 
-            if (o->Owner->m_sTargetIndex < 0)
-                return true;
-
-            CreateEffectFpsChecked(BITMAP_DAMAGE1, CharactersClient[o->Owner->m_sTargetIndex].Object.Position, Angle, Light, 0, o->Owner, -1, 0, 0, 0, 1.4f);
+            if (CHARACTER* target = SkillTargetOf(o->Owner))
+                CreateEffectFpsChecked(BITMAP_DAMAGE1, target->Object.Position, Angle, Light, 0, o->Owner, -1, 0, 0, 0,
+                                       1.4f);
             StopBuffer(SOUND_RAGESKILL_GIANTSWING_ATTACK, true);
             PlayBuffer(SOUND_RAGESKILL_GIANTSWING_ATTACK);
             o->LifeTime = 45;
@@ -9491,16 +9495,16 @@ namespace Render::Effects::Behaviors
             CreateEffectFpsChecked(MODEL_SHOCKWAVE_SPIN01, vPosition, Angle, Light, 0, o->Owner, -1, 0, 0, 0, 0.5f);
             CreateEffectFpsChecked(MODEL_SHOCKWAVE_SPIN01, vPosition, Angle, Light, 1, o->Owner, -1, 0, 0, 0, 0.9f);
 
-            const CHARACTER* target = SkillTargetOf(o->Owner);
-            if (target == nullptr)
-                return true;
-
-            VectorCopy(target->Object.Position, vPosition);
-            CreateEffectFpsChecked(BITMAP_SHINY + 4, vPosition, o->Angle, Light, 0, o->Owner, -1, 0, 0, 0, 1.9f);
+            if (CHARACTER* target = SkillTargetOf(o->Owner))
+                CreateEffectFpsChecked(BITMAP_SHINY + 4, target->Object.Position, o->Angle, Light, 0, o->Owner, -1, 0,
+                                       0, 0, 1.9f);
             StopBuffer(SOUND_RAGESKILL_GIANTSWING_ATTACK, true);
             PlayBuffer(SOUND_RAGESKILL_GIANTSWING_ATTACK);
             o->LifeTime = 20;
         }
+
+        if (finished)
+            o->Live = false;
     }
         return true;
     }
