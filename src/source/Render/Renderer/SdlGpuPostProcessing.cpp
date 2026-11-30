@@ -2,6 +2,7 @@
 
 #include "Core/Utilities/Log/MuLogger.h"
 #include "Render/PostProcessing/BloomComposite.h"
+#include "Render/Renderer/FrameExtension.h"
 
 #include <algorithm>
 #include <cstring>
@@ -441,6 +442,7 @@ void SdlGpuPostProcessing::DrawComposite(SDL_GPUCommandBuffer* commandBuffer, SD
     // One step of the 8-bit target: enough to break up banding in the smooth HDR gradients.
     constexpr float DitherAmount = 1.0f / 255.0f;
     const bool hdr = IsHdrScene() && view == PostProcessingView::Scene;
+    const mu::ToneMapParameters toneMap = mu::ToneMapParametersFor(hdr, mu::FrameExtensions());
     const SdlGpuCompositeUniform uniform{
         {1.0f / static_cast<float>(size.width), 1.0f / static_cast<float>(size.height)},
         bloomScale,
@@ -448,7 +450,8 @@ void SdlGpuPostProcessing::DrawComposite(SDL_GPUCommandBuffer* commandBuffer, SD
         hdr ? HdrToneMapKnee : 1.0f,
         hdr ? DitherAmount : 0.0f,
         ambientOcclusion && view == PostProcessingView::Scene ? look.ambientOcclusionStrength : 0.0f,
-        bloomRendered ? 1.0f : 0.0f};
+        bloomRendered ? 1.0f : 0.0f,
+        {toneMap[0], toneMap[1], toneMap[2], toneMap[3]}};
     SDL_PushGPUFragmentUniformData(commandBuffer, 0, &uniform, sizeof(uniform));
     SDL_DrawGPUPrimitives(pass, FullscreenVertexCount, 1, 0, 0);
 }

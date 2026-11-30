@@ -103,6 +103,36 @@ TEST_CASE("frame extensions run by order, then registration, once each [render][
     CHECK_FALSE(mu::HandleFrameExtensionCommand(L"$other"));
 }
 
+TEST_CASE("frame extensions set the composite's tone-map parameters in order [render][frame_extension]")
+{
+    // Writes lane 0 only in the HDR scene; lane 1 always, after doubling what an earlier one left.
+    class ToneMapExtension final : public mu::FrameExtension
+    {
+    public:
+        explicit ToneMapExtension(float value) : m_value(value) {}
+        void AdjustToneMapParameters(bool hdrScene, mu::ToneMapParameters& parameters) const override
+        {
+            if (hdrScene)
+            {
+                parameters[0] = m_value;
+            }
+            parameters[1] = parameters[1] * 2.0f + m_value;
+        }
+
+    private:
+        float m_value;
+    };
+
+    CHECK(mu::ToneMapParametersFor(true, mu::FrameExtensions()) == mu::ToneMapParameters{});
+    ToneMapExtension first(1.0f);
+    ToneMapExtension second(3.0f);
+    Unregister unregister{{&first, &second}};
+    mu::RegisterFrameExtension(&first);
+    mu::RegisterFrameExtension(&second);
+    CHECK(mu::ToneMapParametersFor(true, mu::FrameExtensions()) == mu::ToneMapParameters{3.0f, 5.0f, 0.0f, 0.0f});
+    CHECK(mu::ToneMapParametersFor(false, mu::FrameExtensions()) == mu::ToneMapParameters{0.0f, 5.0f, 0.0f, 0.0f});
+}
+
 TEST_CASE("a frame extension's defaults leave the frame as it is [render][frame_extension]")
 {
     mu::FrameExtension defaults;
@@ -110,5 +140,8 @@ TEST_CASE("a frame extension's defaults leave the frame as it is [render][frame_
     defaults.AdjustDrawParameters(true, kAnyMode, parameters);
     CHECK_FALSE(defaults.NeedsHdrScene());
     CHECK(parameters == mu::DrawParameters{});
+    mu::ToneMapParameters toneMap{};
+    defaults.AdjustToneMapParameters(true, toneMap);
+    CHECK(toneMap == mu::ToneMapParameters{});
     CHECK_FALSE(defaults.HandleDeveloperCommand(L"$look linear on"));
 }

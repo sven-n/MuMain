@@ -76,6 +76,16 @@ DrawParameters DrawParametersFor(bool blendEnabled, BlendMode mode, std::span<Fr
     return parameters;
 }
 
+ToneMapParameters ToneMapParametersFor(bool hdrScene, std::span<FrameExtension* const> extensions)
+{
+    ToneMapParameters parameters{};
+    for (const FrameExtension* extension : extensions)
+    {
+        extension->AdjustToneMapParameters(hdrScene, parameters);
+    }
+    return parameters;
+}
+
 bool HandleFrameExtensionCommand(std::wstring_view command)
 {
     return std::ranges::any_of(FrameExtensions(),
