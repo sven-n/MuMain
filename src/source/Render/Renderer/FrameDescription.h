@@ -13,6 +13,21 @@ namespace mu
 
 enum class PostProcessingView : std::uint8_t;
 
+// The look profile's post-processing values (Render::Look): the bloom strength
+// (0: no bloom), the weight each wider bloom level adds to the next narrower one,
+// and how much of the map's colour grading applies (0.1 to 1).
+struct PostProcessingLook
+{
+    float bloomStrength = 0.0f;
+    float bloomLevelFalloff = 0.5f;
+    float gradingStrength = 1.0f;
+    // Ambient occlusion: how much it darkens (0: none) and how far it looks, in world units.
+    float ambientOcclusionStrength = 0.0f;
+    float ambientOcclusionRadius = 60.0f;
+
+    friend bool operator==(const PostProcessingLook&, const PostProcessingLook&) = default;
+};
+
 // The player's and developer's settings as they stand when the frame starts.
 struct FrameRequest
 {
@@ -24,9 +39,9 @@ struct FrameRequest
     int renderScalePercent = Render::PostProcessing::MaxRenderScalePercent;
     int sharpnessPercent = Render::PostProcessing::MinSharpnessPercent;
     bool enhancedLighting = false;
-    // The look asks for bloom / ambient occlusion (their strengths above zero).
-    bool bloom = false;
-    bool ambientOcclusion = false;
+    // The look's post-processing values: the frame decides bloom and ambient occlusion from their
+    // strengths and draws with these values, whatever is submitted while it is recorded.
+    PostProcessingLook look;
     // The sun shadow map's size the last scene lighting asked for; 0 for none.
     std::uint32_t sunShadowResolution = 0u;
 
