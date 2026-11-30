@@ -233,6 +233,7 @@ bool CMuHelperSkillPicker::IsBuffSkill(int iSkillType)
     // Summoner
     case AT_SKILL_ALICE_BERSERKER:
     case AT_SKILL_ALICE_BERSERKER_STR:
+    case AT_SKILL_BerserkerProficiency:
     case AT_SKILL_ALICE_THORNS:
     // RF
     case AT_SKILL_ATT_UP_OURFORCES:
