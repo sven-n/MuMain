@@ -26,7 +26,7 @@ bool DrawRenderStyle(const Data::Looks::LookDefinition& style, BMD* b, const OBJ
 // The value of a shape that follows the clock (wave, bounce, scroll, ramp, zigzag, frames) at the clock `time`, in
 // milliseconds like WorldTime; `from` for a shape that doesn't follow it (random, turn). The Style Editor's curves draw
 // with it, so they show what the game draws.
-float ShapeAtClock(const Data::Looks::Shape& shape, double time);
+float ShapeAtClock(const Data::Shape& shape, double time);
 
 // The model drawing's flag of a reflection's motion (RENDER_CHROME, RENDER_CHROME2, ...).
 int RenderFlagOf(Data::Looks::Motion motion);

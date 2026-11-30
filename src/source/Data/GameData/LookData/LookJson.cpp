@@ -54,16 +54,7 @@ constexpr const char* Brightness = "brightness";
 constexpr const char* ScrollingMesh = "scrollingMesh";
 constexpr const char* LightMap = "lightMap";
 constexpr const char* OnTop = "onTop";
-constexpr const char* Shape = "shape";
-constexpr const char* From = "from";
-constexpr const char* To = "to";
 constexpr const char* Seconds = "seconds";
-constexpr const char* PerSecond = "perSecond";
-constexpr const char* Step = "step";
-constexpr const char* Count = "count";
-constexpr const char* SecondsEach = "secondsEach";
-constexpr const char* TimesItem = "timesItem";
-constexpr const char* AtMost = "atMost";
 constexpr const char* TimesOpacity = "timesOpacity";
 constexpr const char* FromRed = "fromRed";
 constexpr const char* NotFor = "notFor";
@@ -95,8 +86,6 @@ constexpr const char* Color = "color";
 constexpr const char* Rotation = "rotation";
 constexpr const char* Reversed = "reversed";
 constexpr const char* Chance = "chance";
-constexpr const char* OneIn = "oneIn";
-constexpr const char* Draw = "draw";
 constexpr const char* Per = "per";
 constexpr const char* Together = "together";
 constexpr const char* Things = "things";
@@ -146,17 +135,6 @@ constexpr std::array<std::pair<Where, const char*>, 2> WhereNames{{
     {Where::UnderHoles, "underHoles"},
 }};
 
-constexpr std::array<std::pair<ShapeKind, const char*>, 8> ShapeNames{{
-    {ShapeKind::Wave, "wave"},
-    {ShapeKind::Bounce, "bounce"},
-    {ShapeKind::Scroll, "scroll"},
-    {ShapeKind::Ramp, "ramp"},
-    {ShapeKind::Zigzag, "zigzag"},
-    {ShapeKind::Turn, "turn"},
-    {ShapeKind::Frames, "frames"},
-    {ShapeKind::Random, "random"},
-}};
-
 // The drawings a render style can be not for (NotFor).
 enum class NotForDrawing
 {
@@ -181,63 +159,11 @@ constexpr std::array<std::pair<LookBuff, const char*>, 2> BuffNames{{
     {LookBuff::TintingDebuff, "tintingDebuff"},
 }};
 
-constexpr std::array<std::pair<ChanceDraw, const char*>, 2> ChanceDrawNames{{
-    {ChanceDraw::Fps, "fps"},
-    {ChanceDraw::Plain, "plain"},
-}};
-
-constexpr const char* PerEach = "each";
-constexpr const char* PerOnce = "once";
-
 // The highest bone number a thing on bones names; a model's own bones are checked when it is created.
 constexpr int MaxBone = MaxModelBones - 1;
 
 // The highest item level, for a layer's level condition.
 constexpr long long MaxItemLevel = 15;
-
-// The fields of each shape, in the order they are written.
-std::vector<const char*> ShapeFields(ShapeKind kind)
-{
-    switch (kind)
-    {
-    case ShapeKind::Wave:
-    case ShapeKind::Bounce:
-    case ShapeKind::Ramp:
-    case ShapeKind::Zigzag:
-        return {Keys::From, Keys::To, Keys::Seconds};
-    case ShapeKind::Scroll:
-        return {Keys::PerSecond};
-    case ShapeKind::Frames:
-        return {Keys::Count, Keys::Step, Keys::SecondsEach};
-    case ShapeKind::Random:
-        return {Keys::From, Keys::To, Keys::Step};
-    case ShapeKind::Turn:
-        return {Keys::From, Keys::To};
-    }
-    return {};
-}
-
-// The number a shape keeps for a field of ShapeFields other than its count.
-double& ShapeField(Shape& shape, std::string_view key)
-{
-    if (key == Keys::From)
-    {
-        return shape.from;
-    }
-    if (key == Keys::To)
-    {
-        return shape.to;
-    }
-    if (key == Keys::PerSecond)
-    {
-        return shape.perSecond;
-    }
-    if (key == Keys::Step)
-    {
-        return shape.step;
-    }
-    return shape.seconds;
-}
 
 template <typename T, std::size_t N> const char* NameOf(const std::array<std::pair<T, const char*>, N>& names, T value)
 {
@@ -282,7 +208,10 @@ class LookReader
 {
 public:
     LookReader(const std::string& source, LookKind kind, std::vector<ItemDataIssue>& issues)
-        : m_source(source), m_kind(kind), m_issues(issues)
+        : m_source(source), m_kind(kind), m_issues(issues),
+          m_valueIssues{[this](const std::string& field, const std::string& message) { AddFatal(field, message); },
+                        [this](const std::string& field, const std::string& message)
+                        { AddIssue(ItemDataIssueSeverity::Warning, field, message); }}
     {
     }
 
@@ -314,8 +243,14 @@ private:
     bool ReadMeshList(const OrderedJson& json, const std::string& field, std::vector<int>& meshes);
     bool ReadMesh(const OrderedJson& json, const std::string& field, int& mesh);
     void ReadValue(const OrderedJson& json, const char* key, const std::string& field, bool drawing, Value& value);
-    bool ReadNumber(const OrderedJson& json, const std::string& field, Number& number);
-    bool ReadShape(const OrderedJson& json, const std::string& field, Shape& shape);
+    bool ReadNumber(const OrderedJson& json, const std::string& field, Number& number)
+    {
+        return Data::ReadNumber(json, field, number, m_valueIssues);
+    }
+    bool ReadShape(const OrderedJson& json, const std::string& field, Shape& shape)
+    {
+        return Data::ReadShape(json, field, shape, m_valueIssues);
+    }
     void ReadGlowMesh(const OrderedJson& json, const std::string& field, GlowMesh& mesh);
     void ReadLight(const OrderedJson& json, const std::string& field, std::optional<LayerLight>& light);
     void ReadItemValues(const OrderedJson& json, const std::string& field, ItemValues& values);
@@ -330,7 +265,10 @@ private:
     bool ReadBoneThing(const OrderedJson& json, const std::string& field, bool inGroup, BoneThing& thing);
     bool ReadBonePlaces(const OrderedJson& json, const std::string& field, BonePlaces& places);
     bool ReadChance(const OrderedJson& json, const std::string& field, std::optional<Chance>& chance,
-                    bool ofPlaces = true);
+                    bool ofPlaces = true)
+    {
+        return Data::ReadChance(json, field, chance, MaxBoneThingOneIn, ofPlaces, m_valueIssues);
+    }
     bool ReadColor(const OrderedJson& json, const std::string& field, std::array<Number, 3>& color);
     // Whether the thing's kind fits the places: lightning goes between pairs, everything else at bones or the origin.
     bool PlacesFit(const BoneThing& thing, const BonePlaces& places, const std::string& field);
@@ -359,6 +297,7 @@ private:
     const std::string& m_source;
     LookKind m_kind;
     std::vector<ItemDataIssue>& m_issues;
+    ValueIssues m_valueIssues;
 };
 
 void LookReader::ReadLooks(const OrderedJson& root, std::vector<LookDefinition>& looks)
@@ -812,61 +751,6 @@ bool LookReader::ReadBonePlaces(const OrderedJson& json, const std::string& fiel
     return valid;
 }
 
-// "chance": {"oneIn": 2, "draw": "plain", "per": "once"}; without draw and per: rand_fps_check for each place. A
-// thing's own chance in a group (not ofPlaces) rolls once each time the group's holds, so it has no "per".
-bool LookReader::ReadChance(const OrderedJson& json, const std::string& field, std::optional<Chance>& chance,
-                            bool ofPlaces)
-{
-    const auto entry = json.find(Keys::Chance);
-    if (entry == json.end())
-    {
-        return true;
-    }
-    const std::string chanceField = field + "." + Keys::Chance;
-    if (!entry->is_object())
-    {
-        AddFatal(chanceField, "must be {\"oneIn\": N}: once in N frames");
-        return false;
-    }
-    const auto oneIn = entry->find(Keys::OneIn);
-    if (oneIn == entry->end())
-    {
-        AddFatal(chanceField + "." + Keys::OneIn, "is missing: once in how many frames");
-        return false;
-    }
-    const auto addFatal = [this](const std::string& at, const std::string& message) { AddFatal(at, message); };
-    Chance read;
-    bool valid = Items::Json::ReadWholeNumberInRange(*oneIn, chanceField + "." + Keys::OneIn, 1, MaxBoneThingOneIn,
-                                                     read.oneIn, addFatal);
-    if (entry->contains(Keys::Draw))
-    {
-        valid = ReadName(*entry, Keys::Draw, chanceField, ChanceDrawNames, read.draw) && valid;
-    }
-    if (const auto per = entry->find(Keys::Per); per != entry->end() && !ofPlaces)
-    {
-        AddFatal(chanceField + "." + Keys::Per,
-                 "is the group's: a thing's own chance rolls once each time the group's chance holds");
-        valid = false;
-    }
-    else if (per != entry->end())
-    {
-        const std::string text = per->is_string() ? per->get<std::string>() : std::string();
-        read.once = text == PerOnce;
-        if (text != PerEach && text != PerOnce)
-        {
-            AddFatal(chanceField + "." + Keys::Per,
-                     std::string("must be \"") + PerEach + "\" (each place) or \"" + PerOnce + "\" (all at once)");
-            valid = false;
-        }
-    }
-    WarnAboutUnknownKeys(*entry, {Keys::OneIn, Keys::Draw, Keys::Per}, chanceField);
-    if (valid)
-    {
-        chance = read;
-    }
-    return valid;
-}
-
 bool LookReader::ReadColor(const OrderedJson& json, const std::string& field, std::array<Number, 3>& color)
 {
     if (!json.is_array() || json.size() != 3)
@@ -1291,122 +1175,6 @@ void LookReader::ReadValue(const OrderedJson& json, const char* key, const std::
                                         : "must be a number, a shape or {\"itemTimes\": N}");
 }
 
-// A number, or a shape: {"shape": "wave", ...}.
-bool LookReader::ReadNumber(const OrderedJson& json, const std::string& field, Number& number)
-{
-    if (json.is_number())
-    {
-        number = json.get<float>();
-        return true;
-    }
-    if (json.is_object())
-    {
-        Shape shape;
-        if (ReadShape(json, field, shape))
-        {
-            // Only a layer's value that can be the item's is the item's value times a shape (design L16).
-            if (shape.timesItem)
-            {
-                AddIssue(ItemDataIssueSeverity::Warning, field + "." + Keys::TimesItem,
-                         "is only for a layer's value that can be the item's; left out");
-                shape.timesItem = false;
-            }
-            number = shape;
-            return true;
-        }
-        return false;
-    }
-    AddFatal(field, "must be a number or a shape");
-    return false;
-}
-
-bool LookReader::ReadShape(const OrderedJson& json, const std::string& field, Shape& shape)
-{
-    if (json.find(Keys::Shape) == json.end())
-    {
-        AddFatal(field + "." + Keys::Shape, "is missing: " + ListOf(ShapeNames));
-        return false;
-    }
-    if (!ReadName(json, Keys::Shape, field, ShapeNames, shape.kind))
-    {
-        return false;
-    }
-    const std::string kind = NameOf(ShapeNames, shape.kind);
-    bool valid = true;
-    Items::Json::KeySet known{Keys::Shape, Keys::TimesItem, Keys::AtMost};
-    if (const auto atMost = json.find(Keys::AtMost); atMost != json.end())
-    {
-        if (!atMost->is_number())
-        {
-            AddFatal(field + "." + Keys::AtMost, "must be a number");
-            valid = false;
-        }
-        else
-        {
-            shape.atMost = atMost->get<double>();
-        }
-    }
-    if (const auto times = json.find(Keys::TimesItem); times != json.end())
-    {
-        if (!times->is_boolean())
-        {
-            AddFatal(field + "." + Keys::TimesItem, "must be true or false");
-            valid = false;
-        }
-        else
-        {
-            shape.timesItem = times->get<bool>();
-        }
-    }
-    for (const char* key : ShapeFields(shape.kind))
-    {
-        known.insert(key);
-        const auto entry = json.find(key);
-        if (entry == json.end() || !entry->is_number())
-        {
-            AddFatal(field + "." + key, "must be a number: a " + kind + " has " + key);
-            valid = false;
-            continue;
-        }
-        if (std::string_view(key) == Keys::Count)
-        {
-            long long count = 0;
-            if (!Items::Json::ReadWholeNumber(*entry, count) || count < 1 || count > 1000)
-            {
-                AddFatal(field + "." + key, "must be a whole number from 1 to 1000");
-                valid = false;
-            }
-            shape.count = static_cast<int>(count);
-            continue;
-        }
-        ShapeField(shape, key) = entry->get<double>();
-    }
-    WarnAboutUnknownKeys(json, known, field);
-    if (!valid)
-    {
-        return false;
-    }
-    const bool timed =
-        shape.kind != ShapeKind::Scroll && shape.kind != ShapeKind::Random && shape.kind != ShapeKind::Turn;
-    if (timed && !(shape.seconds > 0.0))
-    {
-        AddFatal(field + "." + (shape.kind == ShapeKind::Frames ? Keys::SecondsEach : Keys::Seconds),
-                 "must be more than 0");
-        return false;
-    }
-    if (shape.kind == ShapeKind::Random && !(shape.step > 0.0))
-    {
-        AddFatal(field + "." + Keys::Step, "must be more than 0");
-        return false;
-    }
-    if (shape.kind == ShapeKind::Random && shape.to < shape.from)
-    {
-        AddFatal(field + "." + Keys::To, "must not be below from");
-        return false;
-    }
-    return true;
-}
-
 void LookReader::ReadGlowMesh(const OrderedJson& json, const std::string& field, GlowMesh& mesh)
 {
     const auto entry = json.find(Keys::GlowMesh);
@@ -1563,45 +1331,6 @@ void LookReader::ReadMeshOrNone(const OrderedJson& json, const char* key, const 
     }
 }
 
-// A whole number without a fraction, as WriteFloat writes one.
-OrderedJson WriteDouble(double value)
-{
-    if (value == std::floor(value) && std::abs(value) < static_cast<double>(1LL << 53))
-    {
-        return static_cast<long long>(value);
-    }
-    return value;
-}
-
-OrderedJson WriteShape(Shape shape)
-{
-    OrderedJson json = OrderedJson::object();
-    json[Keys::Shape] = NameOf(ShapeNames, shape.kind);
-    for (const char* key : ShapeFields(shape.kind))
-    {
-        json[key] =
-            std::string_view(key) == Keys::Count ? OrderedJson(shape.count) : WriteDouble(ShapeField(shape, key));
-    }
-    if (shape.timesItem)
-    {
-        json[Keys::TimesItem] = true;
-    }
-    if (shape.atMost)
-    {
-        json[Keys::AtMost] = WriteDouble(*shape.atMost);
-    }
-    return json;
-}
-
-OrderedJson WriteNumber(const Number& number)
-{
-    if (const Shape* shape = std::get_if<Shape>(&number))
-    {
-        return WriteShape(*shape);
-    }
-    return WriteFloat(std::get<float>(number));
-}
-
 OrderedJson WriteColor(const std::array<Number, 3>& color)
 {
     OrderedJson json = OrderedJson::array();
@@ -1631,25 +1360,6 @@ void WriteBonePlaces(const BonePlaces& places, OrderedJson& json)
     {
         json[Keys::Bones] = places.bones;
     }
-}
-
-void WriteChance(const std::optional<Chance>& chance, OrderedJson& json)
-{
-    if (!chance)
-    {
-        return;
-    }
-    OrderedJson written = OrderedJson::object();
-    written[Keys::OneIn] = chance->oneIn;
-    if (chance->draw != ChanceDraw::Fps)
-    {
-        written[Keys::Draw] = NameOf(ChanceDrawNames, chance->draw);
-    }
-    if (chance->once)
-    {
-        written[Keys::Per] = PerOnce;
-    }
-    json[Keys::Chance] = std::move(written);
 }
 
 // A thing's kind and type, sub type and values that are not the defaults; its places go after, or to the group.
