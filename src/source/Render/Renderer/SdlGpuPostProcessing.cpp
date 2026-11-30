@@ -287,6 +287,7 @@ void SdlGpuPostProcessing::ReleaseBloomTargets()
         level.size = {};
     }
     m_bloomRendered = false;
+    m_bloomSourceRendered = false;
 }
 
 bool SdlGpuPostProcessing::IsHdrScene() const
@@ -369,11 +370,18 @@ void SdlGpuPostProcessing::RenderBloom(SDL_GPUCommandBuffer* commandBuffer, floa
                      smaller.size, levelFalloff);
     }
     m_bloomRendered = true;
+    m_bloomSourceRendered = true;
+}
+
+void SdlGpuPostProcessing::MarkBloomSourceRendered()
+{
+    m_bloomSourceRendered = m_bloomSourceTexture != nullptr;
 }
 
 void SdlGpuPostProcessing::ForgetBloom()
 {
     m_bloomRendered = false;
+    m_bloomSourceRendered = false;
 }
 
 void SdlGpuPostProcessing::DrawComposite(SDL_GPUCommandBuffer* commandBuffer, SDL_GPURenderPass* pass,
@@ -429,7 +437,7 @@ void SdlGpuPostProcessing::DrawComposite(SDL_GPUCommandBuffer* commandBuffer, SD
         {bloom ? m_bloomLevels[0].texture : m_sceneTexture, m_linearSampler},
         {grading ? m_gradingTexture : m_sceneTexture, m_linearSampler},
         {ambientOcclusion ? ambientOcclusion : m_sceneTexture, m_linearSampler},
-        {bloomRendered ? m_bloomSourceTexture : m_sceneTexture, m_pointSampler},
+        {m_bloomSourceRendered ? m_bloomSourceTexture : m_sceneTexture, m_pointSampler},
     };
 
     const SDL_GPUViewport viewport{0.0f, 0.0f, static_cast<float>(size.width), static_cast<float>(size.height),
@@ -450,7 +458,7 @@ void SdlGpuPostProcessing::DrawComposite(SDL_GPUCommandBuffer* commandBuffer, SD
         hdr ? HdrToneMapKnee : 1.0f,
         hdr ? DitherAmount : 0.0f,
         ambientOcclusion && view == PostProcessingView::Scene ? look.ambientOcclusionStrength : 0.0f,
-        bloomRendered ? 1.0f : 0.0f,
+        m_bloomSourceRendered ? 1.0f : 0.0f,
         {toneMap[0], toneMap[1], toneMap[2], toneMap[3]}};
     SDL_PushGPUFragmentUniformData(commandBuffer, 0, &uniform, sizeof(uniform));
     SDL_DrawGPUPrimitives(pass, FullscreenVertexCount, 1, 0, 0);

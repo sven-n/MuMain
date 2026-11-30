@@ -108,6 +108,9 @@ public:
     // Blurs the bloom source down and back up the chain, each level added to the
     // next larger one at `levelFalloff`; the composite of the same frame adds the result.
     void RenderBloom(SDL_GPUCommandBuffer* commandBuffer, float levelFalloff);
+    // The bloom source holds this frame's additive light, blurred or not: the composite's ambient
+    // occlusion leaves that light alone even with bloom off.
+    void MarkBloomSourceRendered();
     // Every composite adds the bloom RenderBloom made until this is called: call it before the
     // frame's own bloom, so a frame without one never adds the last frame's. A composite that is
     // drawn again in the same frame (a final pass that could not run) keeps the bloom.
@@ -161,6 +164,7 @@ private:
     SDL_GPUTexture* m_bloomSourceTexture = nullptr;
     std::array<BloomLevel, BloomLevelCount> m_bloomLevels{};
     bool m_bloomRendered = false;
+    bool m_bloomSourceRendered = false;
 
     SDL_GPUTexture* m_gradingTexture = nullptr;
     bool m_gradingEnabled = false;
