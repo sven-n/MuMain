@@ -676,6 +676,18 @@ static mu::PostProcessingView s_postProcessingView = mu::PostProcessingView::Sce
 // How this frame is drawn, decided at the end of BeginFrame (ResolveThisFrame) and read unchanged until
 // the next one: the settings above take effect from the frame after they change.
 static mu::FrameDescription s_frame;
+// What the description was last prepared for, and the capabilities whose resources failed to allocate
+// for it (true: failed). A failure stands until the request, the window or the sample count changes.
+struct PreparedFrame
+{
+    mu::FrameRequest request;
+    Render::PostProcessing::FrameSize window;
+    int sampleCount = 0;
+
+    friend bool operator==(const PreparedFrame&, const PreparedFrame&) = default;
+};
+static PreparedFrame s_preparedFor;
+static mu::FrameCapabilities s_unallocatable;
 // The passes between the composite and the UI: edge smoothing (FXAA), and FSR 1's upscale from the
 // render scale and sharpening. They take the post-processed path too, with a composite that changes
 // nothing when post-processing itself is off.
@@ -2584,11 +2596,10 @@ public:
     }
 
     // This frame's description from the settings as they stand and what the renderer can draw now (after
-    // BeginFrame applied the sample count and sized the frame's targets). An HDR scene that cannot get
-    // its multisampled target is drawn in the frame's format instead.
+    // BeginFrame applied the sample count and sized the frame's targets), with everything it draws with
+    // allocated. What fails to allocate is left out, and not tried again until the request changes.
     [[nodiscard]] static mu::FrameDescription ResolveThisFrame()
     {
-        using Pass = mu::SdlGpuFinalPasses::Pass;
         mu::FrameRequest request;
         request.postProcessing = s_postProcessingEnabled;
         request.extensionNeedsHdrScene = mu::AnyNeedsHdrScene(mu::FrameExtensions());
@@ -2597,24 +2608,139 @@ public:
         request.renderScalePercent = s_renderScalePercent;
         request.sharpnessPercent = s_sharpnessPercent;
         request.enhancedLighting = s_enhancedLightingEnabled;
+        request.bloom = s_postProcessingLook.bloomStrength > 0.0f;
+        request.ambientOcclusion = s_postProcessingLook.ambientOcclusionStrength > 0.0f;
+        request.sunShadowResolution = s_sunShadowMap.Requested() ? s_sunShadowMap.Resolution() : 0u;
 
+        const PreparedFrame preparing{request, WindowSize(), s_sampleCount};
+        if (!(preparing == s_preparedFor))
+        {
+            s_preparedFor = preparing;
+            s_unallocatable = {};
+        }
+        mu::FrameDescription frame;
+        do
+        {
+            frame = mu::ResolveFrame(request, CurrentCapabilities());
+        } while (!PrepareFrameResources(frame));
+        ReleaseUnusedFrameResources(frame);
+        return mu::WithRevision(frame, s_frame);
+    }
+
+    // What the renderer's pipelines can draw, less what failed to allocate for the current request.
+    [[nodiscard]] static mu::FrameCapabilities CurrentCapabilities()
+    {
+        using Pass = mu::SdlGpuFinalPasses::Pass;
+        const mu::FrameCapabilities& failed = s_unallocatable;
         mu::FrameCapabilities capabilities;
         capabilities.window = WindowSize();
-        capabilities.postProcessing = s_postProcessing.IsAvailable();
-        capabilities.compositeToImage = s_postProcessing.CanCompositeToImage();
+        capabilities.postProcessing = s_postProcessing.IsAvailable() && !failed.postProcessing;
+        capabilities.compositeToImage = s_postProcessing.CanCompositeToImage() && !failed.compositeToImage;
         capabilities.edgeSmoothing = s_finalPasses.IsAvailable(Pass::EdgeSmoothing);
-        capabilities.upscale = s_finalPasses.IsAvailable(Pass::Upscale);
+        capabilities.upscale = s_finalPasses.IsAvailable(Pass::Upscale) && !failed.upscale;
         capabilities.sharpen = s_finalPasses.IsAvailable(Pass::Sharpen);
-        capabilities.hdrScenePipelines = !s_hdrScenePipelines.empty();
+        capabilities.hdrScenePipelines = !s_hdrScenePipelines.empty() && !failed.hdrScenePipelines;
         capabilities.enhancedLighting = s_enhancedLightingAvailable;
+        capabilities.bloom = !failed.bloom;
+        capabilities.ambientOcclusion = s_ambientOcclusion.IsAvailable() &&
+                                        (!IsMultisampled() || (s_sceneDepthPipelines[0] && s_sceneDepthPipelines[1])) &&
+                                        !failed.ambientOcclusion;
+        capabilities.sunShadows =
+            s_sunShadowMap.IsAvailable() && s_sunShadowPipelines[0] && s_sunShadowPipelines[1] && !failed.sunShadows;
+        return capabilities;
+    }
 
-        mu::FrameDescription frame = mu::ResolveFrame(request, capabilities);
-        if (frame.postProcessed && frame.hdrScene && IsMultisampled() &&
-            !EnsureSceneMultisampleColorTexture(kHdrSceneFormat, frame.sceneSize))
+    // Allocates what `frame` draws with. False after marking in s_unallocatable the first capability
+    // whose resources could not be allocated: the frame is then resolved again without it.
+    [[nodiscard]] static bool PrepareFrameResources(const mu::FrameDescription& frame)
+    {
+        mu::FrameCapabilities& failed = s_unallocatable;
+        const auto unallocatable = [](bool& capability, const char* what)
         {
-            frame.hdrScene = false;
+            capability = true;
+            mu::log::Get("render")->warn("SDL_gpu -- {} off until the settings or the window change", what);
+            return false;
+        };
+        if (!s_sunShadowMap.Prepare(frame.sunShadowResolution))
+        {
+            return unallocatable(failed.sunShadows, "sun shadows");
         }
-        return mu::WithRevision(frame, s_frame);
+        if (!frame.postProcessed)
+        {
+            return true;
+        }
+        const bool scaled = frame.sceneSize != frame.windowSize;
+        const SDL_GPUTextureFormat sceneFormat = frame.hdrScene ? kHdrSceneFormat : SDL_GPU_TEXTUREFORMAT_INVALID;
+        if (!s_postProcessing.EnsureTargets(TargetSize(frame.sceneSize), sceneFormat) || !PrepareSceneTargets(frame))
+        {
+            return frame.hdrScene ? unallocatable(failed.hdrScenePipelines, "the HDR scene")
+                   : scaled       ? unallocatable(failed.upscale, "the render scale")
+                                  : unallocatable(failed.postProcessing, "post-processing");
+        }
+        if (frame.bloomSource && !s_postProcessing.EnsureBloomTargets())
+        {
+            return unallocatable(failed.bloom, "bloom");
+        }
+        if (frame.ambientOcclusion &&
+            (!s_ambientOcclusion.EnsureTargets(TargetSize(frame.sceneSize)) || !PrepareSceneDepth(frame)))
+        {
+            return unallocatable(failed.ambientOcclusion, "ambient occlusion");
+        }
+        if (RunsFinalPasses(frame) &&
+            !s_finalPasses.PrepareImages(frame.finalPasses, frame.sceneSize, frame.windowSize))
+        {
+            return unallocatable(failed.compositeToImage, "edge smoothing, upscaling and sharpening");
+        }
+        return true;
+    }
+
+    // The scene pass's own targets: its multisampled colour target unless the frame's serves, and its
+    // depth at the render size.
+    [[nodiscard]] static bool PrepareSceneTargets(const mu::FrameDescription& frame)
+    {
+        const bool scaled = frame.sceneSize != frame.windowSize;
+        if (IsMultisampled() && (frame.hdrScene || scaled))
+        {
+            const SDL_GPUTextureFormat format =
+                frame.hdrScene ? kHdrSceneFormat : SDL_GetGPUSwapchainTextureFormat(s_device, s_window);
+            if (!EnsureSceneMultisampleColorTexture(format, frame.sceneSize))
+            {
+                return false;
+            }
+        }
+        return !scaled || EnsureDepthTexture(s_scaledSceneDepth, frame.sceneSize,
+                                             mu::GetSdlGpuSampleCount(s_sampleCount).value_or(SDL_GPU_SAMPLECOUNT_1));
+    }
+
+    // The single-sample depth ambient occlusion reads, drawn again while the scene is multisampled.
+    [[nodiscard]] static bool PrepareSceneDepth(const mu::FrameDescription& frame)
+    {
+        if (!IsMultisampled())
+        {
+            return true;
+        }
+        return frame.sceneSize != frame.windowSize
+                   ? EnsureDepthTexture(s_scaledSingleSampleDepth, frame.sceneSize, SDL_GPU_SAMPLECOUNT_1) != nullptr
+                   : SingleSamplePassDepth() != nullptr;
+    }
+
+    // The final passes run in the scene view only; the diagnostic views show the composite.
+    [[nodiscard]] static bool RunsFinalPasses(const mu::FrameDescription& frame)
+    {
+        return frame.postProcessed && frame.finalPasses.Any() && frame.view == mu::PostProcessingView::Scene;
+    }
+
+    // Passes `frame` does not run free their targets.
+    static void ReleaseUnusedFrameResources(const mu::FrameDescription& frame)
+    {
+        if (!frame.ambientOcclusion)
+            s_ambientOcclusion.ReleaseTargets();
+        if (!frame.bloomSource)
+            s_postProcessing.ReleaseBloomTargets();
+        if (!RunsFinalPasses(frame))
+            s_finalPasses.ReleaseImages();
+        if (!frame.postProcessed || frame.sceneSize == frame.windowSize)
+            ReleaseScaledSceneDepths();
     }
 
     [[nodiscard]] static mu::SdlGpuTargetSize TargetSize(Render::PostProcessing::FrameSize size)
@@ -2944,8 +3070,8 @@ public:
         return SDL_BeginGPURenderPass(s_cmdBuf, nullptr, 0, &target);
     }
 
-    // The frame's sun shadow map: the scene's solid draws [0, end) seen from the sun. Without a request
-    // (SetSceneLighting) the map is released and the lit shaders read the far 1x1 one.
+    // The frame's sun shadow map: the scene's solid draws [0, end) seen from the sun. Without one prepared
+    // for this frame and asked for by its scene lighting, the lit shaders read the far 1x1 one.
     // shortcut: every solid draw is drawn again each frame, the map's still parts too; cache them
     // apart from the characters if the pass shows up in the profile.
     static void RenderSunShadowMap(std::size_t end, bool boneDataReady)
@@ -2959,12 +3085,12 @@ public:
                 s_sunShadowMap.MarkFallbackCleared();
             }
         }
-        SDL_GPUTexture* const map = s_sunShadowMap.PrepareMap();
+        SDL_GPUTexture* const map = s_sunShadowMap.MapToDraw();
         if (!map || (s_renderPass = BeginDepthOnlyPass(map)) == nullptr)
         {
             return;
         }
-        const int texels = static_cast<int>(s_sunShadowMap.Resolution());
+        const int texels = static_cast<int>(s_frame.sunShadowResolution);
         const float size = static_cast<float>(texels);
         ReplayView view{{0.0f, 0.0f, size, size, 0.0f, 1.0f}, {0, 0, texels, texels}};
         s_sunShadowPass = true;
@@ -3098,12 +3224,6 @@ public:
 
     // The scene's additive draws once more, into the bloom source, tested
     // against the scene depth; then the bloom chain.
-    // The additive light the bloom blurs and the ambient occlusion leaves alone.
-    [[nodiscard]] static bool NeedsBloomSource(const mu::PostProcessingLook& look, bool sceneView)
-    {
-        return look.bloomStrength > 0.0f || (sceneView && look.ambientOcclusionStrength > 0.0f);
-    }
-
     static void RenderBloomSources(std::size_t sceneEnd, bool boneDataReady, bool blur)
     {
         constexpr SDL_FColor noLight{0.0f, 0.0f, 0.0f, 0.0f};
@@ -3193,7 +3313,7 @@ public:
     // target must not silently pair a single-sample scene image with multisampled depth/pipelines.
     [[nodiscard]] static bool PrepareSceneAttachments(SDL_GPUTexture*& color, SDL_GPUTexture*& depth)
     {
-        s_hdrScenePass = s_postProcessing.IsHdrScene();
+        s_hdrScenePass = s_frame.hdrScene;
         color = SceneMultisampleTexture();
         depth = ScenePassDepth();
         s_hdrScenePass = false;
@@ -3222,7 +3342,7 @@ public:
         s_replayTargetSize = scaled ? s_frame.sceneSize : Render::PostProcessing::FrameSize{};
         RenderGroundShadowMask(sceneEnd, boneDataReady, s_frame.sceneSize);
         const bool sceneView = s_frame.view == mu::PostProcessingView::Scene;
-        s_hdrScenePass = s_postProcessing.IsHdrScene();
+        s_hdrScenePass = s_frame.hdrScene;
 
         // Its depth stays for the bloom and UI passes, which test against it as
         // the UI did when it shared the scene's pass.
@@ -3239,20 +3359,20 @@ public:
         EndReplayPass();
 
         s_postProcessing.ForgetBloom();
-        if (NeedsBloomSource(look, sceneView) && s_postProcessing.EnsureBloomTargets())
+        if (s_frame.bloomSource)
         {
-            RenderBloomSources(sceneEnd, boneDataReady, look.bloomStrength > 0.0f);
+            RenderBloomSources(sceneEnd, boneDataReady, s_frame.bloom);
         }
         s_hdrScenePass = false;
 
         SDL_GPUTexture* const sceneDepth =
-            look.ambientOcclusionStrength > 0.0f && sceneView ? RenderSceneDepth(sceneEnd, boneDataReady) : nullptr;
+            s_frame.ambientOcclusion ? RenderSceneDepth(sceneEnd, boneDataReady) : nullptr;
         SDL_GPUTexture* const ambientOcclusion =
             sceneDepth ? s_ambientOcclusion.Render(s_cmdBuf, sceneDepth, TargetSize(s_frame.sceneSize),
                                                    s_sceneProjection, look.ambientOcclusionRadius)
                        : nullptr;
         s_replayTargetSize = {};
-        const bool finalPasses = sceneView && RunFinalPasses(look, ambientOcclusion);
+        const bool finalPasses = RunsFinalPasses(s_frame) && RunFinalPasses(look, ambientOcclusion);
 
         // The composite covers every pixel: the target's old content is not loaded.
         // A diagnostic view without its image this frame leaves black instead.
@@ -3282,14 +3402,13 @@ public:
         return true;
     }
 
-    // With a final pass planned, the composite into the image the first one reads, then all of them but
-    // the last, which draws in the UI pass. False when none is planned or one could not run: the UI
-    // pass then composites itself.
+    // The composite into the image the first final pass reads, then all of them but the last, which
+    // draws in the UI pass. False when one could not run: the UI pass then composites itself.
     [[nodiscard]] static bool RunFinalPasses(const mu::PostProcessingLook& look, SDL_GPUTexture* ambientOcclusion)
     {
-        const Render::PostProcessing::FinalPassPlan plan = s_frame.finalPasses;
-        return plan.Any() && CompositeToImage(look, ambientOcclusion) &&
-               s_finalPasses.RunAllButLast(s_cmdBuf, plan, s_frame.sceneSize, WindowSize(), s_frame.sharpnessPercent);
+        return CompositeToImage(look, ambientOcclusion) &&
+               s_finalPasses.RunAllButLast(s_cmdBuf, s_frame.finalPasses, s_frame.sceneSize, WindowSize(),
+                                           s_frame.sharpnessPercent);
     }
 
     [[nodiscard]] static bool CompositeToImage(const mu::PostProcessingLook& look, SDL_GPUTexture* ambientOcclusion)
@@ -3691,19 +3810,6 @@ public:
         std::optional<FrameProfiler::Scope> replayScope(std::in_place, FrameProfiler::Pass::RendererReplay);
         const Render::PostProcessing::FrameSplit split =
             s_sceneBoundary.Split(s_renderCmds.size(), s_frame.postProcessed);
-        // Passes that will not run this frame free their targets, whichever way the frame is drawn.
-        {
-            const bool scene = split.postProcessed && s_frame.view == mu::PostProcessingView::Scene;
-            if (!scene || CompositedLook().ambientOcclusionStrength <= 0.0f)
-                s_ambientOcclusion.ReleaseTargets();
-            // The bloom views show the bloom too.
-            if (!split.postProcessed || !NeedsBloomSource(CompositedLook(), scene))
-                s_postProcessing.ReleaseBloomTargets();
-            if (!scene || !s_frame.finalPasses.Any())
-                s_finalPasses.ReleaseImages();
-            if (!split.postProcessed || s_frame.sceneSize == WindowSize())
-                ReleaseScaledSceneDepths();
-        }
         if (s_mainColorPassOpenedThisFrame && frameColorTexture == FrameColorTexture())
         {
             // FlushRenderCommands already drew part of this frame into its target with one
@@ -5820,8 +5926,12 @@ public:
         }
         if (lighting.sunShadowDarkness > 0.0f && SunShadowsAvailable())
         {
+            // Prepared when the next frame starts; this one draws with the map it started with, if any.
             s_sunShadowMap.Request(lighting.sunShadowResolution);
-            const Uint32 resolution = s_sunShadowMap.Resolution();
+        }
+        if (s_sunShadowMap.Requested() && s_frame.sunShadowResolution > 0u)
+        {
+            const Uint32 resolution = s_frame.sunShadowResolution;
             const glm::vec3 toSun(lighting.sunDirection[0], lighting.sunDirection[1], lighting.sunDirection[2]);
             const Render::Lighting::SunShadowView sun = Render::Lighting::BuildSunShadowView(
                 toSun, viewProjection, lighting.groundLow, lighting.groundHigh, resolution);
@@ -7601,7 +7711,6 @@ private:
         {
             return true;
         }
-        ReleaseSceneMultisampleColorTexture();
         SDL_GPUTextureCreateInfo info{};
         info.type = SDL_GPU_TEXTURETYPE_2D;
         info.format = format;
@@ -7611,13 +7720,16 @@ private:
         info.layer_count_or_depth = 1;
         info.num_levels = 1;
         info.sample_count = sampleCount;
-        s_sceneMultisampleColorTexture = SDL_CreateGPUTexture(s_device, &info);
-        if (!s_sceneMultisampleColorTexture)
+        // Created before the old one is released: a failure keeps the target the frame falls back to.
+        SDL_GPUTexture* const texture = SDL_CreateGPUTexture(s_device, &info);
+        if (!texture)
         {
             mu::log::Get("render")->error("SDL_gpu -- scene multisampled colour target creation failed ({}x{}): {}",
                                           size.width, size.height, SDL_GetError());
             return false;
         }
+        ReleaseSceneMultisampleColorTexture();
+        s_sceneMultisampleColorTexture = texture;
         s_sceneMultisampleColorInfo = info;
         return true;
     }
