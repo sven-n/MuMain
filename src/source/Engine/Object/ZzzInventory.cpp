@@ -3260,6 +3260,9 @@ static void RenderItem3DAt(float sx, float sy, float Width, float Height, int Ty
 {
     // Item previews are screen-space: keep Classic texture sampling.
     const mu::ScopedScreenSpaceSampling screenSpaceSampling;
+    // The slot in window pixels, as ScreenToWorldRay maps it.
+    const mu::ScopedUiModel uiModel(sx * g_fScreenRate_x + g_fScreenOffset_x, sy * g_fScreenRate_y + g_fScreenOffset_y,
+                                    Width * g_fScreenRate_x, Height * g_fScreenRate_y);
 
     const bool Success = UI::Items::ShouldAnimatePreview(hovered, g_pPickedItem != nullptr, PickUp);
 

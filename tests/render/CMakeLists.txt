@@ -299,6 +299,14 @@ mu_add_test(
 target_compile_definitions(sun_shadow_tests PRIVATE GLM_FORCE_DEPTH_ZERO_TO_ONE)
 
 mu_add_test(
+    NAME ui_model_atlas_tests
+    SOURCES
+        test_ui_model_atlas_layout.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/Render/Renderer/UiModelAtlasLayout.cpp
+    LINK_LIBS glm::glm
+)
+
+mu_add_test(
     NAME final_scene_lighting_tests
     SOURCES
         test_final_scene_lighting.cpp

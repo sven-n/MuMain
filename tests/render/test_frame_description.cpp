@@ -24,6 +24,7 @@ mu::FrameCapabilities Everything()
     capabilities.bloom = true;
     capabilities.ambientOcclusion = true;
     capabilities.sunShadows = true;
+    capabilities.uiModelAtlas = true;
     return capabilities;
 }
 } // namespace
@@ -245,4 +246,30 @@ TEST_CASE("the frame decides bloom and ambient occlusion from the look it was re
     request.look.bloomStrength = 0.9f;
     CHECK(mu::ResolveFrame(request, Everything()) == bloom);
     CHECK(bloom.bloom);
+}
+
+TEST_CASE("models drawn for the UI go through the atlas whenever the scene is HDR [render][frame_description]")
+{
+    mu::FrameRequest request;
+    request.postProcessing = true;
+    CHECK(mu::ResolveFrame(request, Everything()).uiModelAtlas);
+
+    mu::FrameRequest extension;
+    extension.extensionNeedsHdrScene = true;
+    CHECK(mu::ResolveFrame(extension, Everything()).uiModelAtlas);
+
+    CHECK_FALSE(mu::ResolveFrame({}, Everything()).uiModelAtlas);
+
+    mu::FrameRequest diagnostic = request;
+    diagnostic.view = mu::PostProcessingView::Bloom;
+    CHECK_FALSE(mu::ResolveFrame(diagnostic, Everything()).uiModelAtlas);
+
+    mu::FrameCapabilities noHdr = Everything();
+    noHdr.hdrScenePipelines = false;
+    CHECK_FALSE(mu::ResolveFrame(request, noHdr).uiModelAtlas);
+
+    mu::FrameCapabilities noAtlas = Everything();
+    noAtlas.uiModelAtlas = false;
+    CHECK_FALSE(mu::ResolveFrame(request, noAtlas).uiModelAtlas);
+    CHECK(mu::ResolveFrame(request, noAtlas).hdrScene);
 }

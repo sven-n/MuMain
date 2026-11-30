@@ -42,6 +42,8 @@
 #include "RangeAllocator.h"
 #include "SdlGpuPixelFormat.h"
 #include "SdlGpuAmbientOcclusion.h"
+#include "SdlGpuUiModelAtlas.h"
+#include "UiModelAtlasLayout.h"
 #include "SdlGpuFinalPasses.h"
 #include "SdlGpuDepthState.h"
 #include "ShadowPassSelection.h"
@@ -1232,6 +1234,8 @@ static bool s_sunShadowPass = false;
 // While the scene's solid draws are replayed depth-only into a single-sample depth (RenderSceneDepth).
 static bool s_sceneDepthPass = false;
 static glm::mat4 s_sunFromScene{1.0f};
+// While set, each replayed draw's matrix is moved by it (onto a UI model's atlas cell).
+static std::optional<glm::mat4> s_replayCellFromWindow;
 
 // What the sun shadow and scene depth passes read of a recorded draw.
 [[nodiscard]] static Render::ShadowPass::DrawTraits ShadowPassTraits(const RenderCmd& command)
@@ -1255,18 +1259,19 @@ static glm::mat4 s_sunFromScene{1.0f};
     return traits;
 }
 
-// A draw's vertex uniforms in the sun shadow pass: its own, with the sun's matrix.
-static void PushSunShadowVertexUniforms(const RenderCmd& command, bool skinned, Render::SdlGpuReplayState& state)
+// A draw's vertex uniforms with its matrix moved by `transform`: into the sun's view, or onto an atlas cell.
+static void PushMovedVertexUniforms(const RenderCmd& command, bool skinned, const glm::mat4& transform,
+                                    Render::SdlGpuReplayState& state)
 {
     if (skinned)
     {
         SkinningVertexUniforms uniforms = s_skinningUniforms[command.skinningIndex];
-        uniforms.mvp = s_sunFromScene * uniforms.mvp;
+        uniforms.mvp = transform * uniforms.mvp;
         PushReplayVertexUniforms(0, &uniforms, sizeof(uniforms), state);
         return;
     }
     VertexUniforms uniforms = command.vu;
-    uniforms.mvp = s_sunFromScene * uniforms.mvp;
+    uniforms.mvp = transform * uniforms.mvp;
     PushReplayVertexUniforms(0, &uniforms, sizeof(uniforms), state);
 }
 
@@ -1296,7 +1301,9 @@ static void ReplayDrawCommand(const RenderCmd& command, SDL_GPUGraphicsPipeline*
     }
 
     if (s_sunShadowPass)
-        PushSunShadowVertexUniforms(command, skinned, state);
+        PushMovedVertexUniforms(command, skinned, s_sunFromScene, state);
+    else if (s_replayCellFromWindow)
+        PushMovedVertexUniforms(command, skinned, *s_replayCellFromWindow, state);
     else if (skinned)
         PushReplayVertexUniforms(0, &s_skinningUniforms[command.skinningIndex], sizeof(SkinningVertexUniforms), state);
     else
@@ -1420,8 +1427,26 @@ static SDL_GPUShader* s_fragShaderAmbientOcclusionBlur = nullptr; // post_ao_blu
 static SDL_GPUShader* s_fragShaderFxaa = nullptr;                 // post_fxaa.frag
 static SDL_GPUShader* s_fragShaderFsrEasu = nullptr;              // post_fsr_easu.frag
 static SDL_GPUShader* s_fragShaderFsrRcas = nullptr;              // post_fsr_rcas.frag
+static SDL_GPUShader* s_fragShaderUiModelResolve = nullptr;       // ui_model_resolve.frag
+static SDL_GPUShader* s_fragShaderUiModelCoverage = nullptr;      // ui_model_coverage.frag
 // The scene's ambient occlusion (one sample only), and the scene's projection it reconstructs from.
 static mu::SdlGpuAmbientOcclusion s_ambientOcclusion;
+// The models drawn for the UI while the scene is HDR (FrameDescription::uiModelAtlas): each draws its
+// recorded commands into its cell of the atlas before the frame's passes, and the UI draws the cell's
+// tone-mapped copy where the model was recorded.
+static mu::SdlGpuUiModelAtlas s_uiModelAtlas;
+static Render::UiModelAtlas::Layout s_uiModelLayout;
+struct UiModelCell
+{
+    std::size_t startCmd = 0u;
+    std::size_t endCmd = 0u;
+    Render::UiModelAtlas::PixelRect bounds; // swapchain pixels
+    Render::UiModelAtlas::PixelRect cell;
+};
+static std::vector<UiModelCell> s_uiModelCells;
+static std::optional<UiModelCell> s_openUiModel;
+// The viewport the last recorded SetViewport command applies, in swapchain pixels.
+static SDL_GPUViewport s_recordedViewport{};
 static float s_sceneProjection[16]{};
 // Enhanced sun shadows (one sample): the shadow map's pipelines for 3D, skinned and glTF draws, and its
 // textures.
@@ -1501,6 +1526,8 @@ struct ReorderableDrawsMark
     std::size_t replayedCommands = 0u;
     std::size_t pendingCaptures = 0u;
     std::uint32_t captureTexture = 0u;
+    std::size_t uiModelCells = 0u;
+    bool uiModelOpen = false;
 };
 static ReorderableDrawsMark s_reorderableDraws;
 static std::size_t s_offscreenCaptureStart = 0u;
@@ -2369,6 +2396,7 @@ public:
         ReleaseShaders();
         ReleaseGroundShadowMask();
         s_ambientOcclusion.Release();
+        s_uiModelAtlas.Release();
         s_finalPasses.Release();
         ReleaseScaledSceneDepths();
         s_postProcessing.Release();
@@ -2560,6 +2588,10 @@ public:
         ResolveFrameColorTarget();
         s_frameLook = s_requestedLook;
         s_frame = ResolveThisFrame();
+        s_uiModelLayout.Reset(s_uiModelAtlas.Size());
+        s_uiModelCells.clear();
+        s_openUiModel.reset();
+        s_recordedViewport = FullFrameView().viewport;
 
         // Deferred rendering: do NOT begin the render pass here.
         // Draw calls record RenderCmds into s_renderCmds during the frame.
@@ -2649,6 +2681,7 @@ public:
                                         !failed.ambientOcclusion;
         capabilities.sunShadows =
             s_sunShadowMap.IsAvailable() && s_sunShadowPipelines[0] && s_sunShadowPipelines[1] && !failed.sunShadows;
+        capabilities.uiModelAtlas = s_uiModelAtlas.IsAvailable() && !failed.uiModelAtlas;
         return capabilities;
     }
 
@@ -2692,6 +2725,12 @@ public:
             !s_finalPasses.PrepareImages(frame.finalPasses, frame.sceneSize, frame.windowSize))
         {
             return unallocatable(failed.compositeToImage, "edge smoothing, upscaling and sharpening");
+        }
+        if (frame.uiModelAtlas &&
+            !s_uiModelAtlas.Prepare(s_uiModelLayout.NextSize(),
+                                    mu::GetSdlGpuSampleCount(s_sampleCount).value_or(SDL_GPU_SAMPLECOUNT_1)))
+        {
+            return unallocatable(failed.uiModelAtlas, "the UI model atlas");
         }
         return true;
     }
@@ -2743,6 +2782,8 @@ public:
             s_finalPasses.ReleaseImages();
         if (!frame.postProcessed || frame.sceneSize == frame.windowSize)
             ReleaseScaledSceneDepths();
+        if (!frame.uiModelAtlas)
+            s_uiModelAtlas.ReleaseTargets();
     }
 
     [[nodiscard]] static mu::SdlGpuTargetSize TargetSize(Render::PostProcessing::FrameSize size)
@@ -3769,6 +3810,7 @@ public:
         {
             FRAME_PROFILE(RendererOffscreen);
             ProcessPendingOffscreenCaptures(boneDataReady);
+            RenderUiModelAtlas(boneDataReady);
         }
 
         // ---------------------------------------------------------------
@@ -4126,6 +4168,7 @@ public:
         cmd.viewport.h = static_cast<float>(h) * scaleY;
         cmd.viewport.min_depth = 0.0f;
         cmd.viewport.max_depth = 1.0f;
+        s_recordedViewport = cmd.viewport;
         s_renderCmds.push_back(cmd);
     }
 
@@ -4149,6 +4192,7 @@ public:
         cmd.viewport.h = static_cast<float>(s_swapH);
         cmd.viewport.min_depth = 0.0f;
         cmd.viewport.max_depth = 1.0f;
+        s_recordedViewport = cmd.viewport;
         s_renderCmds.push_back(cmd);
     }
 
@@ -4183,6 +4227,7 @@ public:
         cmd.viewport.h = static_cast<float>(h) * yScale;
         cmd.viewport.min_depth = 0.0f;
         cmd.viewport.max_depth = 1.0f;
+        s_recordedViewport = cmd.viewport;
         s_renderCmds.push_back(cmd);
     }
 
@@ -4239,6 +4284,7 @@ public:
         cmd.viewport.h = static_cast<float>(s_swapH);
         cmd.viewport.min_depth = 0.0f;
         cmd.viewport.max_depth = 1.0f;
+        s_recordedViewport = cmd.viewport;
         s_renderCmds.push_back(cmd);
 
         RenderCmd scissorCmd{};
@@ -4401,8 +4447,8 @@ public:
 
     [[nodiscard]] std::size_t BeginReorderableDraws() override
     {
-        s_reorderableDraws = {s_renderCmds.size(), s_replayedCmdCount, s_pendingOffscreenCaptures.size(),
-                              s_offscreenCaptureTextureId};
+        s_reorderableDraws = {s_renderCmds.size(),         s_replayedCmdCount,    s_pendingOffscreenCaptures.size(),
+                              s_offscreenCaptureTextureId, s_uiModelCells.size(), s_openUiModel.has_value()};
         return s_renderCmds.size();
     }
 
@@ -4412,7 +4458,8 @@ public:
         if (!s_drawReorderingEnabled || mark != begun.firstCommand || mark >= s_renderCmds.size() ||
             begun.replayedCommands != s_replayedCmdCount ||
             begun.pendingCaptures != s_pendingOffscreenCaptures.size() ||
-            begun.captureTexture != s_offscreenCaptureTextureId)
+            begun.captureTexture != s_offscreenCaptureTextureId || begun.uiModelCells != s_uiModelCells.size() ||
+            begun.uiModelOpen != s_openUiModel.has_value())
         {
             return;
         }
@@ -4978,6 +5025,62 @@ public:
         s_offscreenCaptureTextureId = 0u;
         s_offscreen2DProjection.reset();
         s_previousDrawCommands.fill(kNoDrawCommand);
+    }
+
+    [[nodiscard]] bool BeginUiModel(float left, float top, float width, float height) override
+    {
+        // The cell's transform takes the model as drawn across the whole window.
+        const SDL_GPUViewport window = FullFrameView().viewport;
+        if (!s_frameActive || !s_frame.uiModelAtlas || s_openUiModel || s_offscreenCaptureTextureId != 0u ||
+            s_cachedWinW <= 0 || s_cachedWinH <= 0 || s_recordedViewport.x != window.x ||
+            s_recordedViewport.y != window.y || s_recordedViewport.w != window.w || s_recordedViewport.h != window.h)
+        {
+            return false;
+        }
+        const float xScale = static_cast<float>(s_swapW) / static_cast<float>(s_cachedWinW);
+        const float yScale = static_cast<float>(s_swapH) / static_cast<float>(s_cachedWinH);
+        const Render::UiModelAtlas::PixelRect bounds =
+            Render::UiModelAtlas::ModelBounds(left * xScale, top * yScale, width * xScale, height * yScale);
+        const std::optional<Render::UiModelAtlas::PixelRect> cell = s_uiModelLayout.Place(bounds.width, bounds.height);
+        if (!cell)
+        {
+            static std::uint32_t s_loggedFullSize = 0u;
+            if (s_loggedFullSize != s_uiModelLayout.Size())
+            {
+                s_loggedFullSize = s_uiModelLayout.Size();
+                mu::log::Get("render")->info("SDL_gpu -- UI model atlas full at {0}x{0}: the rest draw directly",
+                                             s_loggedFullSize);
+            }
+            return false;
+        }
+        // Neither side may merge into the other: the model's draws go to the atlas, the rest to the frame.
+        s_previousDrawCommands.fill(kNoDrawCommand);
+        s_openUiModel = UiModelCell{s_renderCmds.size(), 0u, bounds, *cell};
+        return true;
+    }
+
+    void EndUiModel() override
+    {
+        if (!s_openUiModel)
+        {
+            return;
+        }
+        UiModelCell model = *s_openUiModel;
+        s_openUiModel.reset();
+        model.endCmd = s_renderCmds.size();
+        // The frame's passes skip the model's draws; its viewport and scissor commands still apply there.
+        // shortcut: a FlushRenderCommands before EndFrame would sample the atlas before it is drawn; nothing
+        // flushes mid-frame today.
+        for (std::size_t i = model.startCmd; i < model.endCmd; ++i)
+        {
+            if (IsDrawCommand(s_renderCmds[i].type))
+            {
+                s_renderCmds[i].consumedByOffscreenCapture = true;
+            }
+        }
+        s_previousDrawCommands.fill(kNoDrawCommand);
+        s_uiModelCells.push_back(model);
+        RecordUiModelQuad(model);
     }
 
     void SetOffscreen2DRect(float left, float top, float width, float height) override
@@ -6552,6 +6655,11 @@ private:
             createShader("post_fsr_easu", "frag", SDL_GPU_SHADERSTAGE_FRAGMENT, 1, 0, 1, /*fatal=*/false);
         s_fragShaderFsrRcas =
             createShader("post_fsr_rcas", "frag", SDL_GPU_SHADERSTAGE_FRAGMENT, 1, 0, 1, /*fatal=*/false);
+        // The UI model atlas (t0) and UiModelUniforms (b0).
+        s_fragShaderUiModelResolve =
+            createShader("ui_model_resolve", "frag", SDL_GPU_SHADERSTAGE_FRAGMENT, 1, 0, 1, /*fatal=*/false);
+        s_fragShaderUiModelCoverage =
+            createShader("ui_model_coverage", "frag", SDL_GPU_SHADERSTAGE_FRAGMENT, 0, 0, 0, /*fatal=*/false);
     }
 
     [[nodiscard]] static bool LoadShaders()
@@ -6759,7 +6867,7 @@ private:
              {&s_vertShaderWorldLit, &s_fragShaderWorldLit, &s_fragShaderShadowMask, &s_vertShaderPostFullscreen,
               &s_fragShaderBloomDown, &s_fragShaderBloomUp, &s_fragShaderComposite, &s_fragShaderAmbientOcclusion,
               &s_fragShaderAmbientOcclusionBlur, &s_fragShaderFxaa, &s_fragShaderFsrEasu, &s_fragShaderFsrRcas,
-              &s_fragShaderSunDepth})
+              &s_fragShaderSunDepth, &s_fragShaderUiModelResolve, &s_fragShaderUiModelCoverage})
         {
             if (*shader)
             {
@@ -7843,6 +7951,9 @@ private:
                                      s_sampleCount);
         (void)s_ambientOcclusion.CreatePipelines(
             s_device, {s_vertShaderPostFullscreen, s_fragShaderAmbientOcclusion, s_fragShaderAmbientOcclusionBlur});
+        (void)s_uiModelAtlas.CreatePipeline(s_device, s_vertShaderPostFullscreen, s_fragShaderUiModelResolve,
+                                            s_fragShaderUiModelCoverage,
+                                            mu::GetSdlGpuSampleCount(s_sampleCount).value_or(SDL_GPU_SAMPLECOUNT_1));
         s_finalPasses.CreatePipelines(
             s_device, {s_vertShaderPostFullscreen, s_fragShaderFxaa, s_fragShaderFsrEasu, s_fragShaderFsrRcas},
             SDL_GetGPUSwapchainTextureFormat(s_device, s_window),
@@ -8216,6 +8327,106 @@ private:
         s_offscreenDepthW = width;
         s_offscreenDepthH = height;
         return true;
+    }
+
+    // Draws this frame's UI models into their atlas cells with the HDR scene's pipelines, then tone maps
+    // the atlas into the copy their quads sample.
+    static void RenderUiModelAtlas(bool boneDataReady)
+    {
+        if (s_uiModelCells.empty())
+        {
+            return;
+        }
+        s_renderPass = s_uiModelAtlas.BeginDraw(s_cmdBuf);
+        if (!s_renderPass)
+        {
+            mu::log::Get("render")->warn("SDL_gpu -- UI model atlas pass failed: {}", SDL_GetError());
+            return;
+        }
+        PushSceneLightingUniforms();
+        BindLitSamplers();
+        s_hdrScenePass = true;
+        Render::SdlGpuReplayState replayState;
+        for (const UiModelCell& model : s_uiModelCells)
+        {
+            s_replayCellFromWindow =
+                Render::UiModelAtlas::CellFromWindow(s_swapW, s_swapH, model.bounds, model.cell, s_uiModelAtlas.Size());
+            const SDL_Rect scissor{model.cell.x, model.cell.y, static_cast<int>(model.cell.width),
+                                   static_cast<int>(model.cell.height)};
+            if (replayState.SelectScissor(scissor))
+                SDL_SetGPUScissor(s_renderPass, &scissor);
+            for (std::size_t i = model.startCmd; i < model.endCmd; ++i)
+            {
+                const RenderCmd& cmd = s_renderCmds[i];
+                if (IsDrawCommand(cmd.type))
+                {
+                    ReplayDrawCommand(cmd, cmd.pipeline, boneDataReady, scissor, replayState);
+                }
+            }
+        }
+        s_replayCellFromWindow.reset();
+        s_hdrScenePass = false;
+        s_uiModelAtlas.MarkCoverage(s_renderPass);
+        SDL_EndGPURenderPass(s_renderPass);
+        s_renderPass = nullptr;
+
+        mu::SdlGpuUiModelResolveUniform uniform;
+        uniform.toneMapKnee = mu::HdrToneMapKnee;
+        const mu::ToneMapParameters toneMap = mu::ToneMapParametersFor(s_frame, mu::FrameExtensions());
+        std::copy(toneMap.begin(), toneMap.end(), uniform.toneMapParameters);
+        if (!s_uiModelAtlas.ToneMap(s_cmdBuf, uniform))
+        {
+            mu::log::Get("render")->warn("SDL_gpu -- UI model tone map pass failed: {}", SDL_GetError());
+        }
+    }
+
+    // The UI's quad for a model drawn into the atlas: its cell's tone-mapped copy over the model's
+    // bounds, premultiplied (Mixed), where the model was recorded.
+    void RecordUiModelQuad(const UiModelCell& model)
+    {
+        SDL_GPUGraphicsPipeline* const pipeline = s_pipelines2DDepthOff[static_cast<int>(BlendMode::Mixed)];
+        SDL_GPUTexture* const display = s_uiModelAtlas.Display();
+        if (!pipeline || !display)
+        {
+            return;
+        }
+        // 2D vertices are window pixels with y up from the bottom edge; the bounds are swapchain pixels.
+        const float xScale = static_cast<float>(s_cachedWinW) / static_cast<float>(s_swapW);
+        const float yScale = static_cast<float>(s_cachedWinH) / static_cast<float>(s_swapH);
+        const float left = static_cast<float>(model.bounds.x) * xScale;
+        const float right = static_cast<float>(model.bounds.x + static_cast<int>(model.bounds.width)) * xScale;
+        const float top = static_cast<float>(s_cachedWinH) - static_cast<float>(model.bounds.y) * yScale;
+        const float bottom = static_cast<float>(s_cachedWinH) -
+                             static_cast<float>(model.bounds.y + static_cast<int>(model.bounds.height)) * yScale;
+        const float size = static_cast<float>(s_uiModelAtlas.Size());
+        const float u0 = static_cast<float>(model.cell.x) / size;
+        const float u1 = static_cast<float>(model.cell.x + static_cast<int>(model.cell.width)) / size;
+        const float v0 = static_cast<float>(model.cell.y) / size;
+        const float v1 = static_cast<float>(model.cell.y + static_cast<int>(model.cell.height)) / size;
+        constexpr std::uint32_t white = 0xFFFFFFFFu;
+        const Vertex2D vertices[6] = {{left, top, u0, v0, white},     {right, top, u1, v0, white},
+                                      {right, bottom, u1, v1, white}, {left, top, u0, v0, white},
+                                      {right, bottom, u1, v1, white}, {left, bottom, u0, v1, white}};
+        const Uint32 vtxOffset = UploadVertices(vertices, sizeof(vertices), sizeof(Vertex2D));
+        if (vtxOffset == ~0u)
+        {
+            return;
+        }
+        RenderCmd cmd{};
+        cmd.type = RenderCmdType::DrawTriangles2D;
+        cmd.pipeline = pipeline;
+        cmd.texture = display;
+        cmd.sampler = s_defaultSampler;
+        cmd.vtxOffset = vtxOffset;
+        cmd.vtxStride = sizeof(Vertex2D);
+        cmd.vtxCount = 6u;
+        cmd.blendMode = BlendMode::Mixed;
+        cmd.blendEnabled = true;
+        cmd.vu.mvp =
+            glm::ortho(0.0f, static_cast<float>(s_cachedWinW), 0.0f, static_cast<float>(s_cachedWinH), -1.0f, 1.0f);
+        s_renderCmds.push_back(cmd);
+        ++s_dbgDrawCallsThisFrame;
+        FrameProfiler::Count(FrameProfiler::Counter::DrawCalls);
     }
 
     // Replays each pending offscreen capture's recorded command range (see

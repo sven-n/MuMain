@@ -38,7 +38,7 @@ static const float kGradingSize = 32.0;
 // bloom, grading): spirv-cross numbers Metal textures in that order.
 float3 Grade(float3 color);
 float AmbientOcclusion(float2 uv);
-float3 SceneToDisplay(float3 color, float2 uv);
+float3 SceneToDisplay(float3 color, float3 glow);
 
 // Interleaved gradient noise in [0, 1): an ordered dither pattern without a texture.
 float DitherNoise(float2 pixel)
@@ -52,7 +52,10 @@ float4 main(FSInput input) : SV_Target
     float4 color = scene.Sample(sceneSampler, uv);
     if (ambientOcclusionStrength > 0.0)
         color.rgb *= AmbientOcclusion(uv);
-    color.rgb = SceneToDisplay(color.rgb, uv);
+    float3 glow = 0.0;
+    if (bloomScale > 0.0)
+        glow = bloom.Sample(bloomSampler, uv).rgb * bloomScale;
+    color.rgb = SceneToDisplay(color.rgb, glow);
     if (gradingStrength > 0.0)
     {
         // Render::PostProcessing::BlendGrading mirrors this blend.

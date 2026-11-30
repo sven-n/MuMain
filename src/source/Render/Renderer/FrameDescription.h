@@ -63,6 +63,7 @@ struct FrameCapabilities
     bool bloom = false;
     bool ambientOcclusion = false;
     bool sunShadows = false;
+    bool uiModelAtlas = false; // the atlas and its tone-map pass
 };
 
 struct FrameDescription
@@ -91,6 +92,9 @@ struct FrameDescription
     bool ambientOcclusion = false;
     // The sun shadow map drawn this frame and its size a side; 0 for none.
     std::uint32_t sunShadowResolution = 0u;
+    // Models drawn for the UI (inventory items) are drawn into the HDR atlas and tone mapped like the
+    // scene, instead of straight into the UI where their light clips.
+    bool uiModelAtlas = false;
     // Bumped whenever any value above changes: the key for anything cached from the description.
     std::uint32_t revision = 0u;
 
