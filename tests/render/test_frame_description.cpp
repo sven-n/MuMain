@@ -130,8 +130,8 @@ TEST_CASE("the revision changes only when a decision does [render][frame_descrip
 TEST_CASE("bloom and ambient occlusion are drawn only with the look composited [render][frame_description]")
 {
     mu::FrameRequest request;
-    request.bloom = true;
-    request.ambientOcclusion = true;
+    request.look.bloomStrength = 0.5f;
+    request.look.ambientOcclusionStrength = 0.5f;
     CHECK_FALSE(mu::ResolveFrame(request, Everything()).bloomSource);
     CHECK_FALSE(mu::ResolveFrame(request, Everything()).ambientOcclusion);
 
@@ -151,7 +151,7 @@ TEST_CASE("ambient occlusion alone still draws the bloom source, unless bloom ca
 {
     mu::FrameRequest request;
     request.postProcessing = true;
-    request.ambientOcclusion = true;
+    request.look.ambientOcclusionStrength = 0.5f;
     const mu::FrameDescription frame = mu::ResolveFrame(request, Everything());
     CHECK_FALSE(frame.bloom);
     CHECK(frame.bloomSource);
@@ -181,4 +181,68 @@ TEST_CASE("the sun shadow map is drawn only with Enhanced lighting and a prepare
     mu::FrameCapabilities failed = Everything();
     failed.sunShadows = false;
     CHECK(mu::ResolveFrame(request, failed).sunShadowResolution == 0u);
+}
+
+TEST_CASE("a frame without post-processing runs no final pass and draws the scene at the window's size "
+          "[render][frame_description]")
+{
+    // The scene target failed to allocate (post-processing marked unavailable); the composite can still
+    // draw into an image.
+    mu::FrameCapabilities sceneTargetFailed = Everything();
+    sceneTargetFailed.postProcessing = false;
+    mu::FrameRequest request;
+    request.postProcessing = true;
+    request.edgeSmoothing = true;
+    request.renderScalePercent = 60;
+    request.sharpnessPercent = 40;
+    const mu::FrameDescription frame = mu::ResolveFrame(request, sceneTargetFailed);
+    CHECK_FALSE(frame.postProcessed);
+    CHECK_FALSE(frame.finalPasses.Any());
+    CHECK(frame.sceneSize == frame.windowSize);
+    CHECK(frame.sharpnessPercent == Render::PostProcessing::MinSharpnessPercent);
+}
+
+TEST_CASE("every frame that is not post-processed keeps the window's size and no final pass "
+          "[render][frame_description]")
+{
+    for (int bits = 0; bits < (1 << 7); ++bits)
+    {
+        const auto on = [bits](int bit) { return (bits & (1 << bit)) != 0; };
+        mu::FrameCapabilities capabilities = Everything();
+        capabilities.postProcessing = on(0);
+        capabilities.compositeToImage = on(1);
+        capabilities.hdrScenePipelines = on(2);
+        mu::FrameRequest request;
+        request.postProcessing = on(3);
+        request.extensionNeedsHdrScene = on(4);
+        request.edgeSmoothing = on(5);
+        request.renderScalePercent = on(6) ? 60 : Render::PostProcessing::MaxRenderScalePercent;
+        const mu::FrameDescription frame = mu::ResolveFrame(request, capabilities);
+        if (!frame.postProcessed)
+        {
+            CAPTURE(bits);
+            CHECK_FALSE(frame.finalPasses.Any());
+            CHECK(frame.sceneSize == frame.windowSize);
+            CHECK_FALSE(frame.hdrScene);
+        }
+    }
+}
+
+TEST_CASE("the frame decides bloom and ambient occlusion from the look it was resolved with "
+          "[render][frame_description]")
+{
+    mu::FrameRequest request;
+    request.postProcessing = true;
+    request.look.bloomStrength = 0.0f;
+    request.look.ambientOcclusionStrength = 0.0f;
+    const mu::FrameDescription before = mu::ResolveFrame(request, Everything());
+    CHECK_FALSE(before.bloomSource);
+    CHECK_FALSE(before.ambientOcclusion);
+
+    // A strength that changes but switches nothing on or off decides the same frame.
+    request.look.bloomStrength = 0.4f;
+    const mu::FrameDescription bloom = mu::ResolveFrame(request, Everything());
+    request.look.bloomStrength = 0.9f;
+    CHECK(mu::ResolveFrame(request, Everything()) == bloom);
+    CHECK(bloom.bloom);
 }

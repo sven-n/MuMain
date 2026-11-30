@@ -63,19 +63,6 @@ enum class PostProcessingView : std::uint8_t
     Bloom,
 };
 
-// The look profile's post-processing values (Render::Look): the bloom strength
-// (0: no bloom), the weight each wider bloom level adds to the next narrower one,
-// and how much of the map's colour grading applies (0.1 to 1).
-struct PostProcessingLook
-{
-    float bloomStrength = 0.0f;
-    float bloomLevelFalloff = 0.5f;
-    float gradingStrength = 1.0f;
-    // Ambient occlusion: how much it darkens (0: none) and how far it looks, in world units.
-    float ambientOcclusionStrength = 0.0f;
-    float ambientOcclusionRadius = 60.0f;
-};
-
 // ---------------------------------------------------------------------------
 // FogParams: Parameters for hardware fog setup.
 // mode is one of GL_LINEAR / GL_EXP / GL_EXP2 (stored as plain int so that

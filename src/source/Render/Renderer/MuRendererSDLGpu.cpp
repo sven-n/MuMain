@@ -671,17 +671,20 @@ static mu::DynamicLightsUniform s_dynamicLightsUniform{};
 // (EndSceneGeometry) is replayed in separate scene, bloom and UI passes, see EndFrame.
 static mu::SdlGpuPostProcessing s_postProcessing;
 static bool s_postProcessingEnabled = false;
-static mu::PostProcessingLook s_postProcessingLook{};
+// The look values as last submitted, and those this frame was resolved and is drawn with (latched at
+// BeginFrame, so the frame's plan and its passes agree).
+static mu::PostProcessingLook s_requestedLook{};
+static mu::PostProcessingLook s_frameLook{};
 static mu::PostProcessingView s_postProcessingView = mu::PostProcessingView::Scene;
 // How this frame is drawn, decided at the end of BeginFrame (ResolveThisFrame) and read unchanged until
 // the next one: the settings above take effect from the frame after they change.
 static mu::FrameDescription s_frame;
-// What the description was last prepared for, and the capabilities whose resources failed to allocate
-// for it (true: failed). A failure stands until the request, the window or the sample count changes.
+// What the description was last prepared for (the frame as drawn with every allocation succeeding), and
+// the capabilities whose resources failed to allocate for it (true: failed). A failure stands until that
+// frame or the sample count changes; a look strength that switches nothing on or off keeps it.
 struct PreparedFrame
 {
-    mu::FrameRequest request;
-    Render::PostProcessing::FrameSize window;
+    mu::FrameDescription wanted;
     int sampleCount = 0;
 
     friend bool operator==(const PreparedFrame&, const PreparedFrame&) = default;
@@ -2555,6 +2558,7 @@ public:
         CreateOrResizeMainColorTarget(s_swapW, s_swapH);
 
         ResolveFrameColorTarget();
+        s_frameLook = s_requestedLook;
         s_frame = ResolveThisFrame();
 
         // Deferred rendering: do NOT begin the render pass here.
@@ -2608,11 +2612,10 @@ public:
         request.renderScalePercent = s_renderScalePercent;
         request.sharpnessPercent = s_sharpnessPercent;
         request.enhancedLighting = s_enhancedLightingEnabled;
-        request.bloom = s_postProcessingLook.bloomStrength > 0.0f;
-        request.ambientOcclusion = s_postProcessingLook.ambientOcclusionStrength > 0.0f;
+        request.look = s_frameLook;
         request.sunShadowResolution = s_sunShadowMap.Requested() ? s_sunShadowMap.Resolution() : 0u;
 
-        const PreparedFrame preparing{request, WindowSize(), s_sampleCount};
+        const PreparedFrame preparing{mu::ResolveFrame(request, CurrentCapabilities({})), s_sampleCount};
         if (!(preparing == s_preparedFor))
         {
             s_preparedFor = preparing;
@@ -2621,17 +2624,16 @@ public:
         mu::FrameDescription frame;
         do
         {
-            frame = mu::ResolveFrame(request, CurrentCapabilities());
+            frame = mu::ResolveFrame(request, CurrentCapabilities(s_unallocatable));
         } while (!PrepareFrameResources(frame));
         ReleaseUnusedFrameResources(frame);
         return mu::WithRevision(frame, s_frame);
     }
 
-    // What the renderer's pipelines can draw, less what failed to allocate for the current request.
-    [[nodiscard]] static mu::FrameCapabilities CurrentCapabilities()
+    // What the renderer's pipelines can draw, less what `failed` marks as failed to allocate.
+    [[nodiscard]] static mu::FrameCapabilities CurrentCapabilities(const mu::FrameCapabilities& failed)
     {
         using Pass = mu::SdlGpuFinalPasses::Pass;
-        const mu::FrameCapabilities& failed = s_unallocatable;
         mu::FrameCapabilities capabilities;
         capabilities.window = WindowSize();
         capabilities.postProcessing = s_postProcessing.IsAvailable() && !failed.postProcessing;
@@ -2774,7 +2776,7 @@ public:
     // The look this frame's composite applies: none of it while only edge smoothing is on.
     [[nodiscard]] static mu::PostProcessingLook CompositedLook()
     {
-        return Render::PostProcessing::CompositedLook(s_frame.compositeLook, s_postProcessingLook);
+        return Render::PostProcessing::CompositedLook(s_frame.compositeLook, s_frameLook);
     }
 
     // The pipeline a bloom source replays with into the bloom pass, or null for
@@ -4479,8 +4481,8 @@ public:
 
     void SetPostProcessingLook(const mu::PostProcessingLook& look) override
     {
-        s_postProcessingLook = look;
-        s_postProcessingLook.bloomStrength = std::max(look.bloomStrength, 0.0f);
+        s_requestedLook = look;
+        s_requestedLook.bloomStrength = std::max(look.bloomStrength, 0.0f);
     }
 
     void SetPostProcessingView(mu::PostProcessingView view) override

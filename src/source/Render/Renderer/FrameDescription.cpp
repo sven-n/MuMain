@@ -16,7 +16,9 @@ FrameDescription ResolveFrame(const FrameRequest& request, const FrameCapabiliti
     frame.enhancedLighting = request.enhancedLighting && capabilities.enhancedLighting;
 
     const FrameSize scaled = ScaledSize(capabilities.window, request.renderScalePercent);
-    if (capabilities.compositeToImage)
+    // The final passes take the post-processed frame: without it they are not planned, and the scene keeps the
+    // window's size.
+    if (capabilities.postProcessing && capabilities.compositeToImage)
     {
         FinalPassPlan plan =
             PlanFinalPasses(request.edgeSmoothing, scaled, capabilities.window, request.sharpnessPercent);
@@ -33,9 +35,9 @@ FrameDescription ResolveFrame(const FrameRequest& request, const FrameCapabiliti
     frame.hdrScene = frame.postProcessed && wantsHdrScene && capabilities.hdrScenePipelines;
 
     const bool look = frame.postProcessed && frame.compositeLook;
-    frame.bloom = look && request.bloom && capabilities.bloom;
-    frame.ambientOcclusion =
-        look && frame.view == PostProcessingView::Scene && request.ambientOcclusion && capabilities.ambientOcclusion;
+    frame.bloom = look && request.look.bloomStrength > 0.0f && capabilities.bloom;
+    frame.ambientOcclusion = look && frame.view == PostProcessingView::Scene &&
+                             request.look.ambientOcclusionStrength > 0.0f && capabilities.ambientOcclusion;
     frame.bloomSource = capabilities.bloom && (frame.bloom || frame.ambientOcclusion);
     frame.sunShadowResolution = frame.enhancedLighting && capabilities.sunShadows ? request.sunShadowResolution : 0u;
     return frame;
