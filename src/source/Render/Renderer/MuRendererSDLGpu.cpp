@@ -3097,7 +3097,13 @@ public:
 
     // The scene's additive draws once more, into the bloom source, tested
     // against the scene depth; then the bloom chain.
-    static void RenderBloomSources(std::size_t sceneEnd, bool boneDataReady)
+    // The additive light the bloom blurs and the ambient occlusion leaves alone.
+    [[nodiscard]] static bool NeedsBloomSource(const mu::PostProcessingLook& look, bool sceneView)
+    {
+        return look.bloomStrength > 0.0f || (sceneView && look.ambientOcclusionStrength > 0.0f);
+    }
+
+    static void RenderBloomSources(std::size_t sceneEnd, bool boneDataReady, bool blur)
     {
         constexpr SDL_FColor noLight{0.0f, 0.0f, 0.0f, 0.0f};
         const SDL_GPUColorTargetInfo colorTarget = CycledTarget(mu::GetSdlGpuFrameColorTarget(
@@ -3111,7 +3117,10 @@ public:
         ReplayView view = FullFrameView();
         ReplayCommands(0u, sceneEnd, boneDataReady, ReplaySelection::BloomSources, view);
         EndReplayPass();
-        s_postProcessing.RenderBloom(s_cmdBuf, CompositedLook().bloomLevelFalloff);
+        if (blur)
+            s_postProcessing.RenderBloom(s_cmdBuf, CompositedLook().bloomLevelFalloff);
+        else
+            s_postProcessing.MarkBloomSourceRendered();
     }
 
     // The multisampled colour target of the scene and bloom-source passes: the HDR one with the HDR
@@ -3229,9 +3238,9 @@ public:
         EndReplayPass();
 
         s_postProcessing.ForgetBloom();
-        if (look.bloomStrength > 0.0f && s_postProcessing.EnsureBloomTargets())
+        if (NeedsBloomSource(look, sceneView) && s_postProcessing.EnsureBloomTargets())
         {
-            RenderBloomSources(sceneEnd, boneDataReady);
+            RenderBloomSources(sceneEnd, boneDataReady, look.bloomStrength > 0.0f);
         }
         s_hdrScenePass = false;
 
@@ -3687,7 +3696,7 @@ public:
             if (!scene || CompositedLook().ambientOcclusionStrength <= 0.0f)
                 s_ambientOcclusion.ReleaseTargets();
             // The bloom views show the bloom too.
-            if (!split.postProcessed || CompositedLook().bloomStrength <= 0.0f)
+            if (!split.postProcessed || !NeedsBloomSource(CompositedLook(), scene))
                 s_postProcessing.ReleaseBloomTargets();
             if (!scene || !FinalPasses().Any())
                 s_finalPasses.ReleaseImages();
