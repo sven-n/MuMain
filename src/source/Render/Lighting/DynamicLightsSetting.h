@@ -20,9 +20,11 @@ void SetDynamicLightsEnabled(bool enabled);
 void SetSunlightEnabled(bool enabled);
 [[nodiscard]] bool SunlightActive();
 
-// True when the sun's shadows come from the shadow map: in the game, with dynamic lights active,
-// sun.shadow above 0 and a renderer that can draw it, taken once per frame (UpdateFrameSun). Characters then cast no
-// flat sun shadow.
+// True when the scene lighting asks for the sun shadow map: in the game, with dynamic lights active,
+// sun.shadow above 0 and a renderer that can draw it, taken once per frame (UpdateFrameSun).
+[[nodiscard]] bool SunShadowsWanted();
+// True when the sun's shadows come from the shadow map: wanted, and this frame draws the map (the renderer
+// prepares it from the frame after it is first wanted). Characters then cast no flat sun shadow.
 [[nodiscard]] bool SunShadowsActive();
 // sun.shadow where sun shadows are active, else 0: everything that comes with them fades by it.
 [[nodiscard]] float SunShadowShare();

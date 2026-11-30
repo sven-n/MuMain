@@ -10,17 +10,13 @@ namespace Render::PostProcessing
 {
 namespace
 {
-bool s_postProcessingActive = false;
-
 bool ApplyToRenderer(bool enabled)
 {
     if (mu::GetRenderer().SetPostProcessing(enabled))
     {
-        s_postProcessingActive = enabled;
         mu::log::Get("render")->info("Post-processing {}", enabled ? "on" : "off");
         return true;
     }
-    s_postProcessingActive = false;
     mu::log::Get("render")->warn("Post-processing requested but unavailable; frames stay unprocessed");
     return false;
 }
@@ -33,7 +29,8 @@ bool SetPostProcessingEnabled(bool enabled)
 
 bool PostProcessingActive()
 {
-    return s_postProcessingActive;
+    const mu::FrameDescription& frame = mu::GetRenderer().Frame();
+    return frame.postProcessed && frame.compositeLook;
 }
 
 bool SetPostProcessingView(std::wstring_view name)
