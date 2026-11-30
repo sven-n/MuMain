@@ -1,6 +1,7 @@
 #include "Render/Renderer/FrameDescription.h"
 
 #include "Render/PostProcessing/EdgeSmoothing.h"
+#include "Render/Renderer/MuRenderer.h"
 
 namespace mu
 {
@@ -14,9 +15,9 @@ FrameDescription ResolveFrame(const FrameRequest& request, const FrameCapabiliti
     frame.compositeLook = request.postProcessing;
     frame.enhancedLighting = request.enhancedLighting && capabilities.enhancedLighting;
 
+    const FrameSize scaled = ScaledSize(capabilities.window, request.renderScalePercent);
     if (capabilities.compositeToImage)
     {
-        const FrameSize scaled = ScaledSize(capabilities.window, request.renderScalePercent);
         FinalPassPlan plan =
             PlanFinalPasses(request.edgeSmoothing, scaled, capabilities.window, request.sharpnessPercent);
         plan.edgeSmoothing = plan.edgeSmoothing && capabilities.edgeSmoothing;
@@ -25,12 +26,18 @@ FrameDescription ResolveFrame(const FrameRequest& request, const FrameCapabiliti
         frame.finalPasses = plan;
         frame.sharpnessPercent = plan.sharpen ? request.sharpnessPercent : MinSharpnessPercent;
     }
-    frame.sceneSize =
-        frame.finalPasses.upscale ? ScaledSize(capabilities.window, request.renderScalePercent) : capabilities.window;
+    frame.sceneSize = frame.finalPasses.upscale ? scaled : capabilities.window;
 
     const bool wantsHdrScene = request.postProcessing || request.extensionNeedsHdrScene;
     frame.postProcessed = UsesPostProcessedFrame(wantsHdrScene, frame.finalPasses.Any()) && capabilities.postProcessing;
     frame.hdrScene = frame.postProcessed && wantsHdrScene && capabilities.hdrScenePipelines;
+
+    const bool look = frame.postProcessed && frame.compositeLook;
+    frame.bloom = look && request.bloom && capabilities.bloom;
+    frame.ambientOcclusion =
+        look && frame.view == PostProcessingView::Scene && request.ambientOcclusion && capabilities.ambientOcclusion;
+    frame.bloomSource = capabilities.bloom && (frame.bloom || frame.ambientOcclusion);
+    frame.sunShadowResolution = frame.enhancedLighting && capabilities.sunShadows ? request.sunShadowResolution : 0u;
     return frame;
 }
 

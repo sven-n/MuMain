@@ -6,7 +6,8 @@
 
 // How one frame is drawn, decided once at the start of the frame (BeginFrame) from the settings
 // requested so far and what the renderer can do, and read unchanged by everything that draws it.
-// A setting changed during a frame applies from the next one.
+// A setting changed during a frame applies from the next one. Everything the description turns on
+// is allocated before it is published.
 namespace mu
 {
 
@@ -23,9 +24,17 @@ struct FrameRequest
     int renderScalePercent = Render::PostProcessing::MaxRenderScalePercent;
     int sharpnessPercent = Render::PostProcessing::MinSharpnessPercent;
     bool enhancedLighting = false;
+    // The look asks for bloom / ambient occlusion (their strengths above zero).
+    bool bloom = false;
+    bool ambientOcclusion = false;
+    // The sun shadow map's size the last scene lighting asked for; 0 for none.
+    std::uint32_t sunShadowResolution = 0u;
+
+    friend bool operator==(const FrameRequest&, const FrameRequest&) = default;
 };
 
-// What the renderer can draw this frame.
+// What the renderer can draw this frame: the pipelines it built, less what failed to allocate for the
+// current request.
 struct FrameCapabilities
 {
     Render::PostProcessing::FrameSize window;
@@ -36,6 +45,9 @@ struct FrameCapabilities
     bool sharpen = false;
     bool hdrScenePipelines = false; // the HDR twins of the scene pipelines
     bool enhancedLighting = false;
+    bool bloom = false;
+    bool ambientOcclusion = false;
+    bool sunShadows = false;
 };
 
 struct FrameDescription
@@ -49,14 +61,21 @@ struct FrameDescription
     // take the frame.
     bool compositeLook = false;
     // The scene is drawn in the HDR format: the frame is post-processed, post-processing or an
-    // extension wants it and the HDR pipelines exist. The renderer clears it before publishing when
-    // it cannot allocate the HDR multisampled target.
+    // extension wants it and the HDR pipelines exist.
     bool hdrScene = false;
     PostProcessingView view{}; // Scene
     Render::PostProcessing::FinalPassPlan finalPasses;
     // The sharpening's strength while finalPasses.sharpen.
     int sharpnessPercent = Render::PostProcessing::MinSharpnessPercent;
     bool enhancedLighting = false;
+    // The composite adds the blurred bloom.
+    bool bloom = false;
+    // The scene's additive draws are drawn again into the bloom source: for the bloom, and for the
+    // ambient occlusion, which leaves that light alone.
+    bool bloomSource = false;
+    bool ambientOcclusion = false;
+    // The sun shadow map drawn this frame and its size a side; 0 for none.
+    std::uint32_t sunShadowResolution = 0u;
     // Bumped whenever any value above changes: the key for anything cached from the description.
     std::uint32_t revision = 0u;
 
