@@ -902,8 +902,7 @@ bool CInventoryActionController::TryConsumeItem(CInventoryCtrl* targetControl, I
     {
         bool bReadBookGem = true;
 
-        if (GameLogic::Items::NeedsHeroStatusQuest(pItem) &&
-            g_csQuest.getQuestState2(QUEST_CHANGE_UP_3) != QUEST_END)
+        if (GameLogic::Items::NeedsHeroStatusQuest(pItem) && g_csQuest.getQuestState2(QUEST_CHANGE_UP_3) != QUEST_END)
         {
             bReadBookGem = false;
         }
