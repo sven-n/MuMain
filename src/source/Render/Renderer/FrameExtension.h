@@ -18,6 +18,8 @@ struct DynamicLightsUniform;
 
 // Per-draw values for the Enhanced shaders, in FogUniform's padding (fogPadding in the shaders).
 using DrawParameters = std::array<float, 2>;
+// Per-frame values for the composite's tone_map.hlsli (CompositeUniforms::toneMapParameters).
+using ToneMapParameters = std::array<float, 4>;
 
 class FrameExtension
 {
@@ -38,6 +40,9 @@ public:
     virtual void AdjustDrawParameters(bool /*blendEnabled*/, BlendMode /*mode*/, DrawParameters& /*parameters*/) const
     {
     }
+    // Sets the lanes of the composite's tone-map parameters it owns. hdrScene: the composite shows the
+    // HDR scene (not a debug view). They start at 0.
+    virtual void AdjustToneMapParameters(bool /*hdrScene*/, ToneMapParameters& /*parameters*/) const {}
     // A developer `$` command the extension owns; false for any other text.
     [[nodiscard]] virtual bool HandleDeveloperCommand(std::wstring_view /*command*/)
     {
@@ -57,6 +62,8 @@ void UnregisterFrameExtension(FrameExtension* extension);
 // A draw's parameters: zeros, then each extension's adjustment in order.
 [[nodiscard]] DrawParameters DrawParametersFor(bool blendEnabled, BlendMode mode,
                                                std::span<FrameExtension* const> extensions);
+// The composite's tone-map parameters: zeros, then each extension's adjustment in order.
+[[nodiscard]] ToneMapParameters ToneMapParametersFor(bool hdrScene, std::span<FrameExtension* const> extensions);
 // Offers a developer command to each extension in order; true once one owns it.
 [[nodiscard]] bool HandleFrameExtensionCommand(std::wstring_view command);
 
