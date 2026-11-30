@@ -11,7 +11,7 @@ namespace Render::PostProcessing
 // false when it was turned on but the renderer cannot post-process; frames then
 // stay unprocessed.
 bool SetPostProcessingEnabled(bool enabled);
-// True while frames are post-processed (requested and available).
+// True while this frame is post-processed (requested and available when it started).
 [[nodiscard]] bool PostProcessingActive();
 
 // Hands the look profile's bloom and grading values of the active world to the

@@ -28,16 +28,8 @@ void ApplyFeatures(const LookFeatures& features)
 {
     ApplyLookFeatures(features,
                       {MuSetTextureFilteringEnabled,
-                       [](bool enabled)
-                       {
-                           (void)Lighting::SetEnhancedLightingEnabled(enabled);
-                           return Lighting::EnhancedLightingActive();
-                       },
-                       [](bool enabled)
-                       {
-                           (void)PostProcessing::SetPostProcessingEnabled(enabled);
-                           return PostProcessing::PostProcessingActive();
-                       },
+                       [](bool enabled) { return Lighting::SetEnhancedLightingEnabled(enabled) && enabled; },
+                       [](bool enabled) { return PostProcessing::SetPostProcessingEnabled(enabled) && enabled; },
                        Lighting::SetDynamicLightsEnabled, SetPersonalTuningGroups, Lighting::LightMood::SetMoodSwitch,
                        MuSetAntialiasingActive, Lighting::SetSunlightEnabled});
 }

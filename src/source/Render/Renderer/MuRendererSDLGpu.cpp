@@ -54,12 +54,12 @@
 #include "Core/Content/ContentStore.h"
 #include "Core/Utilities/FrameProfiler.h"
 #include "Core/Utilities/Log/MuLogger.h"
+#include "Render/Lighting/FinalSceneLighting.h"
 #include "Render/PostProcessing/BloomSource.h"
 #include "Render/PostProcessing/EdgeSmoothing.h"
 #include "Render/Renderer/FrameExtension.h"
 #include "Render/PostProcessing/RenderScale.h"
 #include "Render/PostProcessing/SceneBoundary.h"
-#include "Render/Lighting/SunShadow.h"
 #include "Render/Terrain/TerrainHeightGrid.h"
 #include "Render/Text/SdlTtfFontSet.h"
 #ifdef _EDITOR
@@ -5911,8 +5911,6 @@ public:
         fog.color[0] = m_fogUniform.fogColor[0];
         fog.color[1] = m_fogUniform.fogColor[1];
         fog.color[2] = m_fogUniform.fogColor[2];
-        s_sceneLightingUniform = PackSceneLightingUniform(lighting, fog);
-        s_sceneLightingUniform.lightingParameters[1] = s_terrainSunLight ? 1.0f : 0.0f;
         // The scene sets its lighting right after its camera, so the model-view is the view and the
         // projection the scene's.
         m_worldFromViewMatrix = glm::inverse(m_modelViewMatrix);
@@ -5929,26 +5927,12 @@ public:
             // Prepared when the next frame starts; this one draws with the map it started with, if any.
             s_sunShadowMap.Request(lighting.sunShadowResolution);
         }
-        if (s_sunShadowMap.Requested() && s_frame.sunShadowResolution > 0u)
-        {
-            const Uint32 resolution = s_frame.sunShadowResolution;
-            const glm::vec3 toSun(lighting.sunDirection[0], lighting.sunDirection[1], lighting.sunDirection[2]);
-            const Render::Lighting::SunShadowView sun = Render::Lighting::BuildSunShadowView(
-                toSun, viewProjection, lighting.groundLow, lighting.groundHigh, resolution);
-            s_sunFromScene = sun.sunFromScene;
-            std::memcpy(s_sceneLightingUniform.sunViewProjection, glm::value_ptr(sun.viewProjection),
-                        sizeof(s_sceneLightingUniform.sunViewProjection));
-            const float texel = 1.0f / static_cast<float>(resolution);
-            s_sceneLightingUniform.sunShadowParameters[0] = lighting.sunShadowDarkness;
-            s_sceneLightingUniform.sunShadowParameters[1] = lighting.sunShadowSoftness;
-            s_sceneLightingUniform.sunShadowParameters[2] = texel;
-            s_sceneLightingUniform.sunShadowParameters[3] = sun.box.size * texel;
-        }
-        // Last, so extensions see and can change the whole uniform, sun shadow included.
-        for (const mu::FrameExtension* extension : mu::FrameExtensions())
-        {
-            extension->AdjustSceneLighting(s_frame, s_sceneLightingUniform);
-        }
+        const Uint32 sunShadowResolution = s_sunShadowMap.Requested() ? s_frame.sunShadowResolution : 0u;
+        const Render::Lighting::FinalSceneLighting finalLighting =
+            Render::Lighting::FinalizeSceneLighting(lighting, fog, s_terrainSunLight != nullptr, viewProjection,
+                                                    sunShadowResolution, s_frame, mu::FrameExtensions());
+        s_sceneLightingUniform = finalLighting.uniform;
+        s_sunFromScene = finalLighting.sunFromScene;
     }
 
     [[nodiscard]] bool SunShadowsAvailable() const override
@@ -5997,11 +5981,7 @@ public:
 
     void SetDynamicLights(const DynamicLightsUniform& lights) override
     {
-        s_dynamicLightsUniform = lights;
-        for (const mu::FrameExtension* extension : mu::FrameExtensions())
-        {
-            extension->AdjustDynamicLights(s_frame, s_dynamicLightsUniform);
-        }
+        s_dynamicLightsUniform = Render::Lighting::FinalizeDynamicLights(lights, s_frame, mu::FrameExtensions());
     }
 
     [[nodiscard]] const mu::FrameDescription& Frame() const override

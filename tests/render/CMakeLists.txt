@@ -299,6 +299,17 @@ mu_add_test(
 target_compile_definitions(sun_shadow_tests PRIVATE GLM_FORCE_DEPTH_ZERO_TO_ONE)
 
 mu_add_test(
+    NAME final_scene_lighting_tests
+    SOURCES
+        test_final_scene_lighting.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/Render/Lighting/FinalSceneLighting.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/Render/Lighting/SunShadow.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/Render/Renderer/SceneLighting.cpp
+    LINK_LIBS glm::glm
+)
+target_compile_definitions(final_scene_lighting_tests PRIVATE GLM_FORCE_DEPTH_ZERO_TO_ONE)
+
+mu_add_test(
     NAME single_sample_twins_tests
     SOURCES test_single_sample_twins.cpp
 )

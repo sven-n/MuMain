@@ -48,8 +48,14 @@ bool SunlightActive()
 namespace
 {
 std::optional<FrameSunDirections> s_frameSun;
+bool s_frameSunShadowsWanted = false;
 bool s_frameSunShadows = false;
 } // namespace
+
+bool SunShadowsWanted()
+{
+    return s_frameSunShadowsWanted;
+}
 
 bool SunShadowsActive()
 {
@@ -69,6 +75,7 @@ std::optional<FrameSunDirections> FrameSun()
 void UpdateFrameSun()
 {
     s_frameSun.reset();
+    s_frameSunShadowsWanted = false;
     s_frameSunShadows = false;
     if (!SunlightActive())
     {
@@ -77,9 +84,11 @@ void UpdateFrameSun()
     const float fall = gMapManager.InBattleCastle() ? kSunShadowFallBattleCastle : kSunShadowFall;
     s_frameSun = FrameSunDirections{SunDirection(Render::Look::Value(Data::Maps::LookValue::GroundShadowAngle), fall),
                                     SunDirection(kBakedSunShadowAngle, fall)};
-    s_frameSunShadows = SceneFlag == MAIN_SCENE &&
-                        Render::Look::Value(Data::Maps::LookValue::SunShadowStrength) > 0.0 &&
-                        mu::GetRenderer().SunShadowsAvailable();
+    s_frameSunShadowsWanted = SceneFlag == MAIN_SCENE &&
+                              Render::Look::Value(Data::Maps::LookValue::SunShadowStrength) > 0.0 &&
+                              mu::GetRenderer().SunShadowsAvailable();
+    // The map a frame draws was asked for by the frame before: until it is there, the flat shadows stay.
+    s_frameSunShadows = s_frameSunShadowsWanted && mu::GetRenderer().Frame().sunShadowResolution > 0u;
 }
 
 glm::vec3 FollowFrameSun(const glm::vec3& baked)
