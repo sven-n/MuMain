@@ -275,6 +275,21 @@ target_compile_definitions(test_item_database_files PRIVATE
     MU_TEST_CHAIN_TEXTS_BEFORE="${CMAKE_CURRENT_SOURCE_DIR}/item_chain_texts_before.json"
 )
 
+# The skill table (Data/Local/<language>/Skill_<language>.bmd) as the game loads it, against a baseline of every row.
+# The loader pulls in client globals defined in Winmain.cpp.
+mu_add_test(
+    NAME skill_data_tests
+    SOURCES
+        test_skill_rows.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
+    LINK_LIBS
+        MuClient
+)
+target_compile_definitions(skill_data_tests PRIVATE
+    MU_TEST_DATA_DIR="${CMAKE_SOURCE_DIR}/src/bin/Data"
+    MU_SKILL_ROWS_BASELINE="${CMAKE_CURRENT_SOURCE_DIR}/baseline/SkillRows.txt"
+)
+
 # Animates the shipped player model the way the character pre-pass does, and
 # reads the shipped player body parts and their textures through the game's
 # loaders.
@@ -399,7 +414,7 @@ target_compile_definitions(render_style_tests PRIVATE
 # Each case of the data tests once more, with the shipped client data read from a storage of the test's own and the
 # working directory elsewhere (ClientDataScope), so a loader that goes around the content layer (Core/Content) fails
 # here. The extra argument keeps this discovery's files apart from the first one's.
-foreach(data_test IN ITEMS monster_data_tests test_item_database_files)
+foreach(data_test IN ITEMS monster_data_tests skill_data_tests test_item_database_files)
     doctest_discover_tests(${data_test}
         TEST_PREFIX "content storage: "
         EXTRA_ARGS --no-version=true
