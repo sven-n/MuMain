@@ -183,26 +183,6 @@ bool ReadFrames(const OrderedJson& json, const std::string& key, std::pair<float
     return true;
 }
 
-// Found digit by digit: std::to_chars of a float, which does it at once, is
-// missing before macOS 13.3.
-OrderedJson WriteFloat(float value)
-{
-    if (value == std::floor(value) && std::abs(value) < static_cast<float>(1 << 24))
-    {
-        return static_cast<long long>(value);
-    }
-    std::array<char, 32> buffer{};
-    for (int digits = 1; digits <= std::numeric_limits<float>::max_digits10; ++digits)
-    {
-        std::snprintf(buffer.data(), buffer.size(), "%.*g", digits, static_cast<double>(value));
-        if (std::strtof(buffer.data(), nullptr) == value)
-        {
-            break;
-        }
-    }
-    return std::strtod(buffer.data(), nullptr);
-}
-
 OrderedJson WriteAnimationList(const std::vector<int>& animations)
 {
     OrderedJson json = OrderedJson::array();

@@ -3866,7 +3866,7 @@ void MoveParticles()
             Particles[i].LifeTime = 0;
     }
 
-    if (!g_pOption->GetRenderAllEffects())
+    if (g_pOption && !g_pOption->GetRenderAllEffects())
     {
         return;
     }
