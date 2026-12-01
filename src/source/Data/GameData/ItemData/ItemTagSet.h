@@ -40,6 +40,7 @@ enum class ItemTag : uint8_t
     BloodCastleTicketPart,
     SecondClassQuestItem,
     ThirdClassQuestItem,
+    NeedsHeroStatusQuest,
     // Class equipment
     SummonerBook,
     DivineArchangelWeapon,
