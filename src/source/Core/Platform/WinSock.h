@@ -20,7 +20,7 @@
 #include <sys/ioctl.h>    // ioctl, FIONBIO
 #include <sys/select.h>   // select, fd_set
 #include <cerrno>
-#include <cwchar>         // wcstombs
+#include <cstdlib> // wcstombs
 
 #include "Core/Platform/WinCompat.h"  // WORD, MAKEWORD
 
