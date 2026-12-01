@@ -171,18 +171,19 @@ std::string BaselineValue(const Record& record)
 // The baseline is checked in this many parts, each a test case of its own, so each stays within the test timeout.
 constexpr int LifetimeParts = 4;
 
-// The lifetimes of the types whose place in name order is `part` modulo `parts`; without recording, only their
-// descriptions.
+// The lifetimes of the calls whose place in the list of every call (types in name order, then SubTypes, then
+// conditions) is `part` modulo `parts`; without recording, only their descriptions. Splitting calls rather than
+// types spreads each type's calls over the parts, so a type with many long-lived calls (smoke, cloud) does not
+// weigh down one part.
 std::vector<Recorded> RecordLifetimes(int part, int parts, bool record = true)
 {
     Data::Effects::EffectTypeCatalogue catalogue;
     catalogue.Build(EffectKind::Particle,
                     EffectTestData::ShippedTypes().types[Data::Effects::ToIndex(EffectKind::Particle)]);
     std::vector<Recorded> records;
-    const std::vector<std::string_view> names = catalogue.GetNames(EffectKind::Particle);
-    for (size_t index = static_cast<size_t>(part); index < names.size(); index += static_cast<size_t>(parts))
+    size_t callIndex = 0;
+    for (const std::string_view name : catalogue.GetNames(EffectKind::Particle))
     {
-        const std::string_view name = names[index];
         std::vector<int> subTypes{0};
         if (const auto more = MoreSubTypes.find(name); more != MoreSubTypes.end())
         {
@@ -195,6 +196,10 @@ std::vector<Recorded> RecordLifetimes(int part, int parts, bool record = true)
             call.subType = subType;
             for (const Conditions& conditions : AllConditions())
             {
+                if (callIndex++ % static_cast<size_t>(parts) != static_cast<size_t>(part))
+                {
+                    continue;
+                }
                 records.push_back({std::string(name) + " " + DescribeArguments(call, conditions),
                                    record ? RecordParticleLifetime(call, conditions) : Record{}});
             }
@@ -394,22 +399,22 @@ void CheckLifetimes(int part)
 }
 } // namespace
 
-TEST_CASE("Particle types 1, 5, 9, ... live as their recorded lifetimes [effects][lifetime]")
+TEST_CASE("Particle lifetimes, part 1 of 4, live as recorded [effects][lifetime]")
 {
     CheckLifetimes(0);
 }
 
-TEST_CASE("Particle types 2, 6, 10, ... live as their recorded lifetimes [effects][lifetime]")
+TEST_CASE("Particle lifetimes, part 2 of 4, live as recorded [effects][lifetime]")
 {
     CheckLifetimes(1);
 }
 
-TEST_CASE("Particle types 3, 7, 11, ... live as their recorded lifetimes [effects][lifetime]")
+TEST_CASE("Particle lifetimes, part 3 of 4, live as recorded [effects][lifetime]")
 {
     CheckLifetimes(2);
 }
 
-TEST_CASE("Particle types 4, 8, 12, ... live as their recorded lifetimes [effects][lifetime]")
+TEST_CASE("Particle lifetimes, part 4 of 4, live as recorded [effects][lifetime]")
 {
     CheckLifetimes(3);
 }
