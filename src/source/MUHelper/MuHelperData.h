@@ -112,9 +112,10 @@ namespace MUHelper
         std::array<BYTE, sizeof(PRECEIVE_MUHELPER_DATA::_UnusedPadding)> aUnusedBytes{};
     } ConfigData;
 
-	class ConfigDataSerDe {
-	public:
-		static void Serialize(const ConfigData& domain, PRECEIVE_MUHELPER_DATA& packet);
-		static void Deserialize(const PRECEIVE_MUHELPER_DATA& packet, ConfigData& domain);
-	};
-}
+    class ConfigDataSerDe
+    {
+    public:
+        static void Serialize(const ConfigData& domain, PRECEIVE_MUHELPER_DATA& packet);
+        static void Deserialize(const PRECEIVE_MUHELPER_DATA& packet, ConfigData& domain);
+    };
+    } // namespace MUHelper
