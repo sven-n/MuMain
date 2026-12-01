@@ -26,6 +26,15 @@ using ToneMapParameters = std::array<float, 4>;
 // extensions own.
 using SurfaceMaterial = std::array<float, 4>;
 
+// A colour grading table an extension supplies in place of the map's: the 32x32x32 cube in
+// Render::PostProcessing::ColorGradingTable.h's layout, as RGBA half floats, rows top to bottom.
+// color_grading.hlsli reads it; `revision` changes whenever the texels do, and only then is it uploaded.
+struct GradingTable
+{
+    std::span<const std::uint16_t> rgbaHalf;
+    std::uint64_t revision = 0;
+};
+
 // The mesh an Enhanced lit model draw shades, for looking up its surface material.
 struct SurfaceSource
 {
@@ -63,6 +72,12 @@ public:
                                        SurfaceMaterial& /*material*/) const
     {
     }
+    // The grading table the composite reads in place of the map's, or null to leave the map's. It must stay
+    // valid until the next call.
+    [[nodiscard]] virtual const GradingTable* ProvideGradingTable(const FrameDescription& /*frame*/) const
+    {
+        return nullptr;
+    }
     // A developer `$` command the extension owns; false for any other text.
     [[nodiscard]] virtual bool HandleDeveloperCommand(std::wstring_view /*command*/)
     {
@@ -88,6 +103,9 @@ void UnregisterFrameExtension(FrameExtension* extension);
 // A draw's surface material: the source's specular strength in x, then each extension's adjustment in order.
 [[nodiscard]] SurfaceMaterial SurfaceMaterialFor(const FrameDescription& frame, const SurfaceSource& source,
                                                  std::span<FrameExtension* const> extensions);
+// The first extension's grading table, in order; null when none supplies one.
+[[nodiscard]] const GradingTable* GradingTableFor(const FrameDescription& frame,
+                                                  std::span<FrameExtension* const> extensions);
 // Offers a developer command to each extension in order; true once one owns it.
 [[nodiscard]] bool HandleFrameExtensionCommand(std::wstring_view command);
 

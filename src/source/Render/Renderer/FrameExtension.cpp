@@ -97,6 +97,18 @@ SurfaceMaterial SurfaceMaterialFor(const FrameDescription& frame, const SurfaceS
     return material;
 }
 
+const GradingTable* GradingTableFor(const FrameDescription& frame, std::span<FrameExtension* const> extensions)
+{
+    for (const FrameExtension* extension : extensions)
+    {
+        if (const GradingTable* table = extension->ProvideGradingTable(frame))
+        {
+            return table;
+        }
+    }
+    return nullptr;
+}
+
 bool HandleFrameExtensionCommand(std::wstring_view command)
 {
     return std::ranges::any_of(FrameExtensions(),

@@ -34,34 +34,34 @@ struct main0_in
 };
 
 static inline __attribute__((always_inline))
-float AmbientOcclusion(thread const float2& uv, constant CompositeUniforms& _59, texture2d<float> ambientOcclusion, sampler ambientOcclusionSampler, texture2d<float> bloomSource, sampler bloomSourceSampler)
+float AmbientOcclusion(thread const float2& uv, constant CompositeUniforms& _63, texture2d<float> ambientOcclusion, sampler ambientOcclusionSampler, texture2d<float> bloomSource, sampler bloomSourceSampler)
 {
     float visibility = ambientOcclusion.sample(ambientOcclusionSampler, uv).x;
-    if (_59.ambientOcclusionEffects > 0.0)
+    if (_63.ambientOcclusionEffects > 0.0)
     {
         float effectLight = dot(bloomSource.sample(bloomSourceSampler, uv).xyz, float3(0.2125999927520751953125, 0.715200006961822509765625, 0.072200000286102294921875));
         visibility = mix(visibility, 1.0, fast::clamp(effectLight * 4.0, 0.0, 1.0));
     }
-    return fast::max(1.0 - ((1.0 - visibility) * _59.ambientOcclusionStrength), 0.0);
+    return fast::max(1.0 - ((1.0 - visibility) * _63.ambientOcclusionStrength), 0.0);
 }
 
 static inline __attribute__((always_inline))
-float ToneMapChannel(thread const float& value, constant CompositeUniforms& _59)
+float ToneMapChannel(thread const float& value, constant CompositeUniforms& _63)
 {
-    float range = 1.0 - _59.toneMapKnee;
-    return (value > _59.toneMapKnee) ? (_59.toneMapKnee + (range * (1.0 - exp((-(value - _59.toneMapKnee)) / range)))) : value;
+    float range = 1.0 - _63.toneMapKnee;
+    return (value > _63.toneMapKnee) ? (_63.toneMapKnee + (range * (1.0 - exp((-(value - _63.toneMapKnee)) / range)))) : value;
 }
 
 static inline __attribute__((always_inline))
-float3 SceneToDisplay(thread float3& color, thread const float3& glow, constant CompositeUniforms& _59)
+float3 SceneToDisplay(thread float3& color, thread const float3& glow, constant CompositeUniforms& _63)
 {
-    if (_59.toneMapKnee < 1.0)
+    if (_63.toneMapKnee < 1.0)
     {
         color = fast::max(color, float3(0.0));
         float param = color.x;
         float param_1 = color.y;
         float param_2 = color.z;
-        color = float3(ToneMapChannel(param, _59), ToneMapChannel(param_1, _59), ToneMapChannel(param_2, _59));
+        color = float3(ToneMapChannel(param, _63), ToneMapChannel(param_1, _63), ToneMapChannel(param_2, _63));
     }
     if (any(glow > float3(0.0)))
     {
@@ -85,65 +85,71 @@ float3 Grade(thread const float3& color, texture2d<float> grading, sampler gradi
 }
 
 static inline __attribute__((always_inline))
+float3 SceneToGradedDisplay(thread const float3& color, thread const float3& glow, constant CompositeUniforms& _63, texture2d<float> grading, sampler gradingSampler)
+{
+    float3 param = color;
+    float3 param_1 = glow;
+    float3 _362 = SceneToDisplay(param, param_1, _63);
+    float3 display = _362;
+    if (_63.gradingStrength > 0.0)
+    {
+        float3 param_2 = display;
+        display = mix(display, Grade(param_2, grading, gradingSampler), float3(_63.gradingStrength));
+    }
+    return display;
+}
+
+static inline __attribute__((always_inline))
 float DitherNoise(thread const float2& pixel)
 {
     return fract(52.98291778564453125 * fract(dot(pixel, float2(0.067110560834407806396484375, 0.005837149918079376220703125))));
 }
 
 static inline __attribute__((always_inline))
-float4 _main(thread const FSInput& _input, constant CompositeUniforms& _59, texture2d<float> scene, sampler sceneSampler, texture2d<float> bloom, sampler bloomSampler, texture2d<float> grading, sampler gradingSampler, texture2d<float> ambientOcclusion, sampler ambientOcclusionSampler, texture2d<float> bloomSource, sampler bloomSourceSampler)
+float4 _main(thread const FSInput& _input, constant CompositeUniforms& _63, texture2d<float> scene, sampler sceneSampler, texture2d<float> bloom, sampler bloomSampler, texture2d<float> ambientOcclusion, sampler ambientOcclusionSampler, texture2d<float> bloomSource, sampler bloomSourceSampler, texture2d<float> grading, sampler gradingSampler)
 {
-    float2 uv = _input.pos.xy * _59.inverseTargetSize;
+    float2 uv = _input.pos.xy * _63.inverseTargetSize;
     float4 color = scene.sample(sceneSampler, uv);
-    if (_59.ambientOcclusionStrength > 0.0)
+    if (_63.ambientOcclusionStrength > 0.0)
     {
         float2 param = uv;
-        float4 _89 = color;
-        float3 _91 = _89.xyz * AmbientOcclusion(param, _59, ambientOcclusion, ambientOcclusionSampler, bloomSource, bloomSourceSampler);
-        color.x = _91.x;
-        color.y = _91.y;
-        color.z = _91.z;
+        float4 _93 = color;
+        float3 _95 = _93.xyz * AmbientOcclusion(param, _63, ambientOcclusion, ambientOcclusionSampler, bloomSource, bloomSourceSampler);
+        color.x = _95.x;
+        color.y = _95.y;
+        color.z = _95.z;
     }
     float3 glow = float3(0.0);
-    if (_59.bloomScale > 0.0)
+    if (_63.bloomScale > 0.0)
     {
-        glow = bloom.sample(bloomSampler, uv).xyz * _59.bloomScale;
+        glow = bloom.sample(bloomSampler, uv).xyz * _63.bloomScale;
     }
     float3 param_1 = color.xyz;
     float3 param_2 = glow;
-    float3 _126 = SceneToDisplay(param_1, param_2, _59);
-    color.x = _126.x;
-    color.y = _126.y;
-    color.z = _126.z;
-    if (_59.gradingStrength > 0.0)
+    float3 _130 = SceneToGradedDisplay(param_1, param_2, _63, grading, gradingSampler);
+    color.x = _130.x;
+    color.y = _130.y;
+    color.z = _130.z;
+    if (_63.ditherAmount > 0.0)
     {
-        float4 _139 = color;
-        float3 param_3 = color.xyz;
-        float3 _148 = mix(_139.xyz, Grade(param_3, grading, gradingSampler), float3(_59.gradingStrength));
-        color.x = _148.x;
-        color.y = _148.y;
-        color.z = _148.z;
-    }
-    if (_59.ditherAmount > 0.0)
-    {
-        float2 param_4 = _input.pos.xy;
-        float4 _171 = color;
-        float3 _174 = _171.xyz + float3((DitherNoise(param_4) - 0.5) * _59.ditherAmount);
-        color.x = _174.x;
-        color.y = _174.y;
-        color.z = _174.z;
+        float2 param_3 = _input.pos.xy;
+        float4 _153 = color;
+        float3 _156 = _153.xyz + float3((DitherNoise(param_3) - 0.5) * _63.ditherAmount);
+        color.x = _156.x;
+        color.y = _156.y;
+        color.z = _156.z;
     }
     return color;
 }
 
-fragment main0_out main0(main0_in in [[stage_in]], constant CompositeUniforms& _59 [[buffer(0)]], texture2d<float> scene [[texture(0)]], texture2d<float> bloom [[texture(1)]], texture2d<float> grading [[texture(2)]], texture2d<float> ambientOcclusion [[texture(3)]], texture2d<float> bloomSource [[texture(4)]], sampler sceneSampler [[sampler(0)]], sampler bloomSampler [[sampler(1)]], sampler gradingSampler [[sampler(2)]], sampler ambientOcclusionSampler [[sampler(3)]], sampler bloomSourceSampler [[sampler(4)]], float4 gl_FragCoord [[position]])
+fragment main0_out main0(main0_in in [[stage_in]], constant CompositeUniforms& _63 [[buffer(0)]], texture2d<float> scene [[texture(0)]], texture2d<float> bloom [[texture(1)]], texture2d<float> grading [[texture(2)]], texture2d<float> ambientOcclusion [[texture(3)]], texture2d<float> bloomSource [[texture(4)]], sampler sceneSampler [[sampler(0)]], sampler bloomSampler [[sampler(1)]], sampler gradingSampler [[sampler(2)]], sampler ambientOcclusionSampler [[sampler(3)]], sampler bloomSourceSampler [[sampler(4)]], float4 gl_FragCoord [[position]])
 {
     main0_out out = {};
     FSInput _input;
     _input.pos = gl_FragCoord;
     _input.uv = in.input_uv;
     FSInput param = _input;
-    out._entryPointOutput = _main(param, _59, scene, sceneSampler, bloom, bloomSampler, grading, gradingSampler, ambientOcclusion, ambientOcclusionSampler, bloomSource, bloomSourceSampler);
+    out._entryPointOutput = _main(param, _63, scene, sceneSampler, bloom, bloomSampler, ambientOcclusion, ambientOcclusionSampler, bloomSource, bloomSourceSampler, grading, gradingSampler);
     return out;
 }
 
