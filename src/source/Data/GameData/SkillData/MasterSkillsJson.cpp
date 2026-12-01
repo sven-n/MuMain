@@ -5,6 +5,7 @@
 #include "Core/Globals/_define.h"
 #include "Core/Globals/_enum.h"
 #include "Data/GameData/ItemData/ItemJsonCommon.h"
+#include "Data/GameData/SkillData/SkillNumber.h"
 
 #include <algorithm>
 #include <map>
@@ -59,7 +60,7 @@ bool ReadEntry(const OrderedJson& json, size_t index, const std::string& source,
             found == json.end() ? Missing : *found, MasterSkillField(index, key), low, high, value,
             [&](const std::string& field, const std::string& message) { fail(field, message); });
     };
-    if (!whole(Keys::Skill, 1, AT_SKILL_MASTER_END, skill.skill))
+    if (!whole(Keys::Skill, 1, MaxSkillNumber, skill.skill))
     {
         return false;
     }

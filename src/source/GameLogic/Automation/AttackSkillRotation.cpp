@@ -5,6 +5,7 @@
 #include "Engine/Object/ZzzCharacter.h"
 #include "Engine/Object/ZzzInterface.h"
 #include "GameLogic/Skills/SkillManager.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 
 #include <tuple>
 
@@ -14,11 +15,11 @@ using MUHelper::ConfigData;
 
 bool IsAttackSkillAvailable(ActionSkillType skill)
 {
-    if (skill <= AT_SKILL_UNDEFINED || skill >= MAX_SKILLS)
+    if (skill <= AT_SKILL_UNDEFINED || g_SkillDatabase.Find(skill) == nullptr)
         return false;
     const int slot = gSkillManager.FindSkillIndex(skill);
     if (slot < 0 ||
-        (SkillAttribute[CharacterAttribute->Skill[slot]].Delay > 0 && CharacterAttribute->SkillDelay[slot] > 0))
+        (g_SkillDatabase.Get(CharacterAttribute->Skill[slot]).Delay > 0 && CharacterAttribute->SkillDelay[slot] > 0))
         return false;
     // The normal cast path owns mana/AG checks and automatic potion use.
     // CheckSkillDelay starts a cooldown; selection must not call it.
@@ -34,7 +35,7 @@ constexpr int ConditionYieldSeconds = 1;
 
 bool IsValidSkill(uint32_t skill)
 {
-    return skill > AT_SKILL_UNDEFINED && skill < MAX_SKILLS;
+    return skill > AT_SKILL_UNDEFINED && g_SkillDatabase.Find(static_cast<int>(skill)) != nullptr;
 }
 
 bool IsAutomaticSlot(const ConfigData& config, int slot)

@@ -287,7 +287,6 @@ typedef struct
     BYTE LevelMana;
     BYTE VitalityToLife;
     BYTE EnergyToMana;
-    BYTE ClassSkill[MAX_SKILLS];
 } CLASS_ATTRIBUTE;
 
 class CSkillTreeInfo
@@ -380,12 +379,10 @@ typedef struct
     uint64_t Experience;
     uint64_t NextExperience;
 
-    ActionSkillType Skill[MAX_SKILLS];
-    int  SkillDelay[MAX_SKILLS];
-    BYTE SkillLevel[MAX_SKILLS]; // Do we even need this array when we have the map of CSkillTreeInfo?
+    ActionSkillType Skill[MAX_SKILL_SLOTS];
+    int SkillDelay[MAX_SKILL_SLOTS];
+    BYTE SkillLevel[MAX_SKILL_SLOTS]; // Do we even need this array when we have the map of CSkillTreeInfo?
 
-    CSkillTreeInfo MasterSkillInfo[AT_SKILL_MASTER_END + 1]; // Index = ActionSkillType
-    
 } CHARACTER_ATTRIBUTE;
 
 typedef struct _MASTER_LEVEL_VALUE

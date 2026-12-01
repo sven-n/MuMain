@@ -20,6 +20,7 @@
 #include "Network/Server/SocketSystem.h"
 #include "UI/Core/UIManager.h"
 #include "UI/Inventory/UIJewelHarmony.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 
 #include <algorithm>
 #include <string_view>
@@ -60,10 +61,9 @@ void ComputeDamage(const ITEM& item, ItemTooltipValues& values)
     {
         // A skill book shows its skill's wizardry damage.
         const ActionSkillType skillIndex = GetSkillByBook(item.Type);
-        if (SkillAttribute != nullptr && skillIndex != AT_SKILL_UNDEFINED &&
-            IsValidateSkillIdx(static_cast<INT>(skillIndex)))
+        if (skillIndex != AT_SKILL_UNDEFINED && IsValidateSkillIdx(static_cast<INT>(skillIndex)))
         {
-            const SKILL_ATTRIBUTE& skill = SkillAttribute[skillIndex];
+            const SKILL_ATTRIBUTE& skill = g_SkillDatabase.Get(skillIndex);
             damageMin = skill.Damage;
             damageMax = skill.Damage + skill.Damage / 2;
         }

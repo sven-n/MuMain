@@ -3,6 +3,7 @@
 #ifdef _EDITOR
 
 #include "SkillDataSaver.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 #include "Data/GameData/SkillData/SkillStructs.h"
 #include "Core/Globals/_struct.h"
 #include "Core/Globals/_define.h"
@@ -18,9 +19,6 @@
 #include "Data/DataHandler/CommonDataSaver.h"
 #include "Data/DataHandler/FieldMetadata.h"
 #include "Data/DataHandler/SkillData/SkillComparisonMetadata.h"
-
-// External references
-extern SKILL_ATTRIBUTE* SkillAttribute;
 
 // Comparison function - uses field metadata (NO MACROS!)
 static void CompareSkills(const SKILL_ATTRIBUTE& oldSkill, const SKILL_ATTRIBUTE& newSkill,
@@ -56,24 +54,21 @@ static void CompareSkills(const SKILL_ATTRIBUTE& oldSkill, const SKILL_ATTRIBUTE
 
 bool SkillDataSaver::Save(wchar_t* fileName, std::string* outChangeLog)
 {
+    // The file holds exactly MAX_SKILLS records.
+    if (g_SkillDatabase.Count() != MAX_SKILLS)
+    {
+        return false;
+    }
+
     // Create standard save config with skill-specific parameters
     auto config = CreateStandardSaveConfig<SKILL_ATTRIBUTE, SKILL_ATTRIBUTE_FILE>(
-        fileName,
-        MAX_SKILLS,
-        SkillAttribute,
-        [](SKILL_ATTRIBUTE_FILE& dest, const SKILL_ATTRIBUTE& src) {
-            CopySkillAttributeToDestination(dest, src);
-        },
-        [](SKILL_ATTRIBUTE& dest, const SKILL_ATTRIBUTE_FILE& src) {
-            CopySkillAttributeFromSource(dest, src);
-        },
-        CompareSkills,
-        [](int index, const SKILL_ATTRIBUTE& skill) {
-            return ChangeTracker::GetNameUtf8(index, skill, MAX_SKILL_NAME);
-        },
-        0x5A18,  // Skill-specific checksum key
-        outChangeLog
-    );
+        fileName, MAX_SKILLS, g_SkillDatabase.GetRows().data(),
+        [](SKILL_ATTRIBUTE_FILE& dest, const SKILL_ATTRIBUTE& src) { CopySkillAttributeToDestination(dest, src); },
+        [](SKILL_ATTRIBUTE& dest, const SKILL_ATTRIBUTE_FILE& src) { CopySkillAttributeFromSource(dest, src); },
+        CompareSkills, [](int index, const SKILL_ATTRIBUTE& skill)
+        { return ChangeTracker::GetNameUtf8(index, skill, MAX_SKILL_NAME); },
+        0x5A18, // Skill-specific checksum key
+        outChangeLog);
 
     // Add legacy format support for backwards compatibility with old Skill.bmd files
     config.legacyFileStructSize = sizeof(SKILL_ATTRIBUTE_FILE_LEGACY);

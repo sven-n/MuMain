@@ -8,6 +8,7 @@
 #include "Guild/GuildCache.h"
 #include "World/MapInfra/MapManager.h"
 #include "Core/Text/NumberParse.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 
 namespace GameLogic::Commands::ValueLookup
 {
@@ -50,12 +51,8 @@ std::wstring GetItemName(int group, int number)
 
 std::wstring GetSkillName(int number)
 {
-    if (SkillAttribute == nullptr || number < 0 || number >= MAX_SKILLS)
-    {
-        return {};
-    }
-
-    return SkillAttribute[number].Name;
+    const SKILL_ATTRIBUTE* skill = g_SkillDatabase.Find(number);
+    return skill != nullptr ? skill->Name : std::wstring();
 }
 
 // The id of an object is only known while it's in the scope of the character.

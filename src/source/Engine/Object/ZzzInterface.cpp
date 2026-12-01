@@ -84,6 +84,7 @@
 #include "Engine/Object/Movement/Momentum.h"
 #include "Engine/Object/Movement/SlopeLean.h"
 #include "Engine/Object/Movement/TurnLag.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 
 #include <iterator>
 
@@ -3505,7 +3506,7 @@ static void UseBattleMasterSkill(void)
         return;
     }
 
-    int MaxKillCount = SkillAttribute[Hero->GuildSkill].KillCount;
+    int MaxKillCount = g_SkillDatabase.Get(Hero->GuildSkill).KillCount;
 
     if (Hero->GuildMasterKillCount >= MaxKillCount)
     {
@@ -3683,7 +3684,7 @@ bool CheckSkillUseCondition(OBJECT* o, int Type)
         return false;
     }
 
-    BYTE SkillUseType = SkillAttribute[Type].SkillUseType;
+    BYTE SkillUseType = g_SkillDatabase.Get(Type).SkillUseType;
 
     if (SkillUseType == SKILL_USE_TYPE_BRAND && g_isCharacterBuff(o, eBuff_AddSkill) == false)
     {

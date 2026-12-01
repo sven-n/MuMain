@@ -20,11 +20,6 @@ public:
     bool ExportToCsv(wchar_t* fileName);
 #endif
 
-    // Data Access
-    SKILL_ATTRIBUTE* GetSkillAttributes();
-    SKILL_ATTRIBUTE* GetSkillAttribute(int index);
-    int GetSkillCount() const;
-
 private:
     CSkillDataHandler();
     ~CSkillDataHandler() = default;

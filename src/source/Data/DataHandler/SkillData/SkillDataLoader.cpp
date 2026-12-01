@@ -3,6 +3,7 @@
 #include "Data/DataHandler/SkillData/SkillDataLoader.h"
 #include "Core/Content/ContentStore.h"
 #include "Data/DataHandler/DataFileIO.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 #include "Data/GameData/SkillData/SkillStructs.h"
 #include "Core/Globals/_struct.h"
 #include "Core/Globals/_define.h"
@@ -15,8 +16,6 @@
 #include <string>
 #endif
 
-// External references
-extern SKILL_ATTRIBUTE* SkillAttribute;
 extern HWND g_hWnd;
 
 bool SkillDataLoader::Load(wchar_t* fileName)
@@ -60,9 +59,9 @@ bool SkillDataLoader::Load(wchar_t* fileName)
     {
         // Count non-empty skills (skills with names)
         int skillCount = 0;
-        for (int i = 0; i < MAX_SKILLS; i++)
+        for (int i = 0; i < g_SkillDatabase.Count(); i++)
         {
-            if (SkillAttribute[i].Name[0] != L'\0')
+            if (g_SkillDatabase.Get(i).Name[0] != L'\0')
             {
                 skillCount++;
             }
@@ -115,13 +114,15 @@ template <typename TFileFormat> bool SkillDataLoader::LoadFormat(SDL_IOStream* f
 
     // Copy skills
     BYTE* pSeek = buffer.get();
-    for (int i = 0; i < MAX_SKILLS; i++)
+    std::vector<SKILL_ATTRIBUTE> skills(MAX_SKILLS);
+    for (SKILL_ATTRIBUTE& skill : skills)
     {
         TFileFormat source;
         memcpy(&source, pSeek, sizeof(source));
-        CopySkillAttributeFromSource(SkillAttribute[i], source);
+        CopySkillAttributeFromSource(skill, source);
         pSeek += Size;
     }
+    g_SkillDatabase.Replace(std::move(skills));
 
     return true;
 }

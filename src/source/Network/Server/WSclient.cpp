@@ -100,6 +100,8 @@
 #include "GameLogic/Events/w_CursedTemple.h"
 #include "GameLogic/Skills/SummonSystem.h"
 #include "GameLogic/Skills/SkillManager.h"
+#include "GameLogic/Skills/MasterSkillLevels.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 
 #include "Character/CharacterManager.h"
 
@@ -1679,7 +1681,7 @@ void ReceiveMagicList(const BYTE* ReceiveBuffer)
         if (SkillType != 0)
         {
             CharacterAttribute->SkillNumber++;
-            BYTE SkillUseType = SkillAttribute[SkillType].SkillUseType;
+            BYTE SkillUseType = g_SkillDatabase.Get(SkillType).SkillUseType;
             if (SkillUseType == SKILL_USE_TYPE_MASTER)
             {
                 CharacterAttribute->SkillMasterNumber++;
@@ -1694,7 +1696,7 @@ void ReceiveMagicList(const BYTE* ReceiveBuffer)
         Hero->CurrentSkill = 0;
     auto Skill = AT_SKILL_UNDEFINED;
 
-    for (int i = 0; i < MAX_SKILLS; i++)
+    for (int i = 0; i < MAX_SKILL_SLOTS; i++)
     {
         Skill = CharacterAttribute->Skill[Hero->CurrentSkill];
         if (Skill >= AT_SKILL_STUN && Skill <= AT_SKILL_REMOVAL_BUFF)
@@ -1703,7 +1705,7 @@ void ReceiveMagicList(const BYTE* ReceiveBuffer)
             break;
     }
 
-    for (int i = 0; i < MAX_SKILLS; i++)
+    for (int i = 0; i < MAX_SKILL_SLOTS; i++)
     {
         Skill = CharacterAttribute->Skill[i];
         if (AT_SKILL_POWER_SLASH_STR == Skill || AT_SKILL_TRIPLE_SHOT_STR == Skill ||
@@ -1728,7 +1730,7 @@ void ReceiveMagicList(const BYTE* ReceiveBuffer)
 
 void Receive_Master_SetSkillList(const PMSG_MASTER_SKILL_LIST_SEND* lpMsg)
 {
-    memset(CharacterAttribute->MasterSkillInfo, 0, sizeof(CharacterAttribute->MasterSkillInfo));
+    g_MasterSkillLevels.Clear();
 
     std::vector<UI::Hud::MasterSkill> skills;
     skills.reserve(lpMsg->count);
@@ -8466,7 +8468,7 @@ void Receive_Master_LevelGetSkill(const BYTE* ReceiveBuffer)
 
         bool isSkillUpdated = false;
 
-        for (int i = 0; i < MAX_SKILLS; ++i)
+        for (int i = 0; i < MAX_SKILL_SLOTS; ++i)
         {
             if (CharacterAttribute->Skill[i] == Data->SkillNumber)
             {
@@ -10252,7 +10254,7 @@ void ReceiveOption(const BYTE* ReceiveBuffer)
         // the next learned skill.
         if (Hotkeys::IsAssigned(static_cast<uint16_t>(iHotKey)))
         {
-            for (int j = 0; j < MAX_SKILLS; ++j)
+            for (int j = 0; j < MAX_SKILL_SLOTS; ++j)
             {
                 if (iHotKey == CharacterAttribute->Skill[j])
                 {

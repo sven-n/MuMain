@@ -85,7 +85,7 @@ double Total(const SkillBuffValues& values, std::string_view attribute)
 
 void Learn(HeroScope& hero, int skill, float value)
 {
-    hero.Hero().MasterSkillInfo[skill] = CSkillTreeInfo(10, value, value);
+    hero.MasterSkills().Set(skill, CSkillTreeInfo(10, value, value));
 }
 
 // The lines one per row, for a failing check's message.
@@ -128,8 +128,8 @@ TEST_CASE("Greater Damage is 3 + energy/7, the master skills multiply it and ext
     SkillBuffScope scope;
     REQUIRE(scope.loaded);
     SkillBuffValues values;
-    REQUIRE(
-        ComputeSkillBuff(AT_SKILL_ATTACK, scope.hero.Hero(), Stats({{BuffTermAttribute::TotalEnergy, 1200}}), values));
+    REQUIRE(ComputeSkillBuff(AT_SKILL_ATTACK, scope.hero.MasterSkills(),
+                             Stats({{BuffTermAttribute::TotalEnergy, 1200}}), values));
     CHECK(values.buff->number == 1);
     CHECK(CutToWhole(Total(values, "greaterDamageBonus")) == 174);
     CHECK(CutToWhole(values.duration.total) == 60);
@@ -137,15 +137,15 @@ TEST_CASE("Greater Damage is 3 + energy/7, the master skills multiply it and ext
     // OpenMU adds the two master skills' parts before it multiplies: (3 + 1500/7) x (1 + 0.3239 + 0.3239) = 358.
     Learn(scope.hero, AT_SKILL_ATTACK_STR, F502AtTen);
     Learn(scope.hero, AT_SKILL_ATTACK_MASTERY, F502AtTen);
-    REQUIRE(ComputeSkillBuff(AT_SKILL_ATTACK_MASTERY, scope.hero.Hero(),
+    REQUIRE(ComputeSkillBuff(AT_SKILL_ATTACK_MASTERY, scope.hero.MasterSkills(),
                              Stats({{BuffTermAttribute::TotalEnergy, 1500}}), values));
     CHECK(values.powerUps[0].masterCount == 2);
     CHECK(CutToWhole(Total(values, "greaterDamageBonus")) == 358);
     CHECK(CutToWhole(values.duration.total) == 92);
 
     // Shown as the Strengthener, the Mastery above it doesn't count.
-    REQUIRE(ComputeSkillBuff(AT_SKILL_ATTACK_STR, scope.hero.Hero(), Stats({{BuffTermAttribute::TotalEnergy, 1500}}),
-                             values));
+    REQUIRE(ComputeSkillBuff(AT_SKILL_ATTACK_STR, scope.hero.MasterSkills(),
+                             Stats({{BuffTermAttribute::TotalEnergy, 1500}}), values));
     CHECK(values.powerUps[0].masterCount == 1);
     CHECK(CutToWhole(values.duration.total) == 60);
 }
@@ -158,7 +158,7 @@ TEST_CASE("Soul Barrier absorbs 10 % + energy/200 % + agility/50 %, and its prof
                                          {BuffTermAttribute::TotalAgility, 500},
                                          {BuffTermAttribute::MaximumMana, 3000}});
     SkillBuffValues values;
-    REQUIRE(ComputeSkillBuff(AT_SKILL_SOUL_BARRIER, scope.hero.Hero(), stats, values));
+    REQUIRE(ComputeSkillBuff(AT_SKILL_SOUL_BARRIER, scope.hero.MasterSkills(), stats, values));
     CHECK(CutToWhole(Total(values, "soulBarrierReceiveDecrement") * 100) == 30);
     CHECK(CutToWhole(Total(values, "soulBarrierManaTollPerHit")) == 60);
     CHECK(CutToWhole(values.duration.total) == 110);
@@ -167,7 +167,7 @@ TEST_CASE("Soul Barrier absorbs 10 % + energy/200 % + agility/50 %, and its prof
     // added 404's seconds to the absorb instead.
     Learn(scope.hero, AT_SKILL_SOUL_BARRIER_STR, F181AtTen);
     Learn(scope.hero, AT_SKILL_SOUL_BARRIER_PROFICIENCY, F803AtTen);
-    REQUIRE(ComputeSkillBuff(AT_SKILL_SOUL_BARRIER_PROFICIENCY, scope.hero.Hero(), stats, values));
+    REQUIRE(ComputeSkillBuff(AT_SKILL_SOUL_BARRIER_PROFICIENCY, scope.hero.MasterSkills(), stats, values));
     CHECK(CutToWhole(Total(values, "soulBarrierReceiveDecrement") * 100) == 40);
     CHECK(CutToWhole(values.duration.total) == 161);
 }
@@ -179,17 +179,17 @@ TEST_CASE("Critical Damage Increase stops its duration at 180 s before its maste
     const BuffCasterStats stats =
         Stats({{BuffTermAttribute::TotalEnergy, 2000}, {BuffTermAttribute::TotalLeadership, 1500}});
     SkillBuffValues values;
-    REQUIRE(ComputeSkillBuff(AT_SKILL_ADD_CRITICAL, scope.hero.Hero(), stats, values));
+    REQUIRE(ComputeSkillBuff(AT_SKILL_ADD_CRITICAL, scope.hero.MasterSkills(), stats, values));
     CHECK(CutToWhole(Total(values, "criticalDamageBonus")) == 126);
     CHECK(values.duration.stoppedAtMaximum);
     CHECK(CutToWhole(values.duration.total) == 180);
 
     Learn(scope.hero, AT_SKILL_ADD_CRITICAL_STR1, F632AtTen);
-    REQUIRE(ComputeSkillBuff(AT_SKILL_ADD_CRITICAL_STR1, scope.hero.Hero(), stats, values));
+    REQUIRE(ComputeSkillBuff(AT_SKILL_ADD_CRITICAL_STR1, scope.hero.MasterSkills(), stats, values));
     CHECK(CutToWhole(Total(values, "criticalDamageBonus")) == 165);
 
     Learn(scope.hero, AT_SKILL_ADD_CRITICAL_STR2, F803AtTen);
-    REQUIRE(ComputeSkillBuff(AT_SKILL_ADD_CRITICAL_STR2, scope.hero.Hero(), stats, values));
+    REQUIRE(ComputeSkillBuff(AT_SKILL_ADD_CRITICAL_STR2, scope.hero.MasterSkills(), stats, values));
     CHECK(CutToWhole(Total(values, "criticalDamageBonus")) == 165);
     CHECK(CutToWhole(values.duration.total) == 180 + CutToWhole(F803AtTen));
 }
@@ -199,7 +199,7 @@ TEST_CASE("Swell Life counts the party members near the caster [data][buffs]")
     SkillBuffScope scope;
     REQUIRE(scope.loaded);
     SkillBuffValues values;
-    REQUIRE(ComputeSkillBuff(AT_SKILL_SWELL_LIFE, scope.hero.Hero(),
+    REQUIRE(ComputeSkillBuff(AT_SKILL_SWELL_LIFE, scope.hero.MasterSkills(),
                              Stats({{BuffTermAttribute::TotalEnergy, 500},
                                     {BuffTermAttribute::TotalVitality, 1500},
                                     {BuffTermAttribute::NearbyPartyMemberCount, 3}}),
@@ -217,7 +217,7 @@ TEST_CASE("Berserker's damage and wizardry follow its mana bonus [data][buffs]")
                                          {BuffTermAttribute::TotalStrength, 300},
                                          {BuffTermAttribute::TotalAgility, 400}});
     SkillBuffValues values;
-    REQUIRE(ComputeSkillBuff(AT_SKILL_ALICE_BERSERKER, scope.hero.Hero(), stats, values));
+    REQUIRE(ComputeSkillBuff(AT_SKILL_ALICE_BERSERKER, scope.hero.MasterSkills(), stats, values));
     CHECK(CutToWhole(Total(values, "berserkerManaMultiplier") * 100) == 50);
     CHECK(CutToWhole(Total(values, "berserkerHealthDecrement") * 100) == -15);
     CHECK(CutToWhole(Total(values, "berserkerMinPhysDmgBonus")) == 77);
@@ -227,7 +227,7 @@ TEST_CASE("Berserker's damage and wizardry follow its mana bonus [data][buffs]")
     CHECK(CutToWhole(values.duration.total) == 105);
 
     // At most 10 % less life, from 1800 energy on.
-    REQUIRE(ComputeSkillBuff(AT_SKILL_ALICE_BERSERKER, scope.hero.Hero(),
+    REQUIRE(ComputeSkillBuff(AT_SKILL_ALICE_BERSERKER, scope.hero.MasterSkills(),
                              Stats({{BuffTermAttribute::TotalEnergy, 3000}}), values));
     CHECK(CutToWhole(Total(values, "berserkerHealthDecrement") * 100) == -10);
 
@@ -235,7 +235,7 @@ TEST_CASE("Berserker's damage and wizardry follow its mana bonus [data][buffs]")
     // 10 %: OpenMU adds it to the wizardry multiplier (ClassSummoner.cs) and multiplies the final wizardry and curse
     // damage by it (AttackableExtensions.cs).
     Learn(scope.hero, AT_SKILL_BerserkerProficiency, F181AtTen);
-    REQUIRE(ComputeSkillBuff(AT_SKILL_BerserkerProficiency, scope.hero.Hero(), stats, values));
+    REQUIRE(ComputeSkillBuff(AT_SKILL_BerserkerProficiency, scope.hero.MasterSkills(), stats, values));
     CHECK(values.buff->number == 81);
     CHECK(CutToWhole(Total(values, "berserkerProficiencyMultiplier") * 100) == 10);
     CHECK(CutToWhole(Total(values, "berserkerWizardryMultiplier") * 100) == 60);
@@ -248,32 +248,32 @@ TEST_CASE("The other skill buffs have OpenMU's values and maximums [data][buffs]
     REQUIRE(scope.loaded);
     SkillBuffValues values;
     // Expansion of Wizardry: energy/45, at most 100.
-    REQUIRE(ComputeSkillBuff(AT_SKILL_EXPANSION_OF_WIZARDRY, scope.hero.Hero(),
+    REQUIRE(ComputeSkillBuff(AT_SKILL_EXPANSION_OF_WIZARDRY, scope.hero.MasterSkills(),
                              Stats({{BuffTermAttribute::TotalEnergy, 5000}}), values));
     CHECK(values.powerUps[0].stoppedAtMaximum);
     CHECK(CutToWhole(Total(values, "minimumWizBaseDmg")) == 100);
     // Ignore Defense: -0.0104 + energy/10000.
-    REQUIRE(ComputeSkillBuff(AT_SKILL_ATT_UP_OURFORCES, scope.hero.Hero(),
+    REQUIRE(ComputeSkillBuff(AT_SKILL_ATT_UP_OURFORCES, scope.hero.MasterSkills(),
                              Stats({{BuffTermAttribute::TotalEnergy, 1000}}), values));
     CHECK(CutToWhole(Total(values, "defenseIgnoreChance") * 100) == 8);
     // Increase Health: 16.8 + energy/10, at most 200.
-    REQUIRE(ComputeSkillBuff(AT_SKILL_HP_UP_OURFORCES, scope.hero.Hero(),
+    REQUIRE(ComputeSkillBuff(AT_SKILL_HP_UP_OURFORCES, scope.hero.MasterSkills(),
                              Stats({{BuffTermAttribute::TotalEnergy, 1237}}), values));
     CHECK(CutToWhole(Total(values, "totalVitality")) == 140);
-    REQUIRE(ComputeSkillBuff(AT_SKILL_HP_UP_OURFORCES, scope.hero.Hero(),
+    REQUIRE(ComputeSkillBuff(AT_SKILL_HP_UP_OURFORCES, scope.hero.MasterSkills(),
                              Stats({{BuffTermAttribute::TotalEnergy, 2000}}), values));
     CHECK(CutToWhole(Total(values, "totalVitality")) == 200);
     // Increase Block: 2 + energy/10, flat as OpenMU adds it.
-    REQUIRE(ComputeSkillBuff(AT_SKILL_DEF_UP_OURFORCES, scope.hero.Hero(),
+    REQUIRE(ComputeSkillBuff(AT_SKILL_DEF_UP_OURFORCES, scope.hero.MasterSkills(),
                              Stats({{BuffTermAttribute::TotalEnergy, 500}}), values));
     CHECK(CutToWhole(Total(values, "increaseBlockBonus")) == 52);
     // Damage Reflection: 0.30 + energy/4200, at most 0.60.
-    REQUIRE(ComputeSkillBuff(AT_SKILL_ALICE_THORNS, scope.hero.Hero(), Stats({{BuffTermAttribute::TotalEnergy, 3000}}),
-                             values));
+    REQUIRE(ComputeSkillBuff(AT_SKILL_ALICE_THORNS, scope.hero.MasterSkills(),
+                             Stats({{BuffTermAttribute::TotalEnergy, 3000}}), values));
     CHECK(CutToWhole(Total(values, "damageReflection") * 100) == 60);
     // Infinity Arrow's strengthener (441) casts Infinity Arrow (6) and adds its damage.
     Learn(scope.hero, AT_SKILL_INFINITY_ARROW_STR, F120AtTen);
-    REQUIRE(ComputeSkillBuff(AT_SKILL_INFINITY_ARROW_STR, scope.hero.Hero(), Stats({}), values));
+    REQUIRE(ComputeSkillBuff(AT_SKILL_INFINITY_ARROW_STR, scope.hero.MasterSkills(), Stats({}), values));
     CHECK(values.buff->number == 6);
     CHECK(Total(values, "attackDamageIncrease") == doctest::Approx(F120AtTen / 100.0));
 }
@@ -305,8 +305,8 @@ TEST_CASE("A chain to a power-up past the ones the computation keeps is left out
     g_BuffDatabase.Build(buffs, "en");
 
     SkillBuffValues values;
-    REQUIRE(
-        ComputeSkillBuff(AT_SKILL_ATTACK, scope.hero.Hero(), Stats({{BuffTermAttribute::TotalEnergy, 1200}}), values));
+    REQUIRE(ComputeSkillBuff(AT_SKILL_ATTACK, scope.hero.MasterSkills(),
+                             Stats({{BuffTermAttribute::TotalEnergy, 1200}}), values));
     CHECK(values.powerUpCount == GameLogic::Buffs::MaxSkillBuffPowerUps);
     CHECK(CutToWhole(Total(values, "greaterDamageBonus")) == 174);
 }
@@ -330,7 +330,7 @@ TEST_CASE("A master skill that only extends the duration is no part of a power-u
     Learn(scope.hero, AT_SKILL_SOUL_BARRIER_STR, F181AtTen);
     Learn(scope.hero, AT_SKILL_SOUL_BARRIER_PROFICIENCY, F803AtTen);
     SkillBuffValues values;
-    REQUIRE(ComputeSkillBuff(AT_SKILL_SOUL_BARRIER_PROFICIENCY, scope.hero.Hero(), Stats({}), values));
+    REQUIRE(ComputeSkillBuff(AT_SKILL_SOUL_BARRIER_PROFICIENCY, scope.hero.MasterSkills(), Stats({}), values));
     CHECK(Total(values, "noSuchAttribute") == doctest::Approx(5));
     CHECK(values.powerUps[values.powerUpCount - 1].masterCount == 0);
 }
@@ -361,7 +361,7 @@ TEST_CASE("A skill that casts no buff, or a buff without caster values, computes
     SkillBuffScope scope;
     REQUIRE(scope.loaded);
     SkillBuffValues values;
-    CHECK_FALSE(ComputeSkillBuff(AT_SKILL_FIREBALL, scope.hero.Hero(), Stats({}), values));
+    CHECK_FALSE(ComputeSkillBuff(AT_SKILL_FIREBALL, scope.hero.MasterSkills(), Stats({}), values));
     CHECK(values.buff == nullptr);
 }
 
@@ -381,7 +381,7 @@ TEST_CASE("The skill tooltip lists a buff value's parts with their rules [data][
     const BuffCasterStats stats =
         Stats({{BuffTermAttribute::TotalEnergy, 2000}, {BuffTermAttribute::TotalLeadership, 1500}});
     SkillBuffValues values;
-    REQUIRE(ComputeSkillBuff(AT_SKILL_ADD_CRITICAL, scope.hero.Hero(), stats, values));
+    REQUIRE(ComputeSkillBuff(AT_SKILL_ADD_CRITICAL, scope.hero.MasterSkills(), stats, values));
     UI::Skills::Tooltip::Model model;
     model.Reset();
     UI::Skills::Tooltip::AddSkillBuffLines(model, values, stats);
@@ -402,7 +402,7 @@ TEST_CASE("The skill tooltip lists a buff value's parts with their rules [data][
     // A master skill's part is named by the skill, in percent for one that multiplies.
     Learn(scope.hero, AT_SKILL_ATTACK_STR, F502AtTen);
     const BuffCasterStats elf = Stats({{BuffTermAttribute::TotalEnergy, 1500}});
-    REQUIRE(ComputeSkillBuff(AT_SKILL_ATTACK_STR, scope.hero.Hero(), elf, values));
+    REQUIRE(ComputeSkillBuff(AT_SKILL_ATTACK_STR, scope.hero.MasterSkills(), elf, values));
     model.Reset();
     UI::Skills::Tooltip::AddSkillBuffLines(model, values, elf);
     const std::vector<std::wstring> lines = LineTexts(model);
@@ -411,7 +411,7 @@ TEST_CASE("The skill tooltip lists a buff value's parts with their rules [data][
     CHECK(lines[0] == L"Damage +287");
     CHECK(lines[1] == L"  base: +3");
     CHECK(lines[2] == L"  energy 1500: +214 (1 per 7)");
-    CHECK(lines[3] == std::wstring(L"  ") + SkillAttribute[AT_SKILL_ATTACK_STR].Name + L": +32.4 %");
+    CHECK(lines[3] == std::wstring(L"  ") + g_SkillDatabase.GetRows()[AT_SKILL_ATTACK_STR].Name + L": +32.4 %");
 }
 
 TEST_CASE("The skill tooltip shows percents and Berserker's chained values [data][buffs][tooltip]")
@@ -424,12 +424,12 @@ TEST_CASE("The skill tooltip shows percents and Berserker's chained values [data
                                           {BuffTermAttribute::TotalAgility, 500},
                                           {BuffTermAttribute::MaximumMana, 3000}});
     SkillBuffValues values;
-    REQUIRE(ComputeSkillBuff(AT_SKILL_SOUL_BARRIER_PROFICIENCY, scope.hero.Hero(), wizard, values));
+    REQUIRE(ComputeSkillBuff(AT_SKILL_SOUL_BARRIER_PROFICIENCY, scope.hero.MasterSkills(), wizard, values));
     UI::Skills::Tooltip::Model model;
     model.Reset();
     UI::Skills::Tooltip::AddSkillBuffLines(model, values, wizard);
-    const std::wstring strengthener = SkillAttribute[AT_SKILL_SOUL_BARRIER_STR].Name;
-    const std::wstring proficiency = SkillAttribute[AT_SKILL_SOUL_BARRIER_PROFICIENCY].Name;
+    const std::wstring strengthener = g_SkillDatabase.GetRows()[AT_SKILL_SOUL_BARRIER_STR].Name;
+    const std::wstring proficiency = g_SkillDatabase.GetRows()[AT_SKILL_SOUL_BARRIER_PROFICIENCY].Name;
     const std::vector<std::wstring> soulBarrier = {
         L"Damage absorbed 40 %",
         L"  base: +10 %",
@@ -450,10 +450,10 @@ TEST_CASE("The skill tooltip shows percents and Berserker's chained values [data
     const BuffCasterStats summoner = Stats({{BuffTermAttribute::TotalEnergy, 1500},
                                             {BuffTermAttribute::TotalStrength, 300},
                                             {BuffTermAttribute::TotalAgility, 400}});
-    REQUIRE(ComputeSkillBuff(AT_SKILL_BerserkerProficiency, scope.hero.Hero(), summoner, values));
+    REQUIRE(ComputeSkillBuff(AT_SKILL_BerserkerProficiency, scope.hero.MasterSkills(), summoner, values));
     model.Reset();
     UI::Skills::Tooltip::AddSkillBuffLines(model, values, summoner);
-    const std::wstring berserkerProficiency = SkillAttribute[AT_SKILL_BerserkerProficiency].Name;
+    const std::wstring berserkerProficiency = g_SkillDatabase.GetRows()[AT_SKILL_BerserkerProficiency].Name;
     const std::vector<std::wstring> berserker = {
         L"Maximum mana +50 %",
         L"  energy 1500: +50 % (1 per 30)",
@@ -496,7 +496,7 @@ TEST_CASE("The skill tooltip shows a percent past an int's range as the largest 
     g_BuffDatabase.Build(buffs, "en");
 
     SkillBuffValues values;
-    REQUIRE(ComputeSkillBuff(AT_SKILL_ALICE_BERSERKER, scope.hero.Hero(), Stats({}), values));
+    REQUIRE(ComputeSkillBuff(AT_SKILL_ALICE_BERSERKER, scope.hero.MasterSkills(), Stats({}), values));
     UI::Skills::Tooltip::Model model;
     model.Reset();
     UI::Skills::Tooltip::AddSkillBuffLines(model, values, Stats({}));

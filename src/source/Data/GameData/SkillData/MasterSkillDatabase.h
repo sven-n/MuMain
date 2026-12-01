@@ -34,13 +34,12 @@ public:
 
 private:
     static constexpr int NoEntry = -1;
-    static constexpr int MaxSkill = AT_SKILL_MASTER_END;
 
     MasterSkillDatabase();
 
     std::vector<MasterSkillDefinition> m_skills;
-    // The index in m_skills by skill number, or NoEntry.
-    std::array<int, MaxSkill + 1> m_indices{};
+    // The index in m_skills by skill number, or NoEntry; up to the highest skill number of the entries.
+    std::vector<int> m_indices;
     // By BuffAttributes index: whether a master skill raises it.
     std::array<bool, Buffs::BuffAttributes.size()> m_raised{};
 };

@@ -4,6 +4,7 @@
 
 #include "SkillDataExportS6E3.h"
 #include "Data/DataHandler/DataFileIO.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 #include "Data/GameData/SkillData/SkillStructs.h"
 #include "Core/Globals/_struct.h"
 #include "Core/Globals/_define.h"
@@ -12,7 +13,6 @@
 #include <memory>
 
 // External references
-extern SKILL_ATTRIBUTE* SkillAttribute;
 
 bool SkillDataExportS6E3::SaveLegacy(wchar_t* fileName)
 {
@@ -26,6 +26,7 @@ bool SkillDataExportS6E3::SaveLegacy(wchar_t* fileName)
     }
 
     auto Buffer = std::make_unique<BYTE[]>(Size * MAX_SKILLS);
+    const std::span<SKILL_ATTRIBUTE> skills = g_SkillDatabase.GetRows();
     BYTE* pSeek = Buffer.get();
 
     // Convert SKILL_ATTRIBUTE to SKILL_ATTRIBUTE_FILE_LEGACY format
@@ -34,7 +35,10 @@ bool SkillDataExportS6E3::SaveLegacy(wchar_t* fileName)
         SKILL_ATTRIBUTE_FILE_LEGACY dest;
         memset(&dest, 0, Size);
 
-        CopySkillAttributeToDestination(dest, SkillAttribute[i]);
+        if (i < static_cast<int>(skills.size()))
+        {
+            CopySkillAttributeToDestination(dest, skills[i]);
+        }
 
         memcpy(pSeek, &dest, Size);
         pSeek += Size;

@@ -3,6 +3,7 @@
 #include "Core/Utilities/StringUtils.h"
 #include "Engine/Object/ZzzInfomation.h"
 #include "UI/RmlBridge/RmlTooltip.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 
 #include <cwchar>
 #include <limits>
@@ -37,7 +38,7 @@ template <typename... Args> std::string FormatHintText(const wchar_t* format, Ar
 // The skill table's name of the skill, empty when there is none; no copy.
 inline const wchar_t* TableSkillName(ActionSkillType skill)
 {
-    return SkillAttribute != nullptr ? SkillAttribute[skill].Name : L"";
+    return g_SkillDatabase.Get(skill).Name;
 }
 
 // The item table's name of the item, empty when there is none; no copy.

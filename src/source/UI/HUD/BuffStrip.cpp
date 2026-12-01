@@ -18,6 +18,7 @@
 #include "GameLogic/Buffs/BuffServerValues.h"
 #include "GameLogic/Buffs/BuffTooltipLines.h"
 #include "Data/GameData/BuffData/BuffLineTexts.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 #include <RmlUi/Core/ElementDocument.h>
 #include <RmlUi/Core/Event.h>
 #include <algorithm>
@@ -308,7 +309,7 @@ void CBuffStrip::OnBuffRightClick(int slot)
         return;
 
     wchar_t text[MAX_GLOBAL_TEXT_STRING];
-    mu_swprintf(text, I18N::Game::CancelSkillQuestion, SkillAttribute[skill].Name);
+    mu_swprintf(text, I18N::Game::CancelSkillQuestion, g_SkillDatabase.Get(skill).Name);
 
     UI::Dialogs::ConfirmRequest request;
     request.cancellable = true;

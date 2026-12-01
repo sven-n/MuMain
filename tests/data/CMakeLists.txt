@@ -280,6 +280,7 @@ target_compile_definitions(test_item_database_files PRIVATE
 mu_add_test(
     NAME skill_data_tests
     SOURCES
+        test_skill_database.cpp
         test_skill_rows.cpp
         ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
     LINK_LIBS

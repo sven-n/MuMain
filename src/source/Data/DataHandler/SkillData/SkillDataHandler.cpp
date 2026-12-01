@@ -13,9 +13,6 @@
 #include "SkillDataExportAsCSV.h"
 #endif
 
-// External references
-extern SKILL_ATTRIBUTE* SkillAttribute;
-
 CSkillDataHandler::CSkillDataHandler()
 {
 }
@@ -24,23 +21,6 @@ CSkillDataHandler& CSkillDataHandler::GetInstance()
 {
     static CSkillDataHandler instance;
     return instance;
-}
-
-SKILL_ATTRIBUTE* CSkillDataHandler::GetSkillAttributes()
-{
-    return SkillAttribute;
-}
-
-SKILL_ATTRIBUTE* CSkillDataHandler::GetSkillAttribute(int index)
-{
-    if (index >= 0 && index < MAX_SKILLS)
-        return &SkillAttribute[index];
-    return nullptr;
-}
-
-int CSkillDataHandler::GetSkillCount() const
-{
-    return MAX_SKILLS;
 }
 
 bool CSkillDataHandler::Load(wchar_t* fileName)

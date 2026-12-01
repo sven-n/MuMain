@@ -15,6 +15,7 @@
 
 #include "UI/Core/WindowSystem.h"
 #include "Core/Utilities/UsefulDef.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 
 #define	QM_NPCDIALOGUE_FILE			L"Data\\Local\\NPCDialogue.bmd"
 #define	QM_QUESTPROGRESS_FILE		L"Data\\Local\\QuestProgress.bmd"
@@ -642,7 +643,7 @@ bool CQuestMng::GetRequestRewardText(SRequestRewardText* aDest, int nDestCount, 
                 aDest[nLine].m_eKind = RRTK_REQUIREMENT;
 
             FormatRequestRewardText(aDest[nLine], I18N::Game::QuestRequirementSkill,
-                                    SkillAttribute[pRequestInfo->m_wIndex].Name);
+                                    g_SkillDatabase.Get(pRequestInfo->m_wIndex).Name);
             break;
 
 #ifndef ASG_ADD_TIME_LIMIT_QUEST

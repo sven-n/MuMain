@@ -8,6 +8,7 @@
 #include "Data/GameData/BuffData/BuffDatabase.h"
 #include "Data/GameData/SkillData/MasterSkillDatabase.h"
 #include "Data/GameData/SkillData/MasterSkillsJson.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 #include "Engine/Object/ZzzInfomation.h"
 #include "GameLogic/Skills/SkillManager.h"
 
@@ -20,6 +21,8 @@ namespace
 constexpr const char* MasterSkillsFile = "Data/Skills/MasterSkills.json";
 constexpr std::string_view MasterSkillsLabel = "MasterSkills";
 constexpr std::string_view MasterSkillsName = "master skills";
+// More steps than any chain of SKILL_REPLACEMENTS has.
+constexpr int MaxSkillChainSteps = 64;
 } // namespace
 
 std::filesystem::path GetMasterSkillsFile()
@@ -46,17 +49,13 @@ MasterSkillsLoadResult LoadMasterSkillsFile(const std::filesystem::path& file)
 
 int FindSkillDataBuff(int skill)
 {
-    if (SkillAttribute == nullptr)
-    {
-        return 0;
-    }
     auto at = static_cast<ActionSkillType>(skill);
     // A master skill and its base skills; the replacement table has no loops, the bound only guards against one.
-    for (int step = 0; step < MAX_SKILLS && at >= 0 && at < MAX_SKILLS; ++step)
+    for (int step = 0; step < MaxSkillChainSteps && g_SkillDatabase.Find(at) != nullptr; ++step)
     {
-        if (SkillAttribute[at].Effect != 0)
+        if (g_SkillDatabase.Get(at).Effect != 0)
         {
-            return SkillAttribute[at].Effect;
+            return g_SkillDatabase.Get(at).Effect;
         }
         const auto next = SKILL_REPLACEMENTS.find(at);
         if (next == SKILL_REPLACEMENTS.end())
@@ -71,7 +70,8 @@ int FindSkillDataBuff(int skill)
 int FindMasterSkillBuff(int skill, std::span<const MasterSkillDefinition> skills)
 {
     auto at = static_cast<ActionSkillType>(skill);
-    for (int step = 0; step < MAX_SKILLS && at >= 0 && at < MAX_SKILLS; ++step)
+    for (int step = 0; step < MaxSkillChainSteps && static_cast<int>(at) >= 0 && static_cast<int>(at) <= MaxSkillNumber;
+         ++step)
     {
         const auto master = std::find_if(skills.begin(), skills.end(),
                                          [at](const MasterSkillDefinition& entry) { return entry.skill == at; });

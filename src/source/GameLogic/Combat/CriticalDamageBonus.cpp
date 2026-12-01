@@ -10,6 +10,7 @@
 #include "Network/Server/SocketSystem.h"
 #include "UI/Core/UIManager.h"
 #include "UI/Inventory/UIJewelHarmony.h"
+#include "GameLogic/Skills/MasterSkillLevels.h"
 
 #include <array>
 #include <cmath>
@@ -111,7 +112,7 @@ void AddOwnBuff(CriticalDamageBonus& bonus)
     const float command = static_cast<float>(CharacterAttribute->Charisma + CharacterAttribute->AddCharisma);
     bonus.buffSkill = AT_SKILL_ADD_CRITICAL;
     bonus.buff = energy / EnergyPerDamage + command / CommandPerDamage;
-    const CSkillTreeInfo& powerUp = CharacterAttribute->MasterSkillInfo[AT_SKILL_ADD_CRITICAL_STR1];
+    const CSkillTreeInfo& powerUp = g_MasterSkillLevels.Get(AT_SKILL_ADD_CRITICAL_STR1);
     if (powerUp.GetSkillLevel() > 0)
     {
         bonus.buff += powerUp.GetSkillValue();

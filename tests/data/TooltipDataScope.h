@@ -9,6 +9,7 @@
 #include "Data/GameData/BuffData/BuffDatabase.h"
 #include "doctest.h"
 #include "Data/DataHandler/SkillData/SkillDataHandler.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 #include "Engine/Object/ZzzInfomation.h"
 #include "GameLogic/Buffs/w_BuffStateSystem.h"
 #include "GameLogic/Items/CSItemOption.h"
@@ -26,7 +27,7 @@
 // transformation rings), the Jewel of Harmony and item add
 // option tables, the buffs (the values and durations of the items that give one) and the buff system's time texts. Run
 // in a ClientDataScope, which makes the paths relative to the client. It puts back what it replaces (the language, the
-// three tables, the buff system and the skill table it made),
+// three tables, the buff system and the skill table),
 // but the item sets, the socket items and the monster list stay loaded for the tests after it: the game has no
 // way to unload them, and every one of these loads replaces what was there.
 class TooltipDataScope
@@ -35,11 +36,6 @@ public:
     TooltipDataScope() : m_previousLanguage(g_strSelectedML)
     {
         g_strSelectedML = L"Eng";
-        if (SkillAttribute == nullptr)
-        {
-            m_skills = new SKILL_ATTRIBUTE[MAX_SKILLS]{};
-            SkillAttribute = m_skills;
-        }
         wchar_t path[MAX_PATH];
         mu_swprintf(path, L"Data\\Local\\%ls\\Skill_%ls.bmd", g_strSelectedML.c_str(), g_strSelectedML.c_str());
         g_SkillDataHandler.Load(path);
@@ -102,17 +98,13 @@ public:
         g_BuffDatabase.Build(m_previousBuffs, m_previousBuffLocale);
         g_MasterSkillDatabase.Build(m_previousMasterSkills);
         g_BuffLineTexts.SetTexts(std::move(m_previousBuffTexts), m_previousBuffTextLocale);
-        if (m_skills != nullptr)
-        {
-            SkillAttribute = nullptr;
-            delete[] m_skills;
-        }
+        g_SkillDatabase.Replace(std::move(m_previousSkills));
         g_strSelectedML = m_previousLanguage;
     }
 
 private:
     std::wstring m_previousLanguage;
-    SKILL_ATTRIBUTE* m_skills = nullptr;
+    std::vector<SKILL_ATTRIBUTE> m_previousSkills{g_SkillDatabase.GetRows().begin(), g_SkillDatabase.GetRows().end()};
     JewelHarmonyInfo* m_previousHarmony = nullptr;
     ItemAddOptioninfo* m_previousAddOptions = nullptr;
     std::vector<Data::Buffs::BuffDefinition> m_previousBuffs;

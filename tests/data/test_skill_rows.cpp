@@ -6,8 +6,8 @@
 
 #include "Core/Utilities/StringUtils.h"
 #include "Data/DataHandler/SkillData/SkillDataHandler.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 #include "Data/GameData/SkillData/SkillStructs.h"
-#include "Engine/Object/ZzzInfomation.h"
 
 #include <algorithm>
 #include <cstdlib>
@@ -17,6 +17,7 @@
 #include <map>
 #include <sstream>
 #include <string>
+#include <utility>
 #include <vector>
 
 // The skill rows of the shipped skill files as the game loads them, every field of every row, against
@@ -36,13 +37,11 @@ constexpr const char* BaselineHeader =
 
 std::vector<SKILL_ATTRIBUTE> LoadSkillFile(const wchar_t* language)
 {
-    std::vector<SKILL_ATTRIBUTE> rows(MAX_SKILLS);
-    SKILL_ATTRIBUTE* const previous = SkillAttribute;
-    SkillAttribute = rows.data();
+    std::vector<SKILL_ATTRIBUTE> previous = g_SkillDatabase.Replace({});
     wchar_t path[MAX_PATH];
     mu_swprintf(path, L"Data\\Local\\%ls\\Skill_%ls.bmd", language, language);
     const bool loaded = g_SkillDataHandler.Load(path);
-    SkillAttribute = previous;
+    std::vector<SKILL_ATTRIBUTE> rows = g_SkillDatabase.Replace(std::move(previous));
     REQUIRE(loaded);
     return rows;
 }

@@ -26,6 +26,7 @@
 #include "Scenes/SceneCore.h"
 
 #include "MuHelper.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 
 constexpr int MAX_ACTIONABLE_DISTANCE = 10;
 constexpr int DEFAULT_DURABILITY_THRESHOLD = 50;
@@ -887,7 +888,7 @@ namespace MUHelper
     {
         for (int i = 0; i < m_config.aiSkill.size(); i++)
         {
-            if (m_config.aiSkill[i] <= AT_SKILL_UNDEFINED || m_config.aiSkill[i] >= MAX_SKILLS)
+            if (m_config.aiSkill[i] <= AT_SKILL_UNDEFINED || g_SkillDatabase.Find(m_config.aiSkill[i]) == nullptr)
             {
                 return 0;
             }
