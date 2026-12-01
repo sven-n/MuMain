@@ -53,7 +53,7 @@ float ToneMapChannel(thread const float& value, constant CompositeUniforms& _59)
 }
 
 static inline __attribute__((always_inline))
-float3 SceneToDisplay(thread float3& color, thread const float2& uv, constant CompositeUniforms& _59, texture2d<float> bloom, sampler bloomSampler)
+float3 SceneToDisplay(thread float3& color, thread const float3& glow, constant CompositeUniforms& _59)
 {
     if (_59.toneMapKnee < 1.0)
     {
@@ -63,10 +63,9 @@ float3 SceneToDisplay(thread float3& color, thread const float2& uv, constant Co
         float param_2 = color.z;
         color = float3(ToneMapChannel(param, _59), ToneMapChannel(param_1, _59), ToneMapChannel(param_2, _59));
     }
-    if (_59.bloomScale > 0.0)
+    if (any(glow > float3(0.0)))
     {
-        float3 glow = fast::clamp(bloom.sample(bloomSampler, uv).xyz * _59.bloomScale, float3(0.0), float3(1.0));
-        color = float3(1.0) - ((float3(1.0) - color) * (float3(1.0) - glow));
+        color = float3(1.0) - ((float3(1.0) - color) * (float3(1.0) - fast::clamp(glow, float3(0.0), float3(1.0))));
     }
     return color;
 }
@@ -92,7 +91,7 @@ float DitherNoise(thread const float2& pixel)
 }
 
 static inline __attribute__((always_inline))
-float4 _main(thread const FSInput& _input, constant CompositeUniforms& _59, texture2d<float> scene, sampler sceneSampler, texture2d<float> grading, sampler gradingSampler, texture2d<float> ambientOcclusion, sampler ambientOcclusionSampler, texture2d<float> bloomSource, sampler bloomSourceSampler, texture2d<float> bloom, sampler bloomSampler)
+float4 _main(thread const FSInput& _input, constant CompositeUniforms& _59, texture2d<float> scene, sampler sceneSampler, texture2d<float> bloom, sampler bloomSampler, texture2d<float> grading, sampler gradingSampler, texture2d<float> ambientOcclusion, sampler ambientOcclusionSampler, texture2d<float> bloomSource, sampler bloomSourceSampler)
 {
     float2 uv = _input.pos.xy * _59.inverseTargetSize;
     float4 color = scene.sample(sceneSampler, uv);
@@ -105,29 +104,34 @@ float4 _main(thread const FSInput& _input, constant CompositeUniforms& _59, text
         color.y = _91.y;
         color.z = _91.z;
     }
+    float3 glow = float3(0.0);
+    if (_59.bloomScale > 0.0)
+    {
+        glow = bloom.sample(bloomSampler, uv).xyz * _59.bloomScale;
+    }
     float3 param_1 = color.xyz;
-    float2 param_2 = uv;
-    float3 _107 = SceneToDisplay(param_1, param_2, _59, bloom, bloomSampler);
-    color.x = _107.x;
-    color.y = _107.y;
-    color.z = _107.z;
+    float3 param_2 = glow;
+    float3 _126 = SceneToDisplay(param_1, param_2, _59);
+    color.x = _126.x;
+    color.y = _126.y;
+    color.z = _126.z;
     if (_59.gradingStrength > 0.0)
     {
-        float4 _120 = color;
+        float4 _139 = color;
         float3 param_3 = color.xyz;
-        float3 _129 = mix(_120.xyz, Grade(param_3, grading, gradingSampler), float3(_59.gradingStrength));
-        color.x = _129.x;
-        color.y = _129.y;
-        color.z = _129.z;
+        float3 _148 = mix(_139.xyz, Grade(param_3, grading, gradingSampler), float3(_59.gradingStrength));
+        color.x = _148.x;
+        color.y = _148.y;
+        color.z = _148.z;
     }
     if (_59.ditherAmount > 0.0)
     {
         float2 param_4 = _input.pos.xy;
-        float4 _152 = color;
-        float3 _155 = _152.xyz + float3((DitherNoise(param_4) - 0.5) * _59.ditherAmount);
-        color.x = _155.x;
-        color.y = _155.y;
-        color.z = _155.z;
+        float4 _171 = color;
+        float3 _174 = _171.xyz + float3((DitherNoise(param_4) - 0.5) * _59.ditherAmount);
+        color.x = _174.x;
+        color.y = _174.y;
+        color.z = _174.z;
     }
     return color;
 }
@@ -139,7 +143,7 @@ fragment main0_out main0(main0_in in [[stage_in]], constant CompositeUniforms& _
     _input.pos = gl_FragCoord;
     _input.uv = in.input_uv;
     FSInput param = _input;
-    out._entryPointOutput = _main(param, _59, scene, sceneSampler, grading, gradingSampler, ambientOcclusion, ambientOcclusionSampler, bloomSource, bloomSourceSampler, bloom, bloomSampler);
+    out._entryPointOutput = _main(param, _59, scene, sceneSampler, bloom, bloomSampler, grading, gradingSampler, ambientOcclusion, ambientOcclusionSampler, bloomSource, bloomSourceSampler);
     return out;
 }
 

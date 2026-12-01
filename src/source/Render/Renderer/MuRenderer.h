@@ -797,6 +797,15 @@ public:
     }
     // Closes the capture opened by BeginOffscreenCapture.
     virtual void EndOffscreenCapture() {}
+
+    // A model drawn for the UI (an inventory item) inside the rectangle given in window pixels, like 2D
+    // drawing. While true, the draws until EndUiModel() go to an atlas drawn like the scene (HDR, tone
+    // mapped) and the UI shows the result at this point in its draw order; false: draw as usual.
+    [[nodiscard]] virtual bool BeginUiModel(float /*left*/, float /*top*/, float /*width*/, float /*height*/)
+    {
+        return false;
+    }
+    virtual void EndUiModel() {}
     // Until the open capture closes, 2D drawing (quads, text) maps this rectangle of the window, in
     // pixels from its top-left, onto the capture instead of the whole window: native 2D lands in a
     // render target where it would have landed on screen.
@@ -920,6 +929,28 @@ public:
     }
     ScopedScreenSpaceSampling(const ScopedScreenSpaceSampling&) = delete;
     ScopedScreenSpaceSampling& operator=(const ScopedScreenSpaceSampling&) = delete;
+};
+// The draws made while it is alive are one model drawn for the UI inside the rectangle, in window
+// pixels (IMuRenderer::BeginUiModel).
+class ScopedUiModel
+{
+public:
+    ScopedUiModel(float left, float top, float width, float height)
+        : m_open(GetRenderer().BeginUiModel(left, top, width, height))
+    {
+    }
+    ~ScopedUiModel()
+    {
+        if (m_open)
+        {
+            GetRenderer().EndUiModel();
+        }
+    }
+    ScopedUiModel(const ScopedUiModel&) = delete;
+    ScopedUiModel& operator=(const ScopedUiModel&) = delete;
+
+private:
+    bool m_open;
 };
 class ScopedBloomExclusion
 {
