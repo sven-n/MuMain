@@ -135,15 +135,19 @@ struct SkinningVertexUniforms
     std::uint32_t textureCoordinates[4]{};
     float chromeParameters[4]{};
     float textureCoordinateParameters[4]{}; // offset u, v; chrome time term; normal map scale (0: none)
-    float eyePositionAndSpecular[4]{};
+    float eyePosition[4]{};                 // xyz; w unused
     // Enhanced lighting: rows of the affine transform from this draw's vertex space to world space.
     float vertexToWorldRows[3][4]{};
+    // Enhanced lighting: the draw's mu::SurfaceMaterial.
+    float surfaceMaterial[4]{};
 };
-static_assert(sizeof(SkinningVertexUniforms) == 256, "SkinningVertexUniforms must be 256 bytes");
-static_assert(offsetof(SkinningVertexUniforms, eyePositionAndSpecular) == 192,
-              "eyePositionAndSpecular must follow textureCoordinateParameters (HLSL cbuffer Skinning)");
+static_assert(sizeof(SkinningVertexUniforms) == 272, "SkinningVertexUniforms must be 272 bytes");
+static_assert(offsetof(SkinningVertexUniforms, eyePosition) == 192,
+              "eyePosition must follow textureCoordinateParameters (HLSL cbuffer Skinning)");
 static_assert(offsetof(SkinningVertexUniforms, vertexToWorldRows) == 208,
-              "vertexToWorldRows must follow eyePositionAndSpecular (HLSL cbuffer Skinning)");
+              "vertexToWorldRows must follow eyePosition (HLSL cbuffer Skinning)");
+static_assert(offsetof(SkinningVertexUniforms, surfaceMaterial) == 256,
+              "surfaceMaterial must follow vertexToWorldRows (HLSL cbuffer Skinning)");
 
 // Slot 1 (t1, s1 in space2): skinned_lit.frag's normal map, bound for every draw with that shader, or
 // world_lit.frag's ground shadow mask.
@@ -6324,10 +6328,12 @@ private:
         {
             BindNormalMap(cmd, skinningVu, parameters);
             const glm::vec4 eyePosition = glm::inverse(m_modelViewMatrix) * glm::vec4(0.0f, 0.0f, 0.0f, 1.0f);
-            skinningVu.eyePositionAndSpecular[0] = eyePosition.x;
-            skinningVu.eyePositionAndSpecular[1] = eyePosition.y;
-            skinningVu.eyePositionAndSpecular[2] = eyePosition.z;
-            skinningVu.eyePositionAndSpecular[3] = parameters.specularStrength;
+            skinningVu.eyePosition[0] = eyePosition.x;
+            skinningVu.eyePosition[1] = eyePosition.y;
+            skinningVu.eyePosition[2] = eyePosition.z;
+            const mu::SurfaceMaterial material =
+                mu::SurfaceMaterialFor(s_frame, parameters.surface, mu::FrameExtensions());
+            std::copy(material.begin(), material.end(), skinningVu.surfaceMaterial);
             PackVertexToWorldRows(skinningVu);
         }
         if (shadow)

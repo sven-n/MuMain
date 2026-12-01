@@ -10,6 +10,7 @@
 #pragma once
 
 #include "FrameDescription.h"
+#include "FrameExtension.h"
 #include "FramePixelReadback.h"
 #include "SceneLighting.h"
 
@@ -166,8 +167,8 @@ struct SkinningParameters
     SkinningTextureCoordinates textureCoordinates = SkinningTextureCoordinates::Mesh;
     bool translate = false;
     bool lightEnabled = false;
-    // Enhanced lighting only: Blinn-Phong strength declared by the item model; 0 = no highlight.
-    float specularStrength = 0.0f;
+    // Enhanced lighting only: the mesh and its declared specular, for its surface material.
+    SurfaceSource surface;
     // Enhanced lighting only: the tangent-space normal map of the draw (a texture id) and its
     // glTF scale; a scale of 0 (or no map) lights with the unperturbed normal. Classic ignores it.
     std::uint32_t normalTextureId = 0;

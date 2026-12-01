@@ -86,6 +86,17 @@ ToneMapParameters ToneMapParametersFor(const FrameDescription& frame, std::span<
     return parameters;
 }
 
+SurfaceMaterial SurfaceMaterialFor(const FrameDescription& frame, const SurfaceSource& source,
+                                   std::span<FrameExtension* const> extensions)
+{
+    SurfaceMaterial material{source.specularStrength, 0.0f, 0.0f, 0.0f};
+    for (const FrameExtension* extension : extensions)
+    {
+        extension->AdjustSurfaceMaterial(frame, source, material);
+    }
+    return material;
+}
+
 bool HandleFrameExtensionCommand(std::wstring_view command)
 {
     return std::ranges::any_of(FrameExtensions(),
