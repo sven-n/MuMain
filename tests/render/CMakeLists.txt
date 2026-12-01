@@ -499,3 +499,11 @@ mu_add_test(
         ${CMAKE_SOURCE_DIR}/tests/data/ClientFolderScope.cpp
     LINK_LIBS MuClient
 )
+
+mu_add_test(
+    NAME test_character_marks
+    SOURCES
+        test_character_marks.cpp
+    LINK_LIBS
+        MuClient
+)
