@@ -17,6 +17,7 @@ mu_add_test(
     NAME test_effect_creation
     SOURCES
         EffectRecorder.cpp
+        PinnedWorld.cpp
         test_effect_creation.cpp
         ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
     LINK_LIBS
@@ -25,6 +26,24 @@ mu_add_test(
 )
 target_compile_definitions(test_effect_creation PRIVATE
     MU_EFFECT_CREATION_BASELINE="${CMAKE_CURRENT_SOURCE_DIR}/baseline/EffectCreation.txt"
+)
+
+# Creates every particle type through CreateParticle and moves it through its
+# lifetime with MoveParticles, recording each frame in the effect recorder's
+# pinned world. A binary of its own, as test_effect_creation.
+mu_add_test(
+    NAME test_particle_lifetime
+    SOURCES
+        EffectRecorder.cpp
+        PinnedWorld.cpp
+        test_particle_lifetime.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
+    LINK_LIBS
+        MuClient
+        mu_test_effect_data
+)
+target_compile_definitions(test_particle_lifetime PRIVATE
+    MU_PARTICLE_LIFETIME_BASELINE="${CMAKE_CURRENT_SOURCE_DIR}/baseline/ParticleLifetime.txt"
 )
 
 # Phoenix Shot's move handlers (Render/Effects/Behaviors/PhoenixShotMoves.cpp) played over a cast: the blades let

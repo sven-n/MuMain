@@ -119,7 +119,8 @@ float4 main(FSInput input) : SV_Target
         worldNormal = PerturbNormal(input.worldNormal, input.worldTangentAndNormalMapScale.xyz, handedness, mapped);
     }
 
-    const float3 objectLight = input.color.rgb;
+    const float3 albedo = TexelColor(texel.rgb);
+    const float3 objectLight = PaintedColor(input.color.rgb);
     const float3 normal = SafeNormalize(shadingNormal);
     const float3 view = SafeNormalize(input.viewVector);
     // Neither the per-object direction nor the skinned normal is unit length in Classic. The
@@ -147,8 +148,8 @@ float4 main(FSInput input) : SV_Target
     const float3 dynamicLight =
         inWorld ? DynamicLighting(input.worldPositionAndDynamicLights.xyz, litNormal) : float3(0.0, 0.0, 0.0);
     const float3 lit = objectLight * skyShade * luminosity + dynamicLight;
-    float3 diffuse = saturate(lit);
-    if (RollsOffHighlight(diffuseCurve.w))
+    float3 diffuse = KeepsLightAboveOne() ? lit : saturate(lit);
+    if (!KeepsLightAboveOne() && RollsOffHighlight(diffuseCurve.w))
         diffuse = RollOffHighlight(lit, diffuseCurve.w);
 
     // Two-sided meshes show back faces; |dot| keeps their interiors from rim-lighting.
@@ -172,7 +173,7 @@ float4 main(FSInput input) : SV_Target
 
     // Rim and specular are light added on top of the surface, so dark textures still get an
     // outline; both are bounded by the object light.
-    float4 color = float4(texel.rgb * diffuse + rim + specular, texel.a * input.color.a);
+    float4 color = float4(DrawColor(albedo * diffuse + rim + specular), texel.a * input.color.a);
     if (alphaToCoverage)
     {
         // Anti-aliased cutout, as in basic_textured.frag: coverage keeps the

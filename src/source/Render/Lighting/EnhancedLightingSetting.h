@@ -10,7 +10,7 @@ namespace Render::Lighting
 // renderer then keeps drawing Classic.
 bool SetEnhancedLightingEnabled(bool enabled);
 
-// True while the renderer draws Enhanced lighting (requested and available).
+// True while this frame draws Enhanced lighting (requested and available when it started).
 [[nodiscard]] bool EnhancedLightingActive();
 
 // Fills a frame's scene lighting with the look profile's diffuse curve, rim and specular values

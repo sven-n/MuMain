@@ -15,6 +15,7 @@
 #include "Guild/GuildCache.h"
 #include "Render/Terrain/ZzzLodTerrain.h"
 #include "CSParts.h"
+#include "Character/CharacterMarks.h"
 
 #include <memory>
 
@@ -183,6 +184,7 @@ void UpdateParts(CHARACTER* c)
         UpdateDrawnObjectHold(static_cast<CSIPartsMDL*>(c->m_pParts)->GetObject());
         SpawnPartLights(static_cast<CSIPartsMDL*>(c->m_pParts)->GetObject());
     }
+    Engine::Characters::UpdateMarks(*c);
 }
 
 void RenderParts(const CHARACTER* c)
@@ -198,13 +200,12 @@ void RenderParts(const CHARACTER* c)
         tempParts->IRender(c);
     }
 
-    if (c->m_pParts == nullptr)
+    if (c->m_pParts != nullptr)
     {
-        return;
+        auto* parts = static_cast<CSIPartsMDL*>(c->m_pParts);
+        parts->IRender(c);
     }
-
-    auto* parts = static_cast<CSIPartsMDL*>(c->m_pParts);
-    parts->IRender(c);
+    Engine::Characters::RenderMarks(*c);
 }
 
 void DeleteParts(CHARACTER* c)

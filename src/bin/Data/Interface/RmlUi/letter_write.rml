@@ -25,8 +25,8 @@
     <div id="frame_fill"></div>
     <div id="drag_strip"></div>
     <div id="window_controls">
-        <button id="btn_minimize" data-event-click="letter_action('minimize')"></button>
-        <button id="btn_close_x" data-event-click="letter_action('close')"></button>
+        <button id="btn_minimize" data-event-click="letter_action('minimize')">-</button>
+        <button id="btn_close_x" data-event-click="letter_action('close')">x</button>
     </div>
     <div id="rows">
         <div class="row"><span class="label">{{receiver_label}}</span><input id="mailto_field" type="text" class="text-field" data-value="mailto" maxlength="10"/></div>

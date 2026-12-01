@@ -100,7 +100,7 @@ button { font-family: "token(font-body)"; font-size: 1rem; color: rgb(230, 220, 
 
 /* Minimize and close at w-27 and w-16, y 8 (no maximize). */
 #window_controls { position: absolute; right: 2dp; top: -13dp; z-index: 10; pointer-events: auto; white-space: nowrap; }
-#window_controls button { display: inline-block; width: 9dp; height: 9dp; margin-left: 2dp; padding: 0; box-sizing: border-box; }
+#window_controls button { display: inline-block; width: 9dp; height: 9dp; margin-left: 2dp; padding: 0; box-sizing: border-box; color: transparent; }
 #btn_minimize { decorator: image(lw-minimize); }
 #btn_close_x { decorator: image(lw-close); }
 

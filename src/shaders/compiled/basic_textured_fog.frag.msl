@@ -42,6 +42,7 @@ struct FogUniforms
     uint alphaToCoverage;
     float fogStart;
     float fogEnd;
+    float2 fogPadding;
     float4 fogColor;
 };
 
@@ -59,19 +60,41 @@ struct main0_in
 };
 
 static inline __attribute__((always_inline))
-float EnhancedFogAmount(thread const float& eyeDepth, constant SceneLighting& _25)
+float3 TexelColor(thread const float3& texel)
 {
-    float scaledDistance = fast::max(eyeDepth - _25.sceneFogParameters.x, 0.0) * _25.sceneFogParameters.z;
+    return texel;
+}
+
+static inline __attribute__((always_inline))
+float3 PaintedColor(thread const float3& color)
+{
+    return color;
+}
+
+static inline __attribute__((always_inline))
+float3 DrawColor(thread const float3& color)
+{
+    return color;
+}
+
+static inline __attribute__((always_inline))
+float EnhancedFogAmount(thread const float& eyeDepth, constant SceneLighting& _37)
+{
+    float scaledDistance = fast::max(eyeDepth - _37.sceneFogParameters.x, 0.0) * _37.sceneFogParameters.z;
     return fast::clamp(1.0 - exp((-scaledDistance) * scaledDistance), 0.0, 1.0);
 }
 
 static inline __attribute__((always_inline))
-float4 _main(thread const FSInput& _input, constant SceneLighting& _25, texture2d<float> tex, sampler s, constant FogUniforms& _73)
+float4 _main(thread const FSInput& _input, constant SceneLighting& _37, texture2d<float> tex, sampler s, constant FogUniforms& _114)
 {
-    float4 color = tex.sample(s, _input.uv) * _input.color;
-    if (_73.alphaToCoverage != 0u)
+    float4 texel = tex.sample(s, _input.uv);
+    float3 param = texel.xyz;
+    float3 param_1 = _input.color.xyz;
+    float3 param_2 = TexelColor(param) * PaintedColor(param_1);
+    float4 color = float4(DrawColor(param_2), texel.w * _input.color.w);
+    if (_114.alphaToCoverage != 0u)
     {
-        float edge = fast::clamp(((color.w - _73.alphaThreshold) / fast::max(fwidth(color.w), 9.9999997473787516355514526367188e-05)) + 0.5, 0.0, 1.0);
+        float edge = fast::clamp(((color.w - _114.alphaThreshold) / fast::max(fwidth(color.w), 9.9999997473787516355514526367188e-05)) + 0.5, 0.0, 1.0);
         color.w *= edge;
         if (color.w <= 0.0)
         {
@@ -80,24 +103,24 @@ float4 _main(thread const FSInput& _input, constant SceneLighting& _25, texture2
     }
     else
     {
-        if ((_73.alphaDiscardEnabled != 0u) && (color.w <= _73.alphaThreshold))
+        if ((_114.alphaDiscardEnabled != 0u) && (color.w <= _114.alphaThreshold))
         {
             discard_fragment();
         }
     }
-    if ((_73.fogEnabled != 0u) && (_25.sceneFogColor.w > 0.0))
+    if ((_114.fogEnabled != 0u) && (_37.sceneFogColor.w > 0.0))
     {
-        float4 _134 = color;
-        float param = _input.eyeDepth;
-        float3 _146 = mix(_134.xyz, _25.sceneFogColor.xyz, float3(EnhancedFogAmount(param, _25)));
-        color.x = _146.x;
-        color.y = _146.y;
-        color.z = _146.z;
+        float4 _173 = color;
+        float param_3 = _input.eyeDepth;
+        float3 _185 = mix(_173.xyz, _37.sceneFogColor.xyz, float3(EnhancedFogAmount(param_3, _37)));
+        color.x = _185.x;
+        color.y = _185.y;
+        color.z = _185.z;
     }
     return color;
 }
 
-fragment main0_out main0(main0_in in [[stage_in]], constant FogUniforms& _73 [[buffer(0)]], constant SceneLighting& _25 [[buffer(1)]], texture2d<float> tex [[texture(0)]], sampler s [[sampler(0)]], float4 gl_FragCoord [[position]])
+fragment main0_out main0(main0_in in [[stage_in]], constant FogUniforms& _114 [[buffer(0)]], constant SceneLighting& _37 [[buffer(1)]], texture2d<float> tex [[texture(0)]], sampler s [[sampler(0)]], float4 gl_FragCoord [[position]])
 {
     main0_out out = {};
     FSInput _input;
@@ -107,8 +130,8 @@ fragment main0_out main0(main0_in in [[stage_in]], constant FogUniforms& _73 [[b
     _input.fogFactor = in.input_fogFactor;
     _input.eyeDepth = in.input_eyeDepth;
     FSInput param = _input;
-    float4 _180 = _main(param, _25, tex, s, _73);
-    out._entryPointOutput = _180;
+    float4 _219 = _main(param, _37, tex, s, _114);
+    out._entryPointOutput = _219;
     return out;
 }
 

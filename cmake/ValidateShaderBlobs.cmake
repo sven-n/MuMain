@@ -33,6 +33,8 @@ set(MU_SHADER_STAGE_NAMES
     post_fsr_easu.frag
     post_fsr_rcas.frag
     sun_depth.frag
+    ui_model_resolve.frag
+    ui_model_coverage.frag
 )
 set(MU_SHADER_BLOB_FORMATS spv msl dxil)
 set(MU_SHADER_BLOB_NAMES)

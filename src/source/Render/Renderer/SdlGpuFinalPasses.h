@@ -73,6 +73,11 @@ public:
 
     // The image of `sceneSize` the composite draws into; null when it cannot be created.
     [[nodiscard]] SDL_GPUTexture* EnsureCompositeImage(Render::PostProcessing::FrameSize sceneSize);
+    // Every image `plan` draws through for a scene of `sceneSize` in a window of `windowSize`. False
+    // when one cannot be created.
+    [[nodiscard]] bool PrepareImages(const Render::PostProcessing::FinalPassPlan& plan,
+                                     Render::PostProcessing::FrameSize sceneSize,
+                                     Render::PostProcessing::FrameSize windowSize);
 
     // The passes of `plan` but its last, each into an image; the scene is `sceneSize`, the window
     // `windowSize`. False when one could not run: the frame then shows the composite instead.
@@ -105,6 +110,8 @@ private:
 
     void CreateSampler();
     [[nodiscard]] Image* EnsureImage(std::size_t index, Render::PostProcessing::FrameSize size);
+    // The image `step` draws into: never the one it reads.
+    [[nodiscard]] std::size_t OutputImageOf(const Step& step, Render::PostProcessing::FrameSize sceneSize) const;
     // `step` into an image of its output size that it does not read; null when it cannot run.
     [[nodiscard]] const Image* RunIntoImage(SDL_GPUCommandBuffer* commandBuffer, const Step& step,
                                             Render::PostProcessing::FrameSize sceneSize);

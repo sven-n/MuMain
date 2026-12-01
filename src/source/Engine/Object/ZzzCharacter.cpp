@@ -54,6 +54,8 @@
 #include "Engine/Object/ZzzOpenData.h"
 #include "GameLogic/Monsters/MonsterSetupApply.h"
 #include "GameLogic/Monsters/UnknownMonsters.h"
+#include "GameLogic/Monsters/MonsterPacks.h"
+#include "Data/DataHandler/MonsterData/MonsterModelLoader.h"
 #include "World/GameMaps/MonsterSpawnWorld.h"
 #include "Scenes/SceneCore.h"
 #include "Scenes/MainScene.h"
@@ -13714,7 +13716,7 @@ void ReadEquipmentExtended(int Key, BYTE flags, BYTE* Equipment, CHARACTER* pCha
         
         if (Equipment[offset] != 0xFF && Equipment[offset + 1] != 0xFF)
         {
-            short number = Equipment[offset + 1] + ((Equipment[offset] & 0xF) << 4);
+            short number = Equipment[offset + 1] + ((Equipment[offset] & 0xF) << 8);
             BYTE group = (Equipment[offset] & 0xF0) >> 4;
             if (number > MAX_ITEM_INDEX)
             {
@@ -13841,6 +13843,14 @@ void Setting_Monster(CHARACTER* c, EMonsterType Type)
 CHARACTER* CreateMonster(EMonsterType Type, int PositionX, int PositionY, int Key)
 {
     Content::Audit::NoteMonster(static_cast<int>(Type));
+    // Where the monster's files arrive after start-up and are not here yet, a stand-in stands for it; the pump of
+    // the packs makes the monster again, in place, when they are.
+    if (!GameLogic::Monsters::Packs::ReadyToCreate(static_cast<int>(Type), Key))
+    {
+        CHARACTER* standIn = GameLogic::Monsters::Unknown::CreateStandIn(PositionX, PositionY, Key);
+        Setting_Monster(standIn, Type);
+        return standIn;
+    }
     // A monster comes from its entry in the monster data (MN4), on every map.
     Data::Monsters::UnknownReason why = Data::Monsters::UnknownReason::NoEntry;
     if (const Data::Monsters::MonsterDefinition* entry = g_MonsterDatabase.Find(Type))
@@ -13859,6 +13869,28 @@ CHARACTER* CreateMonster(EMonsterType Type, int PositionX, int PositionY, int Ke
     CHARACTER* c = GameLogic::Monsters::Unknown::Create(Type, why, PositionX, PositionY, Key);
     Setting_Monster(c, Type);
     return c;
+}
+
+void RemakeMonstersWhoseFilesArrived()
+{
+    GameLogic::Monsters::Packs::Pump(
+        [](const GameLogic::Monsters::Packs::Waiting& monster)
+        {
+            const CHARACTER* standIn = FindCharacterByKey(monster.key);
+            // The slot may hold another monster by now: that one is not remade.
+            if (standIn != nullptr && standIn->MonsterIndex == monster.number)
+            {
+                // A model whose file was missing before the pack came is tried again.
+                Data::Monsters::ModelLoader::ForgetMissingFiles();
+                if (monster.respawn)
+                {
+                    monster.respawn(*standIn);
+                    return;
+                }
+                CreateMonster(static_cast<EMonsterType>(monster.number), standIn->PositionX, standIn->PositionY,
+                              monster.key);
+            }
+        });
 }
 
 CHARACTER* CreateHero(int Index, CLASS_TYPE Class, int Skin, float x, float y, float Rotate)
@@ -13959,7 +13991,8 @@ bool AreWeaponsOnBack(const CHARACTER* c, const OBJECT* o)
     {
         bBindBack = true;
     }
-    if (o->CurrentAction >= PLAYER_GREETING1 && o->CurrentAction <= PLAYER_SALUTE1)
+    if ((o->CurrentAction >= PLAYER_GREETING1 && o->CurrentAction <= PLAYER_SALUTE1) ||
+        o->CurrentAction == PLAYER_POINT_DANCE)
     {
         bBindBack = true;
     }

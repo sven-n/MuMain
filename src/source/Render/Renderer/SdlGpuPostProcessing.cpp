@@ -2,6 +2,7 @@
 
 #include "Core/Utilities/Log/MuLogger.h"
 #include "Render/PostProcessing/BloomComposite.h"
+#include "Render/Renderer/FrameExtension.h"
 
 #include <algorithm>
 #include <cstring>
@@ -286,6 +287,7 @@ void SdlGpuPostProcessing::ReleaseBloomTargets()
         level.size = {};
     }
     m_bloomRendered = false;
+    m_bloomSourceRendered = false;
 }
 
 bool SdlGpuPostProcessing::IsHdrScene() const
@@ -368,17 +370,26 @@ void SdlGpuPostProcessing::RenderBloom(SDL_GPUCommandBuffer* commandBuffer, floa
                      smaller.size, levelFalloff);
     }
     m_bloomRendered = true;
+    m_bloomSourceRendered = true;
+}
+
+void SdlGpuPostProcessing::MarkBloomSourceRendered()
+{
+    m_bloomSourceRendered = m_bloomSourceTexture != nullptr;
 }
 
 void SdlGpuPostProcessing::ForgetBloom()
 {
     m_bloomRendered = false;
+    m_bloomSourceRendered = false;
 }
 
 void SdlGpuPostProcessing::DrawComposite(SDL_GPUCommandBuffer* commandBuffer, SDL_GPURenderPass* pass,
-                                         SdlGpuTargetSize size, const PostProcessingLook& look, PostProcessingView view,
-                                         SDL_GPUTexture* ambientOcclusion, SdlGpuCompositeTarget target)
+                                         SdlGpuTargetSize size, const PostProcessingLook& look,
+                                         const FrameDescription& frame, SDL_GPUTexture* ambientOcclusion,
+                                         SdlGpuCompositeTarget target)
 {
+    const PostProcessingView view = frame.view;
     SDL_GPUGraphicsPipeline* const pipeline =
         target == SdlGpuCompositeTarget::Image ? m_compositeImagePipeline : m_compositePipeline;
     if (!IsAvailable() || !pipeline || !m_sceneTexture || size.width == 0u || size.height == 0u)
@@ -428,7 +439,7 @@ void SdlGpuPostProcessing::DrawComposite(SDL_GPUCommandBuffer* commandBuffer, SD
         {bloom ? m_bloomLevels[0].texture : m_sceneTexture, m_linearSampler},
         {grading ? m_gradingTexture : m_sceneTexture, m_linearSampler},
         {ambientOcclusion ? ambientOcclusion : m_sceneTexture, m_linearSampler},
-        {bloomRendered ? m_bloomSourceTexture : m_sceneTexture, m_pointSampler},
+        {m_bloomSourceRendered ? m_bloomSourceTexture : m_sceneTexture, m_pointSampler},
     };
 
     const SDL_GPUViewport viewport{0.0f, 0.0f, static_cast<float>(size.width), static_cast<float>(size.height),
@@ -441,6 +452,7 @@ void SdlGpuPostProcessing::DrawComposite(SDL_GPUCommandBuffer* commandBuffer, SD
     // One step of the 8-bit target: enough to break up banding in the smooth HDR gradients.
     constexpr float DitherAmount = 1.0f / 255.0f;
     const bool hdr = IsHdrScene() && view == PostProcessingView::Scene;
+    const mu::ToneMapParameters toneMap = mu::ToneMapParametersFor(frame, mu::FrameExtensions());
     const SdlGpuCompositeUniform uniform{
         {1.0f / static_cast<float>(size.width), 1.0f / static_cast<float>(size.height)},
         bloomScale,
@@ -448,7 +460,8 @@ void SdlGpuPostProcessing::DrawComposite(SDL_GPUCommandBuffer* commandBuffer, SD
         hdr ? HdrToneMapKnee : 1.0f,
         hdr ? DitherAmount : 0.0f,
         ambientOcclusion && view == PostProcessingView::Scene ? look.ambientOcclusionStrength : 0.0f,
-        bloomRendered ? 1.0f : 0.0f};
+        m_bloomSourceRendered ? 1.0f : 0.0f,
+        {toneMap[0], toneMap[1], toneMap[2], toneMap[3]}};
     SDL_PushGPUFragmentUniformData(commandBuffer, 0, &uniform, sizeof(uniform));
     SDL_DrawGPUPrimitives(pass, FullscreenVertexCount, 1, 0, 0);
 }

@@ -217,6 +217,25 @@ SDL_GPUTexture* SdlGpuFinalPasses::EnsureCompositeImage(FrameSize sceneSize)
     return image ? image->texture : nullptr;
 }
 
+bool SdlGpuFinalPasses::PrepareImages(const FinalPassPlan& plan, FrameSize sceneSize, FrameSize windowSize)
+{
+    const PassList list = PlannedPasses(plan);
+    const Image* source = EnsureImage(CompositeImage, sceneSize);
+    for (std::size_t index = 0u; source && index + 1u < list.count; ++index)
+    {
+        const Pass pass = list.passes[index];
+        const Step step{pass, source, pass == Pass::Upscale ? windowSize : source->size};
+        source = EnsureImage(OutputImageOf(step, sceneSize), step.outputSize);
+    }
+    return source != nullptr;
+}
+
+std::size_t SdlGpuFinalPasses::OutputImageOf(const Step& step, FrameSize sceneSize) const
+{
+    // At the scene's size, the composite's image is read first.
+    return step.outputSize == sceneSize && step.source != &m_images[SceneImage] ? SceneImage : WindowImage;
+}
+
 bool SdlGpuFinalPasses::RunAllButLast(SDL_GPUCommandBuffer* commandBuffer, const FinalPassPlan& plan,
                                       FrameSize sceneSize, FrameSize windowSize, int sharpnessPercent)
 {
@@ -251,9 +270,7 @@ bool SdlGpuFinalPasses::RunAllButLast(SDL_GPUCommandBuffer* commandBuffer, const
 const SdlGpuFinalPasses::Image* SdlGpuFinalPasses::RunIntoImage(SDL_GPUCommandBuffer* commandBuffer, const Step& step,
                                                                 FrameSize sceneSize)
 {
-    // Never the image the pass reads: at the scene's size, the composite's is read first.
-    const bool sceneSized = step.outputSize == sceneSize && step.source != &m_images[SceneImage];
-    const Image* output = EnsureImage(sceneSized ? SceneImage : WindowImage, step.outputSize);
+    const Image* output = EnsureImage(OutputImageOf(step, sceneSize), step.outputSize);
     if (!output || output == step.source)
     {
         return nullptr;

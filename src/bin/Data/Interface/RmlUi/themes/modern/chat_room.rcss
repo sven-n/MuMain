@@ -33,10 +33,6 @@ button { font-family: "token(font-body)"; font-size: 10dp; color: token(text-sec
 #window_controls { position: absolute; right: -2dp; top: 17dp; z-index: 10; pointer-events: auto; }
 #window_controls button { display: inline-block; box-sizing: border-box; width: 16dp; height: 16dp; margin-left: 4dp; padding: 0; line-height: 14dp; text-align: center; font-size: 12dp; color: token(text-muted); background-color: token(surface-control); border: 1dp token(border-inner); }
 #window_controls button:hover { color: token(text-primary); border-color: token(border-hover); }
-#btn_minimize:before { content: "-"; }
-#btn_maximize:before { content: "+"; }
-#btn_maximize.restore:before { content: "="; }
-#btn_close:before { content: "x"; }
 #btn_close:hover { color: token(accent-crimson-hover); border-color: token(accent-crimson); }
 
 /* base.rcss's .btn is the absolute 108x30 hero button; a compact in-flow one is restated here
@@ -58,7 +54,6 @@ button { font-family: "token(font-body)"; font-size: 10dp; color: token(text-sec
 
 .line { padding: 1dp 5dp; }
 .speaker { display: inline-block; color: token(accent-gold); }
-.speaker:after { content: ": "; }
 .say { display: inline-block; color: token(text-primary); }
 /* The same six roles CUISimpleChatListBox::RenderDataLine() coloured, in this theme's palette. */
 .say.t0 { color: token(accent-gold-hover); }

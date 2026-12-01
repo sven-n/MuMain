@@ -81,7 +81,7 @@ button { font-family: "token(font-body)"; font-size: 1rem; color: token(text-pri
 /* Reaches back out over the banner to the panel's own top-right corner. z-index because the rail
    behind it is a drag handle that claims pointer events of its own. */
 #window_controls { position: absolute; right: -4dp; top: 8dp; z-index: 10; pointer-events: auto; }
-#window_controls button { display: inline-block; width: 9dp; height: 9dp; margin-left: 5dp; padding: 0; box-sizing: border-box; }
+#window_controls button { display: inline-block; width: 9dp; height: 9dp; margin-left: 5dp; padding: 0; box-sizing: border-box; color: transparent; }
 #btn_minimize { decorator: image(fs-minimize); }
 #btn_maximize { decorator: image(fs-maximize); }
 #btn_maximize.restore { decorator: image(fs-restore); }

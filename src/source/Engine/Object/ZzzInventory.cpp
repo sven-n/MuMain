@@ -41,6 +41,7 @@
 #include "GameLogic/Events/Cinematic/CDirection.h"
 #include "GameLogic/Items/ChangeRingManager.h"
 #include "GameLogic/Items/ItemCategories.h"
+#include "GameLogic/Items/PendingItemUses.h"
 #include "GameLogic/Items/ItemOptions.h"
 #include "GameLogic/Items/ItemStats.h"
 #include "GameLogic/Items/TransformationRing.h"
@@ -434,6 +435,8 @@ bool SendRequestUse(int Index, int Target, bool addPoints)
     }
 
     EnableUse = 10;
+    // The protocol's target 0 means none: a use on another item is on an inventory item, never on an equipment slot.
+    GameLogic::Items::HeroPendingItemUses().Add(Index, Target != 0 ? std::optional<int>(Target) : std::nullopt);
     SocketClient->ToGameServer()->SendConsumeItemRequest(Index, Target, addPoints ? FruitUsage::AddPoints : FruitUsage::RemovePoints);
     g_ConsoleDebug->Write(MCD_SEND, L"0x26 [SendRequestUse(%d)]", Index);
     return true;
@@ -3257,6 +3260,9 @@ static void RenderItem3DAt(float sx, float sy, float Width, float Height, int Ty
 {
     // Item previews are screen-space: keep Classic texture sampling.
     const mu::ScopedScreenSpaceSampling screenSpaceSampling;
+    // The slot in window pixels, as ScreenToWorldRay maps it.
+    const mu::ScopedUiModel uiModel(sx * g_fScreenRate_x + g_fScreenOffset_x, sy * g_fScreenRate_y + g_fScreenOffset_y,
+                                    Width * g_fScreenRate_x, Height * g_fScreenRate_y);
 
     const bool Success = UI::Items::ShouldAnimatePreview(hovered, g_pPickedItem != nullptr, PickUp);
 
