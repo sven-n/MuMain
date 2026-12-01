@@ -1446,6 +1446,11 @@ struct UiModelCell
     std::size_t endCmd = 0u;
     Render::UiModelAtlas::PixelRect bounds; // swapchain pixels
     Render::UiModelAtlas::PixelRect cell;
+    // A render target's capture: the size it was recorded across (bounds then cover all of it) and the
+    // texture that takes the cell's tone-mapped copy. 0 for a model the UI draws as a quad.
+    std::uint32_t captureWidth = 0u;
+    std::uint32_t captureHeight = 0u;
+    std::uint32_t renderTarget = 0u;
 };
 static std::vector<UiModelCell> s_uiModelCells;
 static std::optional<UiModelCell> s_openUiModel;
@@ -5023,9 +5028,29 @@ public:
             return;
         }
 
-        s_pendingOffscreenCaptures.push_back({s_offscreenCaptureStart, s_renderCmds.size(),
-                                              s_offscreenCaptureTextureId, s_offscreenCaptureWidth,
-                                              s_offscreenCaptureHeight});
+        // A render target shows models in the UI as well: they are drawn and tone mapped in the atlas like
+        // the others, and the cell is then copied into the target's texture.
+        std::optional<Render::UiModelAtlas::PixelRect> cell;
+        if (s_frame.uiModelAtlas && s_renderTargetDepth.contains(s_offscreenCaptureTextureId))
+        {
+            cell = s_uiModelLayout.Place(s_offscreenCaptureWidth, s_offscreenCaptureHeight);
+        }
+        if (cell)
+        {
+            for (std::size_t i = s_offscreenCaptureStart; i < s_renderCmds.size(); ++i)
+            {
+                s_renderCmds[i].consumedByOffscreenCapture = true;
+            }
+            const Render::UiModelAtlas::PixelRect bounds{0, 0, s_offscreenCaptureWidth, s_offscreenCaptureHeight};
+            s_uiModelCells.push_back({s_offscreenCaptureStart, s_renderCmds.size(), bounds, *cell,
+                                      s_offscreenCaptureWidth, s_offscreenCaptureHeight, s_offscreenCaptureTextureId});
+        }
+        else
+        {
+            s_pendingOffscreenCaptures.push_back({s_offscreenCaptureStart, s_renderCmds.size(),
+                                                  s_offscreenCaptureTextureId, s_offscreenCaptureWidth,
+                                                  s_offscreenCaptureHeight});
+        }
         s_offscreenCaptureTextureId = 0u;
         s_offscreen2DProjection.reset();
         s_previousDrawCommands.fill(kNoDrawCommand);
@@ -8355,8 +8380,10 @@ private:
         Render::SdlGpuReplayState replayState;
         for (const UiModelCell& model : s_uiModelCells)
         {
-            s_replayCellFromWindow =
-                Render::UiModelAtlas::CellFromWindow(s_swapW, s_swapH, model.bounds, model.cell, s_uiModelAtlas.Size());
+            const bool capture = model.renderTarget != 0u;
+            s_replayCellFromWindow = Render::UiModelAtlas::CellFromWindow(
+                capture ? model.captureWidth : s_swapW, capture ? model.captureHeight : s_swapH, model.bounds,
+                model.cell, s_uiModelAtlas.Size());
             const SDL_Rect scissor{model.cell.x, model.cell.y, static_cast<int>(model.cell.width),
                                    static_cast<int>(model.cell.height)};
             if (replayState.SelectScissor(scissor))
@@ -8383,6 +8410,27 @@ private:
         if (!s_uiModelAtlas.ToneMap(s_cmdBuf, uniform))
         {
             mu::log::Get("render")->warn("SDL_gpu -- UI model tone map pass failed: {}", SDL_GetError());
+            return;
+        }
+        for (const UiModelCell& model : s_uiModelCells)
+        {
+            const auto target = model.renderTarget != 0u ? s_textureMap.find(model.renderTarget) : s_textureMap.end();
+            if (target == s_textureMap.end())
+            {
+                continue;
+            }
+            SDL_GPUBlitInfo blit{};
+            blit.source.texture = s_uiModelAtlas.Display();
+            blit.source.x = static_cast<Uint32>(model.cell.x);
+            blit.source.y = static_cast<Uint32>(model.cell.y);
+            blit.source.w = model.cell.width;
+            blit.source.h = model.cell.height;
+            blit.destination.texture = static_cast<SDL_GPUTexture*>(target->second);
+            blit.destination.w = model.captureWidth;
+            blit.destination.h = model.captureHeight;
+            blit.load_op = SDL_GPU_LOADOP_DONT_CARE;
+            blit.filter = SDL_GPU_FILTER_NEAREST;
+            SDL_BlitGPUTexture(s_cmdBuf, &blit);
         }
     }
 
