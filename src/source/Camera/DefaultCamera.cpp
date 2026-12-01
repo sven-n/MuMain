@@ -12,6 +12,7 @@
 #include "DefaultCamera.h"
 #include "CameraManager.h"
 #include "CameraProjection.h"
+#include "Data/GameData/CameraData/PlayerZoom.h"
 #include "Scenes/SceneCore.h"
 #include "Engine/Object/ZzzInterface.h"
 #include "Render/Textures/ZzzOpenglUtil.h"
@@ -72,23 +73,13 @@ namespace
     // closer doesn't need more far plane — and ramps up beyond it so the
     // far clip keeps up with the camera as it pulls back. The 4..7
     // multipliers are inherited from the legacy curve.
-    struct ZoomLevel
+    // The rungs are data: Data/Camera/PlayerZoom.json.
+    const Data::CameraData::ZoomLevel& PlayerZoomLevel(int level)
     {
-        float distance;     // distance from hero in world units
-        float viewFarMult;  // multiplier on m_Config.farPlane
-    };
-    constexpr ZoomLevel PLAYER_ZOOM_LADDER[] = {
-        { 1000.f, 1.00f },  // 0
-        { 1100.f, 1.00f },  // 1
-        { 1200.f, 1.00f },  // 2
-        { 1300.f, 1.00f },  // 3 — default (F11 reset target)
-        { 1400.f, 1.04f },  // 4
-        { 1500.f, 1.08f },  // 5
-        { 1600.f, 1.23f },  // 6
-        { 1700.f, 1.33f },  // 7
-    };
+        return Data::CameraData::CurrentPlayerZoom().levels[level];
+    }
     constexpr int PLAYER_ZOOM_LEVEL_DEFAULT = 3;
-    constexpr int PLAYER_ZOOM_LEVEL_COUNT   = static_cast<int>(std::size(PLAYER_ZOOM_LADDER));
+    constexpr int PLAYER_ZOOM_LEVEL_COUNT = Data::CameraData::ZoomLevelCount;
 }
 
 DefaultCamera::DefaultCamera(CameraState& state)
@@ -269,7 +260,7 @@ void DefaultCamera::OnActivate(const CameraState& previousState)
     if (SceneFlag == MAIN_SCENE && IsHeroValid())
     {
         g_shCameraLevel = static_cast<short>(m_PlayerZoomLevel);
-        m_State.Distance = PLAYER_ZOOM_LADDER[m_PlayerZoomLevel].distance;
+        m_State.Distance = static_cast<float>(PlayerZoomLevel(m_PlayerZoomLevel).distance);
         m_State.DistanceTarget = m_State.Distance;
 
         m_State.Angle[0] = 0.f;
@@ -418,6 +409,22 @@ bool DefaultCamera::Update()
     return bLockCamera;
 }
 
+// The main scene's far plane, culling ranges and fog at the rung's scale, from the scene's own defaults (not from
+// m_Config, which this writes).
+void DefaultCamera::ScaleSceneWithZoom()
+{
+    const CameraConfig mainDefault = CameraConfig::ForMainSceneDefaultCamera();
+    const float scale = (g_shCameraLevel >= 0 && g_shCameraLevel < PLAYER_ZOOM_LEVEL_COUNT)
+                            ? static_cast<float>(PlayerZoomLevel(g_shCameraLevel).viewScale)
+                            : 1.0f;
+    m_Config.farPlane = mainDefault.farPlane * scale;
+    m_Config.objectCullRange = mainDefault.objectCullRange * scale;
+    m_Config.terrainCullRange = m_Config.farPlane * RENDER_DISTANCE_MULTIPLIER;
+    m_Config.fogStart = m_Config.farPlane * 1.0f;
+    m_Config.fogEnd = m_Config.farPlane * 1.25f;
+    m_State.ViewFar = m_Config.farPlane;
+}
+
 void DefaultCamera::CalculateCameraViewFar()
 {
     // Use config's farPlane as single source of truth.
@@ -438,8 +445,15 @@ void DefaultCamera::CalculateCameraViewFar()
         return;
     }
 
+    // A ladder that pulls further back also moves the culling and the fog out (PlayerZoom.json).
+    if (SceneFlag == MAIN_SCENE && Data::CameraData::CurrentPlayerZoom().scaleSceneWithZoom)
+    {
+        ScaleSceneWithZoom();
+        return;
+    }
+
     if (g_shCameraLevel >= 0 && g_shCameraLevel < PLAYER_ZOOM_LEVEL_COUNT)
-        m_State.ViewFar = baseFarPlane * PLAYER_ZOOM_LADDER[g_shCameraLevel].viewFarMult;
+        m_State.ViewFar = baseFarPlane * static_cast<float>(PlayerZoomLevel(g_shCameraLevel).viewScale);
     else
         m_State.ViewFar = baseFarPlane;  // cutscene / out-of-range fallback
 }
@@ -723,6 +737,8 @@ void DefaultCamera::HandleWheelZoom()
 
     if (CameraManager::Instance().IsZoomLocked())
         return;
+    if (Data::CameraData::CurrentPlayerZoom().wheelNeedsCtrl && !Core::Input::IsKeyDown(VK_CONTROL))
+        return;
 
     // Wheel up (positive ticks) zooms in -> lower index. MouseWheel is
     // already normalized to ticks in Winmain (HIWORD / WHEEL_DELTA), so a
@@ -745,9 +761,9 @@ void DefaultCamera::UpdateCameraDistance()
     }
 
     if (g_shCameraLevel >= 0 && g_shCameraLevel < PLAYER_ZOOM_LEVEL_COUNT)
-        m_State.DistanceTarget = PLAYER_ZOOM_LADDER[g_shCameraLevel].distance;
+        m_State.DistanceTarget = static_cast<float>(PlayerZoomLevel(g_shCameraLevel).distance);
     else
-        m_State.DistanceTarget = PLAYER_ZOOM_LADDER[PLAYER_ZOOM_LEVEL_DEFAULT].distance;
+        m_State.DistanceTarget = static_cast<float>(PlayerZoomLevel(PLAYER_ZOOM_LEVEL_DEFAULT).distance);
 
     // Disable distance smoothing for first 2 frames after activation to
     // prevent visible interpolation when switching from OrbitalCamera.
