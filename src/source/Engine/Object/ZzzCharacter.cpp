@@ -7,6 +7,7 @@
 
 #include "stdafx.h"
 #include "Render/Effects/AuraJointLifecycle.h"
+#include "Core/Content/ContentAudit.h"
 #include "Core/Utilities/Random.h"
 #include <execution>
 #include <optional>
@@ -13841,6 +13842,7 @@ void Setting_Monster(CHARACTER* c, EMonsterType Type)
 
 CHARACTER* CreateMonster(EMonsterType Type, int PositionX, int PositionY, int Key)
 {
+    Content::Audit::NoteMonster(static_cast<int>(Type));
     // Where the monster's files arrive after start-up and are not here yet, a stand-in stands for it; the pump of
     // the packs makes the monster again, in place, when they are.
     if (!GameLogic::Monsters::Packs::ReadyToCreate(static_cast<int>(Type), Key))
