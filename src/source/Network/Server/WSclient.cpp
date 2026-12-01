@@ -23,6 +23,7 @@
 #include "UI/Core/NpcWindowHandlers.h"
 #include "UI/Social/SocialUpdates.h"
 #include <memory>
+#include <cmath>
 #include <vector>
 #include "Guild/GuildCache.h"
 #include "Guild/GuildTypes.h"
@@ -30,6 +31,7 @@
 #include "Engine/Object/ZzzInfomation.h"
 #include "Engine/Object/ZzzObject.h"
 #include "Engine/Object/ZzzCharacter.h"
+#include "GameLogic/Monsters/MonsterPacks.h"
 #include "Engine/Object/ZzzInterface.h"
 #include "UI/Chat/Whisper.h"
 #include "Core/Input/ImeInput.h"
@@ -1151,6 +1153,7 @@ void ResetClientToLoginScene()
     App::Control::Events::RecordDisconnected("the game session was torn down");
     // Before ReleaseMainData: a map load's steps hold world state that it releases.
     World::MapLoad::Cancel();
+    GameLogic::Monsters::Packs::Cancel();
     // A long load showed the loading screen, which only an entered world closes.
     HideLoadingSceneOverlay();
 
@@ -2921,6 +2924,35 @@ void ReceiveCreatePlayerViewportExtended(std::span<const BYTE> ReceiveBuffer)
     g_ConsoleDebug->Write(MCD_RECEIVE, L"0x12 [ReceiveCreatePlayerViewportExtended]");
 }
 
+namespace
+{
+// A summon or a transformed player whose monster files are still on the way stands in; when they arrive, its own
+// packet entry makes it again, where the stand-in is by then and without the appear effect. Buffs and equipment
+// changes received while it waited are not replayed.
+template <typename Entry, typename Handler>
+void RespawnFromEntry(int key, const BYTE* packet, std::size_t offset, std::size_t length, Handler handle)
+{
+    std::vector<BYTE> single(packet, packet + sizeof(PWHEADER_DEFAULT_WORD));
+    single.insert(single.end(), packet + offset, packet + offset + length);
+    reinterpret_cast<PWHEADER_DEFAULT_WORD*>(single.data())->Value = 1;
+
+    GameLogic::Monsters::Packs::SetRespawn(
+        key,
+        [single, handle](const CHARACTER& standIn) mutable
+        {
+            auto& entry = *reinterpret_cast<Entry*>(single.data() + sizeof(PWHEADER_DEFAULT_WORD));
+            entry.KeyH &= 0x7F;
+            entry.PositionX = static_cast<BYTE>(standIn.PositionX);
+            entry.PositionY = static_cast<BYTE>(standIn.PositionY);
+            entry.TargetX = static_cast<BYTE>(standIn.TargetX);
+            entry.TargetY = static_cast<BYTE>(standIn.TargetY);
+            const int direction = (static_cast<int>(std::lround(standIn.Object.Angle[2] / 45.f)) + 1) & 0x0F;
+            entry.Path = static_cast<BYTE>((direction << 4) | (entry.Path & 0x0F));
+            handle(single);
+        });
+}
+} // namespace
+
 void ReceiveCreateTransformViewport(std::span<const BYTE> ReceiveBuffer)
 {
     auto Data = safe_cast<PWHEADER_DEFAULT_WORD>(ReceiveBuffer);
@@ -3046,6 +3078,9 @@ void ReceiveCreateTransformViewport(std::span<const BYTE> ReceiveBuffer)
             memset(c->ID, 0, sizeof c->ID);
             CMultiLanguage::ConvertFromUtf8(c->ID, Data2->ID, MAX_USERNAME_SIZE);
 
+            RespawnFromEntry<PCREATE_TRANSFORM_EXTENDED>(Key, ReceiveBuffer.data(), Offset, *EntryLength,
+                                                         [](const std::vector<BYTE>& packet)
+                                                         { ReceiveCreateTransformViewport(packet); });
         }
 
         Offset += *EntryLength;
@@ -3211,7 +3246,11 @@ void ReceiveCreateSummonViewport(const BYTE* ReceiveBuffer)
             c->Movement = true;
         }
 
-        Offset += (sizeof(PCREATE_SUMMON) - (sizeof(BYTE) * (MAX_BUFF_SLOT_INDEX - Data2->s_BuffCount)));
+        const std::size_t entryLength =
+            sizeof(PCREATE_SUMMON) - (sizeof(BYTE) * (MAX_BUFF_SLOT_INDEX - Data2->s_BuffCount));
+        RespawnFromEntry<PCREATE_SUMMON>(Key, ReceiveBuffer, Offset, entryLength, [](const std::vector<BYTE>& packet)
+                                         { ReceiveCreateSummonViewport(packet.data()); });
+        Offset += static_cast<int>(entryLength);
     }
 
     g_ConsoleDebug->Write(MCD_RECEIVE, L"0x1F [ReceiveCreateSummonViewport(%d)]", Data->Value);
