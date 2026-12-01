@@ -1649,8 +1649,8 @@ void ReceiveMagicList(const BYTE* ReceiveBuffer)
     {
         if (Data->ListType == 0x00)
         {
-            ZeroMemory(CharacterAttribute->Skill, MAX_SKILLS * sizeof(WORD));
-            ZeroMemory(CharacterAttribute->SkillLevel, MAX_SKILLS * sizeof(BYTE));
+            ZeroMemory(CharacterAttribute->Skill, sizeof(CharacterAttribute->Skill));
+            ZeroMemory(CharacterAttribute->SkillLevel, sizeof(CharacterAttribute->SkillLevel));
         }
         for (int i = 0; i < Data->Value; i++)
         {
