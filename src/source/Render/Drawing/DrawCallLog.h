@@ -49,7 +49,10 @@ inline std::uint64_t HashOf(const mu::SkinningParameters& p)
     HashInto(hash, p.textureCoordinates);
     HashInto(hash, p.translate);
     HashInto(hash, p.lightEnabled);
-    HashInto(hash, p.specularStrength);
+    hash = Hash(p.surface.model.data(), p.surface.model.size(), hash);
+    HashInto(hash, p.surface.mesh);
+    HashInto(hash, p.surface.skinOrHair);
+    HashInto(hash, p.surface.specularStrength);
     HashInto(hash, p.normalTextureId);
     HashInto(hash, p.normalMapScale);
     return hash;

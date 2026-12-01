@@ -142,6 +142,39 @@ TEST_CASE("frame extensions set the composite's tone-map parameters in order [re
     CHECK(mu::ToneMapParametersFor(kFrame, mu::FrameExtensions()) == mu::ToneMapParameters{0.0f, 5.0f, 0.0f, 0.0f});
 }
 
+TEST_CASE("frame extensions set a surface material's lanes after the model's specular [render][frame_extension]")
+{
+    // Writes lane 1 for one model's mesh, not on skin; lane 2 always, after doubling what an earlier one left.
+    class MaterialExtension final : public mu::FrameExtension
+    {
+    public:
+        explicit MaterialExtension(float value) : m_value(value) {}
+        void AdjustSurfaceMaterial(const mu::FrameDescription&, const mu::SurfaceSource& source,
+                                   mu::SurfaceMaterial& material) const override
+        {
+            if (source.model == "Helm01" && source.mesh == 1 && !source.skinOrHair)
+            {
+                material[1] = m_value;
+            }
+            material[2] = material[2] * 2.0f + m_value;
+        }
+
+    private:
+        float m_value;
+    };
+
+    const mu::SurfaceSource helm{.model = "Helm01", .mesh = 1, .specularStrength = 0.6f};
+    CHECK(mu::SurfaceMaterialFor(kFrame, helm, mu::FrameExtensions()) == mu::SurfaceMaterial{0.6f, 0.0f, 0.0f, 0.0f});
+    MaterialExtension first(1.0f);
+    MaterialExtension second(3.0f);
+    Unregister unregister{{&first, &second}};
+    mu::RegisterFrameExtension(&first);
+    mu::RegisterFrameExtension(&second);
+    CHECK(mu::SurfaceMaterialFor(kFrame, helm, mu::FrameExtensions()) == mu::SurfaceMaterial{0.6f, 3.0f, 5.0f, 0.0f});
+    const mu::SurfaceSource skin{.model = "Helm01", .mesh = 1, .skinOrHair = true};
+    CHECK(mu::SurfaceMaterialFor(kFrame, skin, mu::FrameExtensions()) == mu::SurfaceMaterial{0.0f, 0.0f, 5.0f, 0.0f});
+}
+
 TEST_CASE("a frame extension's defaults leave the frame as it is [render][frame_extension]")
 {
     mu::FrameExtension defaults;
@@ -152,5 +185,8 @@ TEST_CASE("a frame extension's defaults leave the frame as it is [render][frame_
     mu::ToneMapParameters toneMap{};
     defaults.AdjustToneMapParameters(kHdrFrame, toneMap);
     CHECK(toneMap == mu::ToneMapParameters{});
+    mu::SurfaceMaterial material{0.5f, 0.0f, 0.0f, 0.0f};
+    defaults.AdjustSurfaceMaterial(kFrame, {.model = "Helm01"}, material);
+    CHECK(material == mu::SurfaceMaterial{0.5f, 0.0f, 0.0f, 0.0f});
     CHECK_FALSE(defaults.HandleDeveloperCommand(L"$look linear on"));
 }
