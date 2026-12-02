@@ -89,6 +89,22 @@ int FindMasterSkillBuff(int skill, std::span<const MasterSkillDefinition> skills
     return FindSkillDataBuff(skill);
 }
 
+void ValidateMasterSkillNumbers(std::span<const MasterSkillDefinition> skills,
+                                const std::function<bool(int skill)>& isSkill, const std::string& source,
+                                std::vector<Items::ItemDataIssue>& issues)
+{
+    for (size_t position = 0; position < skills.size(); ++position)
+    {
+        if (!isSkill(skills[position].skill))
+        {
+            issues.push_back({Items::ItemDataIssueSeverity::Error, source, Items::ItemDataIssue::NoItem,
+                              Items::ItemDataIssue::NoItem, MasterSkillField(position, "skill"),
+                              std::to_string(skills[position].skill) +
+                                  " is no skill of Data/Skills/Skills.json: the entry does nothing"});
+        }
+    }
+}
+
 bool LoadMasterSkills(std::string& errorMessage)
 {
     MasterSkillsLoadResult result = LoadMasterSkillsFile(GetMasterSkillsFile());
@@ -99,6 +115,10 @@ bool LoadMasterSkills(std::string& errorMessage)
             [&](int skill) { return FindMasterSkillBuff(skill, result.skills); },
             GetMasterSkillsFile().generic_string(), result.issues);
     }
+    // The skill table loads before the master skills.
+    ValidateMasterSkillNumbers(
+        result.skills, [](int skill) { return g_SkillDatabase.Has(skill); }, GetMasterSkillsFile().generic_string(),
+        result.issues);
     LogDataIssues(MasterSkillsLabel, result.issues);
     if (Items::HasFatal(result.issues))
     {

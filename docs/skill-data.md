@@ -56,6 +56,8 @@ field of the wrong form stops the game. A field the game doesn't know, a text in
 a language the game has no texts in and a name longer than 49 letters (it is
 cut) are warnings. All of them go to the log and show in the editor's Data Checks
 (area **Skills**, [dev-editor.md](dev-editor.md#data-checks)).
+An entry of `Data/Skills/MasterSkills.json` for a number that has no skill
+here is an error: the entry does nothing (area **Buffs**).
 
 ## Compared with the original client
 

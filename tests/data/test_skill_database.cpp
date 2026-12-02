@@ -7,6 +7,7 @@
 #include "SkillTableScope.h"
 
 #include "Core/Globals/_struct.h"
+#include "Data/DataHandler/SkillData/MasterSkillStorage.h"
 #include "Data/GameData/SkillData/SkillDatabase.h"
 #include "GameLogic/Skills/MasterSkillLevels.h"
 #include "GameLogic/Skills/SkillManager.h"
@@ -67,4 +68,18 @@ TEST_CASE("Skill requirements: a skill past the table is never usable")
     CHECK_FALSE(gSkillManager.AreSkillAttributeRequirementsMet(static_cast<ActionSkillType>(10)));
     CHECK(gSkillManager.AreSkillAttributeRequirementsMet(static_cast<ActionSkillType>(9)));
     gSkillManager.InvalidateSkillAttributeRequirementsCache();
+}
+
+TEST_CASE("Master skills: an entry for a skill the skill table does not have is an error")
+{
+    std::vector<Data::Skills::MasterSkillDefinition> masters(2);
+    masters[0].skill = 300;
+    masters[1].skill = 700;
+    std::vector<Data::Items::ItemDataIssue> issues;
+    Data::Skills::ValidateMasterSkillNumbers(
+        masters, [](int skill) { return skill == 300; }, "MasterSkills.json", issues);
+
+    REQUIRE(issues.size() == 1);
+    CHECK(issues.front().severity == Data::Items::ItemDataIssueSeverity::Error);
+    CHECK(issues.front().field == "masterSkills[1].skill");
 }

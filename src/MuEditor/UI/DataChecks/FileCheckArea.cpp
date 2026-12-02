@@ -21,6 +21,7 @@
 #include "Data/GameData/MapData/MapObjectSoundDatabase.h"
 #include "Data/GameData/MapData/WarpDatabase.h"
 #include "Data/GameData/SkillData/MasterSkillsJson.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 #include "Data/GameData/ServerListData/ServerListJson.h"
 #include "I18N/All.h"
 #include "Render/Look/LookFileSystem.h"
@@ -117,6 +118,9 @@ std::unique_ptr<DataCheckArea> CreateBuffCheckArea()
                     [&](int skill) { return Data::Skills::FindMasterSkillBuff(skill, masters.skills); },
                     Data::Skills::GetMasterSkillsFile().generic_string(), masters.issues);
             }
+            Data::Skills::ValidateMasterSkillNumbers(
+                masters.skills, [](int skill) { return g_SkillDatabase.Has(skill); },
+                Data::Skills::GetMasterSkillsFile().generic_string(), masters.issues);
             Data::Buffs::BuffTextsLoadResult texts = Data::Buffs::LoadBuffTextsFile(Data::Buffs::GetBuffTextsFile());
             for (auto* more : {&masters.issues, &texts.issues})
             {

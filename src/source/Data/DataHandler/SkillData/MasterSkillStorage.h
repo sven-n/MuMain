@@ -4,6 +4,7 @@
 #include "Data/GameData/SkillData/MasterSkillDefinition.h"
 
 #include <filesystem>
+#include <functional>
 #include <span>
 #include <string>
 #include <vector>
@@ -31,6 +32,11 @@ int FindSkillDataBuff(int skill);
 // (Data/Skills/MasterSkills.json), else the skill data's (FindSkillDataBuff); 0 for none. The skill tooltip and the
 // checks of the file find a skill's buff the same way.
 int FindMasterSkillBuff(int skill, std::span<const MasterSkillDefinition> skills);
+
+// An entry whose skill `isSkill` says the skill table does not have, as an error: the entry does nothing.
+void ValidateMasterSkillNumbers(std::span<const MasterSkillDefinition> skills,
+                                const std::function<bool(int skill)>& isSkill, const std::string& source,
+                                std::vector<Items::ItemDataIssue>& issues);
 
 // At start, after the buffs and the skill data: the file into the table, checked against both, its problems logged.
 // False, with the table left as it was and `errorMessage` describing them, on fatal ones.

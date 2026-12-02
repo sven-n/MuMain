@@ -5,6 +5,7 @@
 #include "ClientDataScope.h"
 #include "SkillTableScope.h"
 
+#include "Data/DataHandler/SkillData/MasterSkillStorage.h"
 #include "Data/DataHandler/SkillData/SkillStorage.h"
 #include "Data/DataHandler/TextFile.h"
 #include "Data/GameData/SkillData/SkillDatabase.h"
@@ -91,6 +92,23 @@ TEST_CASE("Skills.json: the table has a row up to the highest number and the edi
     const std::vector<SkillDefinition> changed = g_SkillDatabase.GetDefinitions();
     CHECK(changed.front().displayName.GetNeutral() == "Gift");
     CHECK(changed.front().displayName.GetOwn("pt") == "Veneno");
+}
+
+TEST_CASE("Skills.json: every shipped master skill is a skill of the table")
+{
+    ClientDataScope client(ClientDirectory);
+    SkillTableScope table(0);
+    g_SkillDatabase.Build(Data::Skills::LoadSkillsFile(Data::Skills::GetSkillsFile()).skills, "en");
+    const Data::Skills::MasterSkillsLoadResult masters =
+        Data::Skills::LoadMasterSkillsFile(Data::Skills::GetMasterSkillsFile());
+    REQUIRE_FALSE(masters.skills.empty());
+    std::vector<ItemDataIssue> issues;
+    Data::Skills::ValidateMasterSkillNumbers(
+        masters.skills, [](int skill) { return g_SkillDatabase.Has(skill); }, "MasterSkills.json", issues);
+    for (const ItemDataIssue& issue : issues)
+    {
+        CHECK_MESSAGE(false, issue.ToString());
+    }
 }
 
 TEST_CASE("Skills.json: a number used twice or an unknown class stops the game, a long name is cut")
