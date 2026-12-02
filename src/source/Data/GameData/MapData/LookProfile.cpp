@@ -10,11 +10,13 @@
 #include <algorithm>
 #include <charconv>
 #include <cmath>
+#include <limits>
 #include <map>
 #include <set>
 #include <sstream>
 #include <string_view>
 #include <system_error>
+#include <type_traits>
 #include <utility>
 
 namespace Data::Maps
@@ -356,7 +358,7 @@ bool HasNoMoodValues(const LookProfileData& data, IssueList& list)
     bool none = true;
     const auto check = [&none, &list](const LookOverrides& overrides, const std::string& object)
     {
-        for (const LookValueInfo& info : Infos)
+        for (const LookValueInfo& info : LookValueInfos())
         {
             if (IsMoodValue(info.value) && overrides[info.value])
             {
@@ -408,7 +410,7 @@ std::string Quoted(const std::string& text)
 std::vector<std::string> ValueFields(const LookOverrides& overrides)
 {
     std::vector<std::string> fields;
-    for (const LookValueInfo& info : Infos)
+    for (const LookValueInfo& info : LookValueInfos())
     {
         if (const std::optional<double>& value = overrides[info.value])
         {
@@ -438,21 +440,63 @@ void AppendLines(std::string& text, const std::vector<std::string>& lines, const
 }
 } // namespace
 
-const std::array<LookValueInfo, LookValueCount>& LookValueInfos()
+namespace
 {
-    return Infos;
+struct Registry
+{
+    std::vector<LookValueInfo> infos{Infos.begin(), Infos.end()};
+    bool closed = false;
+};
+
+// Function-local so registrars in other files' static initialisers find it constructed.
+Registry& Values()
+{
+    static Registry registry;
+    return registry;
+}
+} // namespace
+
+std::optional<LookValue> RegisterLookValue(const char* name, double builtIn, double min, double max)
+{
+    Registry& registry = Values();
+    constexpr std::size_t MaxValues = std::numeric_limits<std::underlying_type_t<LookValue>>::max();
+    const auto taken = [name](const LookValueInfo& info) { return std::string_view(info.name) == name; };
+    const std::string_view text = name ? std::string_view(name) : std::string_view();
+    const std::size_t dot = text.find('.');
+    const bool dotted = dot != std::string_view::npos && dot > 0 && text.back() != '.';
+    if (registry.closed || !dotted || std::ranges::any_of(registry.infos, taken) ||
+        !(min <= builtIn && builtIn <= max) || registry.infos.size() >= MaxValues)
+    {
+        return std::nullopt;
+    }
+    const auto value = static_cast<LookValue>(registry.infos.size());
+    registry.infos.push_back({value, name, builtIn, min, max});
+    return value;
+}
+
+std::span<const LookValueInfo> LookValueInfos()
+{
+    Registry& registry = Values();
+    registry.closed = true;
+    return registry.infos;
+}
+
+std::size_t LookValueInfoCount()
+{
+    return LookValueInfos().size();
 }
 
 const LookValueInfo& Info(LookValue value)
 {
-    return Infos[static_cast<std::size_t>(value)];
+    return LookValueInfos()[static_cast<std::size_t>(value)];
 }
 
 std::optional<LookValue> FindLookValue(std::string_view name)
 {
+    const std::span<const LookValueInfo> infos = LookValueInfos();
     const auto info =
-        std::find_if(Infos.begin(), Infos.end(), [name](const LookValueInfo& entry) { return name == entry.name; });
-    if (info == Infos.end())
+        std::find_if(infos.begin(), infos.end(), [name](const LookValueInfo& entry) { return name == entry.name; });
+    if (info == infos.end())
     {
         return std::nullopt;
     }
@@ -461,19 +505,45 @@ std::optional<LookValue> FindLookValue(std::string_view name)
 
 void LookOverrides::ApplyTo(LookValues& target) const
 {
-    for (std::size_t index = 0; index < LookValueCount; ++index)
+    for (std::size_t index = 0; index < values.size(); ++index)
     {
         if (values[index])
         {
-            target.values[index] = *values[index];
+            target[static_cast<LookValue>(index)] = *values[index];
         }
     }
+}
+
+bool LookValues::operator==(const LookValues& other) const
+{
+    for (std::size_t index = 0; index < std::max(values.size(), other.values.size()); ++index)
+    {
+        const auto value = static_cast<LookValue>(index);
+        if ((*this)[value] != other[value])
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool LookOverrides::operator==(const LookOverrides& other) const
+{
+    for (std::size_t index = 0; index < std::max(values.size(), other.values.size()); ++index)
+    {
+        const auto value = static_cast<LookValue>(index);
+        if ((*this)[value] != other[value])
+        {
+            return false;
+        }
+    }
+    return true;
 }
 
 LookValues BuiltInLookValues()
 {
     LookValues builtIn;
-    for (const LookValueInfo& info : Infos)
+    for (const LookValueInfo& info : LookValueInfos())
     {
         builtIn[info.value] = info.builtIn;
     }

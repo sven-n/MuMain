@@ -2,11 +2,13 @@
 
 #include "Data/GameData/ItemData/ItemDataIssue.h"
 
+#include <algorithm>
 #include <array>
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
 #include <optional>
+#include <span>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -79,12 +81,19 @@ enum class LookValue : std::uint8_t
     Count,
 };
 
+// The built-in values; a feature may register more after them (RegisterLookValue).
 inline constexpr std::size_t LookValueCount = static_cast<std::size_t>(LookValue::Count);
 
 // The light mood's values: the map's own light, not something a player tunes.
 [[nodiscard]] constexpr bool IsMoodValue(LookValue value)
 {
     return value >= LookValue::MoodBase && value < LookValue::Count;
+}
+
+// A value a feature registered (RegisterLookValue): art direction in the look profile, never a player's tuning.
+[[nodiscard]] constexpr bool IsRegisteredValue(LookValue value)
+{
+    return static_cast<std::size_t>(value) >= LookValueCount;
 }
 
 struct LookValueInfo
@@ -101,44 +110,69 @@ struct LookValueInfo
     return value >= info.min && value <= info.max;
 }
 
-// Every value with its name in the file, its built-in value and its range, in LookValue order.
-[[nodiscard]] const std::array<LookValueInfo, LookValueCount>& LookValueInfos();
+// Adds a value of a feature kept out of the look profile's own code (a frame extension): the file, its layers,
+// the Graphics Look window and the edit operations then treat it as a built-in one. It comes after the built-in
+// values, in registration order. `name` must outlive the program (a string literal) and be dotted like the
+// built-in ones ("feature.value"), which keeps it apart from the file's own keys ("maps", "name", ...). None when
+// the values were already read (register from a static initialiser), the name is taken or not dotted, the built-in
+// value is outside [min, max], or no identifier is left.
+[[nodiscard]] std::optional<LookValue> RegisterLookValue(const char* name, double builtIn, double min, double max);
+// Every value with its name in the file, its built-in value and its range, in LookValue order: the built-in
+// ones, then the registered ones. Registration closes at the first call.
+[[nodiscard]] std::span<const LookValueInfo> LookValueInfos();
+// The number of values, registered ones included.
+[[nodiscard]] std::size_t LookValueInfoCount();
 [[nodiscard]] const LookValueInfo& Info(LookValue value);
 // The value with that name in the file, if there is one.
 [[nodiscard]] std::optional<LookValue> FindLookValue(std::string_view name);
 
-// A full set of values, indexed by LookValue.
+// A full set of values, indexed by LookValue. It grows on the first write of a value; one never written reads 0.
+// Empty until then, so a global one is built without reading the registered values.
 struct LookValues
 {
-    std::array<double, LookValueCount> values{};
+    std::vector<double> values;
 
     [[nodiscard]] double operator[](LookValue value) const
     {
-        return values[static_cast<std::size_t>(value)];
+        const auto index = static_cast<std::size_t>(value);
+        return index < values.size() ? values[index] : 0.0;
     }
     double& operator[](LookValue value)
     {
-        return values[static_cast<std::size_t>(value)];
+        const auto index = static_cast<std::size_t>(value);
+        if (index >= values.size())
+        {
+            values.resize(std::max(index + 1, LookValueInfoCount()));
+        }
+        return values[index];
     }
-    bool operator==(const LookValues&) const = default;
+    bool operator==(const LookValues& other) const;
 };
 
 // The values an entry of the file names; the others are left to the layer below.
+// Grows on the first write of a value, as LookValues; one never written is not named.
 struct LookOverrides
 {
-    std::array<std::optional<double>, LookValueCount> values{};
+    std::vector<std::optional<double>> values;
 
     [[nodiscard]] const std::optional<double>& operator[](LookValue value) const
     {
-        return values[static_cast<std::size_t>(value)];
+        static const std::optional<double> Unnamed;
+        const auto index = static_cast<std::size_t>(value);
+        return index < values.size() ? values[index] : Unnamed;
     }
     std::optional<double>& operator[](LookValue value)
     {
-        return values[static_cast<std::size_t>(value)];
+        const auto index = static_cast<std::size_t>(value);
+        if (index >= values.size())
+        {
+            values.resize(std::max(index + 1, LookValueInfoCount()));
+        }
+        return values[index];
     }
     // Replaces the values of `target` this entry names.
     void ApplyTo(LookValues& target) const;
-    bool operator==(const LookOverrides&) const = default;
+    bool operator==(const LookOverrides& other) const;
 };
 
 struct EnvironmentLookOverrides
