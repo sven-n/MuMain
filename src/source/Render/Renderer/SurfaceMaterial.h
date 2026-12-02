@@ -1,6 +1,7 @@
 #pragma once
 
 #include <array>
+#include <optional>
 #include <string_view>
 
 namespace mu
@@ -17,6 +18,10 @@ struct SurfaceSource
     int mesh = 0;           // the mesh's index in the model
     bool skinOrHair = false;
     float specularStrength = 0.0f; // Blinn-Phong strength the item model declares; 0 = no highlight
+    // glTF metallic-roughness values the item model declares (0 to 1); nothing when it declares none, and for
+    // skin or hair.
+    std::optional<float> roughness;
+    std::optional<float> metallic;
 };
 
 } // namespace mu

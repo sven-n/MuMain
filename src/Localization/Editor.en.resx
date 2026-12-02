@@ -2095,6 +2095,12 @@
   <data name="Specular" xml:space="preserve">
     <value>Specular</value>
   </data>
+  <data name="Roughness" xml:space="preserve">
+    <value>Roughness</value>
+  </data>
+  <data name="Metallic" xml:space="preserve">
+    <value>Metallic</value>
+  </data>
   <data name="Glow color" xml:space="preserve">
     <value>Glow color</value>
   </data>

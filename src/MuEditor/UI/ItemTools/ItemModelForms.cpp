@@ -25,6 +25,7 @@
 #include "Render/Items/ItemRenderStyles.h"
 #include "imgui.h"
 
+#include <algorithm>
 #include <cstdio>
 #include <iterator>
 #include <map>
@@ -119,6 +120,30 @@ void OptionalInt(ModelDraft& draft, const char* label, std::optional<int>& value
     {
         Fields::Int(draft, label, *value);
         MeshFields::PointAtMesh(*value);
+    }
+    else
+    {
+        ImGui::TextDisabled("%s", label);
+    }
+    ImGui::PopID();
+}
+
+// A value from 0 to 1 that may be left out: a checkbox, and the value when it is there.
+void OptionalUnit(ModelDraft& draft, const char* label, std::optional<double>& value, double initial)
+{
+    ImGui::PushID(label);
+    bool present = value.has_value();
+    if (ImGui::Checkbox("##Present", &present))
+    {
+        value = present ? std::optional<double>(initial) : std::nullopt;
+        draft.AfterChange(true, label);
+    }
+    ImGui::SameLine();
+    if (value)
+    {
+        Fields::Double(draft, label, *value, "%.2f");
+        // Outside 0 to 1 the file would not load.
+        *value = std::clamp(*value, 0.0, 1.0);
     }
     else
     {
@@ -321,6 +346,8 @@ void RenderGround(ModelDraft& draft, ItemModelDefinition& model)
     }
     Fields::Check(draft, I18N::Editor::WornAsCloth, model.cloth);
     Fields::Double(draft, I18N::Editor::Specular, model.material.specular, "%.2f");
+    OptionalUnit(draft, I18N::Editor::Roughness, model.material.roughness, 0.5);
+    OptionalUnit(draft, I18N::Editor::Metallic, model.material.metallic, 1.0);
 }
 
 // The shine below +3 the glow names: one of the shine list (design L30), or none.

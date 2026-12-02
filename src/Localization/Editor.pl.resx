@@ -1303,6 +1303,12 @@
   <data name="Specular" xml:space="preserve">
     <value>Odblask</value>
   </data>
+  <data name="Roughness" xml:space="preserve">
+    <value>Chropowatość</value>
+  </data>
+  <data name="Metallic" xml:space="preserve">
+    <value>Metaliczność</value>
+  </data>
   <data name="Glow color" xml:space="preserve">
     <value>Kolor poświaty</value>
   </data>
