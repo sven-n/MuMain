@@ -5,14 +5,16 @@
 //   rim      = strength * (1 - |dot(n, v)|)^power * object light, added after the texture
 //   dynamic  = sum of the frame's point lights (Enhanced dynamic lights): colour * linear falloff
 //              over the horizontal distance * wrapped diffuse, added to the diffuse light
-//   specular = Blinn-Phong, opt-in per item model, scaled by the scene and object light
+//   surface  = texture, rim and specular combined in surface_shading.hlsli (Blinn-Phong, opt-in per
+//              item model, scaled by the scene and object light)
 //   fog      = Enhanced exponential fog (see basic_textured_fog.frag.hlsl)
 //   normal   = with a normal map (glTF models, Enhanced lighting only): the
 //              map's tangent-space normal (2 rgb - 1, +Y up, xy times the map's scale) in the frame
 //              of the skinned tangent T, bitangent cross(N, T) x handedness and N, for the diffuse,
 //              rim, specular and point-light terms; without one (scale 0) the interpolated normal
 //              as before, and the flat default map bound at t1 is not read
-// The shared uniforms and lighting functions: scene_lighting.hlsli, dynamic_lighting.hlsli.
+// The shared uniforms and lighting functions: scene_lighting.hlsli, dynamic_lighting.hlsli,
+// surface_shading.hlsli.
 Texture2D tex : register(t0, space2);
 SamplerState s : register(s0, space2);
 Texture2D normalMap : register(t1, space2);
@@ -55,11 +57,12 @@ struct FSInput
     float eyeDepth : TEXCOORD3;
     float3 normal : TEXCOORD4;
     float3 viewVector : TEXCOORD5;
-    nointerpolation float4 lightDirectionAndSpecular : TEXCOORD6;
+    nointerpolation float3 lightDirection : TEXCOORD6;
     float4 worldPositionAndDynamicLights : TEXCOORD7; // w: 1 when the point lights apply
     float3 worldNormal : TEXCOORD8;
     float4 tangent : TEXCOORD9;                       // w: handedness, 0 without a normal map
     float4 worldTangentAndNormalMapScale : TEXCOORD10; // w: the map's scale, 0 without one
+    nointerpolation float4 surfaceMaterial : TEXCOORD11;   // mu::SurfaceMaterial
 };
 
 float3 SafeNormalize(float3 value)
@@ -98,6 +101,8 @@ float3 PerturbNormal(float3 normal, float3 tangent, float handedness, float3 map
     return SafeNormalize(t * mapped.x + b * mapped.y + n * mapped.z);
 }
 
+#include "surface_shading.hlsli"
+
 float4 main(FSInput input) : SV_Target
 {
     // Sampled first: the MSL translation numbers textures and samplers in the order of first use,
@@ -119,13 +124,14 @@ float4 main(FSInput input) : SV_Target
         worldNormal = PerturbNormal(input.worldNormal, input.worldTangentAndNormalMapScale.xyz, handedness, mapped);
     }
 
-    const float3 objectLight = input.color.rgb;
+    const float3 albedo = TexelColor(texel.rgb);
+    const float3 objectLight = PaintedColor(input.color.rgb);
     const float3 normal = SafeNormalize(shadingNormal);
     const float3 view = SafeNormalize(input.viewVector);
     // Neither the per-object direction nor the skinned normal is unit length in Classic. The
     // diffuse term uses both as they are, so that it is the Classic per-vertex value wherever the
     // curve is not clamped (dot() is linear in the interpolated normal) and keeps the palette.
-    const float3 light = input.lightDirectionAndSpecular.xyz;
+    const float3 light = input.lightDirection;
     const float lightDot = dot(shadingNormal, light);
 
     // In the scene's world (not a model drawn for the UI), the point lights and the sun's shadows apply.
@@ -147,8 +153,8 @@ float4 main(FSInput input) : SV_Target
     const float3 dynamicLight =
         inWorld ? DynamicLighting(input.worldPositionAndDynamicLights.xyz, litNormal) : float3(0.0, 0.0, 0.0);
     const float3 lit = objectLight * skyShade * luminosity + dynamicLight;
-    float3 diffuse = saturate(lit);
-    if (RollsOffHighlight(diffuseCurve.w))
+    float3 diffuse = KeepsLightAboveOne() ? lit : saturate(lit);
+    if (!KeepsLightAboveOne() && RollsOffHighlight(diffuseCurve.w))
         diffuse = RollOffHighlight(lit, diffuseCurve.w);
 
     // Two-sided meshes show back faces; |dot| keeps their interiors from rim-lighting.
@@ -161,18 +167,21 @@ float4 main(FSInput input) : SV_Target
         rim = lerp(rim, rim * sunColor.rgb * (2.0 * towardsSun), sunTowards.w);
     }
 
-    const float specularStrength = input.lightDirectionAndSpecular.w * specularParameters.x;
-    float3 specular = float3(0.0, 0.0, 0.0);
-    if (specularStrength > 0.0 && lightDot > 0.0)
-    {
-        const float3 halfVector = SafeNormalize(SafeNormalize(light) + view);
-        const float highlight = pow(saturate(dot(normal, halfVector)), specularParameters.y);
-        specular = specularStrength * highlight * sunLight * sceneLightColor.rgb * objectLight;
-    }
-
-    // Rim and specular are light added on top of the surface, so dark textures still get an
-    // outline; both are bounded by the object light.
-    float4 color = float4(texel.rgb * diffuse + rim + specular, texel.a * input.color.a);
+    Surface surface;
+    surface.albedo = albedo;
+    surface.objectLight = objectLight;
+    surface.diffuse = diffuse;
+    surface.rim = rim;
+    surface.normal = normal;
+    surface.view = view;
+    surface.light = light;
+    surface.lightDot = lightDot;
+    surface.sunLight = sunLight;
+    surface.worldPosition = input.worldPositionAndDynamicLights.xyz;
+    surface.worldNormal = litNormal;
+    surface.inWorld = inWorld;
+    surface.material = input.surfaceMaterial;
+    float4 color = float4(DrawColor(ShadeSurface(surface)), texel.a * input.color.a);
     if (alphaToCoverage)
     {
         // Anti-aliased cutout, as in basic_textured.frag: coverage keeps the

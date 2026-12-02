@@ -85,6 +85,23 @@ std::vector<EffectCall> CallsFor(int type, std::span<const int> subTypes);
 // whole vector.
 std::vector<EffectCall> SecondGeometryCallsFor(int type, std::span<const int> subTypes);
 
+// One CreateParticle call, owned by the hero by default: the move code of many particles reads its owner.
+struct ParticleCall
+{
+    int type = 0;
+    int subType = 0;
+    Owner owner = Owner::Hero;
+    std::array<float, 3> position{13120.25f, 12480.5f, 140.75f};
+    std::array<float, 3> angle{11.f, 22.f, 33.f};
+    std::array<float, 3> light{0.9f, 0.8f, 0.7f};
+    float scale = 1.f;
+};
+
+// The most frames a lifetime recording moves the particles: a particle still alive then is recorded as truncated.
+constexpr int LifetimeFrameLimit = 2000;
+// Frames a lifetime recording moves on after the particle died, for what its death leaves behind.
+constexpr int FramesAfterDeath = 2;
+
 struct RecordedValue
 {
     std::string path;
@@ -105,6 +122,13 @@ struct Difference
 };
 
 Record RecordCall(const EffectCall& call, const Conditions& conditions);
+
+// Creates the particle once, then runs MoveParticles frame by frame in the same pinned world until the particle
+// dies and FramesAfterDeath more, at most LifetimeFrameLimit frames ("frames"; "truncated" when the limit cut it). Each
+// frame (and the creation) records the draws so far, everything that differs from before the call, the terrain light
+// and the sounds of that frame, its paths starting with "create: " or "frame <n>: ".
+Record RecordParticleLifetime(const ParticleCall& call, const Conditions& conditions);
+
 std::vector<Difference> Compare(const Record& expected, const Record& actual);
 std::optional<std::string> Find(const Record& record, std::string_view path);
 
@@ -115,6 +139,7 @@ std::uint64_t Digest(const Record& record);
 std::string Describe(const EffectCall& call, const Conditions& conditions);
 // The call's arguments and conditions, without the type.
 std::string DescribeArguments(const EffectCall& call, const Conditions& conditions);
+std::string DescribeArguments(const ParticleCall& call, const Conditions& conditions);
 std::string ToText(const Record& record);
 std::string ToText(const std::vector<Difference>& differences);
 

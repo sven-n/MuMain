@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Data/GameData/Common/DataValues.h"
+
 #include <array>
 #include <map>
 #include <optional>
@@ -14,6 +16,12 @@
 // by the same names when no file has them.
 namespace Data::Looks
 {
+using Data::Chance;
+using Data::ChanceDraw;
+using Data::Number;
+using Data::Shape;
+using Data::ShapeKind;
+
 // The two kinds of looks (design L13): a render style draws the item (Data/Effects/RenderStyles.json), an effect
 // does what comes before the drawing (Data/Effects/Effects.json). A look has only its kind's parts.
 enum class LookKind
@@ -80,53 +88,6 @@ struct MeshSet
     }
     bool operator==(const MeshSet&) const = default;
 };
-
-// How a value changes over time (design L9), in terms a designer can picture; the drawing turns them into the numbers
-// of the clock (WorldTime, in milliseconds).
-enum class ShapeKind
-{
-    // A sine between `from` and `to`, starting halfway and going up; `seconds` a cycle.
-    Wave,
-    // From `from` up to `to` and back down (the absolute sine); `seconds` a bounce.
-    Bounce,
-    // `perSecond` more every second, without end (a texture that scrolls).
-    Scroll,
-    // From `from` towards `to` in `seconds`, then back to `from` (whole milliseconds, as the clock counts).
-    Ramp,
-    // `count` steps of `step` from 0, `secondsEach` each, then again from 0 (a texture's frames).
-    Frames,
-    // A value from `from` to `to` in steps of `step`, a new one each frame (Random::DrawRand, fixed for the frame).
-    Random,
-    // From `from` straight up to `to` in `seconds`, then straight back down in as long (design L16).
-    Zigzag,
-    // From the item's turning angle (design L16): `from` at no turn, `to` at a quarter turn, `from` again at half a
-    // turn (a sine of the angle), and `from` for the other half.
-    Turn,
-};
-
-// Its numbers are the file's, so a look moved from code gets the code's float constants back exactly: from -0.2 and
-// to 1.2 give the amplitude 0.7 and the middle 0.5, which floats of them would not.
-struct Shape
-{
-    ShapeKind kind = ShapeKind::Wave;
-    double from = 0.0;
-    double to = 0.0;
-    // Wave, Bounce, Ramp: one cycle. Frames: one frame.
-    double seconds = 0.0;
-    double perSecond = 0.0;
-    double step = 0.0;
-    int count = 0;
-    // As a layer's value: the item's value times the shape (design L16), as the Phoenix Soul items pulse their own
-    // opacity and glow strength. A number of a light or of item values reads the shape alone.
-    bool timesItem = false;
-    // The shape's value is never above this (MN8): a wave the code cut off at a top, as the Gigas Golem's light.
-    std::optional<double> atMost;
-
-    bool operator==(const Shape&) const = default;
-};
-
-// A number, or one that changes over time.
-using Number = std::variant<float, Shape>;
 
 // Where an opacity, glow strength or scroll comes from: the item's value (what the drawing hands the look), the
 // drawing's opacity, a number, or a shape.
@@ -356,24 +317,6 @@ enum class BoneThingKind
     // Lightning between two bones (CreateJoint).
     Joint,
     Effect,
-};
-
-// How a chance draws (design L56): once in `oneIn` frames at the game's reference frame rate (rand_fps_check), or
-// Random::Rand() % oneIn == 0, as the monster sounds draw theirs.
-enum class ChanceDraw
-{
-    Fps,
-    Plain,
-};
-
-// A chance per frame (design L56), for each bone or pair, or once for all of them.
-struct Chance
-{
-    int oneIn = 1;
-    ChanceDraw draw = ChanceDraw::Fps;
-    bool once = false;
-
-    bool operator==(const Chance&) const = default;
 };
 
 // Where things on bones are created (design L55): at each bone, between each pair of bones (lightning, from the first

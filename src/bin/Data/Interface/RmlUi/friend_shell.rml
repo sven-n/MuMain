@@ -16,9 +16,9 @@
      each theme supplies for its own chrome. -->
 <body template="window_shell" data-model="friend_shell">
     <div id="window_controls">
-        <button id="btn_minimize" data-event-click="shell_action('minimize')"></button>
-        <button id="btn_maximize" data-class-restore="maximized" data-event-click="shell_action('maximize')"></button>
-        <button id="btn_close" data-event-click="shell_action('close')"></button>
+        <button id="btn_minimize" data-event-click="shell_action('minimize')">-</button>
+        <button id="btn_maximize" data-class-restore="maximized" data-event-click="shell_action('maximize')">{{maximized ? '=' : '+'}}</button>
+        <button id="btn_close" data-event-click="shell_action('close')">x</button>
     </div>
     <div id="tabs">
         <button class="btn" data-class-selected="active_tab == 0" data-event-click="shell_action('tab', 0)">{{friends_label}}</button><button class="btn" data-class-selected="active_tab == 1" data-event-click="shell_action('tab', 1)">{{mail_label}}</button><button class="btn" data-class-selected="active_tab == 2" data-event-click="shell_action('tab', 2)">{{windows_label}}</button>

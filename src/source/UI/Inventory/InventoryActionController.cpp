@@ -657,12 +657,12 @@ bool CInventoryActionController::ApplyJewel(CInventoryCtrl* targetControl, CPick
     }
 
     // Only a request which was sent gets an answer which ends the held jewel; one which wasn't (another use still
-    // pending, or the vault or a trade open) leaves it a normal held item.
+    // pending, or the vault or a trade open) leaves it a normal held item, without the sound of the use.
     if (SendRequestUse(iSourceIndex, targetIndex))
     {
-        pPickedItem->MarkUsedOnItem();
+        pPickedItem->MarkUsedOnItem(targetIndex);
+        PlayBuffer(SOUND_GET_ITEM01);
     }
-    PlayBuffer(SOUND_GET_ITEM01);
     return true;
 }
 
@@ -902,22 +902,9 @@ bool CInventoryActionController::TryConsumeItem(CInventoryCtrl* targetControl, I
     {
         bool bReadBookGem = true;
 
-        if (pItem->Type == ITEM_SCROLL_OF_NOVA || pItem->Type == ITEM_SCROLL_OF_WIZARDRY_ENHANCE ||
-            pItem->Type == ITEM_CRYSTAL_OF_MULTI_SHOT || pItem->Type == ITEM_CRYSTAL_OF_RECOVERY ||
-            pItem->Type == ITEM_CRYSTAL_OF_DESTRUCTION)
+        if (GameLogic::Items::NeedsHeroStatusQuest(pItem) && g_csQuest.getQuestState2(QUEST_CHANGE_UP_3) != QUEST_END)
         {
-            if (g_csQuest.getQuestState2(QUEST_CHANGE_UP_3) != QUEST_END)
-            {
-                bReadBookGem = false;
-            }
-        }
-
-        if (pItem->Type == ITEM_SCROLL_OF_CHAOTIC_DISEIER)
-        {
-            if (CharacterAttribute->Level < 220)
-            {
-                bReadBookGem = false;
-            }
+            bReadBookGem = false;
         }
 
         if (bReadBookGem)

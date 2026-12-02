@@ -117,7 +117,11 @@ endif()
 # SDL's ELF note check passes backslashes through a macro and expects them unescaped, as they were before CMake's
 # policy CMP0219; a CMake that knows the policy warns while it is unset.
 set(CMAKE_POLICY_DEFAULT_CMP0219 OLD)
-add_subdirectory(ThirdParty/SDL EXCLUDE_FROM_ALL)
+if(MU_SDL_SOURCE_DIR)
+  add_subdirectory("${MU_SDL_SOURCE_DIR}" "${CMAKE_BINARY_DIR}/sdl-override" EXCLUDE_FROM_ALL)
+else()
+  add_subdirectory(ThirdParty/SDL EXCLUDE_FROM_ALL)
+endif()
 unset(CMAKE_POLICY_DEFAULT_CMP0219)
 set(_saved_BUILD_SHARED_LIBS "${BUILD_SHARED_LIBS}")
 set(BUILD_SHARED_LIBS OFF)
@@ -1035,6 +1039,19 @@ if (DOTNET_EXECUTABLE)
   set(RESX_OUTPUT_DIR "${CMAKE_BINARY_DIR}/Generated/I18N")
   file(MAKE_DIRECTORY "${RESX_OUTPUT_DIR}")
 
+  # Optional texts of a distribution or a fork: .resx files whose entries replace or add to the ones of
+  # the same name in Localization/, so those stay unedited (docs/translation-system.md).
+  set(MU_LOCALIZATION_OVERLAY_DIR "" CACHE PATH "Folder of .resx files that override src/Localization")
+  set(RESX_OVERLAY_DEPENDS "")
+  set(RESX_OVERLAY_ARGS "")
+  if(MU_LOCALIZATION_OVERLAY_DIR)
+    include("${CMAKE_CURRENT_SOURCE_DIR}/../cmake/ResxOverlay.cmake")
+    mu_resx_overlay_depends("${MU_LOCALIZATION_OVERLAY_DIR}" "${CMAKE_BINARY_DIR}/Generated/resx_overlay_files.txt"
+                            RESX_OVERLAY_DEPENDS)
+    mu_native_path("${MU_LOCALIZATION_OVERLAY_DIR}" RESX_OVERLAY_DIR_NATIVE)
+    set(RESX_OVERLAY_ARGS --overlay "${RESX_OVERLAY_DIR_NATIVE}")
+  endif()
+
   file(GLOB RESX_FILES CONFIGURE_DEPENDS "${RESX_INPUT_DIR}/*.resx")
   file(GLOB_RECURSE RESXGEN_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/../tools/ResxGen/*.cs")
 
@@ -1079,8 +1096,8 @@ if (DOTNET_EXECUTABLE)
               "DOTNET_CLI_HOME=${DOTNET_TEMP_DIR_NATIVE}"
               "${DOTNET_EXECUTABLE}" run --project "${RESXGEN_PROJ_NATIVE}" -c Release
               -- --input "${RESX_INPUT_DIR_NATIVE}" --output "${RESX_OUTPUT_DIR_NATIVE}"
-              --wide-groups Game,Dialog --item-text-groups Game,Dialog
-      DEPENDS ${RESX_FILES} ${RESXGEN_SOURCES} "${RESXGEN_PROJ}"
+              --wide-groups Game,Dialog --item-text-groups Game,Dialog ${RESX_OVERLAY_ARGS}
+      DEPENDS ${RESX_FILES} ${RESX_OVERLAY_DEPENDS} ${RESXGEN_SOURCES} "${RESXGEN_PROJ}"
       COMMENT "ResxGen: regenerating C++ I18N accessors from .resx"
       VERBATIM
     )

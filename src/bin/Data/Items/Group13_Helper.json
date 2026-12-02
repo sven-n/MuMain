@@ -4408,6 +4408,7 @@
       "height": 3,
       "slot": "pet",
       "durability": 255,
+      "buyPrice": 1000000,
       "repairable": false,
       "classRequirements": {
         "darkWizard": 1,
@@ -4439,6 +4440,7 @@
       "height": 3,
       "slot": "pet",
       "durability": 255,
+      "buyPrice": 1000000,
       "repairable": false,
       "classRequirements": {
         "darkWizard": 1,
@@ -4470,6 +4472,7 @@
       "height": 3,
       "slot": "pet",
       "durability": 255,
+      "buyPrice": 1000000,
       "repairable": false,
       "classRequirements": {
         "darkWizard": 1,
@@ -4501,6 +4504,7 @@
       "height": 3,
       "slot": "pet",
       "durability": 255,
+      "buyPrice": 1000000,
       "repairable": false,
       "classRequirements": {
         "darkWizard": 1,
@@ -4532,6 +4536,7 @@
       "height": 3,
       "slot": "pet",
       "durability": 255,
+      "buyPrice": 1000000,
       "repairable": false,
       "classRequirements": {
         "darkWizard": 1,

@@ -233,6 +233,7 @@ mu_add_test(
         test_dark_lord_pet_tooltip.cpp
         test_item_bytes.cpp
         test_item_database_files.cpp
+        test_mu_helper_data.cpp
         test_item_descriptions.cpp
         test_item_exchange_file.cpp
         test_item_mesh_list.cpp
@@ -404,3 +405,15 @@ endforeach()
 # an error on every load of its map.
 add_test(NAME model_files_are_readable
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/check_model_files.py" "${CMAKE_SOURCE_DIR}/src/bin/Data")
+
+# The camera zoom file (Data/Camera/PlayerZoom.json).
+mu_add_test(
+    NAME player_zoom_data_tests
+    SOURCES
+        test_player_zoom.cpp
+    LINK_LIBS
+        MuClient
+)
+target_compile_definitions(player_zoom_data_tests PRIVATE
+    MU_TEST_DATA_DIR="${CMAKE_SOURCE_DIR}/src/bin/Data"
+)

@@ -12,7 +12,8 @@ TEST_CASE("a sun shadow map that fails to allocate gives way until another size 
     CHECK_FALSE(map.WantedSizeFailed());
 
     map.Request(2048u);
-    CHECK(map.PrepareMap() == nullptr);
+    CHECK_FALSE(map.Prepare(map.Resolution()));
+    CHECK(map.MapToDraw() == nullptr);
     CHECK(map.WantedSizeFailed());
     CHECK_FALSE(map.IsAvailable());
 
@@ -30,7 +31,8 @@ TEST_CASE("without a request the map's failure stands and nothing is allocated [
 {
     mu::SdlGpuSunShadowMap map;
     map.Want(4096u);
-    CHECK(map.PrepareMap() == nullptr);
+    CHECK(map.Prepare(0u));
+    CHECK(map.MapToDraw() == nullptr);
     CHECK_FALSE(map.WantedSizeFailed());
     CHECK(map.Bound() == nullptr);
 }

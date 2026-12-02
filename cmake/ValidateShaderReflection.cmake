@@ -302,6 +302,8 @@ set(shader_specs
     "post_fsr_easu.frag|frag||1|0|1"
     "post_fsr_rcas.frag|frag||1|0|1"
     "sun_depth.frag|frag||1|0|1"
+    "ui_model_resolve.frag|frag||1|0|1"
+    "ui_model_coverage.frag|frag||0|0|0"
 )
 
 foreach(shader_spec IN LISTS shader_specs)

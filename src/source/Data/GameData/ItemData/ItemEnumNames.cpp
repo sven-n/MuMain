@@ -69,6 +69,7 @@ constexpr std::array<EnumName<ItemTag>, static_cast<size_t>(ItemTag::Count)> Ite
     {ItemTag::BloodCastleTicketPart, "bloodCastleTicketPart"},
     {ItemTag::SecondClassQuestItem, "secondClassQuestItem"},
     {ItemTag::ThirdClassQuestItem, "thirdClassQuestItem"},
+    {ItemTag::NeedsHeroStatusQuest, "needsHeroStatusQuest"},
     {ItemTag::SummonerBook, "summonerBook"},
     {ItemTag::DivineArchangelWeapon, "divineArchangelWeapon"},
     {ItemTag::Sceptre, "sceptre"},

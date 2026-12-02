@@ -1,0 +1,37 @@
+{
+  "formatVersion": 1,
+  "levels": [
+    {
+      "distance": 1000.0,
+      "viewScale": 1.0
+    },
+    {
+      "distance": 1100.0,
+      "viewScale": 1.0
+    },
+    {
+      "distance": 1200.0,
+      "viewScale": 1.0
+    },
+    {
+      "distance": 1300.0,
+      "viewScale": 1.0
+    },
+    {
+      "distance": 1400.0,
+      "viewScale": 1.04
+    },
+    {
+      "distance": 1500.0,
+      "viewScale": 1.08
+    },
+    {
+      "distance": 1600.0,
+      "viewScale": 1.23
+    },
+    {
+      "distance": 1700.0,
+      "viewScale": 1.33
+    }
+  ]
+}

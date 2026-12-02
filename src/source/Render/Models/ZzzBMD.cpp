@@ -2297,7 +2297,10 @@ void BMD::DrawMesh(const Render::ModelDrawing::MeshDraw& draw) const
             .textureCoordinates = textureCoordinates,
             .translate = draw.skin.translate,
             .lightEnabled = usesCpuLighting,
-            .specularStrength = texture->IsSkin || texture->IsHair ? 0.0f : SpecularStrength,
+            .surface = {.model = Name,
+                        .mesh = meshIndex,
+                        .skinOrHair = texture->IsSkin || texture->IsHair,
+                        .specularStrength = texture->IsSkin || texture->IsHair ? 0.0f : SpecularStrength},
         };
         // A model file's normal map (Enhanced lighting only), for draws on the mesh's own coordinates.
         if (gltfModel && useMeshTextureCoordinates)

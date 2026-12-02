@@ -13,6 +13,7 @@
 // (Models.json, Sounds.json).
 namespace Data::Monsters::Json
 {
+using Data::Json::WriteFloat;
 using Items::Json::KeySet;
 using Items::Json::OrderedJson;
 
@@ -67,9 +68,6 @@ bool ReadMaps(const OrderedJson& json, const std::string& key, std::vector<Data:
 // Two frames, the first below the second: [7, 8].
 bool ReadFrames(const OrderedJson& json, const std::string& key, std::pair<float, float>& frames, EntryIssues& issues);
 
-// 0.7 instead of 0.69999998807907104: the shortest text that reads back as
-// the same float; 270 instead of 270.0.
-OrderedJson WriteFloat(float value);
 OrderedJson WriteAnimationList(const std::vector<int>& animations);
 OrderedJson WriteFrames(const std::pair<float, float>& frames);
 } // namespace Data::Monsters::Json

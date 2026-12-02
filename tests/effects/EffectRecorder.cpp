@@ -1,6 +1,7 @@
 #include "stdafx.h"
 
 #include "EffectRecorder.h"
+#include "PinnedWorld.h"
 #include "RecorderFields.h"
 
 #include "Core/Platform/IPlatformAudio.h"
@@ -16,6 +17,7 @@
 
 #include <algorithm>
 #include <bit>
+#include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -26,18 +28,14 @@
 #include <type_traits>
 #include <vector>
 
+// The particle wind MoveParticles keeps from frame to frame (ZzzEffectParticle.cpp).
+extern vec3_t g_vParticleWind;
+extern vec3_t g_vParticleWindVelo;
+
 namespace EffectRecorder
 {
 namespace
 {
-constexpr unsigned RecordSeed = 20261003;
-constexpr double PinnedWorldTime = 1234567.25;
-constexpr int PinnedWorld = 0; // Lorencia
-constexpr unsigned char HeroTileX = 102;
-constexpr unsigned char HeroTileY = 98;
-constexpr float OwnerAngle = 45.f;
-constexpr int MonsterModel = MODEL_PLAYER + 3; // any model number other than the player
-
 // The second set of call arguments: uneven values that no case or default uses.
 constexpr float UnevenScale = 1.75f;
 constexpr short UnevenPkKey = 37;
@@ -54,78 +52,9 @@ constexpr std::array<float, 3> SecondLight{0.35f, 0.55f, 0.65f};
 // The named fields of the pool elements (RecorderFields.h).
 using RecorderFields::VisitFields;
 
-// ---------------------------------------------------------------------------
-// The world the recorder pins: owners, pattern targets, names of pointers.
-// ---------------------------------------------------------------------------
-using Bones = std::unique_ptr<vec34_t[]>;
-
-struct World
-{
-    std::unique_ptr<CHARACTER[]> characters{new CHARACTER[MAX_CHARACTERS_CLIENT + 1]{}};
-    OBJECT patternObject; // what Owner/Target point at in pattern B
-    Bones patternBones{new vec34_t[MAX_BONES]{}};
-    Bones heroBones{new vec34_t[MAX_BONES]{}};
-    Bones monsterBones{new vec34_t[MAX_BONES]{}};
-    OBJECT heroBefore;
-    OBJECT monsterBefore;
-
-    CHARACTER* Hero()
-    {
-        return &characters[0];
-    }
-    CHARACTER* Monster()
-    {
-        return &characters[1];
-    }
-};
-
-void FillBones(Bones& bones, float base)
-{
-    float value = base;
-    for (int i = 0; i < MAX_BONES; ++i)
-    {
-        for (auto& row : bones[i])
-        {
-            for (float& element : row)
-            {
-                element = value;
-                value += 0.125f;
-            }
-        }
-    }
-}
-
-// The owners are set up with the game's own CreateCharacterPointer; it leaves
-// BoneTransform uninitialised (new vec34_t[]), so the recorder points it at
-// bones with fixed values.
-void SetUpCharacter(CHARACTER* character, int model, unsigned char tileX, Bones& bones, float boneBase)
-{
-    CreateCharacterPointer(character, model, tileX, HeroTileY, OwnerAngle);
-    delete[] character->Object.BoneTransform;
-    FillBones(bones, boneBase);
-    character->Object.BoneTransform = bones.get();
-}
-
-World& GetWorld()
-{
-    static World world = []
-    {
-        World created;
-        CHARACTER* previousCharacters = CharactersClient;
-        CHARACTER* previousHero = Hero;
-        CharactersClient = created.characters.get();
-        Hero = created.Hero();
-        SetUpCharacter(created.Hero(), MODEL_PLAYER, HeroTileX, created.heroBones, 1.f);
-        SetUpCharacter(created.Monster(), MonsterModel, HeroTileX + 2, created.monsterBones, -1.f);
-        FillBones(created.patternBones, 500.f);
-        created.heroBefore = created.Hero()->Object;
-        created.monsterBefore = created.Monster()->Object;
-        CharactersClient = previousCharacters;
-        Hero = previousHero;
-        return created;
-    }();
-    return world;
-}
+using PinnedWorld::GetWorld;
+using PinnedWorld::RecordSeed;
+using PinnedWorld::World;
 
 // The index of `pointer` in the array [first, first + size), or -1. std::less
 // gives an order for pointers into different arrays, which < does not.
@@ -789,47 +718,6 @@ void CompareBlurs(Record& record, const BlurImage& image)
     }
 }
 
-// Pins the globals creation reads and restores them afterwards.
-class PinnedGlobals
-{
-public:
-    explicit PinnedGlobals(float frameFactor)
-        : m_frameFactor(FPS_ANIMATION_FACTOR), m_worldTime(WorldTime), m_scene(SceneFlag),
-          m_world(gMapManager.WorldActive), m_hero(Hero), m_characters(CharactersClient), m_audio(g_platformAudio)
-    {
-        World& world = GetWorld();
-        GetAudio().events.clear();
-        g_platformAudio = &GetAudio();
-        FPS_ANIMATION_FACTOR = frameFactor;
-        WorldTime = PinnedWorldTime;
-        SceneFlag = MAIN_SCENE;
-        gMapManager.WorldActive = PinnedWorld;
-        CharactersClient = world.characters.get();
-        Hero = world.Hero();
-    }
-    ~PinnedGlobals()
-    {
-        FPS_ANIMATION_FACTOR = m_frameFactor;
-        WorldTime = m_worldTime;
-        SceneFlag = m_scene;
-        gMapManager.WorldActive = m_world;
-        Hero = m_hero;
-        CharactersClient = m_characters;
-        g_platformAudio = m_audio;
-    }
-    PinnedGlobals(const PinnedGlobals&) = delete;
-    PinnedGlobals& operator=(const PinnedGlobals&) = delete;
-
-private:
-    float m_frameFactor;
-    double m_worldTime;
-    EGameScene m_scene;
-    int m_world;
-    CHARACTER* m_hero;
-    CHARACTER* m_characters;
-    mu::IPlatformAudio* m_audio;
-};
-
 OBJECT* OwnerObject(Owner owner)
 {
     switch (owner)
@@ -968,15 +856,16 @@ std::vector<EffectCall> SecondGeometryCallsFor(int type, std::span<const int> su
 
 Record RecordCall(const EffectCall& call, const Conditions& conditions)
 {
-    PinnedGlobals pinned(conditions.frameFactor);
+    GetAudio().events.clear();
+    PinnedWorld::PinnedGlobals pinned(conditions.frameFactor, &GetAudio());
     World& world = GetWorld();
     const PoolImage& image = GetImage(conditions.pattern);
     const BlurImage& blurImage = GetBlurImage(conditions.pattern);
     RestorePools(image);
     RestoreBlurs(blurImage);
     ClearTerrainLight();
-    world.Hero()->Object = world.heroBefore;
-    world.Monster()->Object = world.monsterBefore;
+    world.ResetOwners();
+    world.ResetModels();
 
     vec3_t position{call.position[0], call.position[1], call.position[2]};
     vec3_t angle{call.angle[0], call.angle[1], call.angle[2]};
@@ -1000,6 +889,126 @@ Record RecordCall(const EffectCall& call, const Conditions& conditions)
     const std::vector<std::string>& sounds = GetAudio().events;
     for (size_t i = 0; i < sounds.size(); ++i)
         record.push_back({Indexed("sounds", static_cast<int>(i)), sounds[i]});
+    return record;
+}
+
+namespace
+{
+// Counts the draws so far, then puts each generator back where it was; a count over the limit leaves it moved.
+void RecordDrawsKept(Record& record)
+{
+    const std::string rand = CountRandDraws();
+    const std::string random = CountRandomDraws();
+    record.push_back({"draws.rand", rand});
+    record.push_back({"draws.Random", random});
+    if (rand.front() != 'm')
+    {
+        Random::SeedRand(RecordSeed);
+        for (int i = std::stoi(rand); i > 0; --i)
+            Random::Rand();
+    }
+    if (random.front() != 'm')
+    {
+        Random::Seed(RecordSeed);
+        for (int i = std::stoi(random); i > 0; --i)
+            Random::RangeInt(0, INT32_MAX);
+    }
+}
+
+// The wind starts still in every recording and is put back afterwards.
+class StillWind
+{
+public:
+    StillWind()
+    {
+        for (int i = 0; i < 3; ++i)
+        {
+            m_wind[i] = g_vParticleWind[i];
+            m_velocity[i] = g_vParticleWindVelo[i];
+            g_vParticleWind[i] = 0.f;
+            g_vParticleWindVelo[i] = 0.f;
+        }
+    }
+    ~StillWind()
+    {
+        for (int i = 0; i < 3; ++i)
+        {
+            g_vParticleWind[i] = m_wind[i];
+            g_vParticleWindVelo[i] = m_velocity[i];
+        }
+    }
+    StillWind(const StillWind&) = delete;
+    StillWind& operator=(const StillWind&) = delete;
+
+private:
+    vec3_t m_wind;
+    vec3_t m_velocity;
+};
+
+// What differs from before the creation, after one frame; the light and the sounds are the frame's own.
+void RecordFrame(Record& record, const std::string& frame, const PoolImage& image, const BlurImage& blurImage)
+{
+    World& world = GetWorld();
+    Record state;
+    RecordDrawsKept(state);
+    ComparePools(state, image);
+    CompareSlot(state, "hero", -1, world.Hero()->Object, world.heroBefore);
+    CompareSlot(state, "monster", -1, world.Monster()->Object, world.monsterBefore);
+    CompareBlurs(state, blurImage);
+    RecordTerrainLight(state);
+    std::vector<std::string>& sounds = GetAudio().events;
+    for (size_t i = 0; i < sounds.size(); ++i)
+        state.push_back({Indexed("sounds", static_cast<int>(i)), sounds[i]});
+    sounds.clear();
+    ClearTerrainLight();
+    for (RecordedValue& value : state)
+        record.push_back({frame + value.path, std::move(value.value)});
+}
+} // namespace
+
+Record RecordParticleLifetime(const ParticleCall& call, const Conditions& conditions)
+{
+    GetAudio().events.clear();
+    PinnedWorld::PinnedGlobals pinned(conditions.frameFactor, &GetAudio());
+    StillWind wind;
+    World& world = GetWorld();
+    const PoolImage& image = GetImage(conditions.pattern);
+    const BlurImage& blurImage = GetBlurImage(conditions.pattern);
+    RestorePools(image);
+    RestoreBlurs(blurImage);
+    ClearTerrainLight();
+    world.ResetOwners();
+    world.ResetModels();
+
+    vec3_t position{call.position[0], call.position[1], call.position[2]};
+    vec3_t angle{call.angle[0], call.angle[1], call.angle[2]};
+    vec3_t light{call.light[0], call.light[1], call.light[2]};
+    Random::SeedRand(RecordSeed);
+    Random::Seed(RecordSeed);
+    CreateParticle(call.type, position, angle, light, call.subType, call.scale, OwnerObject(call.owner));
+
+    // Every slot is free before the call, so the particle the call created is the first. CreateParticle may write
+    // into the caller's arrays, as CreateEffect may.
+    Record record;
+    RecordFrame(record, "create: ", image, blurImage);
+    CompareArray(record, "create: call.Position", position, call.position);
+    CompareArray(record, "create: call.Angle", angle, call.angle);
+    CompareArray(record, "create: call.Light", light, call.light);
+    int frame = 0;
+    int afterDeath = Particles[0].Live ? -1 : 0;
+    while (afterDeath < FramesAfterDeath && frame < LifetimeFrameLimit)
+    {
+        MoveParticles();
+        ++frame;
+        RecordFrame(record, "frame " + std::to_string(frame) + ": ", image, blurImage);
+        if (afterDeath >= 0)
+            ++afterDeath;
+        else if (!Particles[0].Live)
+            afterDeath = 0;
+    }
+    record.push_back({"frames", std::to_string(frame)});
+    if (afterDeath < 0)
+        record.push_back({"truncated", "true"});
     return record;
 }
 
@@ -1069,6 +1078,20 @@ std::string DescribeArguments(const EffectCall& call, const Conditions& conditio
            Format(call.scale) + " pkKey " + std::to_string(call.pkKey) + " skill " + std::to_string(call.skillIndex) +
            "/" + std::to_string(call.skill) + "/" + std::to_string(call.skillSerialNum) + " target " +
            std::to_string(call.targetIndex) + " frameFactor " + Format(conditions.frameFactor) + " pattern " +
+           (conditions.pattern == SlotPattern::A ? "A" : "B");
+}
+
+std::string DescribeArguments(const ParticleCall& call, const Conditions& conditions)
+{
+    const ParticleCall defaults;
+    std::string geometry;
+    if (call.position != defaults.position || call.angle != defaults.angle || call.light != defaults.light)
+    {
+        geometry = " position " + FormatVector(call.position) + " angle " + FormatVector(call.angle) + " light " +
+                   FormatVector(call.light);
+    }
+    return "subType " + std::to_string(call.subType) + " owner " + OwnerName(call.owner) + geometry + " scale " +
+           Format(call.scale) + " frameFactor " + Format(conditions.frameFactor) + " pattern " +
            (conditions.pattern == SlotPattern::A ? "A" : "B");
 }
 

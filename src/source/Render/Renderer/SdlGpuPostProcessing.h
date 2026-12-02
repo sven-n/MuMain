@@ -49,11 +49,14 @@ struct SdlGpuCompositeUniform
     float ambientOcclusionStrength;
     // 1 when the bloom source holds this frame's additive light, which the occlusion leaves alone.
     float ambientOcclusionEffects;
+    // mu::ToneMapParameters from the frame extensions, for tone_map.hlsli; zeros without one.
+    float toneMapParameters[4];
 };
 static_assert(offsetof(SdlGpuCompositeUniform, bloomScale) == 8);
 static_assert(offsetof(SdlGpuCompositeUniform, gradingStrength) == 12);
 static_assert(offsetof(SdlGpuCompositeUniform, toneMapKnee) == 16);
-static_assert(sizeof(SdlGpuCompositeUniform) == 32);
+static_assert(offsetof(SdlGpuCompositeUniform, toneMapParameters) == 32);
+static_assert(sizeof(SdlGpuCompositeUniform) == 48);
 
 // Where the composite draws: inside the frame's UI pass (multisampled like it, with its depth), or
 // alone into a single-sample image of the frame's format that a later pass reads (edge smoothing).
@@ -105,6 +108,9 @@ public:
     // Blurs the bloom source down and back up the chain, each level added to the
     // next larger one at `levelFalloff`; the composite of the same frame adds the result.
     void RenderBloom(SDL_GPUCommandBuffer* commandBuffer, float levelFalloff);
+    // The bloom source holds this frame's additive light, blurred or not: the composite's ambient
+    // occlusion leaves that light alone even with bloom off.
+    void MarkBloomSourceRendered();
     // Every composite adds the bloom RenderBloom made until this is called: call it before the
     // frame's own bloom, so a frame without one never adds the last frame's. A composite that is
     // drawn again in the same frame (a final pass that could not run) keeps the bloom.
@@ -116,9 +122,10 @@ public:
     // table at the look's grading strength when one is set. The diagnostic
     // views show the bloom source or the bloom instead, ungraded.
     // `ambientOcclusion` (SdlGpuAmbientOcclusion, or null for none) darkens the scene at the look's
-    // strength. `target` says what kind of pass `pass` is.
+    // strength. `frame` gives the view shown and what the frame extensions see. `target` says what kind
+    // of pass `pass` is.
     void DrawComposite(SDL_GPUCommandBuffer* commandBuffer, SDL_GPURenderPass* pass, SdlGpuTargetSize size,
-                       const PostProcessingLook& look, PostProcessingView view, SDL_GPUTexture* ambientOcclusion,
+                       const PostProcessingLook& look, const FrameDescription& frame, SDL_GPUTexture* ambientOcclusion,
                        SdlGpuCompositeTarget target = SdlGpuCompositeTarget::FramePass);
 
     // Replaces the grading table (Render::PostProcessing::LoadGradingTable's
@@ -158,6 +165,7 @@ private:
     SDL_GPUTexture* m_bloomSourceTexture = nullptr;
     std::array<BloomLevel, BloomLevelCount> m_bloomLevels{};
     bool m_bloomRendered = false;
+    bool m_bloomSourceRendered = false;
 
     SDL_GPUTexture* m_gradingTexture = nullptr;
     bool m_gradingEnabled = false;

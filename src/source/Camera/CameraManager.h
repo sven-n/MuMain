@@ -67,6 +67,10 @@ public:
      * @brief Flips the zoom-lock flag (F10 key).
      */
     void ToggleZoomLock() { m_ZoomLocked = !m_ZoomLocked; }
+    void SetZoomLocked(bool locked)
+    {
+        m_ZoomLocked = locked;
+    }
 
     /**
      * @brief Resets the active camera's user-facing view (F11 key).

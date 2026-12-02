@@ -1,0 +1,78 @@
+#pragma clang diagnostic ignored "-Wmissing-prototypes"
+
+#include <metal_stdlib>
+#include <simd/simd.h>
+
+using namespace metal;
+
+struct FSInput
+{
+    float4 pos;
+    float2 uv;
+};
+
+struct UiModelUniforms
+{
+    float toneMapKnee;
+    float padding0;
+    float padding1;
+    float padding2;
+    float4 toneMapParameters;
+};
+
+struct main0_out
+{
+    float4 _entryPointOutput [[color(0)]];
+};
+
+struct main0_in
+{
+    float2 input_uv [[user(locn0)]];
+};
+
+static inline __attribute__((always_inline))
+float ToneMapChannel(thread const float& value, constant UiModelUniforms& _82)
+{
+    float range = 1.0 - _82.toneMapKnee;
+    return (value > _82.toneMapKnee) ? (_82.toneMapKnee + (range * (1.0 - exp((-(value - _82.toneMapKnee)) / range)))) : value;
+}
+
+static inline __attribute__((always_inline))
+float3 SceneToDisplay(thread float3& color, thread const float3& glow, constant UiModelUniforms& _82)
+{
+    if (_82.toneMapKnee < 1.0)
+    {
+        color = fast::max(color, float3(0.0));
+        float param = color.x;
+        float param_1 = color.y;
+        float param_2 = color.z;
+        color = float3(ToneMapChannel(param, _82), ToneMapChannel(param_1, _82), ToneMapChannel(param_2, _82));
+    }
+    if (any(glow > float3(0.0)))
+    {
+        color = float3(1.0) - ((float3(1.0) - color) * (float3(1.0) - fast::clamp(glow, float3(0.0), float3(1.0))));
+    }
+    return color;
+}
+
+static inline __attribute__((always_inline))
+float4 _main(thread const FSInput& _input, texture2d<float> atlas, sampler atlasSampler, constant UiModelUniforms& _82)
+{
+    float4 color = atlas.sample(atlasSampler, _input.uv);
+    float3 param = color.xyz;
+    float3 param_1 = float3(0.0);
+    float3 _51 = SceneToDisplay(param, param_1, _82);
+    return float4(_51, fast::clamp(color.w, 0.0, 1.0));
+}
+
+fragment main0_out main0(main0_in in [[stage_in]], constant UiModelUniforms& _82 [[buffer(0)]], texture2d<float> atlas [[texture(0)]], sampler atlasSampler [[sampler(0)]], float4 gl_FragCoord [[position]])
+{
+    main0_out out = {};
+    FSInput _input;
+    _input.pos = gl_FragCoord;
+    _input.uv = in.input_uv;
+    FSInput param = _input;
+    out._entryPointOutput = _main(param, atlas, atlasSampler, _82);
+    return out;
+}
+

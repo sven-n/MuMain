@@ -60,3 +60,4 @@ tests/data/baseline/*.txt text eol=lf
 # The patches must keep LF: they apply to downloaded archives (miniaudio, SDL_ttf and the
 # libraries it vendors), which are LF on every platform.
 cmake/patches/*.patch text eol=lf
+src/bin/Data/Camera/*.json text eol=lf

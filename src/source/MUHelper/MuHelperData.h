@@ -105,11 +105,17 @@ namespace MUHelper
 		bool bAutoAcceptFriend = false;
 		bool bAutoAcceptGuild = false;
 		bool bFallbackBasicAttack = true;
-	} ConfigData;
 
-	class ConfigDataSerDe {
-	public:
-		static void Serialize(const ConfigData& domain, PRECEIVE_MUHELPER_DATA& packet);
-		static void Deserialize(const PRECEIVE_MUHELPER_DATA& packet, ConfigData& domain);
-	};
-}
+        // The bytes of the saved data which this client does not use. A server
+        // or another client may keep settings there, so they are saved back as
+        // they were received.
+        std::array<BYTE, sizeof(PRECEIVE_MUHELPER_DATA::_UnusedPadding)> aUnusedBytes{};
+    } ConfigData;
+
+    class ConfigDataSerDe
+    {
+    public:
+        static void Serialize(const ConfigData& domain, PRECEIVE_MUHELPER_DATA& packet);
+        static void Deserialize(const PRECEIVE_MUHELPER_DATA& packet, ConfigData& domain);
+    };
+    } // namespace MUHelper

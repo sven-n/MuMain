@@ -214,6 +214,7 @@ can have several tags; the file lists them in the order below.
 | `ammunition` | Arrows and bolts |
 | `bloodCastleTicketPart` | Scroll of Archangel and Blood Bone |
 | `secondClassQuestItem`, `thirdClassQuestItem` | Class change quest items |
+| `needsHeroStatusQuest` | A scroll or crystal the client only asks the server to learn after the hero status quest (the third quest of the second class): Nova, Wizardry Enhance, Destruction, Multi-Shot and Recovery |
 | `summonerBook` | Summoner books |
 | `divineArchangelWeapon` | The Divine weapons of the Archangel |
 | `sceptre` | The Dark Lord's sceptres |
