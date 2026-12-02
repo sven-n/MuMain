@@ -65,6 +65,14 @@ public:
     void Begin();         // performs the teardown between frames; the main loop calls it once m_beginPending is set
     void Update();        // per-frame driver (runs in the scene-update phase)
     void RequestCancel(); // dialog's Cancel button; processed by Update()
+    // From the login scene, signs the cached session back in, for a layer which logged out on purpose. False
+    // without a session, outside the login scene or while a reconnect runs.
+    bool ResumeSession();
+    // The running reconnect is a ResumeSession(): no connection was lost.
+    bool IsResuming() const
+    {
+        return m_resuming;
+    }
     // Between frames, the connection closed while a map loaded: tears the half-built world down now and, with a
     // session to restore, reconnects from the login scene.
     void OnConnectionLostDuringMapLoad();
@@ -106,6 +114,7 @@ private:
     bool m_abortAfterTeardown = false; // cancel during Probing: tear down, then abort
     bool m_hasSession = false;
     bool m_muHelperWasActive = false; // MU Helper state to restore after reconnect
+    bool m_resuming = false;          // see ResumeSession()
     Phase m_phase = Phase::Idle;
     double m_phaseStartTime = 0.0;
 
