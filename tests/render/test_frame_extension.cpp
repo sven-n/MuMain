@@ -2,6 +2,7 @@
 
 #include "Render/Renderer/FrameDescription.h"
 #include "Render/Renderer/FrameExtension.h"
+#include "Render/Renderer/SceneLighting.h"
 
 #include <vector>
 
@@ -142,6 +143,44 @@ TEST_CASE("frame extensions set the composite's tone-map parameters in order [re
     CHECK(mu::ToneMapParametersFor(kFrame, mu::FrameExtensions()) == mu::ToneMapParameters{0.0f, 5.0f, 0.0f, 0.0f});
 }
 
+TEST_CASE("frame extensions give the UI models their own lighting and tone map [render][frame_extension]")
+{
+    // Lights the UI models apart from the scene and halves their composite's lane 0.
+    class UiModelExtension final : public mu::FrameExtension
+    {
+    public:
+        void AdjustToneMapParameters(const mu::FrameDescription&, mu::ToneMapParameters& parameters) const override
+        {
+            parameters[0] = 2.0f;
+        }
+        void AdjustUiModelLighting(const mu::FrameDescription&, mu::SceneLightingUniform& lighting) const override
+        {
+            lighting.diffuseCurve[1] = lighting.diffuseCurve[1] * 2.0f + 1.0f;
+        }
+        void AdjustUiModelToneMap(const mu::FrameDescription&, mu::ToneMapParameters& parameters) const override
+        {
+            parameters[0] *= 0.5f;
+        }
+    };
+
+    mu::SceneLightingUniform lighting{};
+    lighting.diffuseCurve[1] = 0.25f;
+    mu::AdjustUiModelLightingFor(kHdrFrame, lighting, mu::FrameExtensions());
+    CHECK(lighting.diffuseCurve[1] == 0.25f);
+    CHECK(mu::UiModelToneMapParametersFor(kHdrFrame, mu::FrameExtensions()) == mu::ToneMapParameters{});
+
+    UiModelExtension first;
+    UiModelExtension second;
+    Unregister unregister{{&first, &second}};
+    mu::RegisterFrameExtension(&first);
+    mu::RegisterFrameExtension(&second);
+    mu::AdjustUiModelLightingFor(kHdrFrame, lighting, mu::FrameExtensions());
+    CHECK(lighting.diffuseCurve[1] == 4.0f);
+    // The composite's parameters first (2), then each UI model adjustment.
+    CHECK(mu::ToneMapParametersFor(kHdrFrame, mu::FrameExtensions())[0] == 2.0f);
+    CHECK(mu::UiModelToneMapParametersFor(kHdrFrame, mu::FrameExtensions())[0] == 0.5f);
+}
+
 TEST_CASE("frame extensions set a surface material's lanes after the model's specular [render][frame_extension]")
 {
     // Writes lane 1 for one model's mesh, not on skin; lane 2 always, after doubling what an earlier one left.
@@ -218,6 +257,12 @@ TEST_CASE("a frame extension's defaults leave the frame as it is [render][frame_
     mu::SurfaceMaterial material{0.5f, 0.0f, 0.0f, 0.0f};
     defaults.AdjustSurfaceMaterial(kFrame, {.model = "Helm01"}, material);
     CHECK(material == mu::SurfaceMaterial{0.5f, 0.0f, 0.0f, 0.0f});
+    mu::SceneLightingUniform lighting{};
+    lighting.diffuseCurve[1] = 0.3f;
+    defaults.AdjustUiModelLighting(kHdrFrame, lighting);
+    CHECK(lighting.diffuseCurve[1] == 0.3f);
+    defaults.AdjustUiModelToneMap(kHdrFrame, toneMap);
+    CHECK(toneMap == mu::ToneMapParameters{});
     CHECK(defaults.ProvideGradingTable(kHdrFrame) == nullptr);
     CHECK_FALSE(defaults.HandleDeveloperCommand(L"$look linear on"));
 }

@@ -86,6 +86,26 @@ ToneMapParameters ToneMapParametersFor(const FrameDescription& frame, std::span<
     return parameters;
 }
 
+void AdjustUiModelLightingFor(const FrameDescription& frame, SceneLightingUniform& lighting,
+                              std::span<FrameExtension* const> extensions)
+{
+    for (const FrameExtension* extension : extensions)
+    {
+        extension->AdjustUiModelLighting(frame, lighting);
+    }
+}
+
+ToneMapParameters UiModelToneMapParametersFor(const FrameDescription& frame,
+                                              std::span<FrameExtension* const> extensions)
+{
+    ToneMapParameters parameters = ToneMapParametersFor(frame, extensions);
+    for (const FrameExtension* extension : extensions)
+    {
+        extension->AdjustUiModelToneMap(frame, parameters);
+    }
+    return parameters;
+}
+
 SurfaceMaterial SurfaceMaterialFor(const FrameDescription& frame, const SurfaceSource& source,
                                    std::span<FrameExtension* const> extensions)
 {
