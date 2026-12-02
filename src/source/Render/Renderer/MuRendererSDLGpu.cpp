@@ -1446,11 +1446,6 @@ struct UiModelCell
     std::size_t endCmd = 0u;
     Render::UiModelAtlas::PixelRect bounds; // swapchain pixels
     Render::UiModelAtlas::PixelRect cell;
-    // A render target's capture: the size it was recorded across (bounds then cover all of it) and the
-    // texture that takes the cell's tone-mapped copy. 0 for a model the UI draws as a quad.
-    std::uint32_t captureWidth = 0u;
-    std::uint32_t captureHeight = 0u;
-    std::uint32_t renderTarget = 0u;
 };
 static std::vector<UiModelCell> s_uiModelCells;
 static std::optional<UiModelCell> s_openUiModel;
@@ -1555,6 +1550,9 @@ static Uint32 s_offscreenDepthH = 0u;
 // A render target's own depth buffer, sized to it. Several are captured every frame at
 // different sizes, which the shared one above would recreate for each.
 static std::unordered_map<std::uint32_t, SDL_GPUTexture*> s_renderTargetDepth;
+// Each render target's HDR view while the frame is HDR (s_frame.uiModelAtlas): its models draw there and are tone
+// mapped like the other UI models, then copied into the target's texture.
+static std::unordered_map<std::uint32_t, mu::SdlGpuUiModelView> s_renderTargetViews;
 // Drained at the start of the next frame: releasing an owned texture mid-frame sets
 // s_texturesInvalidated, which drops that whole frame's replay.
 static std::vector<std::uint32_t> s_pendingRenderTargetReleases;
@@ -1766,6 +1764,11 @@ static bool ReleaseOwnedTextureById(std::uint32_t id)
             SDL_ReleaseGPUTexture(s_device, depth->second);
         }
         s_renderTargetDepth.erase(depth);
+    }
+    if (const auto view = s_renderTargetViews.find(id); view != s_renderTargetViews.end())
+    {
+        view->second.Release();
+        s_renderTargetViews.erase(view);
     }
     s_texturesInvalidated = true;
     return true;
@@ -2406,6 +2409,11 @@ public:
         ReleaseGroundShadowMask();
         s_ambientOcclusion.Release();
         s_uiModelAtlas.Release();
+        for (auto& [id, view] : s_renderTargetViews)
+        {
+            view.Release();
+        }
+        s_renderTargetViews.clear();
         s_finalPasses.Release();
         ReleaseScaledSceneDepths();
         s_postProcessing.Release();
@@ -2792,7 +2800,13 @@ public:
         if (!frame.postProcessed || frame.sceneSize == frame.windowSize)
             ReleaseScaledSceneDepths();
         if (!frame.uiModelAtlas)
+        {
             s_uiModelAtlas.ReleaseTargets();
+            for (auto& [id, view] : s_renderTargetViews)
+            {
+                view.Release();
+            }
+        }
     }
 
     [[nodiscard]] static mu::SdlGpuTargetSize TargetSize(Render::PostProcessing::FrameSize size)
@@ -5028,29 +5042,8 @@ public:
             return;
         }
 
-        // A render target shows models in the UI as well: they are drawn and tone mapped in the atlas like
-        // the others, and the cell is then copied into the target's texture.
-        std::optional<Render::UiModelAtlas::PixelRect> cell;
-        if (s_frame.uiModelAtlas && s_renderTargetDepth.contains(s_offscreenCaptureTextureId))
-        {
-            cell = s_uiModelLayout.Place(s_offscreenCaptureWidth, s_offscreenCaptureHeight);
-        }
-        if (cell)
-        {
-            for (std::size_t i = s_offscreenCaptureStart; i < s_renderCmds.size(); ++i)
-            {
-                s_renderCmds[i].consumedByOffscreenCapture = true;
-            }
-            const Render::UiModelAtlas::PixelRect bounds{0, 0, s_offscreenCaptureWidth, s_offscreenCaptureHeight};
-            s_uiModelCells.push_back({s_offscreenCaptureStart, s_renderCmds.size(), bounds, *cell,
-                                      s_offscreenCaptureWidth, s_offscreenCaptureHeight, s_offscreenCaptureTextureId});
-        }
-        else
-        {
-            s_pendingOffscreenCaptures.push_back({s_offscreenCaptureStart, s_renderCmds.size(),
-                                                  s_offscreenCaptureTextureId, s_offscreenCaptureWidth,
-                                                  s_offscreenCaptureHeight});
-        }
+        s_pendingOffscreenCaptures.push_back({s_offscreenCaptureStart, s_renderCmds.size(), s_offscreenCaptureTextureId,
+                                              s_offscreenCaptureWidth, s_offscreenCaptureHeight});
         s_offscreenCaptureTextureId = 0u;
         s_offscreen2DProjection.reset();
         s_previousDrawCommands.fill(kNoDrawCommand);
@@ -8368,7 +8361,7 @@ private:
         {
             return;
         }
-        s_renderPass = s_uiModelAtlas.BeginDraw(s_cmdBuf);
+        s_renderPass = s_uiModelAtlas.Atlas().BeginDraw(s_cmdBuf);
         if (!s_renderPass)
         {
             mu::log::Get("render")->warn("SDL_gpu -- UI model atlas pass failed: {}", SDL_GetError());
@@ -8380,10 +8373,8 @@ private:
         Render::SdlGpuReplayState replayState;
         for (const UiModelCell& model : s_uiModelCells)
         {
-            const bool capture = model.renderTarget != 0u;
-            s_replayCellFromWindow = Render::UiModelAtlas::CellFromWindow(
-                capture ? model.captureWidth : s_swapW, capture ? model.captureHeight : s_swapH, model.bounds,
-                model.cell, s_uiModelAtlas.Size());
+            s_replayCellFromWindow =
+                Render::UiModelAtlas::CellFromWindow(s_swapW, s_swapH, model.bounds, model.cell, s_uiModelAtlas.Size());
             const SDL_Rect scissor{model.cell.x, model.cell.y, static_cast<int>(model.cell.width),
                                    static_cast<int>(model.cell.height)};
             if (replayState.SelectScissor(scissor))
@@ -8399,39 +8390,76 @@ private:
         }
         s_replayCellFromWindow.reset();
         s_hdrScenePass = false;
-        s_uiModelAtlas.MarkCoverage(s_renderPass);
+        s_uiModelAtlas.MarkCoverage(s_renderPass, s_uiModelAtlas.Atlas());
         SDL_EndGPURenderPass(s_renderPass);
         s_renderPass = nullptr;
 
+        if (!s_uiModelAtlas.ToneMap(s_cmdBuf, s_uiModelAtlas.Atlas(), UiModelResolveUniform()))
+        {
+            mu::log::Get("render")->warn("SDL_gpu -- UI model tone map pass failed: {}", SDL_GetError());
+        }
+    }
+
+    // The tone map of the models drawn for the UI: the scene's, without bloom or grading.
+    [[nodiscard]] static mu::SdlGpuUiModelResolveUniform UiModelResolveUniform()
+    {
         mu::SdlGpuUiModelResolveUniform uniform;
         uniform.toneMapKnee = mu::HdrToneMapKnee;
         const mu::ToneMapParameters toneMap = mu::ToneMapParametersFor(s_frame, mu::FrameExtensions());
         std::copy(toneMap.begin(), toneMap.end(), uniform.toneMapParameters);
-        if (!s_uiModelAtlas.ToneMap(s_cmdBuf, uniform))
+        return uniform;
+    }
+
+    // A render target's capture drawn as the other UI models are: into its own HDR view with the scene's HDR
+    // pipelines, tone mapped, then copied into the target's texture. False when any step cannot run, before
+    // the target was written: the caller then draws the capture directly.
+    [[nodiscard]] static bool ReplayRenderTargetThroughView(const PendingOffscreenCapture& capture,
+                                                            SDL_GPUTexture* target, bool boneDataReady)
+    {
+        mu::SdlGpuUiModelView& view = s_renderTargetViews[capture.textureId];
+        const SDL_GPUSampleCount samples = mu::GetSdlGpuSampleCount(s_sampleCount).value_or(SDL_GPU_SAMPLECOUNT_1);
+        if (!s_uiModelAtlas.PrepareView(view, capture.width, capture.height, samples))
         {
-            mu::log::Get("render")->warn("SDL_gpu -- UI model tone map pass failed: {}", SDL_GetError());
-            return;
+            return false;
         }
-        for (const UiModelCell& model : s_uiModelCells)
+        s_renderPass = view.BeginDraw(s_cmdBuf);
+        if (!s_renderPass)
         {
-            const auto target = model.renderTarget != 0u ? s_textureMap.find(model.renderTarget) : s_textureMap.end();
-            if (target == s_textureMap.end())
+            return false;
+        }
+        const SDL_Rect scissor{0, 0, static_cast<int>(capture.width), static_cast<int>(capture.height)};
+        SDL_SetGPUScissor(s_renderPass, &scissor);
+        PushSceneLightingUniforms();
+        BindLitSamplers();
+        s_hdrScenePass = true;
+        Render::SdlGpuReplayState replayState;
+        for (std::size_t i = capture.startCmd; i < capture.endCmd && i < s_renderCmds.size(); ++i)
+        {
+            const RenderCmd& cmd = s_renderCmds[i];
+            if (IsDrawCommand(cmd.type))
             {
-                continue;
+                ReplayDrawCommand(cmd, cmd.pipeline, boneDataReady, scissor, replayState);
             }
-            SDL_GPUBlitInfo blit{};
-            blit.source.texture = s_uiModelAtlas.Display();
-            blit.source.x = static_cast<Uint32>(model.cell.x);
-            blit.source.y = static_cast<Uint32>(model.cell.y);
-            blit.source.w = model.cell.width;
-            blit.source.h = model.cell.height;
-            blit.destination.texture = static_cast<SDL_GPUTexture*>(target->second);
-            blit.destination.w = model.captureWidth;
-            blit.destination.h = model.captureHeight;
-            blit.load_op = SDL_GPU_LOADOP_DONT_CARE;
-            blit.filter = SDL_GPU_FILTER_NEAREST;
-            SDL_BlitGPUTexture(s_cmdBuf, &blit);
         }
+        s_hdrScenePass = false;
+        s_uiModelAtlas.MarkCoverage(s_renderPass, view);
+        SDL_EndGPURenderPass(s_renderPass);
+        s_renderPass = nullptr;
+        if (!s_uiModelAtlas.ToneMap(s_cmdBuf, view, UiModelResolveUniform()))
+        {
+            return false;
+        }
+        SDL_GPUBlitInfo blit{};
+        blit.source.texture = view.Display();
+        blit.source.w = capture.width;
+        blit.source.h = capture.height;
+        blit.destination.texture = target;
+        blit.destination.w = capture.width;
+        blit.destination.h = capture.height;
+        blit.load_op = SDL_GPU_LOADOP_DONT_CARE;
+        blit.filter = SDL_GPU_FILTER_NEAREST;
+        SDL_BlitGPUTexture(s_cmdBuf, &blit);
+        return true;
     }
 
     // The UI's quad for a model drawn into the atlas: its cell's tone-mapped copy over the model's
@@ -8439,7 +8467,7 @@ private:
     void RecordUiModelQuad(const UiModelCell& model)
     {
         SDL_GPUGraphicsPipeline* const pipeline = s_pipelines2DDepthOff[static_cast<int>(BlendMode::Mixed)];
-        SDL_GPUTexture* const display = s_uiModelAtlas.Display();
+        SDL_GPUTexture* const display = s_uiModelAtlas.Atlas().Display();
         if (!pipeline || !display)
         {
             return;
@@ -8507,6 +8535,15 @@ private:
             // and the editor's opaque backdrop.
             const auto targetDepth = s_renderTargetDepth.find(capture.textureId);
             const bool isRenderTarget = targetDepth != s_renderTargetDepth.end();
+            if (isRenderTarget && s_frame.uiModelAtlas &&
+                ReplayRenderTargetThroughView(capture, static_cast<SDL_GPUTexture*>(textureIt->second), boneDataReady))
+            {
+                for (std::size_t i = capture.startCmd; i < capture.endCmd && i < s_renderCmds.size(); ++i)
+                {
+                    s_renderCmds[i].consumedByOffscreenCapture = true;
+                }
+                continue;
+            }
             if (!isRenderTarget && !EnsureOffscreenDepthTexture(capture.width, capture.height))
             {
                 continue;

@@ -12,15 +12,15 @@ constexpr Uint32 FullscreenVertexCount = 3u;
 constexpr SDL_GPUTextureFormat AtlasFormat = SDL_GPU_TEXTUREFORMAT_R16G16B16A16_FLOAT;
 constexpr SDL_GPUTextureFormat DisplayFormat = SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM;
 
-SDL_GPUTexture* CreateTexture(SDL_GPUDevice* device, SDL_GPUTextureFormat format, Uint32 size,
+SDL_GPUTexture* CreateTexture(SDL_GPUDevice* device, SDL_GPUTextureFormat format, Uint32 width, Uint32 height,
                               SDL_GPUSampleCount samples, SDL_GPUTextureUsageFlags usage)
 {
     SDL_GPUTextureCreateInfo info{};
     info.type = SDL_GPU_TEXTURETYPE_2D;
     info.format = format;
     info.usage = usage;
-    info.width = size;
-    info.height = size;
+    info.width = width;
+    info.height = height;
     info.layer_count_or_depth = 1u;
     info.num_levels = 1u;
     info.sample_count = samples;
@@ -134,42 +134,51 @@ bool SdlGpuUiModelAtlas::IsAvailable() const
     return m_resolvePipeline && m_coveragePipeline && m_pointSampler;
 }
 
-bool SdlGpuUiModelAtlas::Prepare(Uint32 size, SDL_GPUSampleCount samples)
+bool SdlGpuUiModelView::Prepare(SDL_GPUDevice* device, Uint32 width, Uint32 height, SDL_GPUSampleCount samples)
 {
-    // The coverage pipeline is built for the sample count the pipelines were last built at.
-    if (!IsAvailable() || samples != m_pipelineSamples)
-    {
-        return false;
-    }
-    if (m_color && m_size == size && m_samples == samples)
+    if (m_color && m_device == device && m_width == width && m_height == height && m_samples == samples)
     {
         return true;
     }
-    ReleaseTargets();
+    const Shape shape{device, width, height, samples};
+    if (m_failed == shape)
+    {
+        return false;
+    }
+    Release();
+    if (!device || width == 0u || height == 0u)
+    {
+        return false;
+    }
+    m_device = device;
     const bool multisampled = samples != SDL_GPU_SAMPLECOUNT_1;
-    m_color = CreateTexture(m_device, AtlasFormat, size, samples,
+    m_color = CreateTexture(device, AtlasFormat, width, height, samples,
                             multisampled ? SDL_GPU_TEXTUREUSAGE_COLOR_TARGET
                                          : SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER);
     if (multisampled)
     {
-        m_resolved = CreateTexture(m_device, AtlasFormat, size, SDL_GPU_SAMPLECOUNT_1,
+        m_resolved = CreateTexture(device, AtlasFormat, width, height, SDL_GPU_SAMPLECOUNT_1,
                                    SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER);
     }
-    m_depth = CreateTexture(m_device, SdlGpuDepthFormat, size, samples, SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET);
-    m_display = CreateTexture(m_device, DisplayFormat, size, SDL_GPU_SAMPLECOUNT_1,
+    m_depth =
+        CreateTexture(device, SdlGpuDepthFormat, width, height, samples, SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET);
+    m_display = CreateTexture(device, DisplayFormat, width, height, SDL_GPU_SAMPLECOUNT_1,
                               SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER);
     if (!m_color || (multisampled && !m_resolved) || !m_depth || !m_display)
     {
-        log::Get("render")->error("SDL_gpu -- UI model atlas textures failed ({0}x{0}): {1}", size, SDL_GetError());
-        ReleaseTargets();
+        log::Get("render")->error("SDL_gpu -- UI model textures failed ({}x{}): {}", width, height, SDL_GetError());
+        Release();
+        m_failed = shape;
         return false;
     }
-    m_size = size;
+    m_failed.reset();
+    m_width = width;
+    m_height = height;
     m_samples = samples;
     return true;
 }
 
-SDL_GPURenderPass* SdlGpuUiModelAtlas::BeginDraw(SDL_GPUCommandBuffer* commandBuffer) const
+SDL_GPURenderPass* SdlGpuUiModelView::BeginDraw(SDL_GPUCommandBuffer* commandBuffer) const
 {
     if (!m_color)
     {
@@ -201,36 +210,55 @@ SDL_GPURenderPass* SdlGpuUiModelAtlas::BeginDraw(SDL_GPUCommandBuffer* commandBu
     SDL_GPURenderPass* const pass = SDL_BeginGPURenderPass(commandBuffer, &colorTarget, 1, &depthTarget);
     if (pass)
     {
-        const auto size = static_cast<float>(m_size);
-        const SDL_GPUViewport viewport{0.0f, 0.0f, size, size, 0.0f, 1.0f};
+        const SDL_GPUViewport viewport{0.0f, 0.0f, static_cast<float>(m_width), static_cast<float>(m_height),
+                                       0.0f, 1.0f};
         SDL_SetGPUViewport(pass, &viewport);
     }
     return pass;
 }
 
-void SdlGpuUiModelAtlas::MarkCoverage(SDL_GPURenderPass* pass) const
+void SdlGpuUiModelView::Release()
+{
+    ReleaseTexture(m_device, m_color);
+    ReleaseTexture(m_device, m_resolved);
+    ReleaseTexture(m_device, m_depth);
+    ReleaseTexture(m_device, m_display);
+    m_width = 0u;
+    m_height = 0u;
+    m_samples = SDL_GPU_SAMPLECOUNT_1;
+}
+
+bool SdlGpuUiModelAtlas::PrepareView(SdlGpuUiModelView& view, Uint32 width, Uint32 height,
+                                     SDL_GPUSampleCount samples) const
+{
+    // The coverage pipeline is built for the sample count the pipelines were last built at.
+    return IsAvailable() && samples == m_pipelineSamples && view.Prepare(m_device, width, height, samples);
+}
+
+void SdlGpuUiModelAtlas::MarkCoverage(SDL_GPURenderPass* pass, const SdlGpuUiModelView& view) const
 {
     if (!m_coveragePipeline)
     {
         return;
     }
-    const auto size = static_cast<float>(m_size);
-    const SDL_GPUViewport atDepthOne{0.0f, 0.0f, size, size, 1.0f, 1.0f};
-    const SDL_Rect scissor{0, 0, static_cast<int>(m_size), static_cast<int>(m_size)};
+    const SDL_GPUViewport atDepthOne{0.0f, 0.0f, static_cast<float>(view.Width()), static_cast<float>(view.Height()),
+                                     1.0f, 1.0f};
+    const SDL_Rect scissor{0, 0, static_cast<int>(view.Width()), static_cast<int>(view.Height())};
     SDL_SetGPUViewport(pass, &atDepthOne);
     SDL_SetGPUScissor(pass, &scissor);
     SDL_BindGPUGraphicsPipeline(pass, m_coveragePipeline);
     SDL_DrawGPUPrimitives(pass, FullscreenVertexCount, 1, 0, 0);
 }
 
-bool SdlGpuUiModelAtlas::ToneMap(SDL_GPUCommandBuffer* commandBuffer, const SdlGpuUiModelResolveUniform& uniform) const
+bool SdlGpuUiModelAtlas::ToneMap(SDL_GPUCommandBuffer* commandBuffer, const SdlGpuUiModelView& view,
+                                 const SdlGpuUiModelResolveUniform& uniform) const
 {
-    if (!m_display)
+    if (!view.Display() || !m_resolvePipeline)
     {
         return false;
     }
     SDL_GPUColorTargetInfo colorTarget{};
-    colorTarget.texture = m_display;
+    colorTarget.texture = view.Display();
     colorTarget.load_op = SDL_GPU_LOADOP_DONT_CARE;
     colorTarget.store_op = SDL_GPU_STOREOP_STORE;
     colorTarget.cycle = true;
@@ -239,18 +267,23 @@ bool SdlGpuUiModelAtlas::ToneMap(SDL_GPUCommandBuffer* commandBuffer, const SdlG
     {
         return false;
     }
-    const auto size = static_cast<float>(m_size);
-    const SDL_GPUViewport viewport{0.0f, 0.0f, size, size, 0.0f, 1.0f};
-    const SDL_Rect scissor{0, 0, static_cast<int>(m_size), static_cast<int>(m_size)};
+    const SDL_GPUViewport viewport{0.0f, 0.0f, static_cast<float>(view.Width()), static_cast<float>(view.Height()),
+                                   0.0f, 1.0f};
+    const SDL_Rect scissor{0, 0, static_cast<int>(view.Width()), static_cast<int>(view.Height())};
     SDL_SetGPUViewport(pass, &viewport);
     SDL_SetGPUScissor(pass, &scissor);
     SDL_BindGPUGraphicsPipeline(pass, m_resolvePipeline);
-    const SDL_GPUTextureSamplerBinding atlas{m_resolved ? m_resolved : m_color, m_pointSampler};
-    SDL_BindGPUFragmentSamplers(pass, 0, &atlas, 1);
+    const SDL_GPUTextureSamplerBinding drawn{view.Drawn(), m_pointSampler};
+    SDL_BindGPUFragmentSamplers(pass, 0, &drawn, 1);
     SDL_PushGPUFragmentUniformData(commandBuffer, 0, &uniform, sizeof(uniform));
     SDL_DrawGPUPrimitives(pass, FullscreenVertexCount, 1, 0, 0);
     SDL_EndGPURenderPass(pass);
     return true;
+}
+
+bool SdlGpuUiModelAtlas::Prepare(Uint32 size, SDL_GPUSampleCount samples)
+{
+    return PrepareView(m_atlas, size, size, samples);
 }
 
 void SdlGpuUiModelAtlas::Release()
@@ -267,12 +300,7 @@ void SdlGpuUiModelAtlas::Release()
 
 void SdlGpuUiModelAtlas::ReleaseTargets()
 {
-    ReleaseTexture(m_device, m_color);
-    ReleaseTexture(m_device, m_resolved);
-    ReleaseTexture(m_device, m_depth);
-    ReleaseTexture(m_device, m_display);
-    m_size = 0u;
-    m_samples = SDL_GPU_SAMPLECOUNT_1;
+    m_atlas.Release();
 }
 
 } // namespace mu
