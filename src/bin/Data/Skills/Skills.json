@@ -13,13 +13,13 @@
       "mana": 42,
       "distance": 6,
       "energy": 100,
-      "masteryType": 1,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
       },
-      "type": 2,
-      "isDamage": 2
+      "isDamage": 2,
+      "type": "debuff",
+      "masteryType": "poison"
     },
     {
       "number": 2,
@@ -33,13 +33,13 @@
       "mana": 12,
       "distance": 6,
       "energy": 100,
-      "masteryType": 4,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1,
         "summoner": 1
       },
-      "isDamage": 2
+      "isDamage": 2,
+      "masteryType": "earth"
     },
     {
       "number": 3,
@@ -53,12 +53,12 @@
       "mana": 15,
       "distance": 6,
       "energy": 100,
-      "masteryType": 2,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
       },
-      "isDamage": 2
+      "isDamage": 2,
+      "masteryType": "lightning"
     },
     {
       "number": 4,
@@ -72,13 +72,13 @@
       "mana": 3,
       "distance": 6,
       "energy": 100,
-      "masteryType": 3,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1,
         "summoner": 1
       },
-      "isDamage": 2
+      "isDamage": 2,
+      "masteryType": "fire"
     },
     {
       "number": 5,
@@ -92,12 +92,12 @@
       "mana": 50,
       "distance": 6,
       "energy": 100,
-      "masteryType": 3,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
       },
-      "isDamage": 2
+      "isDamage": 2,
+      "masteryType": "fire"
     },
     {
       "number": 6,
@@ -110,7 +110,6 @@
       "mana": 30,
       "distance": 6,
       "energy": 100,
-      "masteryType": 255,
       "classRequirements": {
         "darkWizard": 1
       }
@@ -132,8 +131,9 @@
         "magicGladiator": 1,
         "summoner": 1
       },
-      "type": 2,
-      "isDamage": 2
+      "isDamage": 2,
+      "type": "debuff",
+      "masteryType": "ice"
     },
     {
       "number": 8,
@@ -146,12 +146,12 @@
       "mana": 60,
       "distance": 6,
       "energy": 100,
-      "masteryType": 5,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
       },
-      "isDamage": 2
+      "isDamage": 2,
+      "masteryType": "wind"
     },
     {
       "number": 9,
@@ -165,7 +165,6 @@
       "mana": 90,
       "distance": 6,
       "energy": 100,
-      "masteryType": 255,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
@@ -183,12 +182,12 @@
       "damage": 120,
       "mana": 160,
       "energy": 100,
-      "masteryType": 3,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
       },
-      "isDamage": 2
+      "isDamage": 2,
+      "masteryType": "fire"
     },
     {
       "number": 11,
@@ -202,7 +201,6 @@
       "mana": 5,
       "distance": 6,
       "energy": 100,
-      "masteryType": 255,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1,
@@ -222,12 +220,12 @@
       "mana": 140,
       "distance": 6,
       "energy": 110,
-      "masteryType": 6,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
       },
-      "isDamage": 2
+      "isDamage": 2,
+      "masteryType": "water"
     },
     {
       "number": 13,
@@ -241,12 +239,12 @@
       "mana": 150,
       "distance": 3,
       "energy": 150,
-      "masteryType": 2,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
       },
-      "isDamage": 2
+      "isDamage": 2,
+      "masteryType": "lightning"
     },
     {
       "number": 14,
@@ -258,12 +256,12 @@
       "damage": 100,
       "mana": 200,
       "energy": 200,
-      "masteryType": 3,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
       },
-      "isDamage": 2
+      "isDamage": 2,
+      "masteryType": "fire"
     },
     {
       "number": 15,
@@ -277,7 +275,6 @@
       "abilityGauge": 25,
       "distance": 6,
       "energy": 188,
-      "masteryType": 255,
       "classRequirements": {
         "darkWizard": 2
       }
@@ -294,12 +291,11 @@
       "abilityGauge": 22,
       "distance": 6,
       "energy": 126,
-      "masteryType": 255,
       "classRequirements": {
         "darkWizard": 1
       },
-      "type": 1,
-      "effect": 4
+      "effect": 4,
+      "type": "buff"
     },
     {
       "number": 17,
@@ -312,7 +308,6 @@
       "damage": 3,
       "mana": 1,
       "distance": 6,
-      "masteryType": 255,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
@@ -327,7 +322,6 @@
         "pt": "Defesa"
       },
       "mana": 30,
-      "masteryType": 255,
       "classRequirements": {
         "darkKnight": 1,
         "magicGladiator": 1,
@@ -344,7 +338,6 @@
       },
       "mana": 9,
       "distance": 3,
-      "masteryType": 255,
       "classRequirements": {
         "darkKnight": 1,
         "magicGladiator": 1,
@@ -363,7 +356,6 @@
       },
       "mana": 9,
       "distance": 2,
-      "masteryType": 255,
       "classRequirements": {
         "darkKnight": 1,
         "magicGladiator": 1,
@@ -381,7 +373,6 @@
       },
       "mana": 8,
       "distance": 2,
-      "masteryType": 255,
       "classRequirements": {
         "darkKnight": 1,
         "magicGladiator": 1,
@@ -399,7 +390,6 @@
       },
       "mana": 9,
       "distance": 2,
-      "masteryType": 255,
       "classRequirements": {
         "darkKnight": 1,
         "magicGladiator": 1,
@@ -417,7 +407,6 @@
       },
       "mana": 10,
       "distance": 2,
-      "masteryType": 255,
       "classRequirements": {
         "darkKnight": 1,
         "magicGladiator": 1,
@@ -435,7 +424,6 @@
       },
       "mana": 5,
       "distance": 6,
-      "masteryType": 255,
       "classRequirements": {
         "fairyElf": 1
       },
@@ -453,12 +441,11 @@
       "mana": 20,
       "distance": 6,
       "energy": 100,
-      "masteryType": 255,
       "classRequirements": {
         "fairyElf": 1
       },
-      "type": 3,
-      "isDamage": 4
+      "isDamage": 4,
+      "type": "friendly"
     },
     {
       "number": 27,
@@ -471,13 +458,12 @@
       "mana": 30,
       "distance": 6,
       "energy": 100,
-      "masteryType": 255,
       "classRequirements": {
         "fairyElf": 1
       },
-      "type": 1,
       "isDamage": 4,
-      "effect": 2
+      "effect": 2,
+      "type": "buff"
     },
     {
       "number": 28,
@@ -490,13 +476,12 @@
       "mana": 40,
       "distance": 6,
       "energy": 100,
-      "masteryType": 255,
       "classRequirements": {
         "fairyElf": 1
       },
-      "type": 1,
       "isDamage": 4,
-      "effect": 1
+      "effect": 1,
+      "type": "buff"
     },
     {
       "number": 30,
@@ -507,7 +492,6 @@
       },
       "mana": 40,
       "energy": 30,
-      "masteryType": 255,
       "classRequirements": {
         "fairyElf": 1
       }
@@ -521,7 +505,6 @@
       },
       "mana": 70,
       "energy": 60,
-      "masteryType": 255,
       "classRequirements": {
         "fairyElf": 1
       }
@@ -535,7 +518,6 @@
       },
       "mana": 110,
       "energy": 90,
-      "masteryType": 255,
       "classRequirements": {
         "fairyElf": 1
       }
@@ -549,7 +531,6 @@
       },
       "mana": 160,
       "energy": 130,
-      "masteryType": 255,
       "classRequirements": {
         "fairyElf": 1
       }
@@ -563,7 +544,6 @@
       },
       "mana": 200,
       "energy": 170,
-      "masteryType": 255,
       "classRequirements": {
         "fairyElf": 1
       }
@@ -577,7 +557,6 @@
       },
       "mana": 250,
       "energy": 210,
-      "masteryType": 255,
       "classRequirements": {
         "fairyElf": 1
       }
@@ -591,7 +570,6 @@
       },
       "mana": 350,
       "energy": 300,
-      "masteryType": 255,
       "classRequirements": {
         "fairyElf": 1
       }
@@ -609,12 +587,12 @@
       "abilityGauge": 7,
       "distance": 6,
       "energy": 243,
-      "masteryType": 1,
       "classRequirements": {
         "darkWizard": 2
       },
-      "type": 2,
-      "isDamage": 2
+      "isDamage": 2,
+      "type": "debuff",
+      "masteryType": "poison"
     },
     {
       "number": 39,
@@ -632,7 +610,8 @@
       "classRequirements": {
         "darkWizard": 2
       },
-      "isDamage": 2
+      "isDamage": 2,
+      "masteryType": "ice"
     },
     {
       "number": 40,
@@ -644,11 +623,11 @@
       "abilityGauge": 45,
       "distance": 6,
       "energy": 258,
-      "masteryType": 3,
       "classRequirements": {
         "darkWizard": 2
       },
-      "isDamage": 2
+      "isDamage": 2,
+      "masteryType": "fire"
     },
     {
       "number": 41,
@@ -660,12 +639,12 @@
       "mana": 10,
       "abilityGauge": 10,
       "distance": 2,
-      "masteryType": 5,
       "classRequirements": {
         "darkKnight": 1,
         "magicGladiator": 1
       },
-      "isDamage": 1
+      "isDamage": 1,
+      "masteryType": "wind"
     },
     {
       "number": 42,
@@ -679,11 +658,11 @@
       "mana": 25,
       "abilityGauge": 20,
       "distance": 3,
-      "masteryType": 4,
       "classRequirements": {
         "darkKnight": 2
       },
-      "isDamage": 1
+      "isDamage": 1,
+      "masteryType": "earth"
     },
     {
       "number": 43,
@@ -697,11 +676,11 @@
       "mana": 15,
       "abilityGauge": 12,
       "distance": 2,
-      "masteryType": 5,
       "classRequirements": {
         "darkKnight": 2
       },
-      "isDamage": 1
+      "isDamage": 1,
+      "masteryType": "wind"
     },
     {
       "number": 44,
@@ -714,7 +693,6 @@
       "mana": 22,
       "abilityGauge": 15,
       "distance": 4,
-      "masteryType": 255,
       "brand": 75,
       "classRequirements": {
         "darkKnight": 1
@@ -731,7 +709,6 @@
       "mana": 150,
       "abilityGauge": 10,
       "distance": 6,
-      "masteryType": 255,
       "brand": 75,
       "classRequirements": {
         "darkWizard": 1,
@@ -749,7 +726,6 @@
       "mana": 20,
       "abilityGauge": 15,
       "distance": 8,
-      "masteryType": 255,
       "brand": 75,
       "classRequirements": {
         "fairyElf": 1
@@ -767,7 +743,6 @@
       "damage": 15,
       "mana": 8,
       "distance": 3,
-      "masteryType": 255,
       "classRequirements": {
         "darkKnight": 1,
         "magicGladiator": 1
@@ -784,12 +759,11 @@
       "level": 120,
       "mana": 22,
       "abilityGauge": 24,
-      "masteryType": 255,
       "classRequirements": {
         "darkKnight": 1
       },
-      "type": 1,
-      "effect": 8
+      "effect": 8,
+      "type": "buff"
     },
     {
       "number": 49,
@@ -802,7 +776,6 @@
       "damage": 30,
       "mana": 9,
       "distance": 3,
-      "masteryType": 255,
       "classRequirements": {
         "darkKnight": 1
       },
@@ -818,8 +791,7 @@
       "level": 60,
       "damage": 120,
       "mana": 160,
-      "energy": 100,
-      "masteryType": 255
+      "energy": 100
     },
     {
       "number": 51,
@@ -835,8 +807,9 @@
       "classRequirements": {
         "fairyElf": 2
       },
-      "type": 2,
-      "isDamage": 1
+      "isDamage": 1,
+      "type": "debuff",
+      "masteryType": "ice"
     },
     {
       "number": 52,
@@ -850,11 +823,11 @@
       "mana": 7,
       "abilityGauge": 9,
       "distance": 6,
-      "masteryType": 5,
       "classRequirements": {
         "fairyElf": 1
       },
-      "isDamage": 1
+      "isDamage": 1,
+      "masteryType": "wind"
     },
     {
       "number": 55,
@@ -867,12 +840,12 @@
       "mana": 15,
       "abilityGauge": 20,
       "distance": 2,
-      "masteryType": 1,
       "classRequirements": {
         "magicGladiator": 1
       },
-      "type": 2,
-      "isDamage": 1
+      "isDamage": 1,
+      "type": "debuff",
+      "masteryType": "poison"
     },
     {
       "number": 56,
@@ -884,7 +857,6 @@
       "mana": 15,
       "distance": 5,
       "energy": 100,
-      "masteryType": 255,
       "classRequirements": {
         "magicGladiator": 1
       },
@@ -902,7 +874,6 @@
       "mana": 20,
       "abilityGauge": 15,
       "distance": 5,
-      "masteryType": 255,
       "brand": 75,
       "classRequirements": {
         "magicGladiator": 1
@@ -919,7 +890,6 @@
       "damage": 10,
       "mana": 10,
       "distance": 4,
-      "masteryType": 255,
       "classRequirements": {
         "darkLord": 1
       },
@@ -937,7 +907,6 @@
       "mana": 25,
       "distance": 6,
       "energy": 20,
-      "masteryType": 255,
       "classRequirements": {
         "darkLord": 1
       },
@@ -954,11 +923,11 @@
       "abilityGauge": 50,
       "distance": 10,
       "delay": 10000,
-      "masteryType": 2,
       "classRequirements": {
         "darkLord": 1
       },
-      "isDamage": 1
+      "isDamage": 1,
+      "masteryType": "lightning"
     },
     {
       "number": 63,
@@ -973,7 +942,6 @@
       "delay": 30000,
       "energy": 34,
       "charisma": 400,
-      "masteryType": 255,
       "classRequirements": {
         "darkLord": 1
       }
@@ -990,12 +958,11 @@
       "abilityGauge": 50,
       "energy": 25,
       "charisma": 300,
-      "masteryType": 255,
       "classRequirements": {
         "darkLord": 1
       },
-      "type": 1,
-      "effect": 5
+      "effect": 5,
+      "type": "buff"
     },
     {
       "number": 65,
@@ -1011,7 +978,6 @@
       "delay": 5000,
       "energy": 29,
       "charisma": 340,
-      "masteryType": 255,
       "classRequirements": {
         "darkLord": 1
       },
@@ -1027,7 +993,6 @@
       "damage": 50,
       "mana": 10,
       "distance": 4,
-      "masteryType": 255,
       "classRequirements": {
         "darkLord": 1
       },
@@ -1044,8 +1009,6 @@
       "mana": 70,
       "abilityGauge": 50,
       "distance": 2,
-      "masteryType": 255,
-      "useType": 1,
       "killCount": 4,
       "dutyClassRequirements": [0, 0, 1],
       "classRequirements": {
@@ -1056,7 +1019,8 @@
         "darkLord": 1,
         "summoner": 1
       },
-      "type": 2
+      "type": "debuff",
+      "useType": "master"
     },
     {
       "number": 68,
@@ -1067,8 +1031,6 @@
       },
       "mana": 25,
       "abilityGauge": 30,
-      "masteryType": 255,
-      "useType": 1,
       "killCount": 2,
       "dutyClassRequirements": [0, 0, 1],
       "classRequirements": {
@@ -1078,7 +1040,8 @@
         "magicGladiator": 1,
         "darkLord": 1,
         "summoner": 1
-      }
+      },
+      "useType": "master"
     },
     {
       "number": 69,
@@ -1089,8 +1052,6 @@
       },
       "mana": 35,
       "abilityGauge": 30,
-      "masteryType": 255,
-      "useType": 1,
       "killCount": 4,
       "dutyClassRequirements": [0, 0, 1],
       "classRequirements": {
@@ -1101,8 +1062,9 @@
         "darkLord": 1,
         "summoner": 1
       },
-      "type": 1,
-      "effect": 9
+      "effect": 9,
+      "type": "buff",
+      "useType": "master"
     },
     {
       "number": 70,
@@ -1113,8 +1075,6 @@
       },
       "mana": 80,
       "abilityGauge": 60,
-      "masteryType": 255,
-      "useType": 1,
       "killCount": 5,
       "dutyClassRequirements": [1, 1, 0],
       "classRequirements": {
@@ -1124,7 +1084,8 @@
         "magicGladiator": 1,
         "darkLord": 1,
         "summoner": 1
-      }
+      },
+      "useType": "master"
     },
     {
       "number": 71,
@@ -1135,8 +1096,6 @@
       },
       "mana": 40,
       "abilityGauge": 30,
-      "masteryType": 255,
-      "useType": 1,
       "killCount": 2,
       "dutyClassRequirements": [1, 1, 0],
       "classRequirements": {
@@ -1146,7 +1105,8 @@
         "magicGladiator": 1,
         "darkLord": 1,
         "summoner": 1
-      }
+      },
+      "useType": "master"
     },
     {
       "number": 72,
@@ -1157,13 +1117,12 @@
       },
       "mana": 90,
       "abilityGauge": 70,
-      "masteryType": 255,
-      "useType": 1,
       "killCount": 8,
       "dutyClassRequirements": [1, 0, 0],
       "classRequirements": {
         "darkLord": 1
-      }
+      },
+      "useType": "master"
     },
     {
       "number": 73,
@@ -1176,7 +1135,6 @@
       "mana": 130,
       "abilityGauge": 7,
       "distance": 6,
-      "masteryType": 255,
       "brand": 75,
       "classRequirements": {
         "magicGladiator": 1
@@ -1194,7 +1152,6 @@
       "mana": 30,
       "abilityGauge": 10,
       "distance": 6,
-      "masteryType": 255,
       "brand": 75,
       "classRequirements": {
         "darkLord": 1
@@ -1214,7 +1171,6 @@
       "abilityGauge": 20,
       "distance": 6,
       "delay": 1500,
-      "masteryType": 255,
       "classRequirements": {
         "darkWizard": 2,
         "darkKnight": 2,
@@ -1237,12 +1193,11 @@
       "abilityGauge": 10,
       "distance": 6,
       "delay": 200,
-      "masteryType": 255,
       "classRequirements": {
         "fairyElf": 2
       },
-      "type": 1,
-      "effect": 6
+      "effect": 6,
+      "type": "buff"
     },
     {
       "number": 78,
@@ -1258,7 +1213,6 @@
       "distance": 6,
       "energy": 32,
       "charisma": 70,
-      "masteryType": 255,
       "classRequirements": {
         "darkLord": 1
       },
@@ -1272,7 +1226,6 @@
         "pt": "Explosão"
       },
       "distance": 2,
-      "masteryType": 255,
       "classRequirements": {
         "darkLord": 1
       }
@@ -1285,8 +1238,7 @@
         "pt": "Invocar monstro"
       },
       "mana": 40,
-      "energy": 90,
-      "masteryType": 255
+      "energy": 90
     },
     {
       "number": 201,
@@ -1296,8 +1248,7 @@
         "pt": "Imunidade a ataque de magia"
       },
       "mana": 40,
-      "energy": 90,
-      "masteryType": 255
+      "energy": 90
     },
     {
       "number": 202,
@@ -1307,8 +1258,7 @@
         "pt": "Imunidade a ataque físico"
       },
       "mana": 40,
-      "energy": 90,
-      "masteryType": 255
+      "energy": 90
     },
     {
       "number": 203,
@@ -1318,8 +1268,7 @@
         "pt": "Poção da bênção"
       },
       "mana": 40,
-      "energy": 90,
-      "masteryType": 255
+      "energy": 90
     },
     {
       "number": 204,
@@ -1329,8 +1278,7 @@
         "pt": "Poção da alma"
       },
       "mana": 40,
-      "energy": 90,
-      "masteryType": 255
+      "energy": 90
     },
     {
       "number": 210,
@@ -1349,7 +1297,8 @@
         "darkLord": 1,
         "summoner": 1
       },
-      "type": 1
+      "type": "buff",
+      "masteryType": "ice"
     },
     {
       "number": 211,
@@ -1369,7 +1318,8 @@
         "darkLord": 1,
         "summoner": 1
       },
-      "type": 2
+      "type": "debuff",
+      "masteryType": "ice"
     },
     {
       "number": 212,
@@ -1387,7 +1337,8 @@
         "magicGladiator": 1,
         "darkLord": 1,
         "summoner": 1
-      }
+      },
+      "masteryType": "ice"
     },
     {
       "number": 213,
@@ -1406,7 +1357,8 @@
         "magicGladiator": 1,
         "darkLord": 1,
         "summoner": 1
-      }
+      },
+      "masteryType": "ice"
     },
     {
       "number": 214,
@@ -1420,7 +1372,6 @@
       "mana": 50,
       "distance": 6,
       "energy": 93,
-      "masteryType": 255,
       "classRequirements": {
         "summoner": 1
       }
@@ -1437,11 +1388,11 @@
       "mana": 85,
       "distance": 6,
       "energy": 75,
-      "masteryType": 2,
       "classRequirements": {
         "summoner": 1
       },
-      "isDamage": 2
+      "isDamage": 2,
+      "masteryType": "lightning"
     },
     {
       "number": 217,
@@ -1456,12 +1407,11 @@
       "distance": 5,
       "delay": 5000,
       "energy": 111,
-      "masteryType": 255,
       "classRequirements": {
         "summoner": 1
       },
-      "type": 1,
-      "effect": 71
+      "effect": 71,
+      "type": "buff"
     },
     {
       "number": 218,
@@ -1475,12 +1425,11 @@
       "distance": 5,
       "delay": 5000,
       "energy": 181,
-      "masteryType": 255,
       "classRequirements": {
         "summoner": 1
       },
-      "type": 1,
-      "effect": 81
+      "effect": 81,
+      "type": "buff"
     },
     {
       "number": 219,
@@ -1494,11 +1443,10 @@
       "abilityGauge": 3,
       "distance": 6,
       "energy": 100,
-      "masteryType": 255,
       "classRequirements": {
         "summoner": 1
       },
-      "type": 2
+      "type": "debuff"
     },
     {
       "number": 221,
@@ -1513,7 +1461,6 @@
       "distance": 6,
       "delay": 4000,
       "energy": 173,
-      "masteryType": 255,
       "classRequirements": {
         "summoner": 1
       }
@@ -1531,7 +1478,6 @@
       "distance": 6,
       "delay": 4000,
       "energy": 201,
-      "masteryType": 255,
       "classRequirements": {
         "summoner": 1
       }
@@ -1550,11 +1496,11 @@
       "distance": 6,
       "delay": 4000,
       "energy": 100,
-      "masteryType": 3,
       "classRequirements": {
         "summoner": 1
       },
-      "isDamage": 4
+      "isDamage": 4,
+      "masteryType": "fire"
     },
     {
       "number": 224,
@@ -1569,12 +1515,12 @@
       "distance": 6,
       "delay": 4000,
       "energy": 99,
-      "masteryType": 5,
       "classRequirements": {
         "summoner": 1
       },
       "itemSkill": 1,
-      "isDamage": 4
+      "isDamage": 4,
+      "masteryType": "wind"
     },
     {
       "number": 225,
@@ -1590,12 +1536,12 @@
       "distance": 6,
       "delay": 4000,
       "energy": 115,
-      "masteryType": 2,
       "classRequirements": {
         "summoner": 1
       },
       "itemSkill": 1,
-      "isDamage": 4
+      "isDamage": 4,
+      "masteryType": "lightning"
     },
     {
       "number": 230,
@@ -1610,11 +1556,11 @@
       "abilityGauge": 7,
       "distance": 6,
       "energy": 216,
-      "masteryType": 2,
       "classRequirements": {
         "summoner": 1
       },
-      "isDamage": 2
+      "isDamage": 2,
+      "masteryType": "lightning"
     },
     {
       "number": 232,
@@ -1631,7 +1577,8 @@
       "classRequirements": {
         "darkKnight": 2
       },
-      "isDamage": 1
+      "isDamage": 1,
+      "masteryType": "ice"
     },
     {
       "number": 233,
@@ -1645,12 +1592,11 @@
       "abilityGauge": 50,
       "distance": 6,
       "energy": 118,
-      "masteryType": 255,
       "classRequirements": {
         "darkWizard": 2
       },
-      "type": 1,
-      "effect": 82
+      "effect": 82,
+      "type": "buff"
     },
     {
       "number": 234,
@@ -1664,11 +1610,10 @@
       "abilityGauge": 10,
       "distance": 6,
       "energy": 37,
-      "masteryType": 255,
       "classRequirements": {
         "fairyElf": 2
       },
-      "type": 3
+      "type": "friendly"
     },
     {
       "number": 235,
@@ -1682,7 +1627,6 @@
       "mana": 10,
       "abilityGauge": 7,
       "distance": 6,
-      "masteryType": 255,
       "classRequirements": {
         "fairyElf": 2
       },
@@ -1700,11 +1644,11 @@
       "mana": 20,
       "abilityGauge": 25,
       "distance": 3,
-      "masteryType": 3,
       "classRequirements": {
         "magicGladiator": 1
       },
-      "isDamage": 1
+      "isDamage": 1,
+      "masteryType": "fire"
     },
     {
       "number": 237,
@@ -1719,11 +1663,11 @@
       "abilityGauge": 10,
       "distance": 6,
       "energy": 118,
-      "masteryType": 5,
       "classRequirements": {
         "magicGladiator": 1
       },
-      "isDamage": 2
+      "isDamage": 2,
+      "masteryType": "wind"
     },
     {
       "number": 238,
@@ -1738,7 +1682,6 @@
       "abilityGauge": 15,
       "distance": 6,
       "energy": 16,
-      "masteryType": 255,
       "classRequirements": {
         "darkLord": 1
       },
@@ -1755,10 +1698,10 @@
       "mana": 20,
       "abilityGauge": 25,
       "distance": 3,
-      "masteryType": 3,
       "classRequirements": {
         "magicGladiator": 1
-      }
+      },
+      "masteryType": "fire"
     },
     {
       "number": 260,
@@ -1767,12 +1710,12 @@
       },
       "mana": 9,
       "distance": 2,
-      "masteryType": 4,
       "classRequirements": {
         "rageFighter": 1
       },
       "itemSkill": 1,
-      "isDamage": 1
+      "isDamage": 1,
+      "masteryType": "earth"
     },
     {
       "number": 261,
@@ -1781,12 +1724,12 @@
       },
       "mana": 9,
       "distance": 2,
-      "masteryType": 3,
       "classRequirements": {
         "rageFighter": 1
       },
       "itemSkill": 1,
-      "isDamage": 1
+      "isDamage": 1,
+      "masteryType": "fire"
     },
     {
       "number": 262,
@@ -1801,7 +1744,8 @@
       "classRequirements": {
         "rageFighter": 1
       },
-      "isDamage": 1
+      "isDamage": 1,
+      "masteryType": "ice"
     },
     {
       "number": 263,
@@ -1811,11 +1755,11 @@
       "level": 180,
       "mana": 70,
       "distance": 4,
-      "masteryType": 5,
       "classRequirements": {
         "rageFighter": 1
       },
-      "isDamage": 1
+      "isDamage": 1,
+      "masteryType": "wind"
     },
     {
       "number": 264,
@@ -1827,10 +1771,10 @@
       "abilityGauge": 30,
       "distance": 3,
       "delay": 700,
-      "masteryType": 4,
       "classRequirements": {
         "rageFighter": 1
-      }
+      },
+      "masteryType": "earth"
     },
     {
       "number": 265,
@@ -1842,10 +1786,10 @@
       "abilityGauge": 100,
       "distance": 4,
       "delay": 3000,
-      "masteryType": 5,
       "classRequirements": {
         "rageFighter": 1
-      }
+      },
+      "masteryType": "wind"
     },
     {
       "number": 266,
@@ -1857,12 +1801,11 @@
       "abilityGauge": 10,
       "distance": 3,
       "energy": 80,
-      "masteryType": 255,
       "classRequirements": {
         "rageFighter": 1
       },
-      "type": 1,
-      "effect": 129
+      "effect": 129,
+      "type": "buff"
     },
     {
       "number": 267,
@@ -1874,12 +1817,11 @@
       "abilityGauge": 10,
       "distance": 7,
       "energy": 35,
-      "masteryType": 255,
       "classRequirements": {
         "rageFighter": 1
       },
-      "type": 1,
-      "effect": 130
+      "effect": 130,
+      "type": "buff"
     },
     {
       "number": 268,
@@ -1891,12 +1833,11 @@
       "abilityGauge": 10,
       "distance": 7,
       "energy": 30,
-      "masteryType": 255,
       "classRequirements": {
         "rageFighter": 1
       },
-      "type": 1,
-      "effect": 131
+      "effect": 131,
+      "type": "buff"
     },
     {
       "number": 269,
@@ -1907,7 +1848,6 @@
       "mana": 20,
       "abilityGauge": 15,
       "distance": 4,
-      "masteryType": 255,
       "classRequirements": {
         "rageFighter": 1
       },
@@ -1921,12 +1861,12 @@
       "mana": 30,
       "distance": 4,
       "delay": 1200,
-      "masteryType": 4,
       "classRequirements": {
         "rageFighter": 1
       },
       "itemSkill": 1,
-      "isDamage": 1
+      "isDamage": 1,
+      "masteryType": "earth"
     },
     {
       "number": 300,
@@ -1934,26 +1874,6 @@
         "en": "Durability Reduction (1)"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
-      "classRequirements": {
-        "darkWizard": 3,
-        "darkKnight": 3,
-        "fairyElf": 3,
-        "magicGladiator": 3,
-        "darkLord": 3,
-        "summoner": 3
-      },
-      "rank": 1
-    },
-    {
-      "number": 301,
-      "displayName": {
-        "en": "PvP Defence Rate Increase"
-      },
-      "damage": 12,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -1963,7 +1883,25 @@
         "summoner": 3
       },
       "rank": 1,
-      "magicIcon": 1
+      "useType": "masterTree"
+    },
+    {
+      "number": 301,
+      "displayName": {
+        "en": "PvP Defence Rate Increase"
+      },
+      "damage": 12,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 1,
+      "magicIcon": 1,
+      "useType": "masterTree"
     },
     {
       "number": 302,
@@ -1971,8 +1909,6 @@
         "en": "Maximum SD increase"
       },
       "damage": 13,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -1982,7 +1918,8 @@
         "summoner": 3
       },
       "rank": 2,
-      "magicIcon": 2
+      "magicIcon": 2,
+      "useType": "masterTree"
     },
     {
       "number": 303,
@@ -1990,8 +1927,6 @@
         "en": "Automatic Mana Recovery Increase"
       },
       "damage": 7,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2001,7 +1936,8 @@
         "summoner": 3
       },
       "rank": 2,
-      "magicIcon": 3
+      "magicIcon": 3,
+      "useType": "masterTree"
     },
     {
       "number": 304,
@@ -2009,8 +1945,6 @@
         "en": "Poison Resistance Increase"
       },
       "damage": 1,
-      "masteryType": 1,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2020,7 +1954,9 @@
         "summoner": 3
       },
       "rank": 2,
-      "magicIcon": 4
+      "magicIcon": 4,
+      "useType": "masterTree",
+      "masteryType": "poison"
     },
     {
       "number": 305,
@@ -2028,8 +1964,6 @@
         "en": "Durability Reduction (2)"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2039,7 +1973,8 @@
         "summoner": 3
       },
       "rank": 3,
-      "magicIcon": 5
+      "magicIcon": 5,
+      "useType": "masterTree"
     },
     {
       "number": 306,
@@ -2047,8 +1982,6 @@
         "en": "SD Recovery Speed Increase"
       },
       "damage": 1,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2058,7 +1991,8 @@
         "summoner": 3
       },
       "rank": 3,
-      "magicIcon": 6
+      "magicIcon": 6,
+      "useType": "masterTree"
     },
     {
       "number": 307,
@@ -2066,8 +2000,6 @@
         "en": "Automatic HP Recovery Increase"
       },
       "damage": 1,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2077,7 +2009,8 @@
         "summoner": 3
       },
       "rank": 3,
-      "magicIcon": 7
+      "magicIcon": 7,
+      "useType": "masterTree"
     },
     {
       "number": 308,
@@ -2085,8 +2018,6 @@
         "en": "Lightning Resistance Increase"
       },
       "damage": 1,
-      "masteryType": 2,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2096,7 +2027,9 @@
         "summoner": 3
       },
       "rank": 3,
-      "magicIcon": 8
+      "magicIcon": 8,
+      "useType": "masterTree",
+      "masteryType": "lightning"
     },
     {
       "number": 309,
@@ -2104,8 +2037,6 @@
         "en": "Defense Increase"
       },
       "damage": 16,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2115,7 +2046,8 @@
         "summoner": 3
       },
       "rank": 4,
-      "magicIcon": 9
+      "magicIcon": 9,
+      "useType": "masterTree"
     },
     {
       "number": 310,
@@ -2123,8 +2055,6 @@
         "en": "Automatic AG Recovery Increase"
       },
       "damage": 1,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2134,7 +2064,8 @@
         "summoner": 3
       },
       "rank": 4,
-      "magicIcon": 10
+      "magicIcon": 10,
+      "useType": "masterTree"
     },
     {
       "number": 311,
@@ -2142,7 +2073,6 @@
         "en": "Ice Resistance Increase"
       },
       "damage": 1,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2152,7 +2082,9 @@
         "summoner": 3
       },
       "rank": 4,
-      "magicIcon": 11
+      "magicIcon": 11,
+      "useType": "masterTree",
+      "masteryType": "ice"
     },
     {
       "number": 312,
@@ -2160,8 +2092,6 @@
         "en": "Durability Reduction (3)"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2171,7 +2101,8 @@
         "summoner": 3
       },
       "rank": 5,
-      "magicIcon": 12
+      "magicIcon": 12,
+      "useType": "masterTree"
     },
     {
       "number": 313,
@@ -2179,8 +2110,6 @@
         "en": "Defense Success Rate Increase"
       },
       "damage": 1,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2190,7 +2119,8 @@
         "summoner": 3
       },
       "rank": 5,
-      "magicIcon": 13
+      "magicIcon": 13,
+      "useType": "masterTree"
     },
     {
       "number": 314,
@@ -2198,8 +2128,6 @@
         "en": "Cast Invincibility"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2209,7 +2137,8 @@
         "summoner": 3
       },
       "rank": 6,
-      "magicIcon": 14
+      "magicIcon": 14,
+      "useType": "masterTree"
     },
     {
       "number": 315,
@@ -2217,8 +2146,6 @@
         "en": "Armor Set Bonus Increase"
       },
       "damage": 3,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2228,7 +2155,8 @@
         "summoner": 3
       },
       "rank": 6,
-      "magicIcon": 15
+      "magicIcon": 15,
+      "useType": "masterTree"
     },
     {
       "number": 316,
@@ -2236,8 +2164,6 @@
         "en": "Vengeance"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2247,7 +2173,8 @@
         "summoner": 3
       },
       "rank": 6,
-      "magicIcon": 16
+      "magicIcon": 16,
+      "useType": "masterTree"
     },
     {
       "number": 317,
@@ -2255,8 +2182,6 @@
         "en": "Energy Increase"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2266,7 +2191,8 @@
         "summoner": 3
       },
       "rank": 7,
-      "magicIcon": 17
+      "magicIcon": 17,
+      "useType": "masterTree"
     },
     {
       "number": 318,
@@ -2274,8 +2200,6 @@
         "en": "Stamina Increase"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2285,7 +2209,8 @@
         "summoner": 3
       },
       "rank": 7,
-      "magicIcon": 18
+      "magicIcon": 18,
+      "useType": "masterTree"
     },
     {
       "number": 319,
@@ -2293,8 +2218,6 @@
         "en": "Agility Increase"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2304,7 +2227,8 @@
         "summoner": 3
       },
       "rank": 7,
-      "magicIcon": 19
+      "magicIcon": 19,
+      "useType": "masterTree"
     },
     {
       "number": 320,
@@ -2312,8 +2236,6 @@
         "en": "Strength Increase"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2323,7 +2245,8 @@
         "summoner": 3
       },
       "rank": 7,
-      "magicIcon": 20
+      "magicIcon": 20,
+      "useType": "masterTree"
     },
     {
       "number": 321,
@@ -2333,13 +2256,12 @@
         "pt": "Reforço de absorção de Asa da tempestade"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 8,
-      "magicIcon": 21
+      "magicIcon": 21,
+      "useType": "masterTree"
     },
     {
       "number": 322,
@@ -2349,13 +2271,12 @@
         "pt": "Reforço de defesa de Asa da tempestade"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 8,
-      "magicIcon": 22
+      "magicIcon": 22,
+      "useType": "masterTree"
     },
     {
       "number": 323,
@@ -2363,8 +2284,6 @@
         "en": "Iron Defense"
       },
       "damage": 1,
-      "masteryType": 255,
-      "useType": 4,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2375,7 +2294,8 @@
         "rageFighter": 3
       },
       "rank": 6,
-      "magicIcon": 14
+      "magicIcon": 14,
+      "useType": "masterTreeCast"
     },
     {
       "number": 324,
@@ -2385,13 +2305,12 @@
         "pt": "Reforço de ataque de Asa da tempestade"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 9,
-      "magicIcon": 24
+      "magicIcon": 24,
+      "useType": "masterTree"
     },
     {
       "number": 325,
@@ -2399,8 +2318,6 @@
         "en": "Attack Success Rate Increase"
       },
       "damage": 13,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2410,7 +2327,8 @@
         "summoner": 3
       },
       "rank": 1,
-      "magicIcon": 25
+      "magicIcon": 25,
+      "useType": "masterTree"
     },
     {
       "number": 326,
@@ -2420,8 +2338,6 @@
       "damage": 3,
       "mana": 9,
       "distance": 2,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 22,
       "classRequirements": {
         "darkKnight": 3
@@ -2429,7 +2345,8 @@
       "rank": 2,
       "magicIcon": 26,
       "itemSkill": 1,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast"
     },
     {
       "number": 327,
@@ -2439,8 +2356,6 @@
       "damage": 4,
       "mana": 10,
       "distance": 2,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 23,
       "classRequirements": {
         "darkKnight": 3
@@ -2448,7 +2363,8 @@
       "rank": 2,
       "magicIcon": 27,
       "itemSkill": 1,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast"
     },
     {
       "number": 328,
@@ -2458,8 +2374,6 @@
       "damage": 4,
       "mana": 9,
       "distance": 3,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 19,
       "classRequirements": {
         "darkKnight": 3
@@ -2467,7 +2381,8 @@
       "rank": 2,
       "magicIcon": 28,
       "itemSkill": 1,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast"
     },
     {
       "number": 329,
@@ -2477,8 +2392,6 @@
       "damage": 4,
       "mana": 9,
       "distance": 2,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 20,
       "classRequirements": {
         "darkKnight": 3
@@ -2486,7 +2399,8 @@
       "rank": 2,
       "magicIcon": 29,
       "itemSkill": 1,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast"
     },
     {
       "number": 330,
@@ -2497,15 +2411,14 @@
       "mana": 10,
       "abilityGauge": 10,
       "distance": 2,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 41,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 3,
       "magicIcon": 30,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast"
     },
     {
       "number": 331,
@@ -2517,15 +2430,14 @@
       "mana": 25,
       "abilityGauge": 22,
       "distance": 3,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 42,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 3,
       "magicIcon": 31,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast"
     },
     {
       "number": 332,
@@ -2536,14 +2448,13 @@
       "mana": 22,
       "abilityGauge": 20,
       "distance": 2,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 330,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 4,
-      "magicIcon": 32
+      "magicIcon": 32,
+      "useType": "masterTreeCast"
     },
     {
       "number": 333,
@@ -2555,14 +2466,14 @@
       "mana": 50,
       "abilityGauge": 30,
       "distance": 3,
-      "masteryType": 4,
-      "useType": 4,
       "brand": 331,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 4,
-      "magicIcon": 33
+      "magicIcon": 33,
+      "useType": "masterTreeCast",
+      "masteryType": "earth"
     },
     {
       "number": 334,
@@ -2570,8 +2481,6 @@
         "en": "Maximum Life Increase"
       },
       "damage": 9,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2581,7 +2490,8 @@
         "summoner": 3
       },
       "rank": 4,
-      "magicIcon": 34
+      "magicIcon": 34,
+      "useType": "masterTree"
     },
     {
       "number": 335,
@@ -2589,13 +2499,12 @@
         "en": "Weapon Mastery"
       },
       "damage": 22,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 4,
-      "magicIcon": 35
+      "magicIcon": 35,
+      "useType": "masterTree"
     },
     {
       "number": 336,
@@ -2607,15 +2516,15 @@
       "mana": 15,
       "abilityGauge": 13,
       "distance": 2,
-      "masteryType": 5,
-      "useType": 4,
       "brand": 43,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 5,
       "magicIcon": 36,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast",
+      "masteryType": "wind"
     },
     {
       "number": 337,
@@ -2626,14 +2535,15 @@
       "mana": 30,
       "abilityGauge": 24,
       "distance": 5,
-      "useType": 4,
       "brand": 232,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 5,
       "magicIcon": 37,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast",
+      "masteryType": "ice"
     },
     {
       "number": 338,
@@ -2641,8 +2551,6 @@
         "en": "Maximum Mana Increase"
       },
       "damage": 9,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2652,7 +2560,8 @@
         "summoner": 3
       },
       "rank": 5,
-      "magicIcon": 38
+      "magicIcon": 38,
+      "useType": "masterTree"
     },
     {
       "number": 339,
@@ -2664,14 +2573,14 @@
       "mana": 30,
       "abilityGauge": 26,
       "distance": 2,
-      "masteryType": 5,
-      "useType": 4,
       "brand": 336,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 6,
-      "magicIcon": 39
+      "magicIcon": 39,
+      "useType": "masterTreeCast",
+      "masteryType": "wind"
     },
     {
       "number": 340,
@@ -2683,13 +2592,14 @@
       "mana": 30,
       "abilityGauge": 24,
       "distance": 5,
-      "useType": 4,
       "brand": 337,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 6,
-      "magicIcon": 40
+      "magicIcon": 40,
+      "useType": "masterTreeCast",
+      "masteryType": "ice"
     },
     {
       "number": 341,
@@ -2697,8 +2607,6 @@
         "en": "Maximum AG Increase"
       },
       "damage": 8,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2708,7 +2616,8 @@
         "summoner": 3
       },
       "rank": 6,
-      "magicIcon": 41
+      "magicIcon": 41,
+      "useType": "masterTree"
     },
     {
       "number": 342,
@@ -2720,14 +2629,14 @@
       "mana": 30,
       "abilityGauge": 26,
       "distance": 2,
-      "masteryType": 5,
-      "useType": 4,
       "brand": 339,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 7,
-      "magicIcon": 42
+      "magicIcon": 42,
+      "useType": "masterTreeCast",
+      "masteryType": "wind"
     },
     {
       "number": 343,
@@ -2739,13 +2648,14 @@
       "mana": 30,
       "abilityGauge": 24,
       "distance": 5,
-      "useType": 4,
       "brand": 340,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 7,
-      "magicIcon": 43
+      "magicIcon": 43,
+      "useType": "masterTreeCast",
+      "masteryType": "ice"
     },
     {
       "number": 344,
@@ -2757,14 +2667,13 @@
       "abilityGauge": 29,
       "distance": 3,
       "delay": 10000,
-      "masteryType": 255,
-      "useType": 4,
       "classRequirements": {
         "darkKnight": 3,
         "magicGladiator": 3
       },
       "rank": 8,
-      "magicIcon": 44
+      "magicIcon": 44,
+      "useType": "masterTreeCast"
     },
     {
       "number": 345,
@@ -2772,13 +2681,12 @@
         "en": "Combo Strengthener"
       },
       "damage": 7,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 8,
-      "magicIcon": 45
+      "magicIcon": 45,
+      "useType": "masterTree"
     },
     {
       "number": 346,
@@ -2790,8 +2698,6 @@
       "abilityGauge": 31,
       "distance": 3,
       "delay": 10000,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 344,
       "classRequirements": {
         "darkKnight": 3,
@@ -2799,7 +2705,8 @@
       },
       "rank": 9,
       "magicIcon": 46,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast"
     },
     {
       "number": 347,
@@ -2807,8 +2714,6 @@
         "en": "Attack Rate"
       },
       "damage": 14,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2818,7 +2723,8 @@
         "summoner": 3
       },
       "rank": 1,
-      "magicIcon": 47
+      "magicIcon": 47,
+      "useType": "masterTree"
     },
     {
       "number": 348,
@@ -2826,15 +2732,14 @@
         "en": "Two-handed Sword Strengthener"
       },
       "damage": 4,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkKnight": 3,
         "magicGladiator": 3
       },
       "rank": 2,
       "magicIcon": 48,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTree"
     },
     {
       "number": 349,
@@ -2842,15 +2747,14 @@
         "en": "One-handed Sword Strengthener"
       },
       "damage": 22,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkKnight": 3,
         "magicGladiator": 3
       },
       "rank": 2,
       "magicIcon": 49,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTree"
     },
     {
       "number": 350,
@@ -2858,14 +2762,13 @@
         "en": "Mace Strengthener"
       },
       "damage": 3,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 2,
       "magicIcon": 50,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTree"
     },
     {
       "number": 351,
@@ -2873,14 +2776,13 @@
         "en": "Spear Strengthener"
       },
       "damage": 3,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 2,
       "magicIcon": 51,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTree"
     },
     {
       "number": 352,
@@ -2888,14 +2790,13 @@
         "en": "Two-handed Sword Mastery"
       },
       "damage": 5,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkKnight": 3,
         "magicGladiator": 3
       },
       "rank": 3,
-      "magicIcon": 52
+      "magicIcon": 52,
+      "useType": "masterTree"
     },
     {
       "number": 353,
@@ -2903,14 +2804,13 @@
         "en": "One-handed Sword Mastery"
       },
       "damage": 23,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkKnight": 3,
         "magicGladiator": 3
       },
       "rank": 3,
-      "magicIcon": 53
+      "magicIcon": 53,
+      "useType": "masterTree"
     },
     {
       "number": 354,
@@ -2918,13 +2818,12 @@
         "en": "Mace Mastery"
       },
       "damage": 1,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 3,
-      "magicIcon": 54
+      "magicIcon": 54,
+      "useType": "masterTree"
     },
     {
       "number": 355,
@@ -2932,13 +2831,12 @@
         "en": "Spear Mastery"
       },
       "damage": 1,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 3,
-      "magicIcon": 55
+      "magicIcon": 55,
+      "useType": "masterTree"
     },
     {
       "number": 356,
@@ -2949,16 +2847,15 @@
       "damage": 7,
       "mana": 24,
       "abilityGauge": 26,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 48,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 4,
       "magicIcon": 56,
-      "type": 1,
-      "effect": 8
+      "effect": 8,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 357,
@@ -2966,8 +2863,6 @@
         "en": "Mana Reduction"
       },
       "damage": 18,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2977,7 +2872,8 @@
         "summoner": 3
       },
       "rank": 4,
-      "magicIcon": 57
+      "magicIcon": 57,
+      "useType": "masterTree"
     },
     {
       "number": 358,
@@ -2985,8 +2881,6 @@
         "en": "Monster Attack SD Increment"
       },
       "damage": 11,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -2996,7 +2890,8 @@
         "summoner": 3
       },
       "rank": 4,
-      "magicIcon": 58
+      "magicIcon": 58,
+      "useType": "masterTree"
     },
     {
       "number": 359,
@@ -3004,8 +2899,6 @@
         "en": "Monster Attack Life Increment"
       },
       "damage": 6,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -3015,7 +2908,8 @@
         "summoner": 3
       },
       "rank": 4,
-      "magicIcon": 59
+      "magicIcon": 59,
+      "useType": "masterTree"
     },
     {
       "number": 360,
@@ -3026,16 +2920,15 @@
       "damage": 7,
       "mana": 26,
       "abilityGauge": 28,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 356,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 5,
       "magicIcon": 60,
-      "type": 1,
-      "effect": 135
+      "effect": 135,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 361,
@@ -3043,8 +2936,6 @@
         "en": "Minimum Attack Power Increase"
       },
       "damage": 22,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkKnight": 3,
         "magicGladiator": 3,
@@ -3052,7 +2943,8 @@
       },
       "rank": 5,
       "magicIcon": 61,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTree"
     },
     {
       "number": 362,
@@ -3060,8 +2952,6 @@
         "en": "Monster Attack Mana Increment"
       },
       "damage": 6,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -3071,7 +2961,8 @@
         "summoner": 3
       },
       "rank": 5,
-      "magicIcon": 62
+      "magicIcon": 62,
+      "useType": "masterTree"
     },
     {
       "number": 363,
@@ -3082,16 +2973,15 @@
       "damage": 7,
       "mana": 28,
       "abilityGauge": 30,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 360,
       "classRequirements": {
         "darkKnight": 3
       },
       "rank": 6,
       "magicIcon": 63,
-      "type": 1,
-      "effect": 136
+      "effect": 136,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 364,
@@ -3099,8 +2989,6 @@
         "en": "Maximum Attack Power Increase"
       },
       "damage": 3,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkKnight": 3,
         "magicGladiator": 3,
@@ -3108,7 +2996,8 @@
       },
       "rank": 6,
       "magicIcon": 64,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTree"
     },
     {
       "number": 366,
@@ -3116,8 +3005,6 @@
         "en": "Increases critical damage rate"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -3127,7 +3014,8 @@
         "summoner": 3
       },
       "rank": 6,
-      "magicIcon": 66
+      "magicIcon": 66,
+      "useType": "masterTree"
     },
     {
       "number": 367,
@@ -3135,8 +3023,6 @@
         "en": "Restores all Mana"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -3146,7 +3032,8 @@
         "summoner": 3
       },
       "rank": 7,
-      "magicIcon": 67
+      "magicIcon": 67,
+      "useType": "masterTree"
     },
     {
       "number": 368,
@@ -3154,8 +3041,6 @@
         "en": "Restores all HP"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -3165,7 +3050,8 @@
         "summoner": 3
       },
       "rank": 7,
-      "magicIcon": 68
+      "magicIcon": 68,
+      "useType": "masterTree"
     },
     {
       "number": 369,
@@ -3173,8 +3059,6 @@
         "en": "Increases excellent damage rate"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -3184,7 +3068,8 @@
         "summoner": 3
       },
       "rank": 7,
-      "magicIcon": 69
+      "magicIcon": 69,
+      "useType": "masterTree"
     },
     {
       "number": 370,
@@ -3192,8 +3077,6 @@
         "en": "Increases double damage rate"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -3203,7 +3086,8 @@
         "summoner": 3
       },
       "rank": 8,
-      "magicIcon": 70
+      "magicIcon": 70,
+      "useType": "masterTree"
     },
     {
       "number": 371,
@@ -3212,8 +3096,6 @@
         "pt": "Increases chance of ignoring enemy's defense"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -3223,7 +3105,8 @@
         "summoner": 3
       },
       "rank": 9,
-      "magicIcon": 71
+      "magicIcon": 71,
+      "useType": "masterTree"
     },
     {
       "number": 372,
@@ -3231,8 +3114,6 @@
         "en": "Restores all SD"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -3242,7 +3123,8 @@
         "summoner": 3
       },
       "rank": 8,
-      "magicIcon": 72
+      "magicIcon": 72,
+      "useType": "masterTree"
     },
     {
       "number": 373,
@@ -3250,8 +3132,6 @@
         "en": "Increases triple damage rate"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "darkKnight": 3,
@@ -3261,7 +3141,8 @@
         "summoner": 3
       },
       "rank": 9,
-      "magicIcon": 73
+      "magicIcon": 73,
+      "useType": "masterTree"
     },
     {
       "number": 374,
@@ -3271,13 +3152,12 @@
         "pt": "Reforço de absorção de Asas eternas"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 8,
-      "magicIcon": 74
+      "magicIcon": 74,
+      "useType": "masterTree"
     },
     {
       "number": 375,
@@ -3287,13 +3167,12 @@
         "pt": "Reforço de defesa de Asas eternas"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 8,
-      "magicIcon": 75
+      "magicIcon": 75,
+      "useType": "masterTree"
     },
     {
       "number": 377,
@@ -3303,13 +3182,12 @@
         "pt": "Reforço de ataque de Asas eternas"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 9,
-      "magicIcon": 77
+      "magicIcon": 77,
+      "useType": "masterTree"
     },
     {
       "number": 378,
@@ -3321,15 +3199,15 @@
       "mana": 55,
       "distance": 6,
       "energy": 100,
-      "masteryType": 3,
-      "useType": 4,
       "brand": 5,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 2,
       "magicIcon": 78,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "fire"
     },
     {
       "number": 379,
@@ -3341,15 +3219,15 @@
       "mana": 20,
       "distance": 6,
       "energy": 100,
-      "masteryType": 2,
-      "useType": 4,
       "brand": 3,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 2,
       "magicIcon": 79,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "lightning"
     },
     {
       "number": 380,
@@ -3361,17 +3239,16 @@
       "abilityGauge": 55,
       "distance": 6,
       "energy": 118,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 233,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 2,
       "magicIcon": 80,
-      "type": 1,
       "isDamage": 2,
-      "effect": 138
+      "effect": 138,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 381,
@@ -3382,15 +3259,15 @@
       "damage": 22,
       "mana": 220,
       "energy": 200,
-      "masteryType": 3,
-      "useType": 4,
       "brand": 14,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 3,
       "magicIcon": 81,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "fire"
     },
     {
       "number": 382,
@@ -3402,15 +3279,15 @@
       "mana": 165,
       "distance": 3,
       "energy": 150,
-      "masteryType": 2,
-      "useType": 4,
       "brand": 13,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 3,
       "magicIcon": 82,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "lightning"
     },
     {
       "number": 383,
@@ -3423,16 +3300,15 @@
       "abilityGauge": 55,
       "distance": 6,
       "energy": 118,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 380,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 3,
       "magicIcon": 83,
-      "type": 1,
-      "effect": 139
+      "effect": 139,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 384,
@@ -3444,15 +3320,15 @@
       "mana": 46,
       "distance": 6,
       "energy": 100,
-      "masteryType": 1,
-      "useType": 4,
       "brand": 1,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 3,
       "magicIcon": 84,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "poison"
     },
     {
       "number": 385,
@@ -3464,15 +3340,14 @@
       "mana": 108,
       "distance": 6,
       "energy": 100,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 9,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 4,
       "magicIcon": 85,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast"
     },
     {
       "number": 386,
@@ -3481,14 +3356,13 @@
       },
       "level": 50,
       "damage": 22,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 4,
       "magicIcon": 86,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTree"
     },
     {
       "number": 387,
@@ -3501,15 +3375,15 @@
       "abilityGauge": 10,
       "distance": 6,
       "energy": 243,
-      "masteryType": 1,
-      "useType": 4,
       "brand": 38,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 4,
       "magicIcon": 87,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "poison"
     },
     {
       "number": 388,
@@ -3520,15 +3394,15 @@
       "damage": 3,
       "mana": 176,
       "energy": 100,
-      "masteryType": 3,
-      "useType": 4,
       "brand": 10,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 5,
       "magicIcon": 88,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "fire"
     },
     {
       "number": 389,
@@ -3540,14 +3414,15 @@
       "mana": 42,
       "distance": 6,
       "energy": 100,
-      "useType": 4,
       "brand": 7,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 5,
       "magicIcon": 89,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "ice"
     },
     {
       "number": 390,
@@ -3561,15 +3436,15 @@
       "mana": 13,
       "distance": 6,
       "energy": 100,
-      "masteryType": 4,
-      "useType": 4,
       "brand": 2,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 6,
       "magicIcon": 90,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "earth"
     },
     {
       "number": 391,
@@ -3582,14 +3457,15 @@
       "abilityGauge": 5,
       "distance": 6,
       "energy": 223,
-      "useType": 4,
       "brand": 39,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 6,
       "magicIcon": 91,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "ice"
     },
     {
       "number": 392,
@@ -3602,15 +3478,15 @@
       "abilityGauge": 49,
       "distance": 6,
       "energy": 258,
-      "masteryType": 3,
-      "useType": 4,
       "brand": 40,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 7,
       "magicIcon": 92,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "fire"
     },
     {
       "number": 393,
@@ -3623,13 +3499,14 @@
       "abilityGauge": 5,
       "distance": 6,
       "energy": 223,
-      "useType": 4,
       "brand": 391,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 7,
-      "magicIcon": 93
+      "magicIcon": 93,
+      "useType": "masterTreeCast",
+      "masteryType": "ice"
     },
     {
       "number": 394,
@@ -3643,14 +3520,14 @@
       "mana": 14,
       "distance": 6,
       "energy": 100,
-      "masteryType": 4,
-      "useType": 4,
       "brand": 390,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 8,
-      "magicIcon": 95
+      "magicIcon": 95,
+      "useType": "masterTreeCast",
+      "masteryType": "earth"
     },
     {
       "number": 395,
@@ -3665,15 +3542,15 @@
       "abilityGauge": 49,
       "distance": 6,
       "energy": 258,
-      "masteryType": 3,
-      "useType": 4,
       "brand": 58,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 7,
       "magicIcon": 92,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "fire"
     },
     {
       "number": 397,
@@ -3681,15 +3558,14 @@
         "en": "One-handed Staff Strengthener"
       },
       "damage": 22,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "magicGladiator": 3
       },
       "rank": 2,
       "magicIcon": 97,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTree"
     },
     {
       "number": 398,
@@ -3697,15 +3573,14 @@
         "en": "Two-handed Staff Strengthener"
       },
       "damage": 4,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "magicGladiator": 3
       },
       "rank": 2,
       "magicIcon": 98,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTree"
     },
     {
       "number": 399,
@@ -3713,13 +3588,12 @@
         "en": "Shield Strengthener"
       },
       "damage": 10,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 2,
-      "magicIcon": 99
+      "magicIcon": 99,
+      "useType": "masterTree"
     },
     {
       "number": 400,
@@ -3727,14 +3601,13 @@
         "en": "One-handed Staff Mastery"
       },
       "damage": 23,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "magicGladiator": 3
       },
       "rank": 3,
-      "magicIcon": 100
+      "magicIcon": 100,
+      "useType": "masterTree"
     },
     {
       "number": 401,
@@ -3742,14 +3615,13 @@
         "en": "Two-handed Staff Mastery"
       },
       "damage": 5,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "magicGladiator": 3
       },
       "rank": 3,
-      "magicIcon": 101
+      "magicIcon": 101,
+      "useType": "masterTree"
     },
     {
       "number": 402,
@@ -3757,13 +3629,12 @@
         "en": "Shield Mastery"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 3,
-      "magicIcon": 102
+      "magicIcon": 102,
+      "useType": "masterTree"
     },
     {
       "number": 403,
@@ -3776,16 +3647,15 @@
       "abilityGauge": 24,
       "distance": 6,
       "energy": 126,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 16,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 4,
       "magicIcon": 103,
-      "type": 1,
-      "effect": 4
+      "effect": 4,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 404,
@@ -3798,16 +3668,15 @@
       "abilityGauge": 26,
       "distance": 6,
       "energy": 126,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 403,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 5,
       "magicIcon": 104,
-      "type": 1,
-      "effect": 4
+      "effect": 4,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 405,
@@ -3815,15 +3684,14 @@
         "en": "Minimum Wizardry Increase"
       },
       "damage": 22,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "magicGladiator": 3
       },
       "rank": 5,
       "magicIcon": 105,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTree"
     },
     {
       "number": 406,
@@ -3836,16 +3704,15 @@
       "abilityGauge": 28,
       "distance": 6,
       "energy": 126,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 404,
       "classRequirements": {
         "darkWizard": 3
       },
       "rank": 6,
       "magicIcon": 106,
-      "type": 1,
-      "effect": 140
+      "effect": 140,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 407,
@@ -3853,15 +3720,14 @@
         "en": "Maximum Wizardry Increase"
       },
       "damage": 3,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkWizard": 3,
         "magicGladiator": 3
       },
       "rank": 6,
       "magicIcon": 107,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTree"
     },
     {
       "number": 409,
@@ -3871,13 +3737,12 @@
         "pt": "Reforço de absorção de Asa da ilusão"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 8,
-      "magicIcon": 109
+      "magicIcon": 109,
+      "useType": "masterTree"
     },
     {
       "number": 410,
@@ -3887,13 +3752,12 @@
         "pt": "Reforço de defesa de Asa da ilusão"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 8,
-      "magicIcon": 110
+      "magicIcon": 110,
+      "useType": "masterTree"
     },
     {
       "number": 411,
@@ -3907,15 +3771,14 @@
       "mana": 11,
       "abilityGauge": 7,
       "distance": 6,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 235,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 6,
       "magicIcon": 111,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast"
     },
     {
       "number": 412,
@@ -3925,13 +3788,12 @@
         "pt": "Reforço de ataque de Asa da ilusão"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 9,
-      "magicIcon": 112
+      "magicIcon": 112,
+      "useType": "masterTree"
     },
     {
       "number": 413,
@@ -3943,16 +3805,15 @@
       "mana": 22,
       "distance": 6,
       "energy": 100,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 26,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 2,
       "magicIcon": 113,
-      "type": 3,
-      "isDamage": 4
+      "isDamage": 4,
+      "type": "friendly",
+      "useType": "masterTreeCast"
     },
     {
       "number": 414,
@@ -3962,8 +3823,6 @@
       "damage": 3,
       "mana": 5,
       "distance": 6,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 24,
       "classRequirements": {
         "fairyElf": 3
@@ -3971,7 +3830,8 @@
       "rank": 2,
       "magicIcon": 114,
       "itemSkill": 1,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast"
     },
     {
       "number": 415,
@@ -3980,13 +3840,12 @@
       },
       "level": 41,
       "damage": 16,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 2,
-      "magicIcon": 115
+      "magicIcon": 115,
+      "useType": "masterTree"
     },
     {
       "number": 416,
@@ -3998,15 +3857,15 @@
       "mana": 10,
       "abilityGauge": 11,
       "distance": 6,
-      "masteryType": 5,
-      "useType": 4,
       "brand": 52,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 3,
       "magicIcon": 116,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast",
+      "masteryType": "wind"
     },
     {
       "number": 417,
@@ -4018,17 +3877,16 @@
       "mana": 33,
       "distance": 6,
       "energy": 100,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 27,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 3,
       "magicIcon": 117,
-      "type": 1,
       "isDamage": 4,
-      "effect": 2
+      "effect": 2,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 418,
@@ -4037,15 +3895,14 @@
       },
       "mana": 9,
       "distance": 6,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 414,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 3,
       "magicIcon": 118,
-      "itemSkill": 1
+      "itemSkill": 1,
+      "useType": "masterTreeCast"
     },
     {
       "number": 419,
@@ -4054,13 +3911,12 @@
       },
       "level": 41,
       "damage": 16,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 3,
-      "magicIcon": 119
+      "magicIcon": 119,
+      "useType": "masterTree"
     },
     {
       "number": 420,
@@ -4072,17 +3928,16 @@
       "mana": 44,
       "distance": 6,
       "energy": 100,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 28,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 4,
       "magicIcon": 120,
-      "type": 1,
       "isDamage": 4,
-      "effect": 1
+      "effect": 1,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 421,
@@ -4090,14 +3945,13 @@
         "en": "Weapon Mastery"
       },
       "damage": 22,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 4,
       "magicIcon": 121,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTree"
     },
     {
       "number": 422,
@@ -4109,17 +3963,16 @@
       "mana": 48,
       "distance": 6,
       "energy": 100,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 420,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 5,
       "magicIcon": 122,
-      "type": 1,
       "isDamage": 4,
-      "effect": 1
+      "effect": 1,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 423,
@@ -4131,17 +3984,16 @@
       "mana": 36,
       "distance": 6,
       "energy": 100,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 417,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 5,
       "magicIcon": 123,
-      "type": 1,
       "isDamage": 4,
-      "effect": 2
+      "effect": 2,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 424,
@@ -4152,14 +4004,15 @@
       "mana": 15,
       "abilityGauge": 18,
       "distance": 8,
-      "useType": 4,
       "brand": 51,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 5,
       "magicIcon": 124,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast",
+      "masteryType": "ice"
     },
     {
       "number": 425,
@@ -4170,14 +4023,13 @@
       "abilityGauge": 10,
       "distance": 6,
       "delay": 3000,
-      "masteryType": 255,
-      "useType": 4,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 6,
       "magicIcon": 125,
-      "type": 3
+      "type": "friendly",
+      "useType": "masterTreeCast"
     },
     {
       "number": 426,
@@ -4189,15 +4041,14 @@
       "distance": 6,
       "delay": 10000,
       "energy": 100,
-      "masteryType": 255,
-      "useType": 4,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 7,
       "magicIcon": 126,
-      "type": 3,
-      "isDamage": 4
+      "isDamage": 4,
+      "type": "friendly",
+      "useType": "masterTreeCast"
     },
     {
       "number": 427,
@@ -4209,14 +4060,14 @@
       "abilityGauge": 27,
       "distance": 6,
       "delay": 10000,
-      "masteryType": 1,
-      "useType": 4,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 8,
       "magicIcon": 127,
-      "type": 2
+      "type": "debuff",
+      "useType": "masterTreeCast",
+      "masteryType": "poison"
     },
     {
       "number": 428,
@@ -4225,13 +4076,12 @@
       },
       "level": 41,
       "damage": 16,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 7,
-      "magicIcon": 128
+      "magicIcon": 128,
+      "useType": "masterTree"
     },
     {
       "number": 429,
@@ -4244,16 +4094,15 @@
       "distance": 6,
       "delay": 10000,
       "energy": 100,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 426,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 8,
       "magicIcon": 129,
-      "type": 3,
-      "isDamage": 4
+      "isDamage": 4,
+      "type": "friendly",
+      "useType": "masterTreeCast"
     },
     {
       "number": 430,
@@ -4265,16 +4114,15 @@
       "distance": 6,
       "delay": 3000,
       "energy": 100,
-      "masteryType": 255,
-      "useType": 4,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 8,
       "magicIcon": 130,
-      "type": 1,
       "isDamage": 4,
-      "effect": 142
+      "effect": 142,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 431,
@@ -4288,14 +4136,13 @@
       "mana": 12,
       "abilityGauge": 8,
       "distance": 6,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 411,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 7,
-      "magicIcon": 243
+      "magicIcon": 243,
+      "useType": "masterTreeCast"
     },
     {
       "number": 432,
@@ -4305,13 +4152,12 @@
       "mana": 525,
       "abilityGauge": 52,
       "energy": 280,
-      "masteryType": 255,
-      "useType": 4,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 8,
-      "magicIcon": 132
+      "magicIcon": 132,
+      "useType": "masterTreeCast"
     },
     {
       "number": 433,
@@ -4324,17 +4170,16 @@
       "distance": 6,
       "delay": 3000,
       "energy": 100,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 430,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 9,
       "magicIcon": 133,
-      "type": 1,
       "isDamage": 4,
-      "effect": 142
+      "effect": 142,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 434,
@@ -4348,15 +4193,15 @@
       "abilityGauge": 29,
       "distance": 6,
       "delay": 10000,
-      "masteryType": 1,
-      "useType": 4,
       "brand": 427,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 9,
       "magicIcon": 131,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast",
+      "masteryType": "poison"
     },
     {
       "number": 435,
@@ -4364,14 +4209,13 @@
         "en": "Bow Strengthener"
       },
       "damage": 3,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 2,
       "magicIcon": 135,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTree"
     },
     {
       "number": 436,
@@ -4379,14 +4223,13 @@
         "en": "Crossbow Strengthener"
       },
       "damage": 3,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 2,
       "magicIcon": 136,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTree"
     },
     {
       "number": 437,
@@ -4394,13 +4237,12 @@
         "en": "Shield Strengthener"
       },
       "damage": 10,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 2,
-      "magicIcon": 137
+      "magicIcon": 137,
+      "useType": "masterTree"
     },
     {
       "number": 438,
@@ -4408,13 +4250,12 @@
         "en": "Bow Mastery"
       },
       "damage": 23,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 3,
-      "magicIcon": 138
+      "magicIcon": 138,
+      "useType": "masterTree"
     },
     {
       "number": 439,
@@ -4422,13 +4263,12 @@
         "en": "Crossbow Mastery"
       },
       "damage": 5,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 3,
-      "magicIcon": 139
+      "magicIcon": 139,
+      "useType": "masterTree"
     },
     {
       "number": 440,
@@ -4436,13 +4276,12 @@
         "en": "Shield Mastery"
       },
       "damage": 15,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 3,
-      "magicIcon": 140
+      "magicIcon": 140,
+      "useType": "masterTree"
     },
     {
       "number": 441,
@@ -4455,16 +4294,15 @@
       "abilityGauge": 11,
       "distance": 6,
       "delay": 200,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 77,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 5,
       "magicIcon": 141,
-      "type": 1,
-      "effect": 143
+      "effect": 143,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 442,
@@ -4472,14 +4310,13 @@
         "en": "Minimum Attack Power Increase"
       },
       "damage": 22,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 5,
       "magicIcon": 61,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTree"
     },
     {
       "number": 443,
@@ -4487,14 +4324,13 @@
         "en": "Maximum Attack Power Increase"
       },
       "damage": 3,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "fairyElf": 3
       },
       "rank": 6,
       "magicIcon": 143,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTree"
     },
     {
       "number": 445,
@@ -4504,13 +4340,12 @@
         "pt": "Reforço de absorção de Asa da dimensão"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 8,
-      "magicIcon": 145
+      "magicIcon": 145,
+      "useType": "masterTree"
     },
     {
       "number": 446,
@@ -4520,13 +4355,12 @@
         "pt": "Reforço de defesa de Asa da dimensão"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 8,
-      "magicIcon": 146
+      "magicIcon": 146,
+      "useType": "masterTree"
     },
     {
       "number": 447,
@@ -4536,13 +4370,12 @@
         "pt": "Reforço de ataque de Asa da dimensão"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 9,
-      "magicIcon": 147
+      "magicIcon": 147,
+      "useType": "masterTree"
     },
     {
       "number": 448,
@@ -4550,14 +4383,14 @@
         "en": "Fire Tome Strengthener"
       },
       "damage": 3,
-      "masteryType": 3,
-      "useType": 3,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 2,
       "magicIcon": 148,
-      "isDamage": 3
+      "isDamage": 3,
+      "useType": "masterTree",
+      "masteryType": "fire"
     },
     {
       "number": 449,
@@ -4565,14 +4398,14 @@
         "en": "Wind Tome Strengthener"
       },
       "damage": 3,
-      "masteryType": 5,
-      "useType": 3,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 2,
       "magicIcon": 149,
-      "isDamage": 3
+      "isDamage": 3,
+      "useType": "masterTree",
+      "masteryType": "wind"
     },
     {
       "number": 450,
@@ -4580,14 +4413,14 @@
         "en": "Lightning Tome Strengthener"
       },
       "damage": 3,
-      "masteryType": 2,
-      "useType": 3,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 2,
       "magicIcon": 150,
-      "isDamage": 3
+      "isDamage": 3,
+      "useType": "masterTree",
+      "masteryType": "lightning"
     },
     {
       "number": 451,
@@ -4595,14 +4428,14 @@
         "en": "Fire Tome Mastery"
       },
       "damage": 7,
-      "masteryType": 3,
-      "useType": 3,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 3,
       "magicIcon": 151,
-      "type": 2
+      "type": "debuff",
+      "useType": "masterTree",
+      "masteryType": "fire"
     },
     {
       "number": 452,
@@ -4610,13 +4443,12 @@
         "en": "Wind Tome Mastery"
       },
       "damage": 1,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 3,
-      "magicIcon": 152
+      "magicIcon": 152,
+      "useType": "masterTree"
     },
     {
       "number": 453,
@@ -4624,13 +4456,13 @@
         "en": "Lightning Tome Mastery"
       },
       "damage": 7,
-      "masteryType": 2,
-      "useType": 3,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 3,
-      "magicIcon": 153
+      "magicIcon": 153,
+      "useType": "masterTree",
+      "masteryType": "lightning"
     },
     {
       "number": 454,
@@ -4643,15 +4475,14 @@
       "abilityGauge": 7,
       "distance": 6,
       "energy": 100,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 219,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 3,
       "magicIcon": 154,
-      "type": 2
+      "type": "debuff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 455,
@@ -4663,15 +4494,15 @@
       "mana": 103,
       "distance": 6,
       "energy": 75,
-      "masteryType": 2,
-      "useType": 4,
       "brand": 215,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 4,
       "magicIcon": 155,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "lightning"
     },
     {
       "number": 456,
@@ -4684,15 +4515,15 @@
       "abilityGauge": 10,
       "distance": 6,
       "energy": 216,
-      "masteryType": 2,
-      "useType": 4,
       "brand": 230,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 4,
       "magicIcon": 156,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "lightning"
     },
     {
       "number": 457,
@@ -4700,13 +4531,12 @@
         "en": "Magic Mastery"
       },
       "damage": 22,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 5,
-      "magicIcon": 157
+      "magicIcon": 157,
+      "useType": "masterTree"
     },
     {
       "number": 458,
@@ -4718,14 +4548,13 @@
       "mana": 57,
       "distance": 6,
       "energy": 93,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 214,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 5,
-      "magicIcon": 158
+      "magicIcon": 158,
+      "useType": "masterTreeCast"
     },
     {
       "number": 459,
@@ -4739,15 +4568,14 @@
       "distance": 6,
       "delay": 4000,
       "energy": 173,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 221,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 7,
       "magicIcon": 159,
-      "type": 2
+      "type": "debuff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 460,
@@ -4761,15 +4589,14 @@
       "distance": 6,
       "delay": 4000,
       "energy": 201,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 222,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 6,
       "magicIcon": 160,
-      "type": 2
+      "type": "debuff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 461,
@@ -4781,14 +4608,13 @@
       "distance": 3,
       "delay": 10000,
       "energy": 201,
-      "masteryType": 255,
-      "useType": 4,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 8,
       "magicIcon": 161,
-      "type": 2
+      "type": "debuff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 462,
@@ -4800,15 +4626,14 @@
       "mana": 62,
       "distance": 6,
       "energy": 93,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 458,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 7,
       "magicIcon": 162,
-      "type": 2
+      "type": "debuff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 463,
@@ -4823,15 +4648,14 @@
       "distance": 3,
       "delay": 10000,
       "energy": 201,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 461,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 9,
       "magicIcon": 163,
-      "type": 2
+      "type": "debuff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 465,
@@ -4839,14 +4663,13 @@
         "en": "Stick Strengthener"
       },
       "damage": 22,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 2,
       "magicIcon": 165,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTree"
     },
     {
       "number": 466,
@@ -4854,14 +4677,13 @@
         "en": "Other World Tome Strengthener"
       },
       "damage": 3,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 2,
       "magicIcon": 166,
-      "isDamage": 3
+      "isDamage": 3,
+      "useType": "masterTree"
     },
     {
       "number": 467,
@@ -4869,13 +4691,12 @@
         "en": "Stick Mastery"
       },
       "damage": 5,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 3,
-      "magicIcon": 167
+      "magicIcon": 167,
+      "useType": "masterTree"
     },
     {
       "number": 468,
@@ -4883,13 +4704,12 @@
         "en": "Other World Tome Mastery"
       },
       "damage": 23,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 3,
-      "magicIcon": 168
+      "magicIcon": 168,
+      "useType": "masterTree"
     },
     {
       "number": 469,
@@ -4903,16 +4723,15 @@
       "distance": 5,
       "delay": 5000,
       "energy": 181,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 218,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 4,
       "magicIcon": 169,
-      "type": 1,
-      "effect": 150
+      "effect": 150,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 470,
@@ -4926,16 +4745,15 @@
       "distance": 5,
       "delay": 5000,
       "energy": 181,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 469,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 5,
       "magicIcon": 170,
-      "type": 1,
-      "effect": 151
+      "effect": 151,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 471,
@@ -4943,13 +4761,12 @@
         "en": "Minimum Wizardry/Curse Increase"
       },
       "damage": 22,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 5,
-      "magicIcon": 171
+      "magicIcon": 171,
+      "useType": "masterTree"
     },
     {
       "number": 472,
@@ -4963,16 +4780,15 @@
       "distance": 5,
       "delay": 5000,
       "energy": 181,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 470,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 6,
       "magicIcon": 172,
-      "type": 1,
-      "effect": 152
+      "effect": 152,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 473,
@@ -4980,13 +4796,12 @@
         "en": "Maximum Wizardry/Curse Increase"
       },
       "damage": 3,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "summoner": 3
       },
       "rank": 6,
-      "magicIcon": 173
+      "magicIcon": 173,
+      "useType": "masterTree"
     },
     {
       "number": 475,
@@ -4996,13 +4811,12 @@
         "pt": "Reforço de absorção de Asa da dimensão"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "magicGladiator": 3
       },
       "rank": 8,
-      "magicIcon": 175
+      "magicIcon": 175,
+      "useType": "masterTree"
     },
     {
       "number": 476,
@@ -5012,13 +4826,12 @@
         "pt": "Reforço de defesa de Asa da dimensão"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "magicGladiator": 3
       },
       "rank": 8,
-      "magicIcon": 176
+      "magicIcon": 176,
+      "useType": "masterTree"
     },
     {
       "number": 478,
@@ -5028,13 +4841,12 @@
         "pt": "Reforço de ataque de Asa da dimensão"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "magicGladiator": 3
       },
       "rank": 9,
-      "magicIcon": 178
+      "magicIcon": 178,
+      "useType": "masterTree"
     },
     {
       "number": 479,
@@ -5044,8 +4856,6 @@
       "damage": 3,
       "mana": 9,
       "distance": 2,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 22,
       "classRequirements": {
         "magicGladiator": 3
@@ -5053,7 +4863,8 @@
       "rank": 2,
       "magicIcon": 179,
       "itemSkill": 1,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast"
     },
     {
       "number": 480,
@@ -5065,15 +4876,15 @@
       "mana": 20,
       "distance": 6,
       "energy": 100,
-      "masteryType": 2,
-      "useType": 4,
       "brand": 3,
       "classRequirements": {
         "magicGladiator": 3
       },
       "rank": 2,
       "magicIcon": 180,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "lightning"
     },
     {
       "number": 481,
@@ -5084,15 +4895,14 @@
       "mana": 10,
       "abilityGauge": 10,
       "distance": 2,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 41,
       "classRequirements": {
         "magicGladiator": 3
       },
       "rank": 2,
       "magicIcon": 181,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast"
     },
     {
       "number": 482,
@@ -5103,8 +4913,6 @@
       "mana": 15,
       "distance": 5,
       "energy": 100,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 56,
       "classRequirements": {
         "magicGladiator": 3
@@ -5112,7 +4920,8 @@
       "rank": 2,
       "magicIcon": 182,
       "itemSkill": 1,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast"
     },
     {
       "number": 483,
@@ -5124,15 +4933,15 @@
       "mana": 55,
       "distance": 6,
       "energy": 100,
-      "masteryType": 3,
-      "useType": 4,
       "brand": 5,
       "classRequirements": {
         "magicGladiator": 3
       },
       "rank": 3,
       "magicIcon": 183,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "fire"
     },
     {
       "number": 484,
@@ -5144,15 +4953,15 @@
       "mana": 165,
       "distance": 3,
       "energy": 150,
-      "masteryType": 2,
-      "useType": 4,
       "brand": 13,
       "classRequirements": {
         "magicGladiator": 3
       },
       "rank": 3,
       "magicIcon": 184,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "lightning"
     },
     {
       "number": 485,
@@ -5160,14 +4969,13 @@
         "en": "Weapon Mastery"
       },
       "damage": 22,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "magicGladiator": 3
       },
       "rank": 3,
       "magicIcon": 185,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTree"
     },
     {
       "number": 486,
@@ -5178,15 +4986,15 @@
       "damage": 22,
       "mana": 220,
       "energy": 200,
-      "masteryType": 3,
-      "useType": 4,
       "brand": 14,
       "classRequirements": {
         "magicGladiator": 3
       },
       "rank": 4,
       "magicIcon": 186,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "fire"
     },
     {
       "number": 487,
@@ -5198,15 +5006,14 @@
       "mana": 108,
       "distance": 6,
       "energy": 100,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 9,
       "classRequirements": {
         "magicGladiator": 3
       },
       "rank": 4,
       "magicIcon": 187,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast"
     },
     {
       "number": 488,
@@ -5214,14 +5021,13 @@
         "en": "Magic Mastery"
       },
       "damage": 22,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "magicGladiator": 3
       },
       "rank": 4,
       "magicIcon": 188,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTree"
     },
     {
       "number": 489,
@@ -5233,14 +5039,15 @@
       "mana": 42,
       "distance": 6,
       "energy": 100,
-      "useType": 4,
       "brand": 7,
       "classRequirements": {
         "magicGladiator": 3
       },
       "rank": 5,
       "magicIcon": 189,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "ice"
     },
     {
       "number": 490,
@@ -5251,16 +5058,16 @@
       "mana": 15,
       "abilityGauge": 22,
       "distance": 3,
-      "masteryType": 1,
-      "useType": 4,
       "brand": 55,
       "classRequirements": {
         "magicGladiator": 3
       },
       "rank": 5,
       "magicIcon": 190,
-      "type": 2,
-      "isDamage": 1
+      "isDamage": 1,
+      "type": "debuff",
+      "useType": "masterTreeCast",
+      "masteryType": "poison"
     },
     {
       "number": 491,
@@ -5274,13 +5081,14 @@
       "mana": 46,
       "distance": 6,
       "energy": 100,
-      "useType": 4,
       "brand": 489,
       "classRequirements": {
         "magicGladiator": 3
       },
       "rank": 6,
-      "magicIcon": 246
+      "magicIcon": 246,
+      "useType": "masterTreeCast",
+      "masteryType": "ice"
     },
     {
       "number": 492,
@@ -5291,15 +5099,15 @@
       "mana": 30,
       "abilityGauge": 37,
       "distance": 3,
-      "masteryType": 3,
-      "useType": 4,
       "brand": 236,
       "classRequirements": {
         "magicGladiator": 3
       },
       "rank": 6,
       "magicIcon": 192,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast",
+      "masteryType": "fire"
     },
     {
       "number": 493,
@@ -5310,15 +5118,15 @@
       "mana": 17,
       "abilityGauge": 24,
       "distance": 3,
-      "masteryType": 1,
-      "useType": 4,
       "brand": 490,
       "classRequirements": {
         "magicGladiator": 3
       },
       "rank": 7,
       "magicIcon": 193,
-      "type": 2
+      "type": "debuff",
+      "useType": "masterTreeCast",
+      "masteryType": "poison"
     },
     {
       "number": 494,
@@ -5329,14 +5137,14 @@
       "mana": 33,
       "abilityGauge": 40,
       "distance": 3,
-      "masteryType": 3,
-      "useType": 4,
       "brand": 492,
       "classRequirements": {
         "magicGladiator": 3
       },
       "rank": 7,
-      "magicIcon": 194
+      "magicIcon": 194,
+      "useType": "masterTreeCast",
+      "masteryType": "fire"
     },
     {
       "number": 495,
@@ -5350,15 +5158,15 @@
       "abilityGauge": 15,
       "delay": 10000,
       "energy": 127,
-      "masteryType": 4,
-      "useType": 4,
       "classRequirements": {
         "darkWizard": 3,
         "magicGladiator": 3
       },
       "rank": 8,
       "magicIcon": 197,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "earth"
     },
     {
       "number": 496,
@@ -5373,15 +5181,15 @@
       "abilityGauge": 11,
       "distance": 6,
       "energy": 118,
-      "masteryType": 5,
-      "useType": 4,
       "brand": 237,
       "classRequirements": {
         "magicGladiator": 3
       },
       "rank": 7,
       "magicIcon": 199,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "wind"
     },
     {
       "number": 497,
@@ -5395,8 +5203,6 @@
       "abilityGauge": 17,
       "delay": 10000,
       "energy": 127,
-      "masteryType": 4,
-      "useType": 4,
       "brand": 495,
       "classRequirements": {
         "darkWizard": 3,
@@ -5404,7 +5210,9 @@
       },
       "rank": 9,
       "magicIcon": 201,
-      "isDamage": 2
+      "isDamage": 2,
+      "useType": "masterTreeCast",
+      "masteryType": "earth"
     },
     {
       "number": 504,
@@ -5414,13 +5222,12 @@
         "pt": "Reforço de absorção da Capa do imperador"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 8,
-      "magicIcon": 204
+      "magicIcon": 204,
+      "useType": "masterTree"
     },
     {
       "number": 505,
@@ -5430,13 +5237,12 @@
         "pt": "Reforço de defesa da Capa do imperador"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 8,
-      "magicIcon": 205
+      "magicIcon": 205,
+      "useType": "masterTree"
     },
     {
       "number": 506,
@@ -5444,13 +5250,12 @@
         "en": "Adds Command Stat"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 8,
-      "magicIcon": 206
+      "magicIcon": 206,
+      "useType": "masterTree"
     },
     {
       "number": 507,
@@ -5460,13 +5265,12 @@
         "pt": "Reforço de ataque da Capa do imperador"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 9,
-      "magicIcon": 207
+      "magicIcon": 207,
+      "useType": "masterTree"
     },
     {
       "number": 508,
@@ -5478,15 +5282,14 @@
       "mana": 25,
       "distance": 6,
       "energy": 20,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 61,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 2,
       "magicIcon": 208,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast"
     },
     {
       "number": 509,
@@ -5496,15 +5299,14 @@
       "damage": 4,
       "mana": 15,
       "distance": 4,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 60,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 2,
       "magicIcon": 209,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast"
     },
     {
       "number": 510,
@@ -5512,13 +5314,12 @@
         "en": "Dark Horse Strengthener (1)"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 2,
-      "magicIcon": 210
+      "magicIcon": 210,
+      "useType": "masterTree"
     },
     {
       "number": 511,
@@ -5531,16 +5332,15 @@
       "abilityGauge": 75,
       "energy": 25,
       "charisma": 300,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 64,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 3,
       "magicIcon": 211,
-      "type": 1,
-      "effect": 5
+      "effect": 5,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 512,
@@ -5551,15 +5351,15 @@
       "abilityGauge": 75,
       "distance": 10,
       "delay": 10000,
-      "masteryType": 2,
-      "useType": 4,
       "brand": 62,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 3,
       "magicIcon": 212,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast",
+      "masteryType": "lightning"
     },
     {
       "number": 513,
@@ -5567,14 +5367,13 @@
         "en": "Weapon Mastery"
       },
       "damage": 22,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 3,
       "magicIcon": 213,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTree"
     },
     {
       "number": 514,
@@ -5586,14 +5385,13 @@
       "mana": 27,
       "distance": 6,
       "energy": 20,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 508,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 4,
-      "magicIcon": 214
+      "magicIcon": 214,
+      "useType": "masterTreeCast"
     },
     {
       "number": 515,
@@ -5606,16 +5404,15 @@
       "abilityGauge": 82,
       "energy": 25,
       "charisma": 300,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 511,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 4,
       "magicIcon": 215,
-      "type": 1,
-      "effect": 5
+      "effect": 5,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 516,
@@ -5626,14 +5423,14 @@
       "abilityGauge": 75,
       "distance": 10,
       "delay": 10000,
-      "masteryType": 2,
-      "useType": 4,
       "brand": 512,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 4,
-      "magicIcon": 216
+      "magicIcon": 216,
+      "useType": "masterTreeCast",
+      "masteryType": "lightning"
     },
     {
       "number": 517,
@@ -5646,16 +5443,15 @@
       "abilityGauge": 100,
       "energy": 25,
       "charisma": 300,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 515,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 5,
       "magicIcon": 217,
-      "type": 1,
-      "effect": 148
+      "effect": 148,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 518,
@@ -5669,15 +5465,14 @@
       "distance": 6,
       "energy": 32,
       "charisma": 70,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 78,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 5,
       "magicIcon": 218,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast"
     },
     {
       "number": 519,
@@ -5691,15 +5486,14 @@
       "delay": 5000,
       "energy": 29,
       "charisma": 340,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 65,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 6,
       "magicIcon": 219,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast"
     },
     {
       "number": 520,
@@ -5713,14 +5507,13 @@
       "distance": 6,
       "energy": 32,
       "charisma": 70,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 518,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 6,
-      "magicIcon": 220
+      "magicIcon": 220,
+      "useType": "masterTreeCast"
     },
     {
       "number": 521,
@@ -5733,14 +5526,13 @@
       "mana": 64,
       "abilityGauge": 29,
       "delay": 60000,
-      "masteryType": 255,
-      "useType": 4,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 8,
       "magicIcon": 23,
-      "type": 1
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 522,
@@ -5752,16 +5544,15 @@
       "abilityGauge": 110,
       "energy": 25,
       "charisma": 300,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 517,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 7,
       "magicIcon": 222,
-      "type": 1,
-      "effect": 149
+      "effect": 149,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 523,
@@ -5774,15 +5565,14 @@
       "abilityGauge": 22,
       "distance": 6,
       "energy": 16,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 238,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 7,
       "magicIcon": 223,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast"
     },
     {
       "number": 524,
@@ -5795,15 +5585,14 @@
       "mana": 70,
       "abilityGauge": 31,
       "delay": 60000,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 521,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 9,
       "magicIcon": 224,
-      "type": 1
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 526,
@@ -5811,13 +5600,12 @@
         "en": "Dark Spirit Strengthener"
       },
       "damage": 3,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 2,
-      "magicIcon": 226
+      "magicIcon": 226,
+      "useType": "masterTree"
     },
     {
       "number": 527,
@@ -5825,14 +5613,13 @@
         "en": "Scepter Strengthener"
       },
       "damage": 22,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 2,
       "magicIcon": 227,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTree"
     },
     {
       "number": 528,
@@ -5840,13 +5627,12 @@
         "en": "Shield Strengthener"
       },
       "damage": 10,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 2,
-      "magicIcon": 228
+      "magicIcon": 228,
+      "useType": "masterTree"
     },
     {
       "number": 529,
@@ -5854,13 +5640,12 @@
         "en": "Use Scepter : Pet Strengthener"
       },
       "damage": 3,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 2,
-      "magicIcon": 229
+      "magicIcon": 229,
+      "useType": "masterTree"
     },
     {
       "number": 530,
@@ -5868,13 +5653,12 @@
         "en": "Dark Spirit Strengthener (2)"
       },
       "damage": 7,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 3,
-      "magicIcon": 230
+      "magicIcon": 230,
+      "useType": "masterTree"
     },
     {
       "number": 531,
@@ -5882,13 +5666,12 @@
         "en": "Scepter Mastery"
       },
       "damage": 5,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 3,
-      "magicIcon": 231
+      "magicIcon": 231,
+      "useType": "masterTree"
     },
     {
       "number": 532,
@@ -5896,13 +5679,12 @@
         "en": "Shield Mastery"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 3,
-      "magicIcon": 232
+      "magicIcon": 232,
+      "useType": "masterTree"
     },
     {
       "number": 533,
@@ -5910,13 +5692,12 @@
         "en": "Command Attack Increase"
       },
       "damage": 20,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 3,
-      "magicIcon": 233
+      "magicIcon": 233,
+      "useType": "masterTree"
     },
     {
       "number": 534,
@@ -5924,13 +5705,12 @@
         "en": "Dark Spirit Strengthener (3)"
       },
       "damage": 1,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 5,
-      "magicIcon": 234
+      "magicIcon": 234,
+      "useType": "masterTree"
     },
     {
       "number": 535,
@@ -5938,13 +5718,12 @@
         "en": "Pet Durability Strengthener"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 5,
-      "magicIcon": 235
+      "magicIcon": 235,
+      "useType": "masterTree"
     },
     {
       "number": 536,
@@ -5952,13 +5731,12 @@
         "en": "Dark Spirit Strengthener (4)"
       },
       "damage": 23,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 6,
-      "magicIcon": 236
+      "magicIcon": 236,
+      "useType": "masterTree"
     },
     {
       "number": 538,
@@ -5966,13 +5744,12 @@
         "en": "Dark Spirit Strengthener (5)"
       },
       "damage": 1,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 7,
-      "magicIcon": 238
+      "magicIcon": 238,
+      "useType": "masterTree"
     },
     {
       "number": 539,
@@ -5980,13 +5757,12 @@
         "en": "Spirit Lord"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "darkLord": 3
       },
       "rank": 8,
-      "magicIcon": 239
+      "magicIcon": 239,
+      "useType": "masterTree"
     },
     {
       "number": 548,
@@ -5996,13 +5772,12 @@
         "pt": "Reforço de absorção de Manto reinante"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 8,
-      "magicIcon": 248
+      "magicIcon": 248,
+      "useType": "masterTree"
     },
     {
       "number": 549,
@@ -6012,13 +5787,12 @@
         "pt": "Reforço de defesa de Manto reinante"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 8,
-      "magicIcon": 249
+      "magicIcon": 249,
+      "useType": "masterTree"
     },
     {
       "number": 550,
@@ -6028,13 +5802,12 @@
         "pt": "Reforço de ataque de Manto reinante"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 9,
-      "magicIcon": 250
+      "magicIcon": 250,
+      "useType": "masterTree"
     },
     {
       "number": 551,
@@ -6044,8 +5817,6 @@
       "damage": 22,
       "mana": 10,
       "distance": 2,
-      "masteryType": 4,
-      "useType": 4,
       "brand": 260,
       "classRequirements": {
         "rageFighter": 3
@@ -6053,7 +5824,9 @@
       "rank": 2,
       "magicIcon": 251,
       "itemSkill": 1,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast",
+      "masteryType": "earth"
     },
     {
       "number": 552,
@@ -6063,8 +5836,6 @@
       "damage": 22,
       "mana": 10,
       "distance": 2,
-      "masteryType": 3,
-      "useType": 4,
       "brand": 261,
       "classRequirements": {
         "rageFighter": 3
@@ -6072,7 +5843,9 @@
       "rank": 2,
       "magicIcon": 252,
       "itemSkill": 1,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast",
+      "masteryType": "fire"
     },
     {
       "number": 554,
@@ -6082,15 +5855,15 @@
       "damage": 1,
       "mana": 10,
       "distance": 2,
-      "masteryType": 4,
-      "useType": 4,
       "brand": 551,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 3,
       "magicIcon": 254,
-      "itemSkill": 1
+      "itemSkill": 1,
+      "useType": "masterTreeCast",
+      "masteryType": "earth"
     },
     {
       "number": 555,
@@ -6100,15 +5873,15 @@
       "damage": 1,
       "mana": 10,
       "distance": 2,
-      "masteryType": 3,
-      "useType": 4,
       "brand": 552,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 3,
       "magicIcon": 255,
-      "itemSkill": 1
+      "itemSkill": 1,
+      "useType": "masterTreeCast",
+      "masteryType": "fire"
     },
     {
       "number": 556,
@@ -6116,13 +5889,12 @@
         "en": "Def Success Rate Strengthener"
       },
       "damage": 5,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 4,
-      "magicIcon": 13
+      "magicIcon": 13,
+      "useType": "masterTree"
     },
     {
       "number": 557,
@@ -6130,13 +5902,12 @@
         "en": "Weapon Mastery"
       },
       "damage": 22,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 4,
-      "magicIcon": 35
+      "magicIcon": 35,
+      "useType": "masterTree"
     },
     {
       "number": 558,
@@ -6149,14 +5920,15 @@
       "abilityGauge": 22,
       "distance": 4,
       "delay": 700,
-      "useType": 4,
       "brand": 262,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 5,
       "magicIcon": 258,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast",
+      "masteryType": "ice"
     },
     {
       "number": 559,
@@ -6167,15 +5939,15 @@
       "damage": 22,
       "mana": 84,
       "distance": 4,
-      "masteryType": 5,
-      "useType": 4,
       "brand": 263,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 5,
       "magicIcon": 259,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast",
+      "masteryType": "wind"
     },
     {
       "number": 560,
@@ -6188,15 +5960,15 @@
       "abilityGauge": 33,
       "distance": 3,
       "delay": 700,
-      "masteryType": 4,
-      "useType": 4,
       "brand": 264,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 5,
       "magicIcon": 260,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast",
+      "masteryType": "earth"
     },
     {
       "number": 561,
@@ -6209,16 +5981,16 @@
       "abilityGauge": 36,
       "distance": 3,
       "delay": 700,
-      "masteryType": 4,
-      "useType": 4,
       "brand": 560,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 6,
       "magicIcon": 261,
-      "type": 2,
-      "isDamage": 1
+      "isDamage": 1,
+      "type": "debuff",
+      "useType": "masterTreeCast",
+      "masteryType": "earth"
     },
     {
       "number": 562,
@@ -6231,15 +6003,16 @@
       "abilityGauge": 22,
       "distance": 4,
       "delay": 700,
-      "useType": 4,
       "brand": 558,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 7,
       "magicIcon": 262,
-      "type": 2,
-      "isDamage": 1
+      "isDamage": 1,
+      "type": "debuff",
+      "useType": "masterTreeCast",
+      "masteryType": "ice"
     },
     {
       "number": 563,
@@ -6249,15 +6022,15 @@
       "level": 180,
       "mana": 92,
       "distance": 6,
-      "masteryType": 5,
-      "useType": 4,
       "brand": 559,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 7,
       "magicIcon": 263,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTreeCast",
+      "masteryType": "wind"
     },
     {
       "number": 564,
@@ -6270,14 +6043,14 @@
       "abilityGauge": 110,
       "distance": 4,
       "delay": 3000,
-      "masteryType": 5,
-      "useType": 4,
       "brand": 265,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 7,
-      "magicIcon": 264
+      "magicIcon": 264,
+      "useType": "masterTreeCast",
+      "masteryType": "wind"
     },
     {
       "number": 565,
@@ -6287,14 +6060,13 @@
       "mana": 100,
       "abilityGauge": 200,
       "delay": 120000,
-      "masteryType": 255,
-      "useType": 4,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 8,
       "magicIcon": 265,
-      "type": 1
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 566,
@@ -6307,14 +6079,14 @@
       "abilityGauge": 121,
       "distance": 4,
       "delay": 3000,
-      "masteryType": 5,
-      "useType": 4,
       "brand": 564,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 8,
-      "magicIcon": 266
+      "magicIcon": 266,
+      "useType": "masterTreeCast",
+      "masteryType": "wind"
     },
     {
       "number": 567,
@@ -6325,15 +6097,14 @@
       "mana": 110,
       "abilityGauge": 220,
       "delay": 120000,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 565,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 9,
       "magicIcon": 267,
-      "type": 1
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 568,
@@ -6341,14 +6112,13 @@
         "en": "Equipped Weapon Strengthener"
       },
       "damage": 22,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 2,
       "magicIcon": 268,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTree"
     },
     {
       "number": 569,
@@ -6361,16 +6131,15 @@
       "abilityGauge": 11,
       "distance": 7,
       "energy": 30,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 268,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 2,
       "magicIcon": 269,
-      "type": 1,
-      "effect": 153
+      "effect": 153,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 571,
@@ -6378,13 +6147,12 @@
         "en": "Equipped Weapon Mastery"
       },
       "damage": 1,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 3,
-      "magicIcon": 271
+      "magicIcon": 271,
+      "useType": "masterTree"
     },
     {
       "number": 572,
@@ -6397,16 +6165,15 @@
       "abilityGauge": 12,
       "distance": 7,
       "energy": 30,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 569,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 3,
       "magicIcon": 272,
-      "type": 1,
-      "effect": 154
+      "effect": 154,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 573,
@@ -6419,16 +6186,15 @@
       "abilityGauge": 11,
       "distance": 7,
       "energy": 35,
-      "masteryType": 255,
-      "useType": 4,
       "brand": 267,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 4,
       "magicIcon": 273,
-      "type": 1,
-      "effect": 155
+      "effect": 155,
+      "type": "buff",
+      "useType": "masterTreeCast"
     },
     {
       "number": 574,
@@ -6436,13 +6202,12 @@
         "en": "Defense Switch"
       },
       "damage": 20,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 4,
-      "magicIcon": 274
+      "magicIcon": 274,
+      "useType": "masterTree"
     },
     {
       "number": 578,
@@ -6452,12 +6217,11 @@
         "pt": "Redução de durabilidade (1)"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
-      "rank": 1
+      "rank": 1,
+      "useType": "masterTree"
     },
     {
       "number": 579,
@@ -6467,13 +6231,12 @@
         "pt": "Aumentar taxa de defesa pvp"
       },
       "damage": 29,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 1,
-      "magicIcon": 1
+      "magicIcon": 1,
+      "useType": "masterTree"
     },
     {
       "number": 580,
@@ -6483,13 +6246,12 @@
         "pt": "Aumentar SD máximo"
       },
       "damage": 33,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 2,
-      "magicIcon": 2
+      "magicIcon": 2,
+      "useType": "masterTree"
     },
     {
       "number": 581,
@@ -6499,13 +6261,12 @@
         "pt": "Aumentar taxa de recuperação de mana"
       },
       "damage": 7,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 2,
-      "magicIcon": 3
+      "magicIcon": 3,
+      "useType": "masterTree"
     },
     {
       "number": 582,
@@ -6515,13 +6276,13 @@
         "pt": "Aumentar resistência a veneno"
       },
       "damage": 1,
-      "masteryType": 1,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 2,
-      "magicIcon": 4
+      "magicIcon": 4,
+      "useType": "masterTree",
+      "masteryType": "poison"
     },
     {
       "number": 583,
@@ -6531,13 +6292,12 @@
         "pt": "Redução de durabilidade (2)"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 3,
-      "magicIcon": 5
+      "magicIcon": 5,
+      "useType": "masterTree"
     },
     {
       "number": 584,
@@ -6547,13 +6307,12 @@
         "pt": "Aumentar taxa de recuperação de SD"
       },
       "damage": 1,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 3,
-      "magicIcon": 6
+      "magicIcon": 6,
+      "useType": "masterTree"
     },
     {
       "number": 585,
@@ -6563,13 +6322,12 @@
         "pt": "Aumentar taxa de recuperação de PV"
       },
       "damage": 1,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 3,
-      "magicIcon": 7
+      "magicIcon": 7,
+      "useType": "masterTree"
     },
     {
       "number": 586,
@@ -6579,13 +6337,13 @@
         "pt": "Aumentar resistência a relâmpago"
       },
       "damage": 1,
-      "masteryType": 2,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 3,
-      "magicIcon": 8
+      "magicIcon": 8,
+      "useType": "masterTree",
+      "masteryType": "lightning"
     },
     {
       "number": 587,
@@ -6595,13 +6353,12 @@
         "pt": "Aumenta a defesa"
       },
       "damage": 35,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 4,
-      "magicIcon": 9
+      "magicIcon": 9,
+      "useType": "masterTree"
     },
     {
       "number": 588,
@@ -6611,13 +6368,12 @@
         "pt": "Aumenta a taxa de recuperação de AG"
       },
       "damage": 1,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 4,
-      "magicIcon": 10
+      "magicIcon": 10,
+      "useType": "masterTree"
     },
     {
       "number": 589,
@@ -6627,12 +6383,13 @@
         "pt": "Aumentar Resistência ao gelo"
       },
       "damage": 1,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 4,
-      "magicIcon": 11
+      "magicIcon": 11,
+      "useType": "masterTree",
+      "masteryType": "ice"
     },
     {
       "number": 590,
@@ -6642,13 +6399,12 @@
         "pt": "Redução de durabilidade (3)"
       },
       "damage": 17,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 5,
-      "magicIcon": 12
+      "magicIcon": 12,
+      "useType": "masterTree"
     },
     {
       "number": 591,
@@ -6658,13 +6414,12 @@
         "pt": "Aumentar taxa de sucesso de defesa"
       },
       "damage": 1,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 5,
-      "magicIcon": 13
+      "magicIcon": 13,
+      "useType": "masterTree"
     },
     {
       "number": 592,
@@ -6674,13 +6429,12 @@
         "pt": "Lançar Invencibilidade"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 6,
-      "magicIcon": 14
+      "magicIcon": 14,
+      "useType": "masterTree"
     },
     {
       "number": 593,
@@ -6690,13 +6444,12 @@
         "pt": "Aumentar defesa de conjunto"
       },
       "damage": 3,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 6,
-      "magicIcon": 15
+      "magicIcon": 15,
+      "useType": "masterTree"
     },
     {
       "number": 594,
@@ -6706,13 +6459,12 @@
         "pt": "Vingança"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 6,
-      "magicIcon": 16
+      "magicIcon": 16,
+      "useType": "masterTree"
     },
     {
       "number": 595,
@@ -6722,13 +6474,12 @@
         "pt": "Aumentar energia"
       },
       "damage": 36,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 7,
-      "magicIcon": 17
+      "magicIcon": 17,
+      "useType": "masterTree"
     },
     {
       "number": 596,
@@ -6738,13 +6489,12 @@
         "pt": "Aumentar PV"
       },
       "damage": 36,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 7,
-      "magicIcon": 18
+      "magicIcon": 18,
+      "useType": "masterTree"
     },
     {
       "number": 597,
@@ -6754,13 +6504,12 @@
         "pt": "Aumentar agilidade"
       },
       "damage": 36,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 7,
-      "magicIcon": 19
+      "magicIcon": 19,
+      "useType": "masterTree"
     },
     {
       "number": 598,
@@ -6770,13 +6519,12 @@
         "pt": "Aumentar força"
       },
       "damage": 36,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 7,
-      "magicIcon": 20
+      "magicIcon": 20,
+      "useType": "masterTree"
     },
     {
       "number": 599,
@@ -6786,13 +6534,12 @@
         "pt": "Aumentar taxa de sucesso de ataque"
       },
       "damage": 30,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 1,
-      "magicIcon": 25
+      "magicIcon": 25,
+      "useType": "masterTree"
     },
     {
       "number": 600,
@@ -6802,13 +6549,12 @@
         "pt": "Aumentar PV máximo"
       },
       "damage": 34,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 4,
-      "magicIcon": 34
+      "magicIcon": 34,
+      "useType": "masterTree"
     },
     {
       "number": 601,
@@ -6818,13 +6564,12 @@
         "pt": "Aumentar mana máxima"
       },
       "damage": 34,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 5,
-      "magicIcon": 38
+      "magicIcon": 38,
+      "useType": "masterTree"
     },
     {
       "number": 602,
@@ -6834,13 +6579,12 @@
         "pt": "Aumentar AG máxima"
       },
       "damage": 37,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 6,
-      "magicIcon": 41
+      "magicIcon": 41,
+      "useType": "masterTree"
     },
     {
       "number": 603,
@@ -6850,13 +6594,12 @@
         "pt": "Aumentar taxa de ataque pvp"
       },
       "damage": 31,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 1,
-      "magicIcon": 47
+      "magicIcon": 47,
+      "useType": "masterTree"
     },
     {
       "number": 604,
@@ -6866,13 +6609,12 @@
         "pt": "Diminuir mana"
       },
       "damage": 18,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 4,
-      "magicIcon": 57
+      "magicIcon": 57,
+      "useType": "masterTree"
     },
     {
       "number": 605,
@@ -6882,13 +6624,12 @@
         "pt": "Recuperar SD de morte de monstros"
       },
       "damage": 11,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 4,
-      "magicIcon": 58
+      "magicIcon": 58,
+      "useType": "masterTree"
     },
     {
       "number": 606,
@@ -6898,13 +6639,12 @@
         "pt": "Recuperar PV de morte de monstros"
       },
       "damage": 6,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 4,
-      "magicIcon": 59
+      "magicIcon": 59,
+      "useType": "masterTree"
     },
     {
       "number": 607,
@@ -6914,14 +6654,13 @@
         "pt": "Aumentar poder de ataque mínimo"
       },
       "damage": 22,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 5,
       "magicIcon": 61,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTree"
     },
     {
       "number": 608,
@@ -6931,13 +6670,12 @@
         "pt": "Recuperar mana de morte de monstros"
       },
       "damage": 6,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 5,
-      "magicIcon": 62
+      "magicIcon": 62,
+      "useType": "masterTree"
     },
     {
       "number": 609,
@@ -6947,14 +6685,13 @@
         "pt": "Aumentar poder de ataque máximo"
       },
       "damage": 3,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 6,
       "magicIcon": 64,
-      "isDamage": 1
+      "isDamage": 1,
+      "useType": "masterTree"
     },
     {
       "number": 610,
@@ -6964,13 +6701,12 @@
         "pt": "Aumenta a chance de dano crítico"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 6,
-      "magicIcon": 66
+      "magicIcon": 66,
+      "useType": "masterTree"
     },
     {
       "number": 611,
@@ -6980,13 +6716,12 @@
         "pt": "Recuperar mana completamente"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 7,
-      "magicIcon": 67
+      "magicIcon": 67,
+      "useType": "masterTree"
     },
     {
       "number": 612,
@@ -6996,13 +6731,12 @@
         "pt": "Recuperar PV completamente"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 7,
-      "magicIcon": 68
+      "magicIcon": 68,
+      "useType": "masterTree"
     },
     {
       "number": 613,
@@ -7012,13 +6746,12 @@
         "pt": "Aumentar chance de dano excelente"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 7,
-      "magicIcon": 69
+      "magicIcon": 69,
+      "useType": "masterTree"
     },
     {
       "number": 614,
@@ -7028,13 +6761,12 @@
         "pt": "Aumentar chance de dobro do dano"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 8,
-      "magicIcon": 70
+      "magicIcon": 70,
+      "useType": "masterTree"
     },
     {
       "number": 615,
@@ -7044,13 +6776,12 @@
         "pt": "Aumentar chance de ignorar defesa do inimigo"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 9,
-      "magicIcon": 71
+      "magicIcon": 71,
+      "useType": "masterTree"
     },
     {
       "number": 616,
@@ -7060,13 +6791,12 @@
         "pt": "Recuperar SD completamente"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 8,
-      "magicIcon": 72
+      "magicIcon": 72,
+      "useType": "masterTree"
     },
     {
       "number": 617,
@@ -7076,13 +6806,12 @@
         "pt": "Aumentar chance de triplo do dano"
       },
       "damage": 38,
-      "masteryType": 255,
-      "useType": 3,
       "classRequirements": {
         "rageFighter": 3
       },
       "rank": 9,
-      "magicIcon": 73
+      "magicIcon": 73,
+      "useType": "masterTree"
     }
   ]
 }

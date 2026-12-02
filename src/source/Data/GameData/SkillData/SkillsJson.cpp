@@ -11,6 +11,7 @@
 #include <array>
 #include <limits>
 #include <map>
+#include <span>
 
 namespace Data::Skills
 {
@@ -49,6 +50,30 @@ constexpr std::array<IconAtlasShape, 6> IconAtlases = {{
     {"master", 25, 18},
 }};
 
+// A field the file names by word: the names by value, and the value of a field that is left out.
+struct NamedField
+{
+    const char* key;
+    std::span<const char* const> names;
+    int missing;
+};
+
+constexpr std::array<const char*, 4> TypeNames = {"attack", "buff", "debuff", "friendly"};
+constexpr std::array<const char*, 5> UseTypeNames = {"normal", "master", "brand", "masterTree", "masterTreeCast"};
+// The elements as the set options name them (29 ice to 35 water).
+constexpr std::array<const char*, 7> MasteryTypeNames = {"ice",   "poison", "lightning", "fire",
+                                                         "earth", "wind",   "water"};
+// The mastery type of a skill of no element.
+constexpr int NoMasteryType = 255;
+
+// The named fields of a row, in the file's order. TAttribute is SKILL_ATTRIBUTE or const SKILL_ATTRIBUTE.
+template <typename TAttribute, typename TVisit> void VisitNamedFields(TAttribute& skill, TVisit&& visit)
+{
+    visit(NamedField{"type", TypeNames, 0}, skill.TypeSkill);
+    visit(NamedField{"useType", UseTypeNames, 0}, skill.SkillUseType);
+    visit(NamedField{"masteryType", MasteryTypeNames, NoMasteryType}, skill.MasteryType);
+}
+
 // The fields of a row before its class requirements, in the file's order. TAttribute is SKILL_ATTRIBUTE or const
 // SKILL_ATTRIBUTE.
 template <typename TAttribute, typename TVisit> void VisitFieldsBeforeClasses(TAttribute& skill, TVisit&& visit)
@@ -61,8 +86,6 @@ template <typename TAttribute, typename TVisit> void VisitFieldsBeforeClasses(TA
     visit("delay", skill.Delay);
     visit("energy", skill.Energy);
     visit("charisma", skill.Charisma);
-    visit("masteryType", skill.MasteryType);
-    visit("useType", skill.SkillUseType);
     visit("brand", skill.SkillBrand);
     visit("killCount", skill.KillCount);
 }
@@ -72,7 +95,6 @@ template <typename TAttribute, typename TVisit> void VisitFieldsAfterClasses(TAt
 {
     visit("rank", skill.SkillRank);
     visit("magicIcon", skill.Magic_Icon);
-    visit("type", skill.TypeSkill);
     visit("strength", skill.Strength);
     visit("dexterity", skill.Dexterity);
     visit("itemSkill", skill.ItemSkill);
@@ -88,6 +110,7 @@ Items::Json::KeySet MakeEntryKeys()
     const auto add = [&](const char* key, const auto&) { keys.insert(key); };
     VisitFieldsBeforeClasses(skill, add);
     VisitFieldsAfterClasses(skill, add);
+    VisitNamedFields(skill, [&](const NamedField& field, const auto&) { keys.insert(field.key); });
     return keys;
 }
 
@@ -147,6 +170,8 @@ public:
         VisitFieldsBeforeClasses(attribute, readField);
         valid = valid && ReadDutyClasses(json, attribute) && ReadClasses(json, attribute);
         VisitFieldsAfterClasses(attribute, readField);
+        VisitNamedFields(attribute,
+                         [&](const NamedField& field, BYTE& value) { valid = valid && ReadNamed(json, field, value); });
         return valid && ReadIcon(json, attribute) && WarnUnknown(json, EntryKeys(), "");
     }
 
@@ -168,6 +193,30 @@ private:
             found == json.end() ? Missing : *found, field, low, high, value,
             [this](const std::string& name, const std::string& message)
             { AddIssue(m_issues, ItemDataIssueSeverity::Fatal, m_source, name, message); });
+    }
+
+    // A named field: one of its names, or its missing value when left out.
+    bool ReadNamed(const OrderedJson& json, const NamedField& field, BYTE& value)
+    {
+        const auto found = json.find(field.key);
+        if (found == json.end())
+        {
+            value = static_cast<BYTE>(field.missing);
+            return true;
+        }
+        const std::string text = found->is_string() ? found->get<std::string>() : "";
+        const auto name = std::find(field.names.begin(), field.names.end(), text);
+        if (name == field.names.end())
+        {
+            std::string known;
+            for (const char* each : field.names)
+            {
+                known += (known.empty() ? "" : ", ") + std::string(each);
+            }
+            return Fail(field.key, "must be one of " + known);
+        }
+        value = static_cast<BYTE>(name - field.names.begin());
+        return true;
     }
 
     bool ReadDisplayName(const OrderedJson& json, LocalizedString& text)
@@ -346,6 +395,14 @@ OrderedJson WriteEntry(const SkillDefinition& definition)
         json[Keys::ClassRequirements] = std::move(classes);
     }
     VisitFieldsAfterClasses(skill, writeField);
+    VisitNamedFields(skill,
+                     [&](const NamedField& field, const BYTE& value)
+                     {
+                         if (value != field.missing && value < field.names.size())
+                         {
+                             json[field.key] = field.names[value];
+                         }
+                     });
     if (skill.IconAtlas != SkillIconAtlas::None)
     {
         OrderedJson icon = OrderedJson::object();
