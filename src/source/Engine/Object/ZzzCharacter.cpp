@@ -4062,6 +4062,1317 @@ void PlayUntargetedAttackHitSound(CHARACTER* attacker, OBJECT* object)
 }
 } // namespace
 
+namespace
+{
+// The overtaken attacks released in one frame, for all characters (a crowd of fast attackers): the rest are dropped.
+constexpr int MaxOvertakenReleasesPerFrame = 16;
+int g_overtakenReleases = 0;
+
+ATTACK_RELEASE TakeAttackRelease(const CHARACTER* c)
+{
+    ATTACK_RELEASE attack;
+    attack.Skill = c->Skill;
+    attack.TargetCharacter = c->TargetCharacter;
+    attack.SkillX = c->SkillX;
+    attack.SkillY = c->SkillY;
+    attack.SkillSuccess = c->SkillSuccess;
+    attack.FenrirSkillTarget = c->m_iFenrirSkillTarget;
+    attack.AttackFlag = c->AttackFlag;
+    attack.ReceivedAttackTargetUnknown = c->ReceivedAttackTargetUnknown;
+    VectorCopy(c->TargetPosition, attack.TargetPosition);
+    attack.Action = c->Object.CurrentAction;
+    attack.Limit = g_iLimitAttackTime;
+    return attack;
+}
+
+void PutAttackRelease(CHARACTER* c, const ATTACK_RELEASE& attack)
+{
+    c->Skill = attack.Skill;
+    c->TargetCharacter = attack.TargetCharacter;
+    c->SkillX = attack.SkillX;
+    c->SkillY = attack.SkillY;
+    c->SkillSuccess = attack.SkillSuccess;
+    c->m_iFenrirSkillTarget = attack.FenrirSkillTarget;
+    c->AttackFlag = attack.AttackFlag;
+    c->ReceivedAttackTargetUnknown = attack.ReceivedAttackTargetUnknown;
+    VectorCopy(attack.TargetPosition, c->TargetPosition);
+    c->Object.CurrentAction = attack.Action;
+    g_iLimitAttackTime = attack.Limit;
+}
+
+// Puts an overtaken attack into the character while its effect is released: the release, and the functions it
+// calls, read the character. Afterwards the running attack comes back, and the object as the new attack left it
+// (the release turns it to its target and sets its target, light and key).
+class OvertakenAttackScope
+{
+public:
+    OvertakenAttackScope(CHARACTER* c, BMD* b, const ATTACK_RELEASE& attack)
+        : m_character(c), m_model(b), m_running(TakeAttackRelease(c)), m_attackTime(c->AttackTime),
+          m_lastAttackEffectTime(c->LastAttackEffectTime), m_damage(c->Damage), m_pkKey(c->Object.PKKey),
+          m_targetIndex(c->Object.m_sTargetIndex), m_modelAction(b->CurrentAction)
+    {
+        VectorCopy(c->Object.Angle, m_angle);
+        VectorCopy(c->Object.Light, m_light);
+        PutAttackRelease(c, attack);
+        b->CurrentAction = attack.Action;
+        c->AttackTime = static_cast<float>(attack.Limit);
+    }
+
+    ~OvertakenAttackScope()
+    {
+        CHARACTER* c = m_character;
+        PutAttackRelease(c, m_running);
+        m_model->CurrentAction = m_modelAction;
+        c->AttackTime = m_attackTime;
+        c->LastAttackEffectTime = m_lastAttackEffectTime;
+        c->Damage = m_damage;
+        c->Object.PKKey = m_pkKey;
+        c->Object.m_sTargetIndex = m_targetIndex;
+        VectorCopy(m_angle, c->Object.Angle);
+        VectorCopy(m_light, c->Object.Light);
+    }
+
+    OvertakenAttackScope(const OvertakenAttackScope&) = delete;
+    OvertakenAttackScope& operator=(const OvertakenAttackScope&) = delete;
+
+private:
+    CHARACTER* m_character;
+    BMD* m_model;
+    ATTACK_RELEASE m_running;
+    float m_attackTime;
+    int m_lastAttackEffectTime;
+    int m_damage;
+    short m_pkKey;
+    short m_targetIndex;
+    unsigned short m_modelAction;
+    vec3_t m_angle;
+    vec3_t m_light;
+};
+
+void ReleaseAttackEffect(CHARACTER* c, OBJECT* o, BMD* b, const vec3_t light, const ATTACK_RELEASE* overtaken);
+
+// The attacks a new one overtook (StartAttack), released before the new attack's stage of this frame.
+void ReleaseOwedAttacks(CHARACTER* c, OBJECT* o, BMD* b)
+{
+    const int count = c->OwedAttackCount;
+    c->OwedAttackCount = 0;
+    vec3_t light;
+    Vector(1.f, 1.f, 1.f, light);
+    for (int i = 0; i < count; ++i)
+    {
+        if (g_overtakenReleases >= MaxOvertakenReleasesPerFrame)
+            break;
+        ++g_overtakenReleases;
+        ReleaseAttackEffect(c, o, b, light, &c->OwedAttacks[i]);
+    }
+}
+} // namespace
+
+void ResetAttackReleaseBudget()
+{
+    g_overtakenReleases = 0;
+}
+
+void StartAttack(CHARACTER* c, WORD skill)
+{
+    // Only a restart of the same attack by the attack speed keeps the last one. A planned restart of one attack
+    // (Dark Side's hits) doesn't come here; another skill, or a basic attack after a skill, interrupts it.
+    if (c->RunningAttackValid && (int)c->AttackTime > 0 && (int)c->AttackTime < c->RunningAttack.Limit &&
+        c->RunningAttack.Skill == skill && c->OwedAttackCount < static_cast<int>(c->OwedAttacks.size()))
+    {
+        c->OwedAttacks[c->OwedAttackCount++] = c->RunningAttack;
+    }
+
+    c->RunningAttackValid = false;
+    c->AttackTime = 1;
+}
+
+void StartAttack(CHARACTER* c)
+{
+    StartAttack(c, c->Skill);
+}
+
+namespace
+{
+// The effect of an attack whose counter reached its limit: the running attack (`overtaken` null) or one a new attack
+// overtook (StartAttack).
+void ReleaseAttackEffect(CHARACTER* c, OBJECT* o, BMD* b, const vec3_t light, const ATTACK_RELEASE* overtaken)
+{
+    std::optional<OvertakenAttackScope> overtakenScope;
+    if (overtaken != nullptr)
+        overtakenScope.emplace(c, b, *overtaken);
+
+    vec3_t p, Position;
+    vec3_t Light;
+    Vector(0.f, 0.f, 0.f, p);
+    Vector(0.f, 0.f, 0.f, Position);
+    VectorCopy(light, Light);
+    c->AttackTime = 0;
+    c->LastAttackEffectTime = -1;
+    o->PKKey = getTargetCharacterKey(c, SelectedCharacter);
+
+    switch ((c->Skill))
+    {
+    case AT_SKILL_SUMMON:
+    case AT_SKILL_SUMMON + 1:
+    case AT_SKILL_SUMMON + 2:
+    case AT_SKILL_SUMMON + 3:
+    case AT_SKILL_SUMMON + 4:
+    case AT_SKILL_SUMMON + 5:
+    case AT_SKILL_SUMMON + 6:
+#ifdef ADD_ELF_SUMMON
+    case AT_SKILL_SUMMON + 7:
+#endif // ADD_ELF_SUMMON
+        CreateEffect(BITMAP_MAGIC + 1, o->Position, o->Angle, o->Light, 3, o);
+        break;
+    case AT_SKILL_RAGEFUL_BLOW:
+    case AT_SKILL_RAGEFUL_BLOW_STR:
+    case AT_SKILL_RAGEFUL_BLOW_MASTERY:
+    {
+        o->Weapon = Data::Items::ToItemType(c->Weapon[0].Type);
+        o->WeaponLevel = (BYTE)c->Weapon[0].Level;
+        CreateEffect(MODEL_SKILL_FURY_STRIKE, o->Position, o->Angle, o->Light, 0, o, o->PKKey, FindHotKey((c->Skill)));
+        PlayBuffer(SOUND_FURY_STRIKE1);
+        break;
+    }
+    case AT_SKILL_STRIKE_OF_DESTRUCTION:
+    case AT_SKILL_STRIKE_OF_DESTRUCTION_STR:
+        o->Weapon = Data::Items::ToItemType(c->Weapon[0].Type);
+        o->WeaponLevel = (BYTE)c->Weapon[0].Level;
+        Vector(0.f, 0.f, 0.f, o->Light);
+        o->Light[0] = (float)(c->SkillX + 0.5f) * TERRAIN_SCALE;
+        o->Light[1] = (float)(c->SkillY + 0.5f) * TERRAIN_SCALE;
+        o->Light[2] = o->Position[2];
+        CreateEffect(MODEL_BLOW_OF_DESTRUCTION, o->Position, o->Angle, o->Light, 0, o);
+        PlayBuffer(SOUND_SKILL_BLOWOFDESTRUCTION);
+        break;
+    case AT_SKILL_FIRE_SLASH:
+    case AT_SKILL_FIRE_SLASH_STR:
+        o->Weapon = Data::Items::ToItemType(c->Weapon[0].Type);
+        o->WeaponLevel = (BYTE)c->Weapon[0].Level;
+        break;
+    case AT_SKILL_POWER_SLASH:
+    case AT_SKILL_POWER_SLASH_STR:
+        o->Weapon = Data::Items::ToItemType(c->Weapon[0].Type);
+        o->WeaponLevel = (BYTE)c->Weapon[0].Level;
+        break;
+    case AT_SKILL_SWELL_LIFE:
+    case AT_SKILL_SWELL_LIFE_STR:
+    case AT_SKILL_SWELL_LIFE_PROFICIENCY:
+    {
+        vec3_t Angle = {0.0f, 0.0f, 0.0f};
+        int iCount = 36;
+        for (int i = 0; i < iCount; ++i)
+        {
+            Angle[0] = -10.f;
+            Angle[1] = 0.f;
+            Angle[2] = i * 10.f;
+            vec3_t Position;
+            VectorCopy(o->Position, Position);
+            Position[2] += 100.f;
+            CreateJoint(BITMAP_JOINT_SPIRIT, Position, Position, Angle, 2, o, 60.f, 0, 0);
+
+            if ((i % 20) == 0)
+            {
+                CreateEffect(BITMAP_MAGIC + 1, o->Position, Angle, o->Light, 4, o);
+            }
+        }
+    }
+        PlayBuffer(SOUND_SWELLLIFE);
+        break;
+    case AT_SKILL_STUN:
+        //            CreateEffect ( MODEL_STUN_STONE, o->Position, o->Angle, o->Light, 1 );
+        CreateJoint(BITMAP_FLASH, o->Position, o->Position, o->Angle, 7, NULL);
+
+        PlayBuffer(SOUND_BMS_STUN);
+        break;
+
+    case AT_SKILL_REMOVAL_STUN:
+    {
+        if (c->TargetCharacter != -1)
+        {
+            CHARACTER* tc = &CharactersClient[c->TargetCharacter];
+            OBJECT* to = &tc->Object;
+            if (to != o)
+            {
+                VectorCopy(to->Position, Position);
+                Position[2] += 1200.f;
+                CreateJoint(BITMAP_FLASH, Position, Position, to->Angle, 0, to, 120.f);
+
+                PlayBuffer(SOUND_BMS_STUN_REMOVAL);
+            }
+        }
+    }
+    break;
+
+    case AT_SKILL_MANA:
+    {
+        vec3_t Angle = {0.0f, 0.0f, 0.0f};
+        int iCount = 36;
+
+        for (int i = 0; i < iCount; ++i)
+        {
+            Angle[0] = -10.f;
+            Angle[1] = 0.f;
+            Angle[2] = i * 10.f;
+            vec3_t Position;
+            VectorCopy(o->Position, Position);
+            Position[2] += 100.f;
+            CreateJoint(BITMAP_JOINT_SPIRIT, Position, Position, Angle, 21, o, 60.f, 0, 0);
+            if ((i % 20) == 0)
+                CreateEffect(BITMAP_MAGIC + 1, o->Position, Angle, Light, 10, o);
+        }
+    }
+        PlayBuffer(SOUND_BMS_MANA);
+        break;
+
+    case AT_SKILL_INVISIBLE:
+    {
+        if (c->TargetCharacter != -1)
+        {
+            CHARACTER* tc = &CharactersClient[c->TargetCharacter];
+            OBJECT* to = &tc->Object;
+
+            DeleteJoint(MODEL_SPEARSKILL, to, 4);
+            DeleteJoint(MODEL_SPEARSKILL, to, 9);
+            //				if(to != o)
+            //				{
+            CreateEffect(BITMAP_MAGIC + 1, to->Position, to->Angle, to->Light, 6, to);
+            PlayBuffer(SOUND_BMS_INVISIBLE);
+            //				}
+        }
+    }
+    break;
+    case AT_SKILL_REMOVAL_INVISIBLE:
+    {
+        if (c->TargetCharacter != -1)
+        {
+            CHARACTER* tc = &CharactersClient[c->TargetCharacter];
+            OBJECT* to = &tc->Object;
+
+            if (to != o)
+            {
+                VectorCopy(to->Position, Position);
+                Position[2] += 1200.f;
+                CreateJoint(BITMAP_FLASH, Position, Position, to->Angle, 1, to, 120.f);
+
+                PlayBuffer(SOUND_BMS_STUN_REMOVAL);
+            }
+        }
+    }
+    break;
+    case AT_SKILL_REMOVAL_BUFF:
+    {
+        vec3_t Angle;
+        vec3_t Position;
+        VectorCopy(o->Position, Position);
+        Position[2] += 100.f;
+
+        std::list<eBuffState> bufflist;
+
+        // debuff
+        bufflist.push_back(eDeBuff_Poison);
+        bufflist.push_back(eDeBuff_Freeze);
+        bufflist.push_back(eDeBuff_Harden);
+        bufflist.push_back(eDeBuff_Defense);
+        bufflist.push_back(eDeBuff_Stun);
+        bufflist.push_back(eDeBuff_Sleep);
+        bufflist.push_back(eDeBuff_BlowOfDestruction);
+
+        // buff
+        bufflist.push_back(eBuff_Life);
+        bufflist.push_back(eBuff_Attack);
+        bufflist.push_back(eBuff_Defense);
+        bufflist.push_back(eBuff_AddAG);
+        bufflist.push_back(eBuff_Cloaking);
+        bufflist.push_back(eBuff_AddSkill);
+        bufflist.push_back(eBuff_WizDefense);
+        bufflist.push_back(eBuff_AddCriticalDamage);
+        bufflist.push_back(eBuff_CrywolfAltarOccufied);
+
+        g_CharacterUnRegisterBuffList(o, bufflist);
+
+        Vector(0.f, 0.f, 45.f, Angle);
+        CreateJoint(MODEL_SPEARSKILL, Position, Position, Angle, 5, o, 170.0f);
+        Position[2] -= 10.f;
+        Vector(0.f, 0.f, 135.f, Angle);
+        CreateJoint(MODEL_SPEARSKILL, Position, Position, Angle, 6, o, 170.0f);
+        Position[2] -= 10.f;
+        Vector(0.f, 0.f, 225.f, Angle);
+        CreateJoint(MODEL_SPEARSKILL, Position, Position, Angle, 7, o, 170.0f);
+
+        Vector(0.f, 0.f, 90.f, Angle);
+        CreateJoint(MODEL_SPEARSKILL, Position, Position, Angle, 5, o, 170.0f);
+        Position[2] -= 10.f;
+        Vector(0.f, 0.f, 180.f, Angle);
+        CreateJoint(MODEL_SPEARSKILL, Position, Position, Angle, 6, o, 170.0f);
+        Position[2] -= 10.f;
+        Vector(0.f, 0.f, 270.f, Angle);
+        CreateJoint(MODEL_SPEARSKILL, Position, Position, Angle, 7, o, 170.0f);
+    }
+
+        PlayBuffer(SOUND_BMS_MAGIC_REMOVAL);
+        break;
+    case AT_SKILL_IMPROVE_AG:
+    {
+        vec3_t Angle = {-45.f, 0.f, 45.f};
+        vec3_t Light = {1.f, 1.f, 1.f};
+        vec3_t Position;
+
+        Position[0] = o->Position[0] + sinf(45 * 0.1f) * 80.f;
+        Position[1] = o->Position[1] + cosf(45 * 0.1f) * 80.f;
+        Position[2] = o->Position[2] + 300;
+        CreateJoint(BITMAP_JOINT_HEALING, Position, Position, Angle, 10, o, 15.f);
+        Angle[2] = 405.f;
+        CreateJoint(BITMAP_JOINT_HEALING, Position, Position, Angle, 10, o, 15.f);
+
+        Angle[2] = 225.f;
+        Position[0] = o->Position[0] + cosf(225 * 0.1f) * 80.f;
+        Position[1] = o->Position[1] + sinf(225 * 0.1f) * 80.f;
+        Position[2] = o->Position[2] + 300;
+        CreateJoint(BITMAP_JOINT_HEALING, Position, Position, Angle, 10, o, 15.f);
+        Angle[2] = 450.f;
+        CreateJoint(BITMAP_JOINT_HEALING, Position, Position, Angle, 10, o, 15.f);
+    }
+        PlayBuffer(SOUND_SWELLLIFE);
+        break;
+    case AT_SKILL_ADD_CRITICAL:
+    case AT_SKILL_ADD_CRITICAL_STR1:
+    case AT_SKILL_ADD_CRITICAL_STR2:
+    case AT_SKILL_ADD_CRITICAL_STR3:
+        Vector(0.f, 0.f, 0.f, p);
+        Vector(1.f, 0.6f, 0.3f, Light);
+        if (c->Weapon[0].Type != MODEL_ARROWS)
+        {
+            b->TransformPosition(o->BoneTransform[c->Weapon[0].LinkBone], p, Position, true);
+            CreateEffect(MODEL_DARKLORD_SKILL, Position, o->Angle, Light, 0);
+        }
+        if (c->Weapon[1].Type != MODEL_BOLT &&
+            (c->Weapon[1].Type < MODEL_SHIELD || c->Weapon[1].Type >= MODEL_SHIELD + MAX_ITEM_INDEX))
+        {
+            b->TransformPosition(o->BoneTransform[c->Weapon[1].LinkBone], p, Position, true);
+            CreateEffect(MODEL_DARKLORD_SKILL, Position, o->Angle, Light, 1);
+        }
+        PlayBuffer(SOUND_CRITICAL, o);
+        break;
+    case AT_SKILL_PARTY_TELEPORT:
+        CreateEffect(MODEL_CIRCLE, o->Position, o->Angle, o->Light, 2, o);
+        CreateEffect(MODEL_CIRCLE_LIGHT, o->Position, o->Angle, o->Light, 3);
+
+        PlayBuffer(SOUND_PART_TELEPORT, o);
+        break;
+    case AT_SKILL_THUNDER_STRIKE:
+        CalcAddPosition(o, 0.f, -90.f, -50.f, Position);
+        if (o->CurrentAction == PLAYER_ATTACK_RIDE_ATTACK_FLASH)
+        {
+            Position[2] += 80.f;
+        }
+        else if (o->CurrentAction == PLAYER_FENRIR_ATTACK_DARKLORD_FLASH)
+        {
+            Position[2] += 40.f;
+        }
+
+        CreateEffect(BITMAP_FLARE_FORCE, Position, o->Angle, o->Light, 0, o);
+
+        PlayBuffer(SOUND_ELEC_STRIKE, o);
+        break;
+    case AT_SKILL_RIDER:
+        CreateEffect(BITMAP_SHOTGUN, o->Position, o->Angle, o->Light, 0, o, o->PKKey, CurrentSkill);
+
+        PlayBuffer(SOUND_SKILL_SWORD3);
+        break;
+    case AT_SKILL_TWISTING_SLASH:
+    case AT_SKILL_TWISTING_SLASH_STR:
+    case AT_SKILL_TWISTING_SLASH_STR_MG:
+    case AT_SKILL_TWISTING_SLASH_MASTERY:
+        o->Weapon = Data::Items::ToItemType(c->Weapon[0].Type);
+        o->WeaponLevel = (BYTE)c->Weapon[0].Level;
+        CreateEffect(MODEL_SKILL_WHEEL1, o->Position, o->Angle, o->Light, 0, o, o->PKKey, FindHotKey((c->Skill)));
+
+        if (SceneFlag != LOG_IN_SCENE)
+            PlayBuffer(SOUND_SKILL_SWORD4);
+
+        c->PostMoveProcess_Active(g_iLimitAttackTime);
+        break;
+    case AT_SKILL_HELL_FIRE:
+    case AT_SKILL_HELL_FIRE_STR:
+        CreateEffect(MODEL_CIRCLE, o->Position, o->Angle, o->Light, 0, o, o->PKKey, FindHotKey((c->Skill)));
+        CreateEffect(MODEL_CIRCLE_LIGHT, o->Position, o->Angle, o->Light);
+
+        if (gMapManager.InHellas() == true)
+        {
+            AddWaterWave((c->PositionX), (c->PositionY), 2, -1500);
+        }
+
+        PlayBuffer(SOUND_HELLFIRE);
+        break;
+    case AT_SKILL_NOVA:
+        CreateEffect(MODEL_CIRCLE, o->Position, o->Angle, o->Light, 1, o);
+        StopBuffer(SOUND_NUKE1, true);
+        PlayBuffer(SOUND_NUKE2);
+        break;
+    case AT_SKILL_DECAY:
+    case AT_SKILL_DECAY_STR:
+        Position[0] = (float)(c->SkillX + 0.5f) * TERRAIN_SCALE;
+        Position[1] = (float)(c->SkillY + 0.5f) * TERRAIN_SCALE;
+        Position[2] = RequestTerrainHeight(Position[0], Position[1]);
+
+        Vector(0.8f, 0.5f, 0.1f, Light);
+        CreateEffect(MODEL_FIRE, Position, o->Angle, Light, 6, NULL, 0);
+        CreateEffect(MODEL_FIRE, Position, o->Angle, Light, 6, NULL, 0);
+        PlayBuffer(SOUND_DEATH_POISON1);
+
+        if (c == Hero)
+        {
+            ++CharacterMachine->PacketSerial;
+        }
+        break;
+    case AT_SKILL_ICE_STORM:
+    {
+        vec3_t TargetPosition, Pos;
+        TargetPosition[0] = (float)(c->SkillX + 0.5f) * TERRAIN_SCALE;
+        TargetPosition[1] = (float)(c->SkillY + 0.5f) * TERRAIN_SCALE;
+        TargetPosition[2] = RequestTerrainHeight(TargetPosition[0], TargetPosition[1]);
+
+        for (int i = 0; i < 10; ++i)
+        {
+            Pos[0] = TargetPosition[0];
+            Pos[1] = TargetPosition[1];
+            Pos[2] = TargetPosition[2] + (Random::Rand() % 50) * i;
+            CreateEffect(MODEL_BLIZZARD, Pos, o->Angle, Light, 0, NULL, i + 1);
+        }
+        if (c == Hero)
+        {
+            ++CharacterMachine->PacketSerial;
+        }
+
+        PlayBuffer(SOUND_SUDDEN_ICE1);
+    }
+    break;
+
+    case AT_SKILL_FLAME:
+    case AT_SKILL_FLAME_STR:
+    case AT_SKILL_FLAME_STR_MG:
+        Position[0] = (float)(c->SkillX + 0.5f) * TERRAIN_SCALE;
+        Position[1] = (float)(c->SkillY + 0.5f) * TERRAIN_SCALE;
+        Position[2] = RequestTerrainHeight(Position[0], Position[1]);
+        CreateEffect(BITMAP_FLAME, Position, o->Angle, o->Light, 0, o, o->PKKey, FindHotKey(AT_SKILL_FLAME));
+
+        if (c == Hero)
+        {
+            ++CharacterMachine->PacketSerial;
+        }
+        if (SceneFlag != LOG_IN_SCENE)
+            PlayBuffer(SOUND_FLAME);
+        break;
+    case AT_SKILL_STORM:
+        CreateEffect(MODEL_STORM, o->Position, o->Angle, Light, 0, o, o->PKKey, FindHotKey(AT_SKILL_STORM));
+        PlayBuffer(SOUND_STORM);
+        break;
+
+    case AT_SKILL_FIRE_SCREAM:
+    case AT_SKILL_FIRE_SCREAM_STR:
+    {
+        int SkillIndex = FindHotKey((c->Skill));
+        OBJECT* pObj = o;
+        vec3_t ap, P, dp;
+        float BkO = pObj->Angle[2];
+
+        VectorCopy(pObj->Position, ap);
+        CreateEffect(MODEL_DARK_SCREAM, pObj->Position, pObj->Angle, pObj->Light, 0, pObj, pObj->PKKey, SkillIndex);
+        CreateEffect(MODEL_DARK_SCREAM_FIRE, pObj->Position, pObj->Angle, pObj->Light, 0, pObj, pObj->PKKey,
+                     SkillIndex);
+
+        Vector(80.f, 0.f, 0.f, P);
+
+        pObj->Angle[2] += 10.f;
+
+        AngleMatrix(pObj->Angle, pObj->Matrix);
+        VectorRotate(P, pObj->Matrix, dp);
+        VectorAdd(dp, pObj->Position, pObj->Position);
+        CreateEffect(MODEL_DARK_SCREAM, pObj->Position, pObj->Angle, pObj->Light, 0, pObj, pObj->PKKey, SkillIndex);
+        CreateEffect(MODEL_DARK_SCREAM_FIRE, pObj->Position, pObj->Angle, pObj->Light, 0, pObj, pObj->PKKey,
+                     SkillIndex);
+
+        VectorCopy(ap, pObj->Position);
+        VectorCopy(pObj->Position, ap);
+        Vector(-80.f, 0.f, 0.f, P);
+        pObj->Angle[2] -= 20.f;
+
+        AngleMatrix(pObj->Angle, pObj->Matrix);
+        VectorRotate(P, pObj->Matrix, dp);
+        VectorAdd(dp, pObj->Position, pObj->Position);
+        CreateEffect(MODEL_DARK_SCREAM, pObj->Position, pObj->Angle, pObj->Light, 0, pObj, pObj->PKKey, SkillIndex);
+        CreateEffect(MODEL_DARK_SCREAM_FIRE, pObj->Position, pObj->Angle, pObj->Light, 0, pObj, pObj->PKKey,
+                     SkillIndex);
+        VectorCopy(ap, pObj->Position);
+        pObj->Angle[2] = BkO;
+
+        // An overtaken release keeps the action of the attack that overtook it.
+        if (overtaken != nullptr)
+        {
+        }
+        else if ((c->Helper.Type >= MODEL_HORN_OF_UNIRIA && c->Helper.Type <= MODEL_DARK_HORSE_ITEM) && !c->SafeZone)
+        {
+            SetAction(o, PLAYER_ATTACK_RIDE_STRIKE);
+        }
+        else if (c->Helper.Type == MODEL_HORN_OF_FENRIR && !c->SafeZone)
+        {
+            SetAction(o, PLAYER_FENRIR_ATTACK_DARKLORD_STRIKE);
+        }
+        else
+        {
+            SetAction(o, PLAYER_ATTACK_STRIKE);
+        }
+
+        PlayBuffer(SOUND_FIRE_SCREAM);
+    }
+    break;
+    case AT_SKILL_FLASH:
+        CalcAddPosition(o, -20.f, -90.f, 100.f, Position);
+        CreateEffect(BITMAP_BOSS_LASER, Position, o->Angle, Light, 0, o, o->PKKey, FindHotKey(AT_SKILL_FLASH));
+        PlayBuffer(SOUND_FLASH);
+        break;
+
+    case AT_SKILL_BLAST:
+    case AT_SKILL_BLAST_STR:
+    case AT_SKILL_BLAST_STR_MG:
+        Position[0] = (float)(c->SkillX + 0.5f) * TERRAIN_SCALE;
+        Position[1] = (float)(c->SkillY + 0.5f) * TERRAIN_SCALE;
+        Position[2] = RequestTerrainHeight(Position[0], Position[1]);
+        {
+            int SkillIndex = FindHotKey((c->Skill));
+            CreateEffect(MODEL_SKILL_BLAST, Position, o->Angle, o->Light, 0, o, o->PKKey, SkillIndex);
+            CreateEffect(MODEL_SKILL_BLAST, Position, o->Angle, o->Light, 0, o, o->PKKey, SkillIndex);
+        }
+
+        if (c == Hero)
+        {
+            ++CharacterMachine->PacketSerial;
+        }
+        break;
+    case AT_SKILL_INFERNO:
+    case AT_SKILL_INFERNO_STR:
+    case AT_SKILL_INFERNO_STR_MG:
+        CreateInferno(o->Position);
+        CreateEffect(MODEL_SKILL_INFERNO, o->Position, o->Angle, o->Light, 0, o, o->PKKey, FindHotKey(c->Skill));
+
+        if (c == Hero)
+        {
+            ++CharacterMachine->PacketSerial;
+        }
+        break;
+    case AT_SKILL_EVIL_SPIRIT:
+    case AT_SKILL_EVIL_SPIRIT_STR:
+    case AT_SKILL_EVIL_SPIRIT_STR_MG:
+        vec3_t Position;
+        VectorCopy(o->Position, Position);
+        Position[2] += 100.f;
+
+        for (int i = 0; i < 4; i++)
+        {
+            vec3_t Angle;
+            Vector(0.f, 0.f, i * 90.f, Angle);
+
+            int SkillIndex = FindHotKey((c->Skill));
+            CreateJoint(BITMAP_JOINT_SPIRIT, Position, o->Position, Angle, 0, o, 80.f, o->PKKey, SkillIndex,
+                        o->m_bySkillSerialNum);
+            CreateJoint(BITMAP_JOINT_SPIRIT, Position, o->Position, Angle, 0, o, 20.f);
+        }
+        if (c == Hero)
+        {
+            ++CharacterMachine->PacketSerial;
+        }
+        PlayBuffer(SOUND_EVIL);
+        break;
+    case AT_SKILL_PLASMA_STORM_FENRIR:
+    {
+        PlayBuffer(SOUND_FENRIR_SKILL);
+        CHARACTER* p_temp_c;
+        OBJECT* p_o[MAX_FENRIR_SKILL_MONSTER_NUM];
+        int iMonsterNum = 0;
+
+        for (int i = 0; i < MAX_CHARACTERS_CLIENT; i++)
+        {
+            p_temp_c = &CharactersClient[i];
+
+            if (p_temp_c->Object.Live == TRUE && p_temp_c->Object.Kind == KIND_MONSTER &&
+                p_temp_c->Object.CurrentAction != MONSTER01_DIE)
+            {
+                float dx = c->Object.Position[0] - p_temp_c->Object.Position[0];
+                float dy = c->Object.Position[1] - p_temp_c->Object.Position[1];
+                float fDistance = sqrtf(dx * dx + dy * dy) / TERRAIN_SCALE;
+                if (fDistance <= gSkillManager.GetSkillDistance(AT_SKILL_PLASMA_STORM_FENRIR))
+                {
+                    p_o[iMonsterNum] = &p_temp_c->Object;
+                    iMonsterNum++;
+                }
+            }
+            else if (p_temp_c->Object.Live == TRUE && p_temp_c->Object.Kind == KIND_PLAYER &&
+                     p_temp_c->Object.CurrentAction != PLAYER_DIE1)
+            {
+                if (CheckAttack_Fenrir(p_temp_c) == true && CInput::Instance().IsKeyDown(VK_LCONTROL))
+                {
+                    float dx = c->Object.Position[0] - p_temp_c->Object.Position[0];
+                    float dy = c->Object.Position[1] - p_temp_c->Object.Position[1];
+                    float fDistance = sqrtf(dx * dx + dy * dy) / TERRAIN_SCALE;
+                    if (fDistance <= gSkillManager.GetSkillDistance(AT_SKILL_PLASMA_STORM_FENRIR))
+                    {
+                        p_o[iMonsterNum] = &p_temp_c->Object;
+                        iMonsterNum++;
+                    }
+                }
+            }
+
+            if (iMonsterNum >= 10)
+                break;
+        }
+
+        vec3_t vAngle;
+        int iAngle = Random::Rand() % 360;
+
+        if (c->m_iFenrirSkillTarget != -1 && c->m_iFenrirSkillTarget < MAX_CHARACTERS_CLIENT)
+        {
+            CHARACTER* p_tc = &CharactersClient[c->m_iFenrirSkillTarget];
+            OBJECT* p_to = &p_tc->Object;
+            auto fenrirType = GetFenrirType(c);
+
+            for (int j = 0; j < 2; j++)
+            {
+                CalcAddPosition(o, 0.f, -140.f, 130.f, Position);
+                Vector((float)(Random::Rand() % 360), 0.0f, (float)(Random::Rand() % 360), vAngle);
+
+                CreateJoint(MODEL_FENRIR_SKILL_THUNDER, Position, p_to->Position, vAngle, 0 + fenrirType, p_to, 100.f);
+                CreateJoint(MODEL_FENRIR_SKILL_THUNDER, Position, p_to->Position, vAngle, 3 + fenrirType, p_to, 80.f);
+            }
+
+            for (int i = 0; i < iMonsterNum; i++)
+            {
+                for (int j = 0; j < 2; j++)
+                {
+                    CalcAddPosition(o, 0.f, -140.f, 130.f, Position);
+                    Vector((float)(Random::Rand() % 360), 0.0f, (float)(Random::Rand() % 360), vAngle);
+
+                    CreateJoint(MODEL_FENRIR_SKILL_THUNDER, Position, p_o[i]->Position, vAngle, 0 + fenrirType, p_o[i],
+                                100.f);
+                    CreateJoint(MODEL_FENRIR_SKILL_THUNDER, Position, p_o[i]->Position, vAngle, 4 + fenrirType, p_o[i],
+                                80.f);
+                }
+            }
+
+            for (int k = 0; k < 6; k++)
+            {
+                CalcAddPosition(o, 0.f, 10.f + (Random::Rand() % 40 - 20), 130.f, Position);
+                Vector((float)(Random::Rand() % 360), 0.0f, (float)(Random::Rand() % 360), vAngle);
+                CreateJoint(BITMAP_FLARE_FORCE, Position, Position, vAngle, 11 + fenrirType, NULL, 60.f);
+            }
+        }
+        break;
+    }
+    case AT_SKILL_RUSH:
+        CreateEffect(MODEL_SWORD_FORCE, o->Position, o->Angle, Light, 0, o);
+        PlayBuffer(SOUND_BCS_RUSH);
+        break;
+    case AT_SKILL_OCCUPY:
+    {
+        CreateEffect(MODEL_SWORD_FORCE, o->Position, o->Angle, Light, 2, o);
+        PlayBuffer(SOUND_BCS_RUSH);
+    }
+    break;
+    case AT_SKILL_SPIRAL_SLASH:
+        break;
+
+    case AT_SKILL_BRAND_OF_SKILL:
+        Vector(0.f, 0.f, 0.f, p);
+        Vector(1.f, 1.f, 1.f, Light);
+        if (c->Weapon[0].Type != MODEL_ARROWS)
+        {
+            b->TransformPosition(o->BoneTransform[c->Weapon[0].LinkBone], p, Position, true);
+            CreateEffect(MODEL_DARKLORD_SKILL, Position, o->Angle, Light, 0);
+        }
+        if (c->Weapon[1].Type != MODEL_BOLT &&
+            (c->Weapon[1].Type < MODEL_SHIELD || c->Weapon[1].Type >= MODEL_SHIELD + MAX_ITEM_INDEX))
+        {
+            b->TransformPosition(o->BoneTransform[c->Weapon[1].LinkBone], p, Position, true);
+            CreateEffect(MODEL_DARKLORD_SKILL, Position, o->Angle, Light, 1);
+        }
+        CreateEffect(MODEL_MANA_RUNE, o->Position, o->Angle, o->Light);
+
+        PlayBuffer(SOUND_BCS_BRAND_OF_SKILL);
+        break;
+    case AT_SKILL_ALICE_BERSERKER:
+    case AT_SKILL_ALICE_BERSERKER_STR:
+    case AT_SKILL_BerserkerProficiency:
+        Vector(1.0f, 0.1f, 0.2f, Light);
+        CreateEffect(BITMAP_MAGIC + 1, o->Position, o->Angle, Light, 11, o);
+        CreateEffect(MODEL_ALICE_BUFFSKILL_EFFECT, o->Position, o->Angle, Light, 0, o);
+        CreateEffect(MODEL_ALICE_BUFFSKILL_EFFECT2, o->Position, o->Angle, Light, 0, o);
+        PlayBuffer(SOUND_SKILL_BERSERKER);
+        break;
+    case AT_SKILL_ALICE_WEAKNESS:
+        Vector(2.0f, 0.1f, 0.1f, Light);
+        CreateEffect(BITMAP_MAGIC_ZIN, o->Position, o->Angle, Light, 1, NULL, -1, 0, 0, 0, 7.0f);
+        Vector(2.0f, 0.4f, 0.3f, Light);
+        CreateEffect(BITMAP_MAGIC_ZIN, o->Position, o->Angle, Light, 0, NULL, -1, 0, 0, 0, 2.0f);
+        CreateEffect(BITMAP_MAGIC_ZIN, o->Position, o->Angle, Light, 2, NULL, -1, 0, 0, 0, 1.0f);
+        CreateEffect(BITMAP_MAGIC_ZIN, o->Position, o->Angle, Light, 2, NULL, -1, 0, 0, 0, 0.2f);
+        CreateEffect(BITMAP_MAGIC_ZIN, o->Position, o->Angle, Light, 2, NULL, -1, 0, 0, 0, 0.1f);
+        CreateEffect(MODEL_SUMMONER_CASTING_EFFECT2, o->Position, o->Angle, Light, 1, NULL, -1, 0, 0, 0, 0.6f);
+        CreateEffect(MODEL_SUMMONER_CASTING_EFFECT22, o->Position, o->Angle, Light, 1, NULL, -1, 0, 0, 0, 0.6f);
+        CreateEffect(MODEL_SUMMONER_CASTING_EFFECT222, o->Position, o->Angle, Light, 1, NULL, -1, 0, 0, 0, 0.6f);
+        VectorCopy(Render::Effects::StatDownDebuffLights::AttackDownColor, Light);
+        CreateEffect(BITMAP_SHINY + 6, o->Position, o->Angle, Light, 0, NULL, -1, 0, 0, 0, 0.5f);
+        CreateEffect(BITMAP_PIN_LIGHT, o->Position, o->Angle, Light, 0, NULL, -1, 0, 0, 0, 1.f);
+        PlayBuffer(SOUND_SKILL_WEAKNESS);
+        break;
+    case AT_SKILL_ALICE_ENERVATION:
+        VectorCopy(Render::Effects::StatDownDebuffLights::DefenseDownColor, Light);
+        CreateEffect(BITMAP_MAGIC_ZIN, o->Position, o->Angle, Light, 1, NULL, -1, 0, 0, 0, 7.0f);
+        CreateEffect(BITMAP_MAGIC_ZIN, o->Position, o->Angle, Light, 0, NULL, -1, 0, 0, 0, 2.0f);
+        CreateEffect(BITMAP_MAGIC_ZIN, o->Position, o->Angle, Light, 2, NULL, -1, 0, 0, 0, 1.0f);
+        CreateEffect(BITMAP_MAGIC_ZIN, o->Position, o->Angle, Light, 2, NULL, -1, 0, 0, 0, 0.2f);
+        CreateEffect(BITMAP_MAGIC_ZIN, o->Position, o->Angle, Light, 2, NULL, -1, 0, 0, 0, 0.1f);
+        CreateEffect(MODEL_SUMMONER_CASTING_EFFECT2, o->Position, o->Angle, Light, 1, NULL, -1, 0, 0, 0, 0.6f);
+        CreateEffect(MODEL_SUMMONER_CASTING_EFFECT22, o->Position, o->Angle, Light, 1, NULL, -1, 0, 0, 0, 0.6f);
+        CreateEffect(MODEL_SUMMONER_CASTING_EFFECT222, o->Position, o->Angle, Light, 1, NULL, -1, 0, 0, 0, 0.6f);
+        CreateEffect(BITMAP_SHINY + 6, o->Position, o->Angle, Light, 0, NULL, -1, 0, 0, 0, 0.5f);
+        CreateEffect(BITMAP_PIN_LIGHT, o->Position, o->Angle, Light, 0, NULL, -1, 0, 0, 0, 1.f);
+        PlayBuffer(SOUND_SKILL_ENERVATION);
+        break;
+    case AT_SKILL_FLAME_STRIKE:
+    {
+        // DeleteEffect(MODEL_EFFECT_FLAME_STRIKE, o, 0);
+        CreateEffect(MODEL_EFFECT_FLAME_STRIKE, o->Position, o->Angle, o->Light, 0, o);
+        PlayBuffer(SOUND_SKILL_FLAME_STRIKE);
+    }
+    break;
+    case AT_SKILL_GIGANTIC_STORM:
+    {
+        vec34_t Matrix;
+        vec3_t vAngle, vDirection, vPosition;
+        float fAngle;
+        for (int i = 0; i < 5; ++i)
+        {
+            Vector(0.f, 200.f, 0.f, vDirection);
+            fAngle = o->Angle[2] + i * 72.f;
+            Vector(0.f, 0.f, fAngle, vAngle);
+            AngleMatrix(vAngle, Matrix);
+            VectorRotate(vDirection, Matrix, vPosition);
+            VectorAdd(vPosition, o->Position, vPosition);
+
+            CreateEffect(BITMAP_JOINT_THUNDER, vPosition, o->Angle, o->Light);
+        }
+        PlayBuffer(SOUND_SKILL_GIGANTIC_STORM);
+    }
+    break;
+    case AT_SKILL_LIGHTNING_SHOCK:
+    case AT_SKILL_LIGHTNING_SHOCK_STR:
+    {
+        // 				CHARACTER *tc = &CharactersClient[c->TargetCharacter];
+        // 				OBJECT *to = &tc->Object;
+        //
+        // 				CreateEffect(MODEL_LIGHTNING_SHOCK, to->Position, to->Angle, to->Light, 2, to);
+        vec3_t vLight;
+        Vector(1.0f, 1.0f, 1.0f, vLight);
+
+        CreateEffect(MODEL_LIGHTNING_SHOCK, o->Position, o->Angle, vLight, 0, o);
+        PlayBuffer(SOUND_SKILL_LIGHTNING_SHOCK);
+    }
+    break;
+    case AT_SKILL_KILLING_BLOW:
+    case AT_SKILL_KILLING_BLOW_STR:
+    case AT_SKILL_KILLING_BLOW_MASTERY:
+    {
+        o->Angle[2] = CreateAngle2D(o->Position, c->TargetPosition);
+        o->m_sTargetIndex = c->TargetCharacter;
+    }
+    break;
+    case AT_SKILL_BEAST_UPPERCUT:
+    case AT_SKILL_BEAST_UPPERCUT_STR:
+    case AT_SKILL_BEAST_UPPERCUT_MASTERY:
+    {
+        o->m_sTargetIndex = c->TargetCharacter;
+    }
+    break;
+    }
+
+    if (c->TargetCharacter == -1)
+    {
+        BYTE Skill = 0;
+        if (c->Skill == AT_SKILL_TRIPLE_SHOT || c->Skill == AT_SKILL_TRIPLE_SHOT_STR ||
+            c->Skill == AT_SKILL_TRIPLE_SHOT_MASTERY)
+            Skill = 1;
+        if ((o->Type == MODEL_PLAYER && Engine::Object::IsBowAttackAction(o->CurrentAction)) ||
+            (o->Type != MODEL_PLAYER && o->Kind == KIND_PLAYER))
+        {
+            if (AT_SKILL_MULTI_SHOT != (c->Skill))
+                CreateArrows(c, o, NULL, FindHotKey((c->Skill)), Skill, (c->Skill));
+        }
+
+        if (o->Type == MODEL_HUNTER || o->Type == MODEL_VALKYRIE || o->Type == MODEL_SOLDIER ||
+            o->Type == MODEL_ORC_ARCHER)
+        {
+            CreateArrows(c, o, NULL, 0, 0);
+        }
+        PlayUntargetedAttackHitSound(c, o);
+    }
+    else
+    {
+        CHARACTER* tc = &CharactersClient[c->TargetCharacter];
+        OBJECT* to = &tc->Object;
+        if (o->Type == MODEL_PLAYER && Engine::Object::IsBowAttackAction(o->CurrentAction))
+        {
+            if (AT_SKILL_MULTI_SHOT != (c->Skill))
+                CreateArrows(c, o, to, FindHotKey((c->Skill)), 0, (c->Skill));
+        }
+
+        if (o->Type == MODEL_HUNTER || o->Type == MODEL_VALKYRIE || o->Type == MODEL_SOLDIER)
+        {
+            CreateArrows(c, o, to, 0, 0);
+        }
+
+        if (tc->Hit >= 1)
+        {
+            if (to->Type != MODEL_GHOST)
+            {
+                for (int i = 0; i < 10; i++)
+                {
+                    Vector(to->Position[0] + (float)(Random::Rand() % 64 - 32),
+                           to->Position[1] + (float)(Random::Rand() % 64 - 32),
+                           to->Position[2] + (float)(Random::Rand() % 64 + 90), Position);
+                    CreateParticle(BITMAP_BLOOD + 1, Position, o->Angle, Light);
+                }
+            }
+
+            if (to->Type == MODEL_STATUE_OF_SAINT)
+            {
+                for (int i = 0; i < 5; i++)
+                {
+                    if (rand_fps_check(2))
+                    {
+                        Position[0] = to->Position[0];
+                        Position[1] = to->Position[1];
+                        Position[2] = to->Position[2] + 50 + Random::Rand() % 30;
+
+                        CreateEffect(MODEL_STONE_COFFIN + 1, Position, o->Angle, o->Light);
+                    }
+                }
+                PlayBuffer(SOUND_HIT_CRISTAL);
+            }
+            battleCastle::SpawnMonsterHitEffect(to);
+        }
+        if (o->CurrentAction >= PLAYER_ATTACK_SKILL_SWORD1 && o->CurrentAction <= PLAYER_ATTACK_SKILL_SWORD5)
+        {
+            CreateSpark(0, tc, to->Position, o->Angle);
+        }
+        vec3_t Angle;
+        VectorCopy(o->Angle, Angle);
+        Angle[2] = CreateAngle2D(o->Position, to->Position);
+        switch ((c->Skill))
+        {
+        case AT_SKILL_TRIPLE_SHOT:
+        case AT_SKILL_TRIPLE_SHOT_STR:
+        case AT_SKILL_TRIPLE_SHOT_MASTERY:
+            CreateArrows(c, o, NULL, FindHotKey((c->Skill)), 1);
+            break;
+        case AT_SKILL_PENETRATION:
+        case AT_SKILL_PENETRATION_STR:
+            CreateArrows(c, o, NULL, FindHotKey((c->Skill)), 0, (c->Skill));
+            break;
+        case AT_SKILL_ICE_ARROW:
+        case AT_SKILL_ICE_ARROW_STR:
+            CreateArrows(c, o, NULL, FindHotKey((c->Skill)), 0, (c->Skill));
+            break;
+        case AT_SKILL_DEEPIMPACT:
+            CreateArrows(c, o, to, FindHotKey((c->Skill)), 0, (c->Skill));
+            PlayBuffer(SOUND_BCS_DEEP_IMPACT);
+            break;
+        case AT_SKILL_HEALING:
+        case AT_SKILL_HEALING_STR:
+            CreateEffect(BITMAP_MAGIC + 1, to->Position, to->Angle, to->Light, 1, to);
+            break;
+        case AT_SKILL_DEFENSE:
+        case AT_SKILL_DEFENSE_STR:
+        case AT_SKILL_DEFENSE_MASTERY:
+            if (c->SkillSuccess)
+            {
+                if (g_isCharacterBuff(o, eBuff_Cloaking))
+                {
+                    break;
+                }
+
+                CreateEffect(BITMAP_MAGIC + 1, to->Position, to->Angle, to->Light, 2, to);
+
+                if (!g_isCharacterBuff(to, eBuff_Defense))
+                {
+                    g_CharacterRegisterBuff(to, eBuff_Defense);
+                }
+                Render::Effects::SpawnDefenseAura(to, c->TargetCharacter);
+            }
+            break;
+        case AT_SKILL_ATTACK:
+        case AT_SKILL_ATTACK_STR:
+        case AT_SKILL_ATTACK_MASTERY:
+            if (g_isCharacterBuff(o, eBuff_Cloaking))
+                break;
+            CreateEffect(BITMAP_MAGIC + 1, to->Position, to->Angle, to->Light, 3, to);
+            if (c->SkillSuccess)
+            {
+                g_CharacterRegisterBuff(to, eBuff_Attack);
+            }
+            break;
+        case AT_SKILL_ICE:
+        case AT_SKILL_ICE_STR:
+        case AT_SKILL_ICE_STR_MG:
+            CreateEffect(MODEL_ICE, to->Position, o->Angle, Light);
+
+            for (int i = 0; i < 5; i++)
+                CreateEffect(MODEL_ICE_SMALL, to->Position, o->Angle, o->Light);
+
+            if (c->SkillSuccess)
+            {
+                if (!g_isCharacterBuff(to, eDeBuff_Freeze))
+                {
+                    g_CharacterRegisterBuff(to, eDeBuff_Freeze);
+                }
+            }
+            PlayBuffer(SOUND_ICE);
+            break;
+        case AT_SKILL_SOUL_BARRIER:
+        case AT_SKILL_SOUL_BARRIER_STR:
+        case AT_SKILL_SOUL_BARRIER_PROFICIENCY:
+            if (o->Type == MODEL_DARK_PHEONIX_SHIELD)
+            {
+                g_CharacterRegisterBuff(o, eBuff_WizDefense);
+            }
+            else
+            {
+                if (g_isCharacterBuff(to, eBuff_Cloaking))
+                    break;
+                g_CharacterRegisterBuff(to, eBuff_WizDefense);
+
+                PlayBuffer(SOUND_SOULBARRIER);
+                DeleteJoint(MODEL_SPEARSKILL, to, 0);
+                for (int j = 0; j < 5; ++j)
+                {
+                    CreateJoint(MODEL_SPEARSKILL, to->Position, to->Position, to->Angle, 0, to, 20.0f);
+                }
+            }
+            break;
+        case AT_SKILL_POISON:
+        case AT_SKILL_POISON_STR:
+            if (o->Type == MODEL_PLAYER)
+                CreateEffect(MODEL_POISON, to->Position, o->Angle, o->Light);
+            Vector(0.4f, 0.6f, 1.f, Light);
+
+            for (int i = 0; i < 10; i++)
+                CreateParticle(BITMAP_SMOKE, to->Position, o->Angle, Light, 1);
+
+            if (c->SkillSuccess)
+            {
+                g_CharacterRegisterBuff(to, eDeBuff_Poison);
+            }
+            PlayBuffer(SOUND_HEART);
+            break;
+        case AT_SKILL_METEO:
+            CreateEffect(MODEL_FIRE, to->Position, to->Angle, o->Light);
+            PlayBuffer(SOUND_METEORITE01);
+            break;
+        case AT_SKILL_JAVELIN:
+            CreateEffect(MODEL_SKILL_JAVELIN, o->Position, o->Angle, o->Light, 0, to);
+            CreateEffect(MODEL_SKILL_JAVELIN, o->Position, o->Angle, o->Light, 1, to);
+            CreateEffect(MODEL_SKILL_JAVELIN, o->Position, o->Angle, o->Light, 2, to);
+
+            PlayBuffer(SOUND_BCS_JAVELIN);
+            break;
+        case AT_SKILL_DEATH_CANNON:
+            Vector(0.f, 0.f, o->Angle[2], Angle);
+            VectorCopy(o->Position, Position);
+
+            Position[2] += 130.f;
+            CreateJoint(BITMAP_JOINT_FORCE, Position, Position, Angle, 4, NULL, 40.f);
+
+            PlayBuffer(SOUND_BCS_DEATH_CANON);
+            break;
+        case AT_SKILL_SPACE_SPLIT:
+            CreateEffect(MODEL_PIER_PART, o->Position, o->Angle, o->Light, 2, to);
+            PlayBuffer(SOUND_BCS_SPACE_SPLIT);
+            break;
+        case AT_SKILL_FIREBALL:
+            CreateEffect(MODEL_FIRE, o->Position, Angle, o->Light, 1, to);
+            PlayBuffer(SOUND_METEORITE01);
+            break;
+        case AT_SKILL_FLAME:
+        case AT_SKILL_FLAME_STR:
+        case AT_SKILL_FLAME_STR_MG:
+            Position[0] = to->Position[0];
+            Position[1] = to->Position[1];
+            Position[2] = RequestTerrainHeight(Position[0], Position[1]);
+            CreateEffect(BITMAP_FLAME, Position, o->Angle, o->Light, 5, o, o->PKKey, FindHotKey(AT_SKILL_FLAME));
+            PlayBuffer(SOUND_FLAME);
+            break;
+        case AT_SKILL_POWERWAVE:
+            if (o->Type == MODEL_ICE_QUEEN)
+            {
+                Angle[2] += 10.f;
+                CreateEffect(MODEL_MAGIC2, o->Position, Angle, o->Light);
+                Angle[2] -= 20.f;
+                CreateEffect(MODEL_MAGIC2, o->Position, Angle, o->Light);
+                Angle[2] += 10.f;
+            }
+            CreateEffect(MODEL_MAGIC2, o->Position, Angle, o->Light);
+            PlayBuffer(SOUND_MAGIC);
+            break;
+        case AT_SKILL_FORCE:
+        case AT_SKILL_FORCE_WAVE:
+        case AT_SKILL_FORCE_WAVE_STR:
+            CreateEffect(MODEL_WAVES, o->Position, o->Angle, o->Light, 1);
+            CreateEffect(MODEL_WAVES, o->Position, o->Angle, o->Light, 1);
+            CreateEffect(MODEL_PIERCING2, o->Position, o->Angle, o->Light);
+            PlayBuffer(SOUND_ATTACK_SPEAR);
+            break;
+        case AT_SKILL_FIREBURST:
+        case AT_SKILL_FIREBURST_STR:
+        case AT_SKILL_FIREBURST_MASTERY:
+        {
+            vec3_t Angle = {0.f, 0.f, o->Angle[2]};
+            vec3_t Pos = {0.f, 0.f, (to->BoundingBoxMax[2] / 1.f)};
+
+            Vector(40.f, 0.f, 10.f, p);
+            b->TransformPosition(o->BoneTransform[0], p, Position, true);
+            Angle[2] = o->Angle[2] + 90;
+            CreateEffect(MODEL_PIER_PART, Position, Angle, Pos, 0, to);
+            Pos[2] -= to->BoundingBoxMax[2] / 2;
+            Angle[2] = o->Angle[2];
+            CreateEffect(MODEL_PIER_PART, Position, Angle, Pos, 0, to);
+            Angle[2] = o->Angle[2] - 90;
+            CreateEffect(MODEL_PIER_PART, Position, Angle, Pos, 0, to);
+
+            Vector(1.f, 0.6f, 0.3f, Light);
+            CreateEffect(MODEL_DARKLORD_SKILL, Position, o->Angle, Light, 0);
+            CreateEffect(MODEL_DARKLORD_SKILL, Position, o->Angle, Light, 1);
+        }
+        break;
+
+        case AT_SKILL_ENERGYBALL:
+            switch (c->MonsterIndex)
+            {
+            case MONSTER_DEVIL:
+            case MONSTER_VEPAR:
+            case MONSTER_BEAM_KNIGHT:
+            case MONSTER_CURSED_KING:
+            case MONSTER_ALQUAMOS:
+            case MONSTER_QUEEN_RAINER:
+            case MONSTER_DRAKAN:
+            case MONSTER_GREAT_DRAKAN:
+            case MONSTER_DARK_PHOENIX:
+            case MONSTER_MAGIC_SKELETON_1:
+            case MONSTER_MAGIC_SKELETON_2:
+            case MONSTER_MAGIC_SKELETON_3:
+            case MONSTER_MAGIC_SKELETON_4:
+            case MONSTER_MAGIC_SKELETON_5:
+            case MONSTER_MAGIC_SKELETON_6:
+            case MONSTER_MAGIC_SKELETON_7:
+            case MONSTER_GIANT_OGRE_1:
+            case MONSTER_GIANT_OGRE_2:
+            case MONSTER_GIANT_OGRE_3:
+            case MONSTER_GIANT_OGRE_4:
+            case MONSTER_GIANT_OGRE_5:
+            case MONSTER_GIANT_OGRE_6:
+            case MONSTER_GIANT_OGRE_7:
+            case MONSTER_CHAOS_CASTLE_2:
+            case MONSTER_CHAOS_CASTLE_4:
+            case MONSTER_CHAOS_CASTLE_6:
+            case MONSTER_CHAOS_CASTLE_8:
+            case MONSTER_CHAOS_CASTLE_10:
+            case MONSTER_CHAOS_CASTLE_12:
+            case MONSTER_CHAOS_CASTLE_14:
+            case MONSTER_GIGAS_GOLEM:
+            case MONSTER_POISON_GOLEM:
+                break;
+            default:
+                if (o->Type == MODEL_YETI)
+                {
+                    CreateEffect(MODEL_SNOW1, o->Position, Angle, o->Light, 0, to);
+                }
+                else if (o->Type == MODEL_GRIZZLY)
+                {
+                    CreateEffect(MODEL_WOOSISTONE, o->Position, Angle, o->Light, 0, to);
+                }
+                else if (o->Type == MODEL_SAPITRES)
+                {
+                    vec3_t vLight;
+                    Vector(1.0f, 1.0f, 1.0f, vLight);
+                    CreateEffect(MODEL_EFFECT_SAPITRES_ATTACK, o->Position, o->Angle, vLight, 0, to);
+                }
+                else
+                {
+                    CreateEffect(BITMAP_ENERGY, o->Position, Angle, o->Light, 0, to);
+                    PlayBuffer(SOUND_MAGIC);
+                }
+                break;
+            }
+            break;
+
+        case AT_SKILL_ALICE_LIGHTNINGORB:
+        {
+            vec3_t vLight;
+            Vector(1.0f, 1.0f, 1.0f, vLight);
+
+            CreateEffect(MODEL_LIGHTNING_ORB, o->Position, o->Angle, vLight, 0, to);
+
+            PlayBuffer(SOUND_SUMMON_SKILL_LIGHTORB);
+        }
+        break;
+
+        case AT_SKILL_ALICE_BLIND:
+        case AT_SKILL_ALICE_SLEEP:
+        case AT_SKILL_ALICE_SLEEP_STR:
+        case AT_SKILL_ALICE_THORNS:
+        {
+            int iSkillIndex = (c->Skill);
+            vec3_t vLight;
+
+            if (iSkillIndex == AT_SKILL_ALICE_SLEEP || iSkillIndex == AT_SKILL_ALICE_SLEEP_STR)
+            {
+                Vector(0.7f, 0.3f, 0.8f, vLight);
+            }
+            else if (iSkillIndex == AT_SKILL_ALICE_BLIND)
+            {
+                Vector(1.0f, 1.0f, 1.0f, vLight);
+            }
+            else if (iSkillIndex == AT_SKILL_ALICE_THORNS)
+            {
+                Vector(0.8f, 0.5f, 0.2f, vLight);
+            }
+            if (iSkillIndex == AT_SKILL_ALICE_SLEEP || iSkillIndex == AT_SKILL_ALICE_THORNS ||
+                iSkillIndex == AT_SKILL_ALICE_SLEEP_STR)
+            {
+                CreateEffect(BITMAP_MAGIC + 1, o->Position, o->Angle, vLight, 11, o);
+            }
+            else if (iSkillIndex == AT_SKILL_ALICE_BLIND)
+            {
+                CreateEffect(BITMAP_MAGIC + 1, o->Position, o->Angle, vLight, 12, o);
+            }
+
+            if (iSkillIndex == AT_SKILL_ALICE_SLEEP || iSkillIndex == AT_SKILL_ALICE_SLEEP_STR)
+            {
+                Vector(0.8f, 0.3f, 0.9f, vLight);
+                CreateEffect(MODEL_ALICE_BUFFSKILL_EFFECT, to->Position, to->Angle, vLight, 0, to);
+                CreateEffect(MODEL_ALICE_BUFFSKILL_EFFECT2, to->Position, to->Angle, vLight, 0, to);
+            }
+            else if (iSkillIndex == AT_SKILL_ALICE_BLIND)
+            {
+                Vector(1.0f, 1.0f, 1.0f, vLight);
+                CreateEffect(MODEL_ALICE_BUFFSKILL_EFFECT, to->Position, to->Angle, vLight, 1, to);
+                CreateEffect(MODEL_ALICE_BUFFSKILL_EFFECT2, to->Position, to->Angle, vLight, 1, to);
+            }
+            else if (iSkillIndex == AT_SKILL_ALICE_THORNS)
+            {
+                Vector(0.8f, 0.5f, 0.2f, vLight);
+                CreateEffect(MODEL_ALICE_BUFFSKILL_EFFECT, to->Position, to->Angle, vLight, 2, to);
+                CreateEffect(MODEL_ALICE_BUFFSKILL_EFFECT2, to->Position, to->Angle, vLight, 2, to);
+            }
+        }
+        break;
+        case AT_SKILL_ALICE_CHAINLIGHTNING:
+        case AT_SKILL_ALICE_CHAINLIGHTNING_STR:
+        {
+            PlayBuffer(SOUND_SKILL_CHAIN_LIGHTNING);
+        }
+        break;
+        case AT_SKILL_ALICE_DRAINLIFE:
+        case AT_SKILL_ALICE_DRAINLIFE_STR:
+        {
+            CHARACTER* pTargetChar = &CharactersClient[c->TargetCharacter];
+            OBJECT* pSourceObj = o;
+            pSourceObj->Owner = &(pTargetChar->Object);
+
+            CreateEffect(MODEL_ALICE_DRAIN_LIFE, pSourceObj->Position, pSourceObj->Angle, pSourceObj->Light, 0,
+                         pSourceObj);
+            PlayBuffer(SOUND_SKILL_DRAIN_LIFE);
+        }
+        break;
+        }
+
+        VectorCopy(to->Position, Position);
+        Position[2] += 120.f;
+
+        int Hand = 0;
+        if (o->CurrentAction == PLAYER_ATTACK_SWORD_LEFT1 || o->CurrentAction == PLAYER_ATTACK_SWORD_LEFT2)
+            Hand = 1;
+
+        if (tc == Hero)
+        {
+            Vector(1.f, 0.f, 0.f, Light);
+        }
+        else
+        {
+            Vector(1.f, 0.6f, 0.f, Light);
+        }
+
+        switch (c->AttackFlag)
+        {
+        case ATTACK_DIE:
+            CreateJoint(BITMAP_JOINT_ENERGY, to->Position, to->Position, o->Angle, 0, o, 20.f);
+            CreateJoint(BITMAP_JOINT_ENERGY, to->Position, to->Position, o->Angle, 1, o, 20.f);
+            break;
+        }
+
+        switch ((c->Skill))
+        {
+        case AT_SKILL_HEALING:
+        case AT_SKILL_HEALING_STR:
+        case AT_SKILL_ATTACK:
+        case AT_SKILL_ATTACK_STR:
+        case AT_SKILL_ATTACK_MASTERY:
+        case AT_SKILL_DEFENSE:
+        case AT_SKILL_DEFENSE_STR:
+        case AT_SKILL_DEFENSE_MASTERY:
+        case AT_SKILL_SUMMON:
+        case AT_SKILL_SUMMON + 1:
+        case AT_SKILL_SUMMON + 2:
+        case AT_SKILL_SUMMON + 3:
+        case AT_SKILL_SUMMON + 4:
+        case AT_SKILL_SUMMON + 5:
+        case AT_SKILL_SUMMON + 6:
+        case AT_SKILL_SUMMON + 7:
+        case AT_SKILL_SOUL_BARRIER:
+        case AT_SKILL_SOUL_BARRIER_STR:
+        case AT_SKILL_SOUL_BARRIER_PROFICIENCY:
+        case AT_SKILL_DEATHSTAB:
+        case AT_SKILL_DEATHSTAB_STR:
+        case AT_SKILL_IMPALE:
+        case AT_SKILL_SWELL_LIFE:
+        case AT_SKILL_SWELL_LIFE_STR:
+        case AT_SKILL_SWELL_LIFE_PROFICIENCY:
+        case AT_SKILL_NOVA:
+        case AT_SKILL_IMPROVE_AG:
+        case AT_SKILL_ADD_CRITICAL:
+        case AT_SKILL_ADD_CRITICAL_STR1:
+        case AT_SKILL_ADD_CRITICAL_STR2:
+        case AT_SKILL_ADD_CRITICAL_STR3:
+        case AT_SKILL_PARTY_TELEPORT:
+        case AT_SKILL_STUN:
+        case AT_SKILL_REMOVAL_STUN:
+        case AT_SKILL_MANA:
+        case AT_SKILL_INVISIBLE:
+        case AT_SKILL_REMOVAL_BUFF:
+        case AT_SKILL_BRAND_OF_SKILL:
+            break;
+        default:
+            PlayAttackHitSound(c, o);
+            break;
+        }
+    }
+
+    c->ReceivedAttackTargetUnknown = false;
+    c->Skill = 0;
+    c->Damage = 0;
+    c->AttackFlag = ATTACK_FAIL;
+}
+} // namespace
+
 void MoveCharacter(CHARACTER* c, OBJECT* o)
 {
     // Before combat below clears Skill, and whether or not the character is drawn this frame.
@@ -4143,16 +5454,19 @@ void MoveCharacter(CHARACTER* c, OBJECT* o)
         o->m_byHurtByDeathstab -= FPS_ANIMATION_FACTOR;
     }
 
-    if ((o->CurrentAction == PLAYER_ATTACK_TELEPORT || o->CurrentAction == PLAYER_ATTACK_RIDE_TELEPORT
-        || o->CurrentAction == PLAYER_FENRIR_ATTACK_DARKLORD_TELEPORT)
-        && o->AnimationFrame > 5.5f
-        && rand_fps_check(1))
+    if ((o->CurrentAction == PLAYER_ATTACK_TELEPORT || o->CurrentAction == PLAYER_ATTACK_RIDE_TELEPORT ||
+         o->CurrentAction == PLAYER_FENRIR_ATTACK_DARKLORD_TELEPORT) &&
+        o->AnimationFrame > 5.5f && rand_fps_check(1))
     {
         Vector(0.f, 0.f, 0.f, p);
         Vector(0.3f, 0.5f, 1.f, Light);
         b->TransformPosition(o->BoneTransform[42], p, Position, true);
         CreateParticle(BITMAP_LIGHT, Position, o->Angle, Light);
     }
+
+    // The attacks a new one overtook before their release (StartAttack): their effects come first, then the new
+    // attack goes on.
+    ReleaseOwedAttacks(c, o, b);
 
     if ((int)c->AttackTime > 0)
     {
@@ -4163,1148 +5477,14 @@ void MoveCharacter(CHARACTER* c, OBJECT* o)
 
     if ((int)c->AttackTime >= g_iLimitAttackTime)
     {
-        c->AttackTime = 0;
-        c->LastAttackEffectTime = -1;
-        o->PKKey = getTargetCharacterKey(c, SelectedCharacter);
-
-        switch ((c->Skill))
-        {
-        case AT_SKILL_SUMMON:
-        case AT_SKILL_SUMMON + 1:
-        case AT_SKILL_SUMMON + 2:
-        case AT_SKILL_SUMMON + 3:
-        case AT_SKILL_SUMMON + 4:
-        case AT_SKILL_SUMMON + 5:
-        case AT_SKILL_SUMMON + 6:
-#ifdef ADD_ELF_SUMMON
-        case AT_SKILL_SUMMON + 7:
-#endif// ADD_ELF_SUMMON
-            CreateEffect(BITMAP_MAGIC + 1, o->Position, o->Angle, o->Light, 3, o);
-            break;
-        case AT_SKILL_RAGEFUL_BLOW:
-        case AT_SKILL_RAGEFUL_BLOW_STR:
-        case AT_SKILL_RAGEFUL_BLOW_MASTERY:
-        {
-            o->Weapon = Data::Items::ToItemType(c->Weapon[0].Type);
-            o->WeaponLevel = (BYTE)c->Weapon[0].Level;
-            CreateEffect(MODEL_SKILL_FURY_STRIKE, o->Position, o->Angle, o->Light, 0, o, o->PKKey, FindHotKey((c->Skill)));
-            PlayBuffer(SOUND_FURY_STRIKE1);
-            break;
-        }
-        case AT_SKILL_STRIKE_OF_DESTRUCTION:
-        case AT_SKILL_STRIKE_OF_DESTRUCTION_STR:
-            o->Weapon = Data::Items::ToItemType(c->Weapon[0].Type);
-            o->WeaponLevel = (BYTE)c->Weapon[0].Level;
-            Vector(0.f, 0.f, 0.f, o->Light);
-            o->Light[0] = (float)(c->SkillX + 0.5f) * TERRAIN_SCALE;
-            o->Light[1] = (float)(c->SkillY + 0.5f) * TERRAIN_SCALE;
-            o->Light[2] = o->Position[2];
-            CreateEffect(MODEL_BLOW_OF_DESTRUCTION, o->Position, o->Angle, o->Light, 0, o);
-            PlayBuffer(SOUND_SKILL_BLOWOFDESTRUCTION);
-            break;
-        case AT_SKILL_FIRE_SLASH:
-        case AT_SKILL_FIRE_SLASH_STR:
-            o->Weapon = Data::Items::ToItemType(c->Weapon[0].Type);
-            o->WeaponLevel = (BYTE)c->Weapon[0].Level;
-            break;
-        case AT_SKILL_POWER_SLASH:
-        case AT_SKILL_POWER_SLASH_STR:
-            o->Weapon = Data::Items::ToItemType(c->Weapon[0].Type);
-            o->WeaponLevel = (BYTE)c->Weapon[0].Level;
-            break;
-        case AT_SKILL_SWELL_LIFE:
-        case AT_SKILL_SWELL_LIFE_STR:
-        case AT_SKILL_SWELL_LIFE_PROFICIENCY:
-        {
-            vec3_t Angle = { 0.0f, 0.0f, 0.0f };
-            int iCount = 36;
-            for (int i = 0; i < iCount; ++i)
-            {
-                Angle[0] = -10.f;
-                Angle[1] = 0.f;
-                Angle[2] = i * 10.f;
-                vec3_t Position;
-                VectorCopy(o->Position, Position);
-                Position[2] += 100.f;
-                CreateJoint(BITMAP_JOINT_SPIRIT, Position, Position, Angle, 2, o, 60.f, 0, 0);
-
-                if ((i % 20) == 0)
-                {
-                    CreateEffect(BITMAP_MAGIC + 1, o->Position, Angle, o->Light, 4, o);
-                }
-            }
-        }
-        PlayBuffer(SOUND_SWELLLIFE);
-        break;
-        case AT_SKILL_STUN:
-            //            CreateEffect ( MODEL_STUN_STONE, o->Position, o->Angle, o->Light, 1 );
-            CreateJoint(BITMAP_FLASH, o->Position, o->Position, o->Angle, 7, NULL);
-
-            PlayBuffer(SOUND_BMS_STUN);
-            break;
-
-        case AT_SKILL_REMOVAL_STUN:
-        {
-            if (c->TargetCharacter != -1)
-            {
-                CHARACTER* tc = &CharactersClient[c->TargetCharacter];
-                OBJECT* to = &tc->Object;
-                if (to != o)
-                {
-                    VectorCopy(to->Position, Position);
-                    Position[2] += 1200.f;
-                    CreateJoint(BITMAP_FLASH, Position, Position, to->Angle, 0, to, 120.f);
-
-                    PlayBuffer(SOUND_BMS_STUN_REMOVAL);
-                }
-            }
-        }
-        break;
-
-        case AT_SKILL_MANA:
-        {
-            vec3_t Angle = { 0.0f, 0.0f, 0.0f };
-            int iCount = 36;
-
-            for (int i = 0; i < iCount; ++i)
-            {
-                Angle[0] = -10.f;
-                Angle[1] = 0.f;
-                Angle[2] = i * 10.f;
-                vec3_t Position;
-                VectorCopy(o->Position, Position);
-                Position[2] += 100.f;
-                CreateJoint(BITMAP_JOINT_SPIRIT, Position, Position, Angle, 21, o, 60.f, 0, 0);
-                if ((i % 20) == 0)
-                    CreateEffect(BITMAP_MAGIC + 1, o->Position, Angle, Light, 10, o);
-            }
-        }
-        PlayBuffer(SOUND_BMS_MANA);
-        break;
-
-        case AT_SKILL_INVISIBLE:
-        {
-            if (c->TargetCharacter != -1)
-            {
-                CHARACTER* tc = &CharactersClient[c->TargetCharacter];
-                OBJECT* to = &tc->Object;
-
-                DeleteJoint(MODEL_SPEARSKILL, to, 4);
-                DeleteJoint(MODEL_SPEARSKILL, to, 9);
-                //				if(to != o)
-                //				{
-                CreateEffect(BITMAP_MAGIC + 1, to->Position, to->Angle, to->Light, 6, to);
-                PlayBuffer(SOUND_BMS_INVISIBLE);
-                //				}
-            }
-        }
-        break;
-        case AT_SKILL_REMOVAL_INVISIBLE:
-        {
-            if (c->TargetCharacter != -1)
-            {
-                CHARACTER* tc = &CharactersClient[c->TargetCharacter];
-                OBJECT* to = &tc->Object;
-
-                if (to != o)
-                {
-                    VectorCopy(to->Position, Position);
-                    Position[2] += 1200.f;
-                    CreateJoint(BITMAP_FLASH, Position, Position, to->Angle, 1, to, 120.f);
-
-                    PlayBuffer(SOUND_BMS_STUN_REMOVAL);
-                }
-            }
-        }
-        break;
-        case AT_SKILL_REMOVAL_BUFF:
-        {
-            vec3_t Angle;
-            vec3_t Position;
-            VectorCopy(o->Position, Position);
-            Position[2] += 100.f;
-
-            std::list<eBuffState> bufflist;
-
-            //debuff
-            bufflist.push_back(eDeBuff_Poison);
-            bufflist.push_back(eDeBuff_Freeze);
-            bufflist.push_back(eDeBuff_Harden);
-            bufflist.push_back(eDeBuff_Defense);
-            bufflist.push_back(eDeBuff_Stun);
-            bufflist.push_back(eDeBuff_Sleep);
-            bufflist.push_back(eDeBuff_BlowOfDestruction);
-
-            //buff
-            bufflist.push_back(eBuff_Life); bufflist.push_back(eBuff_Attack);
-            bufflist.push_back(eBuff_Defense); bufflist.push_back(eBuff_AddAG);
-            bufflist.push_back(eBuff_Cloaking); bufflist.push_back(eBuff_AddSkill);
-            bufflist.push_back(eBuff_WizDefense); bufflist.push_back(eBuff_AddCriticalDamage);
-            bufflist.push_back(eBuff_CrywolfAltarOccufied);
-
-            g_CharacterUnRegisterBuffList(o, bufflist);
-
-            Vector(0.f, 0.f, 45.f, Angle);
-            CreateJoint(MODEL_SPEARSKILL, Position, Position, Angle, 5, o, 170.0f);
-            Position[2] -= 10.f;
-            Vector(0.f, 0.f, 135.f, Angle);
-            CreateJoint(MODEL_SPEARSKILL, Position, Position, Angle, 6, o, 170.0f);
-            Position[2] -= 10.f;
-            Vector(0.f, 0.f, 225.f, Angle);
-            CreateJoint(MODEL_SPEARSKILL, Position, Position, Angle, 7, o, 170.0f);
-
-            Vector(0.f, 0.f, 90.f, Angle);
-            CreateJoint(MODEL_SPEARSKILL, Position, Position, Angle, 5, o, 170.0f);
-            Position[2] -= 10.f;
-            Vector(0.f, 0.f, 180.f, Angle);
-            CreateJoint(MODEL_SPEARSKILL, Position, Position, Angle, 6, o, 170.0f);
-            Position[2] -= 10.f;
-            Vector(0.f, 0.f, 270.f, Angle);
-            CreateJoint(MODEL_SPEARSKILL, Position, Position, Angle, 7, o, 170.0f);
-        }
-
-        PlayBuffer(SOUND_BMS_MAGIC_REMOVAL);
-        break;
-        case AT_SKILL_IMPROVE_AG:
-        {
-            vec3_t Angle = { -45.f, 0.f, 45.f };
-            vec3_t Light = { 1.f, 1.f, 1.f };
-            vec3_t Position;
-
-            Position[0] = o->Position[0] + sinf(45 * 0.1f) * 80.f;
-            Position[1] = o->Position[1] + cosf(45 * 0.1f) * 80.f;
-            Position[2] = o->Position[2] + 300;
-            CreateJoint(BITMAP_JOINT_HEALING, Position, Position, Angle, 10, o, 15.f);
-            Angle[2] = 405.f;
-            CreateJoint(BITMAP_JOINT_HEALING, Position, Position, Angle, 10, o, 15.f);
-
-            Angle[2] = 225.f;
-            Position[0] = o->Position[0] + cosf(225 * 0.1f) * 80.f;
-            Position[1] = o->Position[1] + sinf(225 * 0.1f) * 80.f;
-            Position[2] = o->Position[2] + 300;
-            CreateJoint(BITMAP_JOINT_HEALING, Position, Position, Angle, 10, o, 15.f);
-            Angle[2] = 450.f;
-            CreateJoint(BITMAP_JOINT_HEALING, Position, Position, Angle, 10, o, 15.f);
-        }
-        PlayBuffer(SOUND_SWELLLIFE);
-        break;
-        case AT_SKILL_ADD_CRITICAL:
-        case AT_SKILL_ADD_CRITICAL_STR1:
-        case AT_SKILL_ADD_CRITICAL_STR2:
-        case AT_SKILL_ADD_CRITICAL_STR3:
-            Vector(0.f, 0.f, 0.f, p);
-            Vector(1.f, 0.6f, 0.3f, Light);
-            if (c->Weapon[0].Type != MODEL_ARROWS)
-            {
-                b->TransformPosition(o->BoneTransform[c->Weapon[0].LinkBone], p, Position, true);
-                CreateEffect(MODEL_DARKLORD_SKILL, Position, o->Angle, Light, 0);
-            }
-            if (c->Weapon[1].Type != MODEL_BOLT && (c->Weapon[1].Type < MODEL_SHIELD || c->Weapon[1].Type >= MODEL_SHIELD + MAX_ITEM_INDEX))
-            {
-                b->TransformPosition(o->BoneTransform[c->Weapon[1].LinkBone], p, Position, true);
-                CreateEffect(MODEL_DARKLORD_SKILL, Position, o->Angle, Light, 1);
-            }
-            PlayBuffer(SOUND_CRITICAL, o);
-            break;
-        case AT_SKILL_PARTY_TELEPORT:
-            CreateEffect(MODEL_CIRCLE, o->Position, o->Angle, o->Light, 2, o);
-            CreateEffect(MODEL_CIRCLE_LIGHT, o->Position, o->Angle, o->Light, 3);
-
-            PlayBuffer(SOUND_PART_TELEPORT, o);
-            break;
-        case AT_SKILL_THUNDER_STRIKE:
-            CalcAddPosition(o, 0.f, -90.f, -50.f, Position);
-            if (o->CurrentAction == PLAYER_ATTACK_RIDE_ATTACK_FLASH)
-            {
-                Position[2] += 80.f;
-            }
-            else if (o->CurrentAction == PLAYER_FENRIR_ATTACK_DARKLORD_FLASH)
-            {
-                Position[2] += 40.f;
-            }
-
-            CreateEffect(BITMAP_FLARE_FORCE, Position, o->Angle, o->Light, 0, o);
-
-            PlayBuffer(SOUND_ELEC_STRIKE, o);
-            break;
-        case AT_SKILL_RIDER:
-            CreateEffect(BITMAP_SHOTGUN, o->Position, o->Angle, o->Light, 0, o, o->PKKey, CurrentSkill);
-
-            PlayBuffer(SOUND_SKILL_SWORD3);
-            break;
-        case AT_SKILL_TWISTING_SLASH:
-        case AT_SKILL_TWISTING_SLASH_STR:
-        case AT_SKILL_TWISTING_SLASH_STR_MG:
-        case AT_SKILL_TWISTING_SLASH_MASTERY:
-            o->Weapon = Data::Items::ToItemType(c->Weapon[0].Type);
-            o->WeaponLevel = (BYTE)c->Weapon[0].Level;
-            CreateEffect(MODEL_SKILL_WHEEL1, o->Position, o->Angle, o->Light, 0, o, o->PKKey, FindHotKey((c->Skill)));
-
-            if (SceneFlag != LOG_IN_SCENE)
-                PlayBuffer(SOUND_SKILL_SWORD4);
-
-            c->PostMoveProcess_Active(g_iLimitAttackTime);
-            break;
-        case AT_SKILL_HELL_FIRE:
-        case AT_SKILL_HELL_FIRE_STR:
-            CreateEffect(MODEL_CIRCLE, o->Position, o->Angle, o->Light, 0, o, o->PKKey, FindHotKey((c->Skill)));
-            CreateEffect(MODEL_CIRCLE_LIGHT, o->Position, o->Angle, o->Light);
-
-            if (gMapManager.InHellas() == true)
-            {
-                AddWaterWave((c->PositionX), (c->PositionY), 2, -1500);
-            }
-
-            PlayBuffer(SOUND_HELLFIRE);
-            break;
-        case AT_SKILL_NOVA:
-            CreateEffect(MODEL_CIRCLE, o->Position, o->Angle, o->Light, 1, o);
-            StopBuffer(SOUND_NUKE1, true);
-            PlayBuffer(SOUND_NUKE2);
-            break;
-        case AT_SKILL_DECAY:
-        case AT_SKILL_DECAY_STR:
-            Position[0] = (float)(c->SkillX + 0.5f) * TERRAIN_SCALE;
-            Position[1] = (float)(c->SkillY + 0.5f) * TERRAIN_SCALE;
-            Position[2] = RequestTerrainHeight(Position[0], Position[1]);
-
-            Vector(0.8f, 0.5f, 0.1f, Light);
-            CreateEffect(MODEL_FIRE, Position, o->Angle, Light, 6, NULL, 0);
-            CreateEffect(MODEL_FIRE, Position, o->Angle, Light, 6, NULL, 0);
-            PlayBuffer(SOUND_DEATH_POISON1);
-
-            if (c == Hero)
-            {
-                ++CharacterMachine->PacketSerial;
-            }
-            break;
-        case AT_SKILL_ICE_STORM:
-        {
-            vec3_t TargetPosition, Pos;
-            TargetPosition[0] = (float)(c->SkillX + 0.5f) * TERRAIN_SCALE;
-            TargetPosition[1] = (float)(c->SkillY + 0.5f) * TERRAIN_SCALE;
-            TargetPosition[2] = RequestTerrainHeight(TargetPosition[0], TargetPosition[1]);
-
-            for (int i = 0; i < 10; ++i)
-            {
-                Pos[0] = TargetPosition[0];
-                Pos[1] = TargetPosition[1];
-                Pos[2] = TargetPosition[2] + (Random::Rand() % 50) * i;
-                CreateEffect(MODEL_BLIZZARD, Pos, o->Angle, Light, 0, NULL, i + 1);
-            }
-            if (c == Hero)
-            {
-                ++CharacterMachine->PacketSerial;
-            }
-
-            PlayBuffer(SOUND_SUDDEN_ICE1);
-        }
-        break;
-
-        case AT_SKILL_FLAME:
-        case AT_SKILL_FLAME_STR:
-        case AT_SKILL_FLAME_STR_MG:
-            Position[0] = (float)(c->SkillX + 0.5f) * TERRAIN_SCALE;
-            Position[1] = (float)(c->SkillY + 0.5f) * TERRAIN_SCALE;
-            Position[2] = RequestTerrainHeight(Position[0], Position[1]);
-            CreateEffect(BITMAP_FLAME, Position, o->Angle, o->Light, 0, o, o->PKKey, FindHotKey(AT_SKILL_FLAME));
-
-            if (c == Hero)
-            {
-                ++CharacterMachine->PacketSerial;
-            }
-            if (SceneFlag != LOG_IN_SCENE)
-                PlayBuffer(SOUND_FLAME);
-            break;
-        case AT_SKILL_STORM:
-            CreateEffect(MODEL_STORM, o->Position, o->Angle, Light, 0, o, o->PKKey, FindHotKey(AT_SKILL_STORM));
-            PlayBuffer(SOUND_STORM);
-            break;
-
-        case AT_SKILL_FIRE_SCREAM:
-        case AT_SKILL_FIRE_SCREAM_STR:
-        {
-            int SkillIndex = FindHotKey((c->Skill));
-            OBJECT* pObj = o;
-            vec3_t ap, P, dp;
-            float BkO = pObj->Angle[2];
-
-            VectorCopy(pObj->Position, ap);
-            CreateEffect(MODEL_DARK_SCREAM, pObj->Position, pObj->Angle, pObj->Light, 0, pObj, pObj->PKKey, SkillIndex);
-            CreateEffect(MODEL_DARK_SCREAM_FIRE, pObj->Position, pObj->Angle, pObj->Light, 0, pObj, pObj->PKKey, SkillIndex);
-
-            Vector(80.f, 0.f, 0.f, P);
-
-            pObj->Angle[2] += 10.f;
-
-            AngleMatrix(pObj->Angle, pObj->Matrix);
-            VectorRotate(P, pObj->Matrix, dp);
-            VectorAdd(dp, pObj->Position, pObj->Position);
-            CreateEffect(MODEL_DARK_SCREAM, pObj->Position, pObj->Angle, pObj->Light, 0, pObj, pObj->PKKey, SkillIndex);
-            CreateEffect(MODEL_DARK_SCREAM_FIRE, pObj->Position, pObj->Angle, pObj->Light, 0, pObj, pObj->PKKey, SkillIndex);
-
-            VectorCopy(ap, pObj->Position);
-            VectorCopy(pObj->Position, ap);
-            Vector(-80.f, 0.f, 0.f, P);
-            pObj->Angle[2] -= 20.f;
-
-            AngleMatrix(pObj->Angle, pObj->Matrix);
-            VectorRotate(P, pObj->Matrix, dp);
-            VectorAdd(dp, pObj->Position, pObj->Position);
-            CreateEffect(MODEL_DARK_SCREAM, pObj->Position, pObj->Angle, pObj->Light, 0, pObj, pObj->PKKey, SkillIndex);
-            CreateEffect(MODEL_DARK_SCREAM_FIRE, pObj->Position, pObj->Angle, pObj->Light, 0, pObj, pObj->PKKey, SkillIndex);
-            VectorCopy(ap, pObj->Position);
-            pObj->Angle[2] = BkO;
-
-            if ((c->Helper.Type >= MODEL_HORN_OF_UNIRIA && c->Helper.Type <= MODEL_DARK_HORSE_ITEM) && !c->SafeZone)
-            {
-                SetAction(o, PLAYER_ATTACK_RIDE_STRIKE);
-            }
-            else if (c->Helper.Type == MODEL_HORN_OF_FENRIR && !c->SafeZone)
-            {
-                SetAction(o, PLAYER_FENRIR_ATTACK_DARKLORD_STRIKE);
-            }
-            else
-            {
-                SetAction(o, PLAYER_ATTACK_STRIKE);
-            }
-
-            PlayBuffer(SOUND_FIRE_SCREAM);
-        }
-        break;
-        case AT_SKILL_FLASH:
-            CalcAddPosition(o, -20.f, -90.f, 100.f, Position);
-            CreateEffect(BITMAP_BOSS_LASER, Position, o->Angle, Light, 0, o, o->PKKey, FindHotKey(AT_SKILL_FLASH));
-            PlayBuffer(SOUND_FLASH);
-            break;
-
-        case AT_SKILL_BLAST:
-        case AT_SKILL_BLAST_STR:
-        case AT_SKILL_BLAST_STR_MG:
-            Position[0] = (float)(c->SkillX + 0.5f) * TERRAIN_SCALE;
-            Position[1] = (float)(c->SkillY + 0.5f) * TERRAIN_SCALE;
-            Position[2] = RequestTerrainHeight(Position[0], Position[1]);
-            {
-                int SkillIndex = FindHotKey((c->Skill));
-                CreateEffect(MODEL_SKILL_BLAST, Position, o->Angle, o->Light, 0, o, o->PKKey, SkillIndex);
-                CreateEffect(MODEL_SKILL_BLAST, Position, o->Angle, o->Light, 0, o, o->PKKey, SkillIndex);
-            }
-
-            if (c == Hero)
-            {
-                ++CharacterMachine->PacketSerial;
-            }
-            break;
-        case AT_SKILL_INFERNO:
-        case AT_SKILL_INFERNO_STR:
-        case AT_SKILL_INFERNO_STR_MG:
-            CreateInferno(o->Position);
-            CreateEffect(MODEL_SKILL_INFERNO, o->Position, o->Angle, o->Light, 0, o, o->PKKey, FindHotKey(c->Skill));
-
-            if (c == Hero)
-            {
-                ++CharacterMachine->PacketSerial;
-            }
-            break;
-        case AT_SKILL_EVIL_SPIRIT:
-        case AT_SKILL_EVIL_SPIRIT_STR:
-        case AT_SKILL_EVIL_SPIRIT_STR_MG:
-            vec3_t Position;
-            VectorCopy(o->Position, Position);
-            Position[2] += 100.f;
-
-            for (int i = 0; i < 4; i++)
-            {
-                vec3_t Angle;
-                Vector(0.f, 0.f, i * 90.f, Angle);
-
-                int SkillIndex = FindHotKey((c->Skill));
-                CreateJoint(BITMAP_JOINT_SPIRIT, Position, o->Position, Angle, 0, o, 80.f, o->PKKey, SkillIndex, o->m_bySkillSerialNum);
-                CreateJoint(BITMAP_JOINT_SPIRIT, Position, o->Position, Angle, 0, o, 20.f);
-            }
-            if (c == Hero)
-            {
-                ++CharacterMachine->PacketSerial;
-            }
-            PlayBuffer(SOUND_EVIL);
-            break;
-        case AT_SKILL_PLASMA_STORM_FENRIR:
-        {
-            PlayBuffer(SOUND_FENRIR_SKILL);
-            CHARACTER* p_temp_c;
-            OBJECT* p_o[MAX_FENRIR_SKILL_MONSTER_NUM];
-            int iMonsterNum = 0;
-
-            for (int i = 0; i < MAX_CHARACTERS_CLIENT; i++)
-            {
-                p_temp_c = &CharactersClient[i];
-
-                if (p_temp_c->Object.Live == TRUE && p_temp_c->Object.Kind == KIND_MONSTER && p_temp_c->Object.CurrentAction != MONSTER01_DIE)
-                {
-                    float dx = c->Object.Position[0] - p_temp_c->Object.Position[0];
-                    float dy = c->Object.Position[1] - p_temp_c->Object.Position[1];
-                    float fDistance = sqrtf(dx * dx + dy * dy) / TERRAIN_SCALE;
-                    if (fDistance <= gSkillManager.GetSkillDistance(AT_SKILL_PLASMA_STORM_FENRIR))
-                    {
-                        p_o[iMonsterNum] = &p_temp_c->Object;
-                        iMonsterNum++;
-                    }
-                }
-                else if (p_temp_c->Object.Live == TRUE && p_temp_c->Object.Kind == KIND_PLAYER && p_temp_c->Object.CurrentAction != PLAYER_DIE1)
-                {
-                    if (CheckAttack_Fenrir(p_temp_c) == true && CInput::Instance().IsKeyDown(VK_LCONTROL))
-                    {
-                        float dx = c->Object.Position[0] - p_temp_c->Object.Position[0];
-                        float dy = c->Object.Position[1] - p_temp_c->Object.Position[1];
-                        float fDistance = sqrtf(dx * dx + dy * dy) / TERRAIN_SCALE;
-                        if (fDistance <= gSkillManager.GetSkillDistance(AT_SKILL_PLASMA_STORM_FENRIR))
-                        {
-                            p_o[iMonsterNum] = &p_temp_c->Object;
-                            iMonsterNum++;
-                        }
-                    }
-                }
-
-                if (iMonsterNum >= 10)
-                    break;
-            }
-
-            vec3_t vAngle;
-            int iAngle = Random::Rand() % 360;
-
-            if (c->m_iFenrirSkillTarget != -1 && c->m_iFenrirSkillTarget < MAX_CHARACTERS_CLIENT)
-            {
-                CHARACTER* p_tc = &CharactersClient[c->m_iFenrirSkillTarget];
-                OBJECT* p_to = &p_tc->Object;
-                auto fenrirType = GetFenrirType(c);
-
-                for (int j = 0; j < 2; j++)
-                {
-                    CalcAddPosition(o, 0.f, -140.f, 130.f, Position);
-                    Vector((float)(Random::Rand() % 360), 0.0f, (float)(Random::Rand() % 360), vAngle);
-
-                    CreateJoint(MODEL_FENRIR_SKILL_THUNDER, Position, p_to->Position, vAngle, 0 + fenrirType, p_to, 100.f);
-                    CreateJoint(MODEL_FENRIR_SKILL_THUNDER, Position, p_to->Position, vAngle, 3 + fenrirType, p_to, 80.f);
-                }
-
-                for (int i = 0; i < iMonsterNum; i++)
-                {
-                    for (int j = 0; j < 2; j++)
-                    {
-                        CalcAddPosition(o, 0.f, -140.f, 130.f, Position);
-                        Vector((float)(Random::Rand() % 360), 0.0f, (float)(Random::Rand() % 360), vAngle);
-
-                        CreateJoint(MODEL_FENRIR_SKILL_THUNDER, Position, p_o[i]->Position, vAngle, 0 + fenrirType, p_o[i], 100.f);
-                        CreateJoint(MODEL_FENRIR_SKILL_THUNDER, Position, p_o[i]->Position, vAngle, 4 + fenrirType, p_o[i], 80.f);
-                    }
-                }
-
-                for (int k = 0; k < 6; k++)
-                {
-                    CalcAddPosition(o, 0.f, 10.f + (Random::Rand() % 40 - 20), 130.f, Position);
-                    Vector((float)(Random::Rand() % 360), 0.0f, (float)(Random::Rand() % 360), vAngle);
-                    CreateJoint(BITMAP_FLARE_FORCE, Position, Position, vAngle, 11 + fenrirType, NULL, 60.f);
-                }
-            }
-            break;
-        }
-        case AT_SKILL_RUSH:
-            CreateEffect(MODEL_SWORD_FORCE, o->Position, o->Angle, Light, 0, o);
-            PlayBuffer(SOUND_BCS_RUSH);
-            break;
-        case AT_SKILL_OCCUPY:
-        {
-            CreateEffect(MODEL_SWORD_FORCE, o->Position, o->Angle, Light, 2, o);
-            PlayBuffer(SOUND_BCS_RUSH);
-        }
-        break;
-        case AT_SKILL_SPIRAL_SLASH:
-            break;
-
-        case AT_SKILL_BRAND_OF_SKILL:
-            Vector(0.f, 0.f, 0.f, p);
-            Vector(1.f, 1.f, 1.f, Light);
-            if (c->Weapon[0].Type != MODEL_ARROWS)
-            {
-                b->TransformPosition(o->BoneTransform[c->Weapon[0].LinkBone], p, Position, true);
-                CreateEffect(MODEL_DARKLORD_SKILL, Position, o->Angle, Light, 0);
-            }
-            if (c->Weapon[1].Type != MODEL_BOLT && (c->Weapon[1].Type < MODEL_SHIELD || c->Weapon[1].Type >= MODEL_SHIELD + MAX_ITEM_INDEX))
-            {
-                b->TransformPosition(o->BoneTransform[c->Weapon[1].LinkBone], p, Position, true);
-                CreateEffect(MODEL_DARKLORD_SKILL, Position, o->Angle, Light, 1);
-            }
-            CreateEffect(MODEL_MANA_RUNE, o->Position, o->Angle, o->Light);
-
-            PlayBuffer(SOUND_BCS_BRAND_OF_SKILL);
-            break;
-        case AT_SKILL_ALICE_BERSERKER:
-        case AT_SKILL_ALICE_BERSERKER_STR:
-        case AT_SKILL_BerserkerProficiency:
-            Vector(1.0f, 0.1f, 0.2f, Light);
-            CreateEffect(BITMAP_MAGIC + 1, o->Position, o->Angle, Light, 11, o);
-            CreateEffect(MODEL_ALICE_BUFFSKILL_EFFECT, o->Position, o->Angle, Light, 0, o);
-            CreateEffect(MODEL_ALICE_BUFFSKILL_EFFECT2, o->Position, o->Angle, Light, 0, o);
-            PlayBuffer(SOUND_SKILL_BERSERKER);
-            break;
-        case AT_SKILL_ALICE_WEAKNESS:
-            Vector(2.0f, 0.1f, 0.1f, Light);
-            CreateEffect(BITMAP_MAGIC_ZIN, o->Position, o->Angle, Light, 1, NULL, -1, 0, 0, 0, 7.0f);
-            Vector(2.0f, 0.4f, 0.3f, Light);
-            CreateEffect(BITMAP_MAGIC_ZIN, o->Position, o->Angle, Light, 0, NULL, -1, 0, 0, 0, 2.0f);
-            CreateEffect(BITMAP_MAGIC_ZIN, o->Position, o->Angle, Light, 2, NULL, -1, 0, 0, 0, 1.0f);
-            CreateEffect(BITMAP_MAGIC_ZIN, o->Position, o->Angle, Light, 2, NULL, -1, 0, 0, 0, 0.2f);
-            CreateEffect(BITMAP_MAGIC_ZIN, o->Position, o->Angle, Light, 2, NULL, -1, 0, 0, 0, 0.1f);
-            CreateEffect(MODEL_SUMMONER_CASTING_EFFECT2, o->Position, o->Angle, Light, 1, NULL, -1, 0, 0, 0, 0.6f);
-            CreateEffect(MODEL_SUMMONER_CASTING_EFFECT22, o->Position, o->Angle, Light, 1, NULL, -1, 0, 0, 0, 0.6f);
-            CreateEffect(MODEL_SUMMONER_CASTING_EFFECT222, o->Position, o->Angle, Light, 1, NULL, -1, 0, 0, 0, 0.6f);
-            VectorCopy(Render::Effects::StatDownDebuffLights::AttackDownColor, Light);
-            CreateEffect(BITMAP_SHINY + 6, o->Position, o->Angle, Light, 0, NULL, -1, 0, 0, 0, 0.5f);
-            CreateEffect(BITMAP_PIN_LIGHT, o->Position, o->Angle, Light, 0, NULL, -1, 0, 0, 0, 1.f);
-            PlayBuffer(SOUND_SKILL_WEAKNESS);
-            break;
-        case AT_SKILL_ALICE_ENERVATION:
-            VectorCopy(Render::Effects::StatDownDebuffLights::DefenseDownColor, Light);
-            CreateEffect(BITMAP_MAGIC_ZIN, o->Position, o->Angle, Light, 1, NULL, -1, 0, 0, 0, 7.0f);
-            CreateEffect(BITMAP_MAGIC_ZIN, o->Position, o->Angle, Light, 0, NULL, -1, 0, 0, 0, 2.0f);
-            CreateEffect(BITMAP_MAGIC_ZIN, o->Position, o->Angle, Light, 2, NULL, -1, 0, 0, 0, 1.0f);
-            CreateEffect(BITMAP_MAGIC_ZIN, o->Position, o->Angle, Light, 2, NULL, -1, 0, 0, 0, 0.2f);
-            CreateEffect(BITMAP_MAGIC_ZIN, o->Position, o->Angle, Light, 2, NULL, -1, 0, 0, 0, 0.1f);
-            CreateEffect(MODEL_SUMMONER_CASTING_EFFECT2, o->Position, o->Angle, Light, 1, NULL, -1, 0, 0, 0, 0.6f);
-            CreateEffect(MODEL_SUMMONER_CASTING_EFFECT22, o->Position, o->Angle, Light, 1, NULL, -1, 0, 0, 0, 0.6f);
-            CreateEffect(MODEL_SUMMONER_CASTING_EFFECT222, o->Position, o->Angle, Light, 1, NULL, -1, 0, 0, 0, 0.6f);
-            CreateEffect(BITMAP_SHINY + 6, o->Position, o->Angle, Light, 0, NULL, -1, 0, 0, 0, 0.5f);
-            CreateEffect(BITMAP_PIN_LIGHT, o->Position, o->Angle, Light, 0, NULL, -1, 0, 0, 0, 1.f);
-            PlayBuffer(SOUND_SKILL_ENERVATION);
-            break;
-        case AT_SKILL_FLAME_STRIKE:
-        {
-            //DeleteEffect(MODEL_EFFECT_FLAME_STRIKE, o, 0);
-            CreateEffect(MODEL_EFFECT_FLAME_STRIKE, o->Position, o->Angle, o->Light, 0, o);
-            PlayBuffer(SOUND_SKILL_FLAME_STRIKE);
-        }
-        break;
-        case AT_SKILL_GIGANTIC_STORM:
-        {
-            vec34_t Matrix;
-            vec3_t vAngle, vDirection, vPosition;
-            float fAngle;
-            for (int i = 0; i < 5; ++i)
-            {
-                Vector(0.f, 200.f, 0.f, vDirection);
-                fAngle = o->Angle[2] + i * 72.f;
-                Vector(0.f, 0.f, fAngle, vAngle);
-                AngleMatrix(vAngle, Matrix);
-                VectorRotate(vDirection, Matrix, vPosition);
-                VectorAdd(vPosition, o->Position, vPosition);
-
-                CreateEffect(BITMAP_JOINT_THUNDER, vPosition, o->Angle, o->Light);
-            }
-            PlayBuffer(SOUND_SKILL_GIGANTIC_STORM);
-        }
-        break;
-        case AT_SKILL_LIGHTNING_SHOCK:
-        case AT_SKILL_LIGHTNING_SHOCK_STR:
-        {
-            // 				CHARACTER *tc = &CharactersClient[c->TargetCharacter];
-            // 				OBJECT *to = &tc->Object;
-            //
-            // 				CreateEffect(MODEL_LIGHTNING_SHOCK, to->Position, to->Angle, to->Light, 2, to);
-            vec3_t vLight;
-            Vector(1.0f, 1.0f, 1.0f, vLight);
-
-            CreateEffect(MODEL_LIGHTNING_SHOCK, o->Position, o->Angle, vLight, 0, o);
-            PlayBuffer(SOUND_SKILL_LIGHTNING_SHOCK);
-        }
-        break;
-        case AT_SKILL_KILLING_BLOW:
-        case AT_SKILL_KILLING_BLOW_STR:
-        case AT_SKILL_KILLING_BLOW_MASTERY:
-        {
-            o->Angle[2] = CreateAngle2D(o->Position, c->TargetPosition);
-            o->m_sTargetIndex = c->TargetCharacter;
-        }
-        break;
-        case AT_SKILL_BEAST_UPPERCUT:
-        case AT_SKILL_BEAST_UPPERCUT_STR:
-        case AT_SKILL_BEAST_UPPERCUT_MASTERY:
-        {
-            o->m_sTargetIndex = c->TargetCharacter;
-        }
-        break;
-        }
-
-        if (c->TargetCharacter == -1)
-        {
-            BYTE Skill = 0;
-            if (c->Skill == AT_SKILL_TRIPLE_SHOT
-                || c->Skill == AT_SKILL_TRIPLE_SHOT_STR
-                || c->Skill == AT_SKILL_TRIPLE_SHOT_MASTERY)
-                Skill = 1;
-            if ((o->Type == MODEL_PLAYER && Engine::Object::IsBowAttackAction(o->CurrentAction)) ||
-                (o->Type != MODEL_PLAYER && o->Kind == KIND_PLAYER))
-            {
-                if (AT_SKILL_MULTI_SHOT != (c->Skill))
-                    CreateArrows(c, o, NULL, FindHotKey((c->Skill)), Skill, (c->Skill));
-            }
-
-            if (o->Type == MODEL_HUNTER || o->Type == MODEL_VALKYRIE || o->Type == MODEL_SOLDIER
-                || o->Type == MODEL_ORC_ARCHER)
-            {
-                CreateArrows(c, o, NULL, 0, 0);
-            }
-            PlayUntargetedAttackHitSound(c, o);
-        }
-        else
-        {
-            CHARACTER* tc = &CharactersClient[c->TargetCharacter];
-            OBJECT* to = &tc->Object;
-            if (o->Type == MODEL_PLAYER && Engine::Object::IsBowAttackAction(o->CurrentAction))
-            {
-                if (AT_SKILL_MULTI_SHOT != (c->Skill))
-                    CreateArrows(c, o, to, FindHotKey((c->Skill)), 0, (c->Skill));
-            }
-
-            if (o->Type == MODEL_HUNTER || o->Type == MODEL_VALKYRIE || o->Type == MODEL_SOLDIER)
-            {
-                CreateArrows(c, o, to, 0, 0);
-            }
-
-            if (tc->Hit >= 1)
-            {
-                if (to->Type != MODEL_GHOST)
-                {
-                    for (int i = 0; i < 10; i++)
-                    {
-                        Vector(to->Position[0] + (float)(Random::Rand() % 64 - 32),
-                               to->Position[1] + (float)(Random::Rand() % 64 - 32),
-                               to->Position[2] + (float)(Random::Rand() % 64 + 90), Position);
-                        CreateParticle(BITMAP_BLOOD + 1, Position, o->Angle, Light);
-                    }
-                }
-
-                if (to->Type == MODEL_STATUE_OF_SAINT)
-                {
-                    for (int i = 0; i < 5; i++)
-                    {
-                        if (rand_fps_check(2))
-                        {
-                            Position[0] = to->Position[0];
-                            Position[1] = to->Position[1];
-                            Position[2] = to->Position[2] + 50 + Random::Rand() % 30;
-
-                            CreateEffect(MODEL_STONE_COFFIN + 1, Position, o->Angle, o->Light);
-                        }
-                    }
-                    PlayBuffer(SOUND_HIT_CRISTAL);
-                }
-                battleCastle::SpawnMonsterHitEffect(to);
-            }
-            if (o->CurrentAction >= PLAYER_ATTACK_SKILL_SWORD1 && o->CurrentAction <= PLAYER_ATTACK_SKILL_SWORD5)
-            {
-                CreateSpark(0, tc, to->Position, o->Angle);
-            }
-            vec3_t Angle;
-            VectorCopy(o->Angle, Angle);
-            Angle[2] = CreateAngle2D(o->Position, to->Position);
-            switch ((c->Skill))
-            {
-            case AT_SKILL_TRIPLE_SHOT:
-            case AT_SKILL_TRIPLE_SHOT_STR:
-            case AT_SKILL_TRIPLE_SHOT_MASTERY:
-                CreateArrows(c, o, NULL, FindHotKey((c->Skill)), 1);
-                break;
-            case AT_SKILL_PENETRATION:
-            case AT_SKILL_PENETRATION_STR:
-                CreateArrows(c, o, NULL, FindHotKey((c->Skill)), 0, (c->Skill));
-                break;
-            case AT_SKILL_ICE_ARROW:
-            case AT_SKILL_ICE_ARROW_STR:
-                CreateArrows(c, o, NULL, FindHotKey((c->Skill)), 0, (c->Skill));
-                break;
-            case AT_SKILL_DEEPIMPACT:
-                CreateArrows(c, o, to, FindHotKey((c->Skill)), 0, (c->Skill));
-                PlayBuffer(SOUND_BCS_DEEP_IMPACT);
-                break;
-            case AT_SKILL_HEALING:
-            case AT_SKILL_HEALING_STR:
-                CreateEffect(BITMAP_MAGIC + 1, to->Position, to->Angle, to->Light, 1, to);
-                break;
-            case AT_SKILL_DEFENSE:
-            case AT_SKILL_DEFENSE_STR:
-            case AT_SKILL_DEFENSE_MASTERY:
-                if (c->SkillSuccess)
-                {
-                    if (g_isCharacterBuff(o, eBuff_Cloaking))
-                    {
-                        break;
-                    }
-
-                    CreateEffect(BITMAP_MAGIC + 1, to->Position, to->Angle, to->Light, 2, to);
-
-                    if (!g_isCharacterBuff(to, eBuff_Defense))
-                    {
-                        g_CharacterRegisterBuff(to, eBuff_Defense);
-                    }
-                    Render::Effects::SpawnDefenseAura(to, c->TargetCharacter);
-                }
-                break;
-            case AT_SKILL_ATTACK:
-            case AT_SKILL_ATTACK_STR:
-            case AT_SKILL_ATTACK_MASTERY:
-                if (g_isCharacterBuff(o, eBuff_Cloaking)) break;
-                CreateEffect(BITMAP_MAGIC + 1, to->Position, to->Angle, to->Light, 3, to);
-                if (c->SkillSuccess)
-                {
-                    g_CharacterRegisterBuff(to, eBuff_Attack);
-                }
-                break;
-            case AT_SKILL_ICE:
-            case AT_SKILL_ICE_STR:
-            case AT_SKILL_ICE_STR_MG:
-                CreateEffect(MODEL_ICE, to->Position, o->Angle, Light);
-
-                for (int i = 0; i < 5; i++)
-                    CreateEffect(MODEL_ICE_SMALL, to->Position, o->Angle, o->Light);
-
-                if (c->SkillSuccess)
-                {
-                    if (!g_isCharacterBuff(to, eDeBuff_Freeze))
-                    {
-                        g_CharacterRegisterBuff(to, eDeBuff_Freeze);
-                    }
-                }
-                PlayBuffer(SOUND_ICE);
-                break;
-            case AT_SKILL_SOUL_BARRIER:
-            case AT_SKILL_SOUL_BARRIER_STR:
-            case AT_SKILL_SOUL_BARRIER_PROFICIENCY:
-                if (o->Type == MODEL_DARK_PHEONIX_SHIELD)
-                {
-                    g_CharacterRegisterBuff(o, eBuff_WizDefense);
-                }
-                else
-                {
-                    if (g_isCharacterBuff(to, eBuff_Cloaking)) break;
-                    g_CharacterRegisterBuff(to, eBuff_WizDefense);
-
-                    PlayBuffer(SOUND_SOULBARRIER);
-                    DeleteJoint(MODEL_SPEARSKILL, to, 0);
-                    for (int j = 0; j < 5; ++j)
-                    {
-                        CreateJoint(MODEL_SPEARSKILL, to->Position, to->Position, to->Angle, 0, to, 20.0f);
-                    }
-                }
-                break;
-            case AT_SKILL_POISON:
-            case AT_SKILL_POISON_STR:
-                if (o->Type == MODEL_PLAYER)
-                    CreateEffect(MODEL_POISON, to->Position, o->Angle, o->Light);
-                Vector(0.4f, 0.6f, 1.f, Light);
-
-                for (int i = 0; i < 10; i++)
-                    CreateParticle(BITMAP_SMOKE, to->Position, o->Angle, Light, 1);
-
-                if (c->SkillSuccess)
-                {
-                    g_CharacterRegisterBuff(to, eDeBuff_Poison);
-                }
-                PlayBuffer(SOUND_HEART);
-                break;
-            case AT_SKILL_METEO:
-                CreateEffect(MODEL_FIRE, to->Position, to->Angle, o->Light);
-                PlayBuffer(SOUND_METEORITE01);
-                break;
-            case AT_SKILL_JAVELIN:
-                CreateEffect(MODEL_SKILL_JAVELIN, o->Position, o->Angle, o->Light, 0, to);
-                CreateEffect(MODEL_SKILL_JAVELIN, o->Position, o->Angle, o->Light, 1, to);
-                CreateEffect(MODEL_SKILL_JAVELIN, o->Position, o->Angle, o->Light, 2, to);
-
-                PlayBuffer(SOUND_BCS_JAVELIN);
-                break;
-            case AT_SKILL_DEATH_CANNON:
-                Vector(0.f, 0.f, o->Angle[2], Angle);
-                VectorCopy(o->Position, Position);
-
-                Position[2] += 130.f;
-                CreateJoint(BITMAP_JOINT_FORCE, Position, Position, Angle, 4, NULL, 40.f);
-
-                PlayBuffer(SOUND_BCS_DEATH_CANON);
-                break;
-            case AT_SKILL_SPACE_SPLIT:
-                CreateEffect(MODEL_PIER_PART, o->Position, o->Angle, o->Light, 2, to);
-                PlayBuffer(SOUND_BCS_SPACE_SPLIT);
-                break;
-            case AT_SKILL_FIREBALL:
-                CreateEffect(MODEL_FIRE, o->Position, Angle, o->Light, 1, to);
-                PlayBuffer(SOUND_METEORITE01);
-                break;
-            case AT_SKILL_FLAME:
-            case AT_SKILL_FLAME_STR:
-            case AT_SKILL_FLAME_STR_MG:
-                Position[0] = to->Position[0];
-                Position[1] = to->Position[1];
-                Position[2] = RequestTerrainHeight(Position[0], Position[1]);
-                CreateEffect(BITMAP_FLAME, Position, o->Angle, o->Light, 5, o, o->PKKey, FindHotKey(AT_SKILL_FLAME));
-                PlayBuffer(SOUND_FLAME);
-                break;
-            case AT_SKILL_POWERWAVE:
-                if (o->Type == MODEL_ICE_QUEEN)
-                {
-                    Angle[2] += 10.f;
-                    CreateEffect(MODEL_MAGIC2, o->Position, Angle, o->Light);
-                    Angle[2] -= 20.f;
-                    CreateEffect(MODEL_MAGIC2, o->Position, Angle, o->Light);
-                    Angle[2] += 10.f;
-                }
-                CreateEffect(MODEL_MAGIC2, o->Position, Angle, o->Light);
-                PlayBuffer(SOUND_MAGIC);
-                break;
-            case AT_SKILL_FORCE:
-            case AT_SKILL_FORCE_WAVE:
-            case AT_SKILL_FORCE_WAVE_STR:
-                CreateEffect(MODEL_WAVES, o->Position, o->Angle, o->Light, 1);
-                CreateEffect(MODEL_WAVES, o->Position, o->Angle, o->Light, 1);
-                CreateEffect(MODEL_PIERCING2, o->Position, o->Angle, o->Light);
-                PlayBuffer(SOUND_ATTACK_SPEAR);
-                break;
-            case AT_SKILL_FIREBURST:
-            case AT_SKILL_FIREBURST_STR:
-            case AT_SKILL_FIREBURST_MASTERY:
-            {
-                vec3_t Angle = { 0.f, 0.f, o->Angle[2] };
-                vec3_t Pos = { 0.f, 0.f, (to->BoundingBoxMax[2] / 1.f) };
-
-                Vector(40.f, 0.f, 10.f, p);
-                b->TransformPosition(o->BoneTransform[0], p, Position, true);
-                Angle[2] = o->Angle[2] + 90;
-                CreateEffect(MODEL_PIER_PART, Position, Angle, Pos, 0, to);
-                Pos[2] -= to->BoundingBoxMax[2] / 2;
-                Angle[2] = o->Angle[2];
-                CreateEffect(MODEL_PIER_PART, Position, Angle, Pos, 0, to);
-                Angle[2] = o->Angle[2] - 90;
-                CreateEffect(MODEL_PIER_PART, Position, Angle, Pos, 0, to);
-
-                Vector(1.f, 0.6f, 0.3f, Light);
-                CreateEffect(MODEL_DARKLORD_SKILL, Position, o->Angle, Light, 0);
-                CreateEffect(MODEL_DARKLORD_SKILL, Position, o->Angle, Light, 1);
-            }
-            break;
-
-            case AT_SKILL_ENERGYBALL:
-                switch (c->MonsterIndex)
-                {
-                case MONSTER_DEVIL:
-                case MONSTER_VEPAR:
-                case MONSTER_BEAM_KNIGHT:
-                case MONSTER_CURSED_KING:
-                case MONSTER_ALQUAMOS:
-                case MONSTER_QUEEN_RAINER:
-                case MONSTER_DRAKAN:
-                case MONSTER_GREAT_DRAKAN:
-                case MONSTER_DARK_PHOENIX:
-                case MONSTER_MAGIC_SKELETON_1:
-                case MONSTER_MAGIC_SKELETON_2:
-                case MONSTER_MAGIC_SKELETON_3:
-                case MONSTER_MAGIC_SKELETON_4:
-                case MONSTER_MAGIC_SKELETON_5:
-                case MONSTER_MAGIC_SKELETON_6:
-                case MONSTER_MAGIC_SKELETON_7:
-                case MONSTER_GIANT_OGRE_1:
-                case MONSTER_GIANT_OGRE_2:
-                case MONSTER_GIANT_OGRE_3:
-                case MONSTER_GIANT_OGRE_4:
-                case MONSTER_GIANT_OGRE_5:
-                case MONSTER_GIANT_OGRE_6:
-                case MONSTER_GIANT_OGRE_7:
-                case MONSTER_CHAOS_CASTLE_2:
-                case MONSTER_CHAOS_CASTLE_4:
-                case MONSTER_CHAOS_CASTLE_6:
-                case MONSTER_CHAOS_CASTLE_8:
-                case MONSTER_CHAOS_CASTLE_10:
-                case MONSTER_CHAOS_CASTLE_12:
-                case MONSTER_CHAOS_CASTLE_14:
-                case MONSTER_GIGAS_GOLEM:
-                case MONSTER_POISON_GOLEM:
-                    break;
-                default:
-                    if (o->Type == MODEL_YETI)
-                    {
-                        CreateEffect(MODEL_SNOW1, o->Position, Angle, o->Light, 0, to);
-                    }
-                    else if (o->Type == MODEL_GRIZZLY)
-                    {
-                        CreateEffect(MODEL_WOOSISTONE, o->Position, Angle, o->Light, 0, to);
-                    }
-                    else if (o->Type == MODEL_SAPITRES)
-                    {
-                        vec3_t vLight;
-                        Vector(1.0f, 1.0f, 1.0f, vLight);
-                        CreateEffect(MODEL_EFFECT_SAPITRES_ATTACK, o->Position, o->Angle, vLight, 0, to);
-                    }
-                    else
-                    {
-                        CreateEffect(BITMAP_ENERGY, o->Position, Angle, o->Light, 0, to);
-                        PlayBuffer(SOUND_MAGIC);
-                    }
-                    break;
-                }
-                break;
-
-            case AT_SKILL_ALICE_LIGHTNINGORB:
-            {
-                vec3_t vLight;
-                Vector(1.0f, 1.0f, 1.0f, vLight);
-
-                CreateEffect(MODEL_LIGHTNING_ORB, o->Position, o->Angle, vLight, 0, to);
-
-                PlayBuffer(SOUND_SUMMON_SKILL_LIGHTORB);
-            }
-            break;
-
-            case AT_SKILL_ALICE_BLIND:
-            case AT_SKILL_ALICE_SLEEP:
-            case AT_SKILL_ALICE_SLEEP_STR:
-            case AT_SKILL_ALICE_THORNS:
-            {
-                int iSkillIndex = (c->Skill);
-                vec3_t vLight;
-
-                if (iSkillIndex == AT_SKILL_ALICE_SLEEP || iSkillIndex == AT_SKILL_ALICE_SLEEP_STR)
-                {
-                    Vector(0.7f, 0.3f, 0.8f, vLight);
-                }
-                else if (iSkillIndex == AT_SKILL_ALICE_BLIND)
-                {
-                    Vector(1.0f, 1.0f, 1.0f, vLight);
-                }
-                else if (iSkillIndex == AT_SKILL_ALICE_THORNS)
-                {
-                    Vector(0.8f, 0.5f, 0.2f, vLight);
-                }
-                if (iSkillIndex == AT_SKILL_ALICE_SLEEP || iSkillIndex == AT_SKILL_ALICE_THORNS || iSkillIndex == AT_SKILL_ALICE_SLEEP_STR)
-                {
-                    CreateEffect(BITMAP_MAGIC + 1, o->Position, o->Angle, vLight, 11, o);
-                }
-                else if (iSkillIndex == AT_SKILL_ALICE_BLIND)
-                {
-                    CreateEffect(BITMAP_MAGIC + 1, o->Position, o->Angle, vLight, 12, o);
-                }
-
-                if (iSkillIndex == AT_SKILL_ALICE_SLEEP || iSkillIndex == AT_SKILL_ALICE_SLEEP_STR)
-                {
-                    Vector(0.8f, 0.3f, 0.9f, vLight);
-                    CreateEffect(MODEL_ALICE_BUFFSKILL_EFFECT, to->Position, to->Angle, vLight, 0, to);
-                    CreateEffect(MODEL_ALICE_BUFFSKILL_EFFECT2, to->Position, to->Angle, vLight, 0, to);
-                }
-                else if (iSkillIndex == AT_SKILL_ALICE_BLIND)
-                {
-                    Vector(1.0f, 1.0f, 1.0f, vLight);
-                    CreateEffect(MODEL_ALICE_BUFFSKILL_EFFECT, to->Position, to->Angle, vLight, 1, to);
-                    CreateEffect(MODEL_ALICE_BUFFSKILL_EFFECT2, to->Position, to->Angle, vLight, 1, to);
-                }
-                else if (iSkillIndex == AT_SKILL_ALICE_THORNS)
-                {
-                    Vector(0.8f, 0.5f, 0.2f, vLight);
-                    CreateEffect(MODEL_ALICE_BUFFSKILL_EFFECT, to->Position, to->Angle, vLight, 2, to);
-                    CreateEffect(MODEL_ALICE_BUFFSKILL_EFFECT2, to->Position, to->Angle, vLight, 2, to);
-                }
-            }
-            break;
-            case AT_SKILL_ALICE_CHAINLIGHTNING:
-            case AT_SKILL_ALICE_CHAINLIGHTNING_STR:
-            {
-                PlayBuffer(SOUND_SKILL_CHAIN_LIGHTNING);
-            }
-            break;
-            case AT_SKILL_ALICE_DRAINLIFE:
-            case AT_SKILL_ALICE_DRAINLIFE_STR:
-            {
-                CHARACTER* pTargetChar = &CharactersClient[c->TargetCharacter];
-                OBJECT* pSourceObj = o;
-                pSourceObj->Owner = &(pTargetChar->Object);
-
-                CreateEffect(MODEL_ALICE_DRAIN_LIFE, pSourceObj->Position, pSourceObj->Angle, pSourceObj->Light, 0, pSourceObj);
-                PlayBuffer(SOUND_SKILL_DRAIN_LIFE);
-            }
-            break;
-            }
-
-            VectorCopy(to->Position, Position);
-            Position[2] += 120.f;
-
-            int Hand = 0;
-            if (o->CurrentAction == PLAYER_ATTACK_SWORD_LEFT1 || o->CurrentAction == PLAYER_ATTACK_SWORD_LEFT2)
-                Hand = 1;
-
-            if (tc == Hero)
-            {
-                Vector(1.f, 0.f, 0.f, Light);
-            }
-            else
-            {
-                Vector(1.f, 0.6f, 0.f, Light);
-            }
-
-            switch (c->AttackFlag)
-            {
-            case ATTACK_DIE:
-                CreateJoint(BITMAP_JOINT_ENERGY, to->Position, to->Position, o->Angle, 0, o, 20.f);
-                CreateJoint(BITMAP_JOINT_ENERGY, to->Position, to->Position, o->Angle, 1, o, 20.f);
-                break;
-            }
-
-            switch ((c->Skill))
-            {
-            case AT_SKILL_HEALING:
-            case AT_SKILL_HEALING_STR:
-            case AT_SKILL_ATTACK:
-            case AT_SKILL_ATTACK_STR:
-            case AT_SKILL_ATTACK_MASTERY:
-            case AT_SKILL_DEFENSE:
-            case AT_SKILL_DEFENSE_STR:
-            case AT_SKILL_DEFENSE_MASTERY:
-            case AT_SKILL_SUMMON:
-            case AT_SKILL_SUMMON + 1:
-            case AT_SKILL_SUMMON + 2:
-            case AT_SKILL_SUMMON + 3:
-            case AT_SKILL_SUMMON + 4:
-            case AT_SKILL_SUMMON + 5:
-            case AT_SKILL_SUMMON + 6:
-            case AT_SKILL_SUMMON + 7:
-            case AT_SKILL_SOUL_BARRIER:
-            case AT_SKILL_SOUL_BARRIER_STR:
-            case AT_SKILL_SOUL_BARRIER_PROFICIENCY:
-            case AT_SKILL_DEATHSTAB:
-            case AT_SKILL_DEATHSTAB_STR:
-            case AT_SKILL_IMPALE:
-            case AT_SKILL_SWELL_LIFE:
-            case AT_SKILL_SWELL_LIFE_STR:
-            case AT_SKILL_SWELL_LIFE_PROFICIENCY:
-            case AT_SKILL_NOVA:
-            case AT_SKILL_IMPROVE_AG:
-            case AT_SKILL_ADD_CRITICAL:
-            case AT_SKILL_ADD_CRITICAL_STR1:
-            case AT_SKILL_ADD_CRITICAL_STR2:
-            case AT_SKILL_ADD_CRITICAL_STR3:
-            case AT_SKILL_PARTY_TELEPORT:
-            case AT_SKILL_STUN:
-            case AT_SKILL_REMOVAL_STUN:
-            case AT_SKILL_MANA:
-            case AT_SKILL_INVISIBLE:
-            case AT_SKILL_REMOVAL_BUFF:
-            case AT_SKILL_BRAND_OF_SKILL:
-                break;
-            default:
-                PlayAttackHitSound(c, o);
-                break;
-            }
-        }
-
-        c->ReceivedAttackTargetUnknown = false;
-        c->Skill = 0;
-        c->Damage = 0;
-        c->AttackFlag = ATTACK_FAIL;
+        ReleaseAttackEffect(c, o, b, Light, nullptr);
+    }
+    // The attack still running, as its release would read it: a new attack of the same skill that overtakes it keeps
+    // it (StartAttack).
+    c->RunningAttackValid = (int)c->AttackTime > 0;
+    if (c->RunningAttackValid)
+    {
+        c->RunningAttack = TakeAttackRelease(c);
     }
 
     if (c->m_iDeleteTime > 0)
@@ -6527,6 +6707,7 @@ void MoveCharacterClient(CHARACTER* cc)
 
 void MoveCharactersClient()
 {
+    ResetAttackReleaseBudget();
     for (int i = 0; i < TERRAIN_SIZE * TERRAIN_SIZE; i++)
     {
         if ((TerrainWall[i] & TW_CHARACTER) == TW_CHARACTER) TerrainWall[i] -= TW_CHARACTER;
@@ -12457,6 +12638,8 @@ void ResetCharacterAttackState(CHARACTER* character)
     character->TargetCharacter = -1;
     character->AttackFlag = ATTACK_FAIL;
     character->ReceivedAttackTargetUnknown = false;
+    character->RunningAttackValid = false;
+    character->OwedAttackCount = 0;
 }
 } // namespace
 

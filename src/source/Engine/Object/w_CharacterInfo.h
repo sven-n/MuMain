@@ -107,6 +107,25 @@ struct ST_POSTMOVE_PROCESS
     }
 };
 
+// An attack as its effect is released (MoveCharacter, when AttackTime reaches the attack's limit): what the
+// release reads of the character. A new attack can start before that: a high attack speed restarts AttackTime.
+// The attack it overtook is kept as one of these and released all the same (StartAttack, ReleaseAttackEffect).
+struct ATTACK_RELEASE
+{
+    WORD Skill = 0;
+    short TargetCharacter = -1;
+    BYTE SkillX = 0;
+    BYTE SkillY = 0;
+    bool SkillSuccess = false;
+    int FenrirSkillTarget = -1;
+    BYTE AttackFlag = 0;
+    bool ReceivedAttackTargetUnknown = false;
+    vec3_t TargetPosition{};
+    // The character's action (Object.CurrentAction) and the attack's limit (g_iLimitAttackTime, from AttackStage).
+    unsigned short Action = 0;
+    int Limit = 0;
+};
+
 class CHARACTER
 {
 public:
@@ -254,6 +273,12 @@ public:
     float		JumpTime;
     float		StormTime;
     float		AttackTime;
+    // The attack running now (AttackTime > 0) as the last MoveCharacter left it, and the attacks of the same skill
+    // that a new attack restarted before their release (StartAttack). MoveCharacter releases those first.
+    ATTACK_RELEASE RunningAttack;
+    bool RunningAttackValid = false;
+    std::array<ATTACK_RELEASE, 2> OwedAttacks{};
+    int OwedAttackCount = 0;
 
     float		ProtectGuildMarkWorldTime;
     float		AttackRange;

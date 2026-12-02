@@ -38,6 +38,8 @@ void CHARACTER::ResetCombatState()
     LastAttackEffectTime = -1;
     Skill = 0;
     CastEffectSkill = 0;
+    RunningAttackValid = false;
+    OwedAttackCount = 0;
     SwordCount = 0;
     AttackRotation = 0;
     byExtensionSkill = 0;

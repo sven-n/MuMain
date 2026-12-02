@@ -1481,7 +1481,8 @@ void Action(CHARACTER* c, OBJECT* o, bool Now)
 
         MouseUpdateTime = MouseUpdateTimeMax;
         SetPlayerAttack(c);
-        c->AttackTime = 1;
+        // A basic attack: one after a skill interrupts it.
+        StartAttack(c, 0);
         VectorCopy(CharactersClient[ActionTarget].Object.Position, c->TargetPosition);
         o->Angle[2] = CreateAngle2D(o->Position, c->TargetPosition);
         LetHeroStop();
