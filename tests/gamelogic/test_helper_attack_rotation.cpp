@@ -4,6 +4,7 @@
 #include "Engine/Object/ZzzCharacter.h"
 #include "Engine/Object/ZzzInfomation.h"
 #include "GameLogic/Skills/SkillManager.h"
+#include "../data/SkillTableScope.h"
 #include "GameLogic/Automation/AttackSkillRotation.h"
 #include "GameLogic/Combat/ClassAttack.h"
 #include "GameLogic/Combat/SkillCast.h"
@@ -34,7 +35,6 @@
 #include "UI/Core/WindowSystem.h"
 #include "UI/Options/OptionWindow.h"
 #include "World/MapInfra/MapManager.h"
-#include "../data/SkillTableScope.h"
 #include <chrono>
 #include <filesystem>
 #include <string>
