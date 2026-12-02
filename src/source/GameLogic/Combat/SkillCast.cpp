@@ -714,6 +714,7 @@ void UseSkillSummon(CHARACTER* pCha, OBJECT* pObj)
     case AT_SKILL_ALICE_BERSERKER:
     case AT_SKILL_ALICE_BERSERKER_STR:
         LetHeroStop();
+        pCha->Skill = static_cast<WORD>(iSkill);
         switch (pCha->Helper.Type)
         {
         case MODEL_HORN_OF_UNIRIA:
@@ -735,6 +736,7 @@ void UseSkillSummon(CHARACTER* pCha, OBJECT* pObj)
     case AT_SKILL_ALICE_ENERVATION:
         LetHeroStop();
         SendRequestMagicContinue(iSkill, pCha->PositionX, pCha->PositionY, (BYTE)(pObj->Angle[2] / 360.f * 256.f), 0, 0, 0xffff, 0);
+        pCha->Skill = static_cast<WORD>(iSkill);
         switch (pCha->Helper.Type)
         {
         case MODEL_HORN_OF_UNIRIA:

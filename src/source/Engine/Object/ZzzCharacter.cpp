@@ -10908,7 +10908,9 @@ void UpdatePlayerEffects(CHARACTER* c, OBJECT* o, BMD* b)
     }
     else if (o->CurrentAction >= PLAYER_SKILL_SLEEP && o->CurrentAction <= PLAYER_SKILL_SLEEP_FENRIR)
     {
-        auto iSkillType = CharacterAttribute->Skill[Hero->CurrentSkill];
+        // The skill this character casts (from its skill packet, or the hero's own cast), not the hero's
+        // selected skill: other players run this block too.
+        const auto iSkillType = static_cast<ActionSkillType>(c->Skill);
 
         vec3_t vLight, vRelativePos, vWorldPos;
         Vector(1.0f, 1.0f, 1.0f, vLight);

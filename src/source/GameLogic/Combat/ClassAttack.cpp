@@ -1632,6 +1632,7 @@ void AttackWizard(CHARACTER* c, int Skill, float Distance)
             if (SelectedCharacter == -1 || CharactersClient[SelectedCharacter].Object.Kind != KIND_PLAYER)
             {
                 LetHeroStop();
+                c->Skill = static_cast<WORD>(Skill);
 
                 switch (c->Helper.Type)
                 {
