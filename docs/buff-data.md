@@ -86,13 +86,20 @@ tooltip shows its buff's first value as `{addOptionValue1}`, the second as
   for it, so its +50 damage and +60 defense never showed. Elixirs of different
   stats add up too, where the old checks counted only the first of them;
   OpenMU lets a character have one elixir at a time, so nothing changes there.
-  The Scroll of Battle adds `criticalDamageChance` the same way. The character
-  window adds `greaterDamageBonus` to the shown damage range and `defenseFinal`
-  to the shown defense, as OpenMU's Elf Soldier buff (number 3) raises them:
+  The Scroll of Battle adds `criticalDamageChance` the same way.
+- **The Elf Soldier's buff (number 3).** An NPC's buff, not an item's, and the
+  numbers are OpenMU's: `greaterDamageBonus`
   `{"values": 45, "per": [{"attribute": "level", "divisor": 3}]}` and
-  `{"values": 50, "per": [{"attribute": "level", "divisor": 5}]}`, so a hero of
-  level 200 sees 111 more damage and 90 more defense. OpenMU adds the defense
-  as a final value; the client adds it as `add`, like every value.
+  `defenseFinal` `{"values": 50, "per": [{"attribute": "level", "divisor": 5}]}`,
+  from the hero's own level. She gives the buff up to level 220. The character
+  window (`GameLogic/Buffs/BuffShownBonuses.h`) sums both over all the hero's
+  owner buffs, so a later buff with them counts too. OpenMU adds
+  `greaterDamageBonus` to every hit, so the window adds it to the physical,
+  wizardry and curse ranges. `defenseFinal` is OpenMU's final defense, which
+  is half the base defense the window shows, so the window adds twice the
+  value, and after the Elite Skeleton ring's and the full set's percentages,
+  which OpenMU doesn't apply to it. A hero of level 200 sees 111 more damage
+  and 180 more defense.
 - **The Christmas buffs still in code.** The Santa NPC's event buffs
   (Blessing of Xmas, Strength of Santa, Defense of Santa) are still added by
   their own checks in `ZzzInfomation.cpp` and have no `powerUps` yet. A

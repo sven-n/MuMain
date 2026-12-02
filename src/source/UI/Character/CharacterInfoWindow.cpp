@@ -18,6 +18,7 @@
 #include "I18N/All.h"
 #include "GameLogic/Items/ItemCategories.h"
 #include "GameLogic/Buffs/BuffServerValues.h"
+#include "GameLogic/Buffs/BuffShownBonuses.h"
 #include "GameLogic/Buffs/BuffValues.h"
 #include "Core/Utilities/StringUtils.h"
 #include "UI/Scaling/UITransform.h"
@@ -31,7 +32,6 @@
 #include "GameLogic/Pets/PetStats.h"
 #include "GameLogic/Combat/CriticalDamageBonus.h"
 #include "GameLogic/Combat/CriticalDamageRate.h"
-#include "GameLogic/Buffs/BuffValues.h"
 
 #include <RmlUi/Core/DataModelHandle.h>
 #include <RmlUi/Core/ElementDocument.h>
@@ -743,10 +743,11 @@ void mu::ui::window::CCharacterInfoWindow::BuildAttributeLines()
             iAttackRatingPK = iPlusRating;
         }
     }
-    // The Elf Soldier's buff raises it this way (Data/Buffs/Buffs.json, docs/buff-data.md).
-    const int greaterDamageBonus = GameLogic::Buffs::GetHeroPowerUpTotal("greaterDamageBonus");
-    iAttackDamageMin += greaterDamageBonus;
-    iAttackDamageMax += greaterDamageBonus;
+    // The hero's owner buffs raise every damage range by greaterDamageBonus and the defense by defenseFinal (today
+    // the Elf Soldier's buff).
+    const GameLogic::Buffs::ShownBuffBonuses buffBonuses = GameLogic::Buffs::GetHeroShownBuffBonuses();
+    iAttackDamageMin += buffBonuses.damage;
+    iAttackDamageMax += buffBonuses.damage;
 
     if (g_isCharacterBuff((&Hero->Object), eBuff_Berserker))
     {
@@ -1102,8 +1103,6 @@ void mu::ui::window::CCharacterInfoWindow::BuildAttributeLines()
 
     int t_adjdef = CharacterAttribute->Defense + add_defense;
 
-    t_adjdef += GameLogic::Buffs::GetHeroPowerUpTotal("defenseFinal");
-
     if (g_isCharacterBuff((&Hero->Object), eBuff_Berserker))
     {
         int nTemp = CharacterAttribute->Dexterity + CharacterAttribute->AddDexterity;
@@ -1144,6 +1143,11 @@ void mu::ui::window::CCharacterInfoWindow::BuildAttributeLines()
 
     if (Hero->Helper.Type == MODEL_PET_UNICORN)
         iChangeRingAddDefense += 50;
+
+    // Added after the ring's percentage and the full set's, which both read t_adjdef: in OpenMU neither scales the
+    // buffs' final defense.
+    const int setDefenseBonus = (t_adjdef + iChangeRingAddDefense) / 10;
+    t_adjdef += buffBonuses.defense;
 
     wchar_t strBlocking[256];
 
@@ -1186,7 +1190,8 @@ void mu::ui::window::CCharacterInfoWindow::BuildAttributeLines()
         }
         else
         {
-            mu_swprintf(strBlocking, I18N::Game::DefenseDD, t_adjdef + maxdefense + iChangeRingAddDefense, (t_adjdef + iChangeRingAddDefense) / 10);
+            mu_swprintf(strBlocking, I18N::Game::DefenseDD, t_adjdef + maxdefense + iChangeRingAddDefense,
+                        setDefenseBonus);
         }
     }
     else
@@ -1443,6 +1448,8 @@ void mu::ui::window::CCharacterInfoWindow::BuildAttributeLines()
 
         iMagicDamageMin += maxIMagicDamageMin;
         iMagicDamageMax += maxIMagicDamageMax;
+        iMagicDamageMin += buffBonuses.damage;
+        iMagicDamageMax += buffBonuses.damage;
 
         pItemHelper = &CharacterMachine->Equipment[EQUIPMENT_HELPER];
         if (pItemHelper)
@@ -1570,6 +1577,8 @@ void mu::ui::window::CCharacterInfoWindow::BuildAttributeLines()
 
         iCurseDamageMin += maxICurseDamageMin;
         iCurseDamageMax += maxICurseDamageMax;
+        iCurseDamageMin += buffBonuses.damage;
+        iCurseDamageMax += buffBonuses.damage;
 
         pItemHelper = &CharacterMachine->Equipment[EQUIPMENT_HELPER];
         if (pItemHelper)

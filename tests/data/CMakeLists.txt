@@ -45,11 +45,13 @@ target_compile_definitions(light_mood_data_tests PRIVATE
 )
 
 # The buffs (Data/Buffs/Buffs.json, buffs design): reader, writer, checks, the
-# table and the game's buff info.
+# table and the game's buff info. The character window's buff bonuses read the
+# hero, which needs the client globals of Winmain.cpp.
 mu_add_test(
     NAME buff_data_tests
     SOURCES
         test_buffs.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
     LINK_LIBS
         MuClient
 )
