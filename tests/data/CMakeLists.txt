@@ -207,6 +207,16 @@ target_compile_definitions(look_profile_data_tests PRIVATE
     MU_TEST_LOOK_V1_DIR="${CMAKE_CURRENT_SOURCE_DIR}/look_v1"
 )
 
+# A look value a feature registers (Data::Maps::RegisterLookValue): a binary of its own, so the value it registers
+# does not change what the other look tests count.
+mu_add_test(
+    NAME look_value_registry_tests
+    SOURCES
+        test_look_value_registry.cpp
+    LINK_LIBS
+        MuClient
+)
+
 # The editor's Graphics Look window, drawn and clicked; it needs the client globals of Winmain.cpp.
 if(ENABLE_EDITOR)
     mu_add_test(

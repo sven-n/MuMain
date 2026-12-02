@@ -132,8 +132,9 @@ void ReadEntry(std::string_view key, std::string_view text, PersonalTuning& tuni
         return;
     }
     const std::optional<LookValue> value = Data::Maps::FindLookValue(key);
-    // The light mood's values are the map's own light, not a player's (only its strength is).
-    if (!value || Data::Maps::IsMoodValue(*value))
+    // The light mood's values are the map's own light, not a player's (only its strength is); a feature's
+    // registered values are art direction.
+    if (!value || Data::Maps::IsMoodValue(*value) || Data::Maps::IsRegisteredValue(*value))
     {
         issues.Ignored(key, "is not a tuning value");
         return;

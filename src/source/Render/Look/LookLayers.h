@@ -107,7 +107,9 @@ private:
     std::uint32_t m_filesGeneration = 0;
     bool m_cacheValid = false;
     int m_cacheWorld = 0;
-    Data::Maps::LookValues m_values = Data::Maps::BuiltInLookValues();
+    // Filled before the first read (m_cacheValid); empty until then, so a global one does not read the
+    // values while features still register theirs.
+    Data::Maps::LookValues m_values;
 };
 
 } // namespace Render::Look
