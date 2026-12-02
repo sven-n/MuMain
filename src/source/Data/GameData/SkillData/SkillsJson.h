@@ -14,12 +14,10 @@
 //     "skills": [
 //       { "number": 1, "displayName": {"en": "Poison", "es": "Veneno", "pt": "Veneno"},
 //         "requirements": {"level": 30}, "energyPerLevel": 100, "damage": 12, "mana": 42, "distance": 6,
-//         "classRequirements": {"darkWizard": 1, "magicGladiator": 1}, "isDamage": 2, "type": "debuff",
-//         "masteryType": "poison" } ] }
+//         "classRequirements": {"darkWizard": 1, "magicGladiator": 1}, "type": "debuff", "masteryType": "poison" } ] }
 //
 // A field is left out when it is 0, a named field ("type", "useType", "masteryType") when it is the default (an
-// attack, a normal skill, no element), "dutyClassRequirements" when all three are 0 and "icon" when the HUD's rule
-// picks the icon.
+// attack, a normal skill, no element) and "icon" when the HUD's rule picks the icon.
 namespace Data::Skills
 {
 constexpr int SkillsFormatVersion = 1;

@@ -20,7 +20,6 @@ message that names the entry and the field. The file replaces
       "mana": 42,
       "distance": 6,
       "classRequirements": {"darkWizard": 1, "magicGladiator": 1},
-      "isDamage": 2,
       "type": "debuff",
       "masteryType": "poison"
     }
@@ -49,7 +48,6 @@ The entries are sorted by number. A field whose value is 0 is left out.
 | `magicIcon` | The icon number of the master skill tree, which the HUD also uses for master skills. |
 | `type` | `buff`, `debuff` or `friendly` (`eTypeSkill`); left out for an attack. |
 | `effect` | The buff the skill casts when Data/Skills/MasterSkills.json names none, by buff number; 0 for none. |
-| `dutyClassRequirements`, `itemSkill`, `isDamage` | Kept from the original file; the client does not read them. `dutyClassRequirements` is a list of three, left out when all are 0. |
 | `icon` | The icon the HUD draws: `{"atlas": "skill2", "column": 3, "row": 8}`, an atlas (`skill1`, `skill2`, `skill3`, `command`: 12 x 9 cells; `master`: 25 x 18) and a cell. Left out, the HUD picks the icon by its rule for the skill number. |
 
 A number used twice, an unknown class, a value out of its field's range or a
@@ -74,3 +72,5 @@ here is an error: the entry does nothing (area **Buffs**).
   UTF-8, so every accented letter showed wrong; the JSON is UTF-8.
 - The class requirements were seven columns in a fixed order; the JSON names
   the classes.
+- The records' duty classes, item skill flag and damage kind
+  (RequireDutyClass, ItemSkill, IsDamage) are gone: the client never read them.

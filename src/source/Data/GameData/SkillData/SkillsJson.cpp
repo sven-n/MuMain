@@ -26,7 +26,6 @@ namespace Keys
 constexpr const char* Skills = "skills";
 constexpr const char* Number = "number";
 constexpr const char* DisplayName = "displayName";
-constexpr const char* DutyClassRequirements = "dutyClassRequirements";
 constexpr const char* ClassRequirements = "classRequirements";
 constexpr const char* Requirements = "requirements";
 constexpr const char* Energy = "energy";
@@ -106,20 +105,13 @@ template <typename TAttribute, typename TVisit> void VisitFieldsAfterClasses(TAt
 {
     visit("rank", skill.SkillRank);
     visit("magicIcon", skill.Magic_Icon);
-    visit("itemSkill", skill.ItemSkill);
-    visit("isDamage", skill.IsDamage);
     visit("effect", skill.Effect);
 }
 
 Items::Json::KeySet MakeEntryKeys()
 {
-    Items::Json::KeySet keys{Keys::Number,
-                             Keys::DisplayName,
-                             Keys::Requirements,
-                             Keys::EnergyPerLevel,
-                             Keys::DutyClassRequirements,
-                             Keys::ClassRequirements,
-                             Keys::Icon};
+    Items::Json::KeySet keys{Keys::Number,         Keys::DisplayName,       Keys::Requirements,
+                             Keys::EnergyPerLevel, Keys::ClassRequirements, Keys::Icon};
     const SKILL_ATTRIBUTE skill{};
     const auto add = [&](const char* key, const auto&) { keys.insert(key); };
     VisitFieldsBeforeClasses(skill, add);
@@ -197,7 +189,7 @@ public:
         };
         valid = valid && ReadRequirements(json, attribute);
         VisitFieldsBeforeClasses(attribute, readField);
-        valid = valid && ReadDutyClasses(json, attribute) && ReadClasses(json, attribute);
+        valid = valid && ReadClasses(json, attribute);
         VisitFieldsAfterClasses(attribute, readField);
         VisitNamedFields(attribute,
                          [&](const NamedField& field, BYTE& value) { valid = valid && ReadNamed(json, field, value); });
@@ -341,34 +333,6 @@ private:
         }
     }
 
-    bool ReadDutyClasses(const OrderedJson& json, SKILL_ATTRIBUTE& skill)
-    {
-        const auto field = json.find(Keys::DutyClassRequirements);
-        if (field == json.end())
-        {
-            return true;
-        }
-        if (!field->is_array() || field->size() != MAX_DUTY_CLASS)
-        {
-            return Fail(Keys::DutyClassRequirements,
-                        "must be a list of " + std::to_string(MAX_DUTY_CLASS) + " whole numbers");
-        }
-        for (size_t duty = 0; duty < MAX_DUTY_CLASS; ++duty)
-        {
-            int value = 0;
-            if (!Items::Json::ReadWholeNumberInRange(
-                    (*field)[duty], SkillField(m_index, Keys::DutyClassRequirements) + "[" + std::to_string(duty) + "]",
-                    0, std::numeric_limits<BYTE>::max(), value,
-                    [this](const std::string& name, const std::string& message)
-                    { AddIssue(m_issues, ItemDataIssueSeverity::Fatal, m_source, name, message); }))
-            {
-                return false;
-            }
-            skill.RequireDutyClass[duty] = static_cast<BYTE>(value);
-        }
-        return true;
-    }
-
     bool ReadClasses(const OrderedJson& json, SKILL_ATTRIBUTE& skill)
     {
         const auto field = json.find(Keys::ClassRequirements);
@@ -482,11 +446,6 @@ OrderedJson WriteEntry(const SkillDefinition& definition)
         json[Keys::EnergyPerLevel] = skill.Energy;
     }
     VisitFieldsBeforeClasses(skill, writeField);
-    if (std::any_of(std::begin(skill.RequireDutyClass), std::end(skill.RequireDutyClass),
-                    [](BYTE duty) { return duty != 0; }))
-    {
-        json[Keys::DutyClassRequirements] = skill.RequireDutyClass;
-    }
     OrderedJson classes = OrderedJson::object();
     const std::span<const char* const> classKeys = Items::GetClassKeys();
     for (size_t index = 0; index < classKeys.size(); ++index)
@@ -573,8 +532,7 @@ std::string WriteSkillsJson(std::span<const SkillDefinition> skills)
     OrderedJson root = OrderedJson::object();
     root[Items::Json::Keys::FormatVersion] = SkillsFormatVersion;
     root[Keys::Skills] = std::move(entries);
-    const std::string text = root.dump(Items::Json::Indent, ' ', false, OrderedJson::error_handler_t::replace) + "\n";
-    return Items::Json::PutListsOnOneLine(text, Keys::DutyClassRequirements);
+    return root.dump(Items::Json::Indent, ' ', false, OrderedJson::error_handler_t::replace) + "\n";
 }
 
 void ValidateSkills(std::span<const SkillDefinition> skills, std::span<const size_t> entries, const std::string& source,

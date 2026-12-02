@@ -245,34 +245,6 @@ typedef struct
 // SKILL_ATTRIBUTE_FILE and SKILL_ATTRIBUTE definitions moved to GameData/SkillData/SkillStructs.h
 // This is now the single source of truth for ALL builds (editor and release)
 #include "Data/GameData/SkillData/SkillStructs.h"
-/*
-typedef struct
-{
-    wchar_t Name[32];
-    BYTE Level;
-    WORD Damage;
-    WORD Mana;
-    WORD AbilityGuage;
-    BYTE Distance;
-    int  Delay;
-
-    int Energy;
-
-    WORD Charisma;
-    BYTE MasteryType;
-    BYTE SkillUseType;
-    BYTE SkillBrand;
-    BYTE KillCount;
-    BYTE RequireDutyClass[MAX_DUTY_CLASS];
-    BYTE RequireClass[MAX_CLASS];
-    WORD Magic_Icon;
-
-    BYTE TypeSkill;
-
-    int Strength;
-    int Dexterity;
-} SKILL_ATTRIBUTE;
-*/
 
 typedef struct
 {

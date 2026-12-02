@@ -22,16 +22,13 @@
     X(SkillBrand, DWord, 1, 90.0f, Brand) \
     X(KillCount, Byte, 1, 80.0f, KillCount)
 
-#define SKILL_FIELDS_ARRAYS(X) \
-    X(RequireDutyClass[0], RequireDutyClass, 0, Byte, 80.0f, Duty0) \
-    X(RequireDutyClass[1], RequireDutyClass, 1, Byte, 80.0f, Duty1) \
-    X(RequireDutyClass[2], RequireDutyClass, 2, Byte, 80.0f, Duty2) \
-    X(RequireClass[0], RequireClass, 0, Byte, 60.0f, DWSM) \
-    X(RequireClass[1], RequireClass, 1, Byte, 60.0f, DKBK) \
-    X(RequireClass[2], RequireClass, 2, Byte, 65.0f, ELFME) \
-    X(RequireClass[3], RequireClass, 3, Byte, 60.0f, MGDM) \
-    X(RequireClass[4], RequireClass, 4, Byte, 60.0f, DLLE) \
-    X(RequireClass[5], RequireClass, 5, Byte, 65.0f, SUMBS) \
+#define SKILL_FIELDS_ARRAYS(X)                                                                                         \
+    X(RequireClass[0], RequireClass, 0, Byte, 60.0f, DWSM)                                                             \
+    X(RequireClass[1], RequireClass, 1, Byte, 60.0f, DKBK)                                                             \
+    X(RequireClass[2], RequireClass, 2, Byte, 65.0f, ELFME)                                                            \
+    X(RequireClass[3], RequireClass, 3, Byte, 60.0f, MGDM)                                                             \
+    X(RequireClass[4], RequireClass, 4, Byte, 60.0f, DLLE)                                                             \
+    X(RequireClass[5], RequireClass, 5, Byte, 65.0f, SUMBS)                                                            \
     X(RequireClass[6], RequireClass, 6, Byte, 60.0f, RFFM)
 
 // Helper macro to convert TypeEnum to actual C++ type (same as ItemFieldDefs.h)
@@ -46,22 +43,19 @@
 #define DECLARE_SKILL_FIELD(name, type, arraySize, width, i18nName) SKILL_FIELD_TYPE_##type name;
 
 // Fields that come after the arrays (must be in correct order for binary compatibility)
-#define SKILL_FIELDS_AFTER_ARRAYS(X) \
-    X(SkillRank, Byte, 1, 70.0f, Rank) \
-    X(Magic_Icon, Word, 1, 80.0f, Icon) \
-    X(TypeSkill, Byte, 1, 80.0f, Type) \
-    X(Strength, Int, 1, 80.0f, ReqStrength) \
-    X(Dexterity, Int, 1, 80.0f, ReqDexterity) \
-    X(ItemSkill, Byte, 1, 80.0f, ItemSkill) \
-    X(IsDamage, Byte, 1, 70.0f, IsDamage) \
+#define SKILL_FIELDS_AFTER_ARRAYS(X)                                                                                   \
+    X(SkillRank, Byte, 1, 70.0f, Rank)                                                                                 \
+    X(Magic_Icon, Word, 1, 80.0f, Icon)                                                                                \
+    X(TypeSkill, Byte, 1, 80.0f, Type)                                                                                 \
+    X(Strength, Int, 1, 80.0f, ReqStrength)                                                                            \
+    X(Dexterity, Int, 1, 80.0f, ReqDexterity)                                                                          \
     X(Effect, Word, 1, 70.0f, Effect)
 
 // Macro to generate all fields for struct definition (excludes Name)
 // IMPORTANT: Field order must match original binary format!
-#define SKILL_ATTRIBUTE_FIELDS \
-    SKILL_FIELDS_SIMPLE(DECLARE_SKILL_FIELD) \
-    BYTE RequireDutyClass[MAX_DUTY_CLASS]; \
-    BYTE RequireClass[MAX_CLASS]; \
+#define SKILL_ATTRIBUTE_FIELDS                                                                                         \
+    SKILL_FIELDS_SIMPLE(DECLARE_SKILL_FIELD)                                                                           \
+    BYTE RequireClass[MAX_CLASS];                                                                                      \
     SKILL_FIELDS_AFTER_ARRAYS(DECLARE_SKILL_FIELD)
 
 // Note: WCharArray for Name field is handled specially in SkillFieldMetadata.h

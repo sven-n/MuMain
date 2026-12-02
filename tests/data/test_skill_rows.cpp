@@ -36,9 +36,10 @@ struct Language
 constexpr Language Languages[] = {{"Eng", "en"}, {"Por", "pt"}, {"Spn", "es"}};
 
 constexpr const char* BaselineHeader =
-    "# Every field of every skill row as the game loads it, in English (Eng), Portuguese (Por) and Spanish (Spn):\n"
-    "# the language, the skill number, the name (UTF-8, control characters as \\xNN), then the fields in the\n"
-    "# columns below. Rows with no name and every field zero are left out. Written from Skill_<language>.bmd; the\n"
+    "# Every field the client reads of every skill row as the game loads it, in English (Eng), Portuguese (Por) and\n"
+    "# Spanish (Spn): the language, the skill number, the name (UTF-8, control characters as \\xNN), then the fields "
+    "in\n"
+    "# the columns below. Rows with no name and every field zero are left out. Written from Skill_<language>.bmd; the\n"
     "# Portuguese and Spanish rows took the English fields and their names read as Windows-1252 when the skills moved\n"
     "# to Data/Skills/Skills.json.\n";
 
@@ -68,42 +69,70 @@ std::string EscapedName(const SKILL_ATTRIBUTE& row)
     return StringUtils::WideToNarrow(text.c_str());
 }
 
-#define MU_SKILL_ROW_COLUMN(name, type, arraySize, width, i18nName) "\t" #name
-#define MU_SKILL_ROW_VALUE(name, type, arraySize, width, i18nName) out << '\t' << static_cast<long long>(row.name);
+// A column of the baseline: its name and the value of a row.
+struct Column
+{
+    std::string name;
+    long long (*value)(const SKILL_ATTRIBUTE& row);
+};
+
+// The fields the client reads, in the order of the old skill records.
+const std::vector<Column>& RowColumns()
+{
+    static const std::vector<Column> columns = []
+    {
+        std::vector<Column> list = {
+            {"Level", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Level; }},
+            {"Damage", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Damage; }},
+            {"Mana", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Mana; }},
+            {"AbilityGuage", [](const SKILL_ATTRIBUTE& row) -> long long { return row.AbilityGuage; }},
+            {"Distance", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Distance; }},
+            {"Delay", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Delay; }},
+            {"Energy", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Energy; }},
+            {"Charisma", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Charisma; }},
+            {"MasteryType", [](const SKILL_ATTRIBUTE& row) -> long long { return row.MasteryType; }},
+            {"SkillUseType", [](const SKILL_ATTRIBUTE& row) -> long long { return row.SkillUseType; }},
+            {"SkillBrand", [](const SKILL_ATTRIBUTE& row) -> long long { return row.SkillBrand; }},
+            {"KillCount", [](const SKILL_ATTRIBUTE& row) -> long long { return row.KillCount; }},
+            {"RequireClass[0]", [](const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[0]; }},
+            {"RequireClass[1]", [](const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[1]; }},
+            {"RequireClass[2]", [](const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[2]; }},
+            {"RequireClass[3]", [](const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[3]; }},
+            {"RequireClass[4]", [](const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[4]; }},
+            {"RequireClass[5]", [](const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[5]; }},
+            {"RequireClass[6]", [](const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[6]; }},
+            {"SkillRank", [](const SKILL_ATTRIBUTE& row) -> long long { return row.SkillRank; }},
+            {"Magic_Icon", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Magic_Icon; }},
+            {"TypeSkill", [](const SKILL_ATTRIBUTE& row) -> long long { return row.TypeSkill; }},
+            {"Strength", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Strength; }},
+            {"Dexterity", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Dexterity; }},
+            {"Effect", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Effect; }},
+        };
+        return list;
+    }();
+    return columns;
+}
 
 std::string Columns()
 {
-    std::string columns = "# language\tskill\tname" SKILL_FIELDS_SIMPLE(MU_SKILL_ROW_COLUMN);
-    for (int i = 0; i < MAX_DUTY_CLASS; ++i)
+    std::string columns = "# language\tskill\tname";
+    for (const Column& column : RowColumns())
     {
-        columns += "\tRequireDutyClass[" + std::to_string(i) + "]";
+        columns += "\t" + column.name;
     }
-    for (int i = 0; i < MAX_CLASS; ++i)
-    {
-        columns += "\tRequireClass[" + std::to_string(i) + "]";
-    }
-    return columns + SKILL_FIELDS_AFTER_ARRAYS(MU_SKILL_ROW_COLUMN);
+    return columns;
 }
 
 std::string Fields(const SKILL_ATTRIBUTE& row)
 {
     std::ostringstream out;
     out << EscapedName(row);
-    SKILL_FIELDS_SIMPLE(MU_SKILL_ROW_VALUE)
-    for (const BYTE duty : row.RequireDutyClass)
+    for (const Column& column : RowColumns())
     {
-        out << '\t' << static_cast<int>(duty);
+        out << '\t' << column.value(row);
     }
-    for (const BYTE skillClass : row.RequireClass)
-    {
-        out << '\t' << static_cast<int>(skillClass);
-    }
-    SKILL_FIELDS_AFTER_ARRAYS(MU_SKILL_ROW_VALUE)
     return out.str();
 }
-
-#undef MU_SKILL_ROW_COLUMN
-#undef MU_SKILL_ROW_VALUE
 
 std::string Key(const Language& language, int skill)
 {

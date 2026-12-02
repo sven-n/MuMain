@@ -397,8 +397,6 @@ constexpr int ITEM_GROUP_ETC = 15;
 // Skill slots of the hero: a slot index is a byte on the wire.
 #define MAX_SKILL_SLOTS 256
 
-#define MAX_DUTY_CLASS		3
-
 #define SKILL_SWORD            0
 #define SKILL_MACE             2
 #define SKILL_BOW              3

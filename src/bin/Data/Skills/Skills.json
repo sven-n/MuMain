@@ -19,7 +19,6 @@
         "darkWizard": 1,
         "magicGladiator": 1
       },
-      "isDamage": 2,
       "type": "debuff",
       "masteryType": "poison"
     },
@@ -42,7 +41,6 @@
         "magicGladiator": 1,
         "summoner": 1
       },
-      "isDamage": 2,
       "masteryType": "earth"
     },
     {
@@ -63,7 +61,6 @@
         "darkWizard": 1,
         "magicGladiator": 1
       },
-      "isDamage": 2,
       "masteryType": "lightning"
     },
     {
@@ -85,7 +82,6 @@
         "magicGladiator": 1,
         "summoner": 1
       },
-      "isDamage": 2,
       "masteryType": "fire"
     },
     {
@@ -106,7 +102,6 @@
         "darkWizard": 1,
         "magicGladiator": 1
       },
-      "isDamage": 2,
       "masteryType": "fire"
     },
     {
@@ -145,7 +140,6 @@
         "magicGladiator": 1,
         "summoner": 1
       },
-      "isDamage": 2,
       "type": "debuff",
       "masteryType": "ice"
     },
@@ -166,7 +160,6 @@
         "darkWizard": 1,
         "magicGladiator": 1
       },
-      "isDamage": 2,
       "masteryType": "wind"
     },
     {
@@ -186,8 +179,7 @@
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
-      },
-      "isDamage": 2
+      }
     },
     {
       "number": 10,
@@ -206,7 +198,6 @@
         "darkWizard": 1,
         "magicGladiator": 1
       },
-      "isDamage": 2,
       "masteryType": "fire"
     },
     {
@@ -227,8 +218,7 @@
         "darkWizard": 1,
         "magicGladiator": 1,
         "summoner": 1
-      },
-      "isDamage": 2
+      }
     },
     {
       "number": 12,
@@ -248,7 +238,6 @@
         "darkWizard": 1,
         "magicGladiator": 1
       },
-      "isDamage": 2,
       "masteryType": "water"
     },
     {
@@ -269,7 +258,6 @@
         "darkWizard": 1,
         "magicGladiator": 1
       },
-      "isDamage": 2,
       "masteryType": "lightning"
     },
     {
@@ -288,7 +276,6 @@
         "darkWizard": 1,
         "magicGladiator": 1
       },
-      "isDamage": 2,
       "masteryType": "fire"
     },
     {
@@ -345,8 +332,7 @@
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
-      },
-      "isDamage": 2
+      }
     },
     {
       "number": 18,
@@ -360,8 +346,7 @@
         "darkKnight": 1,
         "magicGladiator": 1,
         "darkLord": 1
-      },
-      "itemSkill": 1
+      }
     },
     {
       "number": 19,
@@ -377,9 +362,7 @@
         "magicGladiator": 1,
         "darkLord": 1,
         "rageFighter": 1
-      },
-      "itemSkill": 1,
-      "isDamage": 1
+      }
     },
     {
       "number": 20,
@@ -394,9 +377,7 @@
         "darkKnight": 1,
         "magicGladiator": 1,
         "darkLord": 1
-      },
-      "itemSkill": 1,
-      "isDamage": 1
+      }
     },
     {
       "number": 21,
@@ -411,9 +392,7 @@
         "darkKnight": 1,
         "magicGladiator": 1,
         "darkLord": 1
-      },
-      "itemSkill": 1,
-      "isDamage": 1
+      }
     },
     {
       "number": 22,
@@ -428,9 +407,7 @@
         "darkKnight": 1,
         "magicGladiator": 1,
         "darkLord": 1
-      },
-      "itemSkill": 1,
-      "isDamage": 1
+      }
     },
     {
       "number": 23,
@@ -445,9 +422,7 @@
         "darkKnight": 1,
         "magicGladiator": 1,
         "darkLord": 1
-      },
-      "itemSkill": 1,
-      "isDamage": 1
+      }
     },
     {
       "number": 24,
@@ -460,9 +435,7 @@
       "distance": 6,
       "classRequirements": {
         "fairyElf": 1
-      },
-      "itemSkill": 1,
-      "isDamage": 1
+      }
     },
     {
       "number": 26,
@@ -480,7 +453,6 @@
       "classRequirements": {
         "fairyElf": 1
       },
-      "isDamage": 4,
       "type": "friendly"
     },
     {
@@ -499,7 +471,6 @@
       "classRequirements": {
         "fairyElf": 1
       },
-      "isDamage": 4,
       "effect": 2,
       "type": "buff"
     },
@@ -519,7 +490,6 @@
       "classRequirements": {
         "fairyElf": 1
       },
-      "isDamage": 4,
       "effect": 1,
       "type": "buff"
     },
@@ -646,7 +616,6 @@
       "classRequirements": {
         "darkWizard": 2
       },
-      "isDamage": 2,
       "type": "debuff",
       "masteryType": "poison"
     },
@@ -668,7 +637,6 @@
       "classRequirements": {
         "darkWizard": 2
       },
-      "isDamage": 2,
       "masteryType": "ice"
     },
     {
@@ -686,7 +654,6 @@
       "classRequirements": {
         "darkWizard": 2
       },
-      "isDamage": 2,
       "masteryType": "fire"
     },
     {
@@ -703,7 +670,6 @@
         "darkKnight": 1,
         "magicGladiator": 1
       },
-      "isDamage": 1,
       "masteryType": "wind"
     },
     {
@@ -723,7 +689,6 @@
       "classRequirements": {
         "darkKnight": 2
       },
-      "isDamage": 1,
       "masteryType": "earth"
     },
     {
@@ -743,7 +708,6 @@
       "classRequirements": {
         "darkKnight": 2
       },
-      "isDamage": 1,
       "masteryType": "wind"
     },
     {
@@ -760,8 +724,7 @@
       "brand": 75,
       "classRequirements": {
         "darkKnight": 1
-      },
-      "isDamage": 1
+      }
     },
     {
       "number": 45,
@@ -793,8 +756,7 @@
       "brand": 75,
       "classRequirements": {
         "fairyElf": 1
-      },
-      "isDamage": 1
+      }
     },
     {
       "number": 47,
@@ -812,8 +774,7 @@
       "classRequirements": {
         "darkKnight": 1,
         "magicGladiator": 1
-      },
-      "isDamage": 1
+      }
     },
     {
       "number": 48,
@@ -848,8 +809,7 @@
       "distance": 3,
       "classRequirements": {
         "darkKnight": 1
-      },
-      "isDamage": 1
+      }
     },
     {
       "number": 50,
@@ -879,7 +839,6 @@
       "classRequirements": {
         "fairyElf": 2
       },
-      "isDamage": 1,
       "type": "debuff",
       "masteryType": "ice"
     },
@@ -900,7 +859,6 @@
       "classRequirements": {
         "fairyElf": 1
       },
-      "isDamage": 1,
       "masteryType": "wind"
     },
     {
@@ -917,7 +875,6 @@
       "classRequirements": {
         "magicGladiator": 1
       },
-      "isDamage": 1,
       "type": "debuff",
       "masteryType": "poison"
     },
@@ -935,9 +892,7 @@
       "distance": 5,
       "classRequirements": {
         "magicGladiator": 1
-      },
-      "itemSkill": 1,
-      "isDamage": 1
+      }
     },
     {
       "number": 57,
@@ -953,8 +908,7 @@
       "brand": 75,
       "classRequirements": {
         "magicGladiator": 1
-      },
-      "isDamage": 1
+      }
     },
     {
       "number": 60,
@@ -968,8 +922,7 @@
       "distance": 4,
       "classRequirements": {
         "darkLord": 1
-      },
-      "isDamage": 1
+      }
     },
     {
       "number": 61,
@@ -987,8 +940,7 @@
       "distance": 6,
       "classRequirements": {
         "darkLord": 1
-      },
-      "isDamage": 1
+      }
     },
     {
       "number": 62,
@@ -1004,7 +956,6 @@
       "classRequirements": {
         "darkLord": 1
       },
-      "isDamage": 1,
       "masteryType": "lightning"
     },
     {
@@ -1064,8 +1015,7 @@
       "delay": 5000,
       "classRequirements": {
         "darkLord": 1
-      },
-      "isDamage": 1
+      }
     },
     {
       "number": 66,
@@ -1079,9 +1029,7 @@
       "distance": 4,
       "classRequirements": {
         "darkLord": 1
-      },
-      "itemSkill": 1,
-      "isDamage": 1
+      }
     },
     {
       "number": 67,
@@ -1094,7 +1042,6 @@
       "abilityGauge": 50,
       "distance": 2,
       "killCount": 4,
-      "dutyClassRequirements": [0, 0, 1],
       "classRequirements": {
         "darkWizard": 1,
         "darkKnight": 1,
@@ -1116,7 +1063,6 @@
       "mana": 25,
       "abilityGauge": 30,
       "killCount": 2,
-      "dutyClassRequirements": [0, 0, 1],
       "classRequirements": {
         "darkWizard": 1,
         "darkKnight": 1,
@@ -1137,7 +1083,6 @@
       "mana": 35,
       "abilityGauge": 30,
       "killCount": 4,
-      "dutyClassRequirements": [0, 0, 1],
       "classRequirements": {
         "darkWizard": 1,
         "darkKnight": 1,
@@ -1160,7 +1105,6 @@
       "mana": 80,
       "abilityGauge": 60,
       "killCount": 5,
-      "dutyClassRequirements": [1, 1, 0],
       "classRequirements": {
         "darkWizard": 1,
         "darkKnight": 1,
@@ -1181,7 +1125,6 @@
       "mana": 40,
       "abilityGauge": 30,
       "killCount": 2,
-      "dutyClassRequirements": [1, 1, 0],
       "classRequirements": {
         "darkWizard": 1,
         "darkKnight": 1,
@@ -1202,7 +1145,6 @@
       "mana": 90,
       "abilityGauge": 70,
       "killCount": 8,
-      "dutyClassRequirements": [1, 0, 0],
       "classRequirements": {
         "darkLord": 1
       },
@@ -1222,8 +1164,7 @@
       "brand": 75,
       "classRequirements": {
         "magicGladiator": 1
-      },
-      "isDamage": 2
+      }
     },
     {
       "number": 74,
@@ -1239,8 +1180,7 @@
       "brand": 75,
       "classRequirements": {
         "darkLord": 1
-      },
-      "isDamage": 1
+      }
     },
     {
       "number": 76,
@@ -1305,8 +1245,7 @@
       "distance": 6,
       "classRequirements": {
         "darkLord": 1
-      },
-      "isDamage": 1
+      }
     },
     {
       "number": 79,
@@ -1495,7 +1434,6 @@
       "classRequirements": {
         "summoner": 1
       },
-      "isDamage": 2,
       "masteryType": "lightning"
     },
     {
@@ -1615,7 +1553,6 @@
       "classRequirements": {
         "summoner": 1
       },
-      "isDamage": 4,
       "masteryType": "fire"
     },
     {
@@ -1636,8 +1573,6 @@
       "classRequirements": {
         "summoner": 1
       },
-      "itemSkill": 1,
-      "isDamage": 4,
       "masteryType": "wind"
     },
     {
@@ -1659,8 +1594,6 @@
       "classRequirements": {
         "summoner": 1
       },
-      "itemSkill": 1,
-      "isDamage": 4,
       "masteryType": "lightning"
     },
     {
@@ -1681,7 +1614,6 @@
       "classRequirements": {
         "summoner": 1
       },
-      "isDamage": 2,
       "masteryType": "lightning"
     },
     {
@@ -1701,7 +1633,6 @@
       "classRequirements": {
         "darkKnight": 2
       },
-      "isDamage": 1,
       "masteryType": "ice"
     },
     {
@@ -1759,8 +1690,7 @@
       "distance": 6,
       "classRequirements": {
         "fairyElf": 2
-      },
-      "isDamage": 1
+      }
     },
     {
       "number": 236,
@@ -1779,7 +1709,6 @@
       "classRequirements": {
         "magicGladiator": 1
       },
-      "isDamage": 1,
       "masteryType": "fire"
     },
     {
@@ -1800,7 +1729,6 @@
       "classRequirements": {
         "magicGladiator": 1
       },
-      "isDamage": 2,
       "masteryType": "wind"
     },
     {
@@ -1820,8 +1748,7 @@
       "distance": 6,
       "classRequirements": {
         "darkLord": 1
-      },
-      "isDamage": 1
+      }
     },
     {
       "number": 239,
@@ -1849,8 +1776,6 @@
       "classRequirements": {
         "rageFighter": 1
       },
-      "itemSkill": 1,
-      "isDamage": 1,
       "masteryType": "earth"
     },
     {
@@ -1863,8 +1788,6 @@
       "classRequirements": {
         "rageFighter": 1
       },
-      "itemSkill": 1,
-      "isDamage": 1,
       "masteryType": "fire"
     },
     {
@@ -1882,7 +1805,6 @@
       "classRequirements": {
         "rageFighter": 1
       },
-      "isDamage": 1,
       "masteryType": "ice"
     },
     {
@@ -1898,7 +1820,6 @@
       "classRequirements": {
         "rageFighter": 1
       },
-      "isDamage": 1,
       "masteryType": "wind"
     },
     {
@@ -2000,8 +1921,7 @@
       "distance": 4,
       "classRequirements": {
         "rageFighter": 1
-      },
-      "isDamage": 1
+      }
     },
     {
       "number": 270,
@@ -2014,8 +1934,6 @@
       "classRequirements": {
         "rageFighter": 1
       },
-      "itemSkill": 1,
-      "isDamage": 1,
       "masteryType": "earth"
     },
     {
@@ -2494,8 +2412,6 @@
       },
       "rank": 2,
       "magicIcon": 26,
-      "itemSkill": 1,
-      "isDamage": 1,
       "useType": "masterTreeCast"
     },
     {
@@ -2512,8 +2428,6 @@
       },
       "rank": 2,
       "magicIcon": 27,
-      "itemSkill": 1,
-      "isDamage": 1,
       "useType": "masterTreeCast"
     },
     {
@@ -2530,8 +2444,6 @@
       },
       "rank": 2,
       "magicIcon": 28,
-      "itemSkill": 1,
-      "isDamage": 1,
       "useType": "masterTreeCast"
     },
     {
@@ -2548,8 +2460,6 @@
       },
       "rank": 2,
       "magicIcon": 29,
-      "itemSkill": 1,
-      "isDamage": 1,
       "useType": "masterTreeCast"
     },
     {
@@ -2567,7 +2477,6 @@
       },
       "rank": 3,
       "magicIcon": 30,
-      "isDamage": 1,
       "useType": "masterTreeCast"
     },
     {
@@ -2588,7 +2497,6 @@
       },
       "rank": 3,
       "magicIcon": 31,
-      "isDamage": 1,
       "useType": "masterTreeCast"
     },
     {
@@ -2678,7 +2586,6 @@
       },
       "rank": 5,
       "magicIcon": 36,
-      "isDamage": 1,
       "useType": "masterTreeCast",
       "masteryType": "wind"
     },
@@ -2699,7 +2606,6 @@
       },
       "rank": 5,
       "magicIcon": 37,
-      "isDamage": 1,
       "useType": "masterTreeCast",
       "masteryType": "ice"
     },
@@ -2871,7 +2777,6 @@
       },
       "rank": 9,
       "magicIcon": 46,
-      "isDamage": 1,
       "useType": "masterTreeCast"
     },
     {
@@ -2904,7 +2809,6 @@
       },
       "rank": 2,
       "magicIcon": 48,
-      "isDamage": 1,
       "useType": "masterTree"
     },
     {
@@ -2919,7 +2823,6 @@
       },
       "rank": 2,
       "magicIcon": 49,
-      "isDamage": 1,
       "useType": "masterTree"
     },
     {
@@ -2933,7 +2836,6 @@
       },
       "rank": 2,
       "magicIcon": 50,
-      "isDamage": 1,
       "useType": "masterTree"
     },
     {
@@ -2947,7 +2849,6 @@
       },
       "rank": 2,
       "magicIcon": 51,
-      "isDamage": 1,
       "useType": "masterTree"
     },
     {
@@ -3113,7 +3014,6 @@
       },
       "rank": 5,
       "magicIcon": 61,
-      "isDamage": 1,
       "useType": "masterTree"
     },
     {
@@ -3168,7 +3068,6 @@
       },
       "rank": 6,
       "magicIcon": 64,
-      "isDamage": 1,
       "useType": "masterTree"
     },
     {
@@ -3379,7 +3278,6 @@
       },
       "rank": 2,
       "magicIcon": 78,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "fire"
     },
@@ -3401,7 +3299,6 @@
       },
       "rank": 2,
       "magicIcon": 79,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "lightning"
     },
@@ -3423,7 +3320,6 @@
       },
       "rank": 2,
       "magicIcon": 80,
-      "isDamage": 2,
       "effect": 138,
       "type": "buff",
       "useType": "masterTreeCast"
@@ -3445,7 +3341,6 @@
       },
       "rank": 3,
       "magicIcon": 81,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "fire"
     },
@@ -3467,7 +3362,6 @@
       },
       "rank": 3,
       "magicIcon": 82,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "lightning"
     },
@@ -3512,7 +3406,6 @@
       },
       "rank": 3,
       "magicIcon": 84,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "poison"
     },
@@ -3534,7 +3427,6 @@
       },
       "rank": 4,
       "magicIcon": 85,
-      "isDamage": 2,
       "useType": "masterTreeCast"
     },
     {
@@ -3551,7 +3443,6 @@
       },
       "rank": 4,
       "magicIcon": 86,
-      "isDamage": 2,
       "useType": "masterTree"
     },
     {
@@ -3573,7 +3464,6 @@
       },
       "rank": 4,
       "magicIcon": 87,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "poison"
     },
@@ -3594,7 +3484,6 @@
       },
       "rank": 5,
       "magicIcon": 88,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "fire"
     },
@@ -3616,7 +3505,6 @@
       },
       "rank": 5,
       "magicIcon": 89,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "ice"
     },
@@ -3640,7 +3528,6 @@
       },
       "rank": 6,
       "magicIcon": 90,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "earth"
     },
@@ -3663,7 +3550,6 @@
       },
       "rank": 6,
       "magicIcon": 91,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "ice"
     },
@@ -3686,7 +3572,6 @@
       },
       "rank": 7,
       "magicIcon": 92,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "fire"
     },
@@ -3756,7 +3641,6 @@
       },
       "rank": 7,
       "magicIcon": 92,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "fire"
     },
@@ -3772,7 +3656,6 @@
       },
       "rank": 2,
       "magicIcon": 97,
-      "isDamage": 2,
       "useType": "masterTree"
     },
     {
@@ -3787,7 +3670,6 @@
       },
       "rank": 2,
       "magicIcon": 98,
-      "isDamage": 2,
       "useType": "masterTree"
     },
     {
@@ -3902,7 +3784,6 @@
       },
       "rank": 5,
       "magicIcon": 105,
-      "isDamage": 2,
       "useType": "masterTree"
     },
     {
@@ -3940,7 +3821,6 @@
       },
       "rank": 6,
       "magicIcon": 107,
-      "isDamage": 2,
       "useType": "masterTree"
     },
     {
@@ -3993,7 +3873,6 @@
       },
       "rank": 6,
       "magicIcon": 111,
-      "isDamage": 1,
       "useType": "masterTreeCast"
     },
     {
@@ -4029,7 +3908,6 @@
       },
       "rank": 2,
       "magicIcon": 113,
-      "isDamage": 4,
       "type": "friendly",
       "useType": "masterTreeCast"
     },
@@ -4047,8 +3925,6 @@
       },
       "rank": 2,
       "magicIcon": 114,
-      "itemSkill": 1,
-      "isDamage": 1,
       "useType": "masterTreeCast"
     },
     {
@@ -4085,7 +3961,6 @@
       },
       "rank": 3,
       "magicIcon": 116,
-      "isDamage": 1,
       "useType": "masterTreeCast",
       "masteryType": "wind"
     },
@@ -4107,7 +3982,6 @@
       },
       "rank": 3,
       "magicIcon": 117,
-      "isDamage": 4,
       "effect": 2,
       "type": "buff",
       "useType": "masterTreeCast"
@@ -4125,7 +3999,6 @@
       },
       "rank": 3,
       "magicIcon": 118,
-      "itemSkill": 1,
       "useType": "masterTreeCast"
     },
     {
@@ -4162,7 +4035,6 @@
       },
       "rank": 4,
       "magicIcon": 120,
-      "isDamage": 4,
       "effect": 1,
       "type": "buff",
       "useType": "masterTreeCast"
@@ -4178,7 +4050,6 @@
       },
       "rank": 4,
       "magicIcon": 121,
-      "isDamage": 1,
       "useType": "masterTree"
     },
     {
@@ -4199,7 +4070,6 @@
       },
       "rank": 5,
       "magicIcon": 122,
-      "isDamage": 4,
       "effect": 1,
       "type": "buff",
       "useType": "masterTreeCast"
@@ -4222,7 +4092,6 @@
       },
       "rank": 5,
       "magicIcon": 123,
-      "isDamage": 4,
       "effect": 2,
       "type": "buff",
       "useType": "masterTreeCast"
@@ -4242,7 +4111,6 @@
       },
       "rank": 5,
       "magicIcon": 124,
-      "isDamage": 1,
       "useType": "masterTreeCast",
       "masteryType": "ice"
     },
@@ -4280,7 +4148,6 @@
       },
       "rank": 7,
       "magicIcon": 126,
-      "isDamage": 4,
       "type": "friendly",
       "useType": "masterTreeCast"
     },
@@ -4338,7 +4205,6 @@
       },
       "rank": 8,
       "magicIcon": 129,
-      "isDamage": 4,
       "type": "friendly",
       "useType": "masterTreeCast"
     },
@@ -4359,7 +4225,6 @@
       },
       "rank": 8,
       "magicIcon": 130,
-      "isDamage": 4,
       "effect": 142,
       "type": "buff",
       "useType": "masterTreeCast"
@@ -4422,7 +4287,6 @@
       },
       "rank": 9,
       "magicIcon": 133,
-      "isDamage": 4,
       "effect": 142,
       "type": "buff",
       "useType": "masterTreeCast"
@@ -4445,7 +4309,6 @@
       },
       "rank": 9,
       "magicIcon": 131,
-      "isDamage": 1,
       "useType": "masterTreeCast",
       "masteryType": "poison"
     },
@@ -4460,7 +4323,6 @@
       },
       "rank": 2,
       "magicIcon": 135,
-      "isDamage": 1,
       "useType": "masterTree"
     },
     {
@@ -4474,7 +4336,6 @@
       },
       "rank": 2,
       "magicIcon": 136,
-      "isDamage": 1,
       "useType": "masterTree"
     },
     {
@@ -4563,7 +4424,6 @@
       },
       "rank": 5,
       "magicIcon": 61,
-      "isDamage": 1,
       "useType": "masterTree"
     },
     {
@@ -4577,7 +4437,6 @@
       },
       "rank": 6,
       "magicIcon": 143,
-      "isDamage": 1,
       "useType": "masterTree"
     },
     {
@@ -4636,7 +4495,6 @@
       },
       "rank": 2,
       "magicIcon": 148,
-      "isDamage": 3,
       "useType": "masterTree",
       "masteryType": "fire"
     },
@@ -4651,7 +4509,6 @@
       },
       "rank": 2,
       "magicIcon": 149,
-      "isDamage": 3,
       "useType": "masterTree",
       "masteryType": "wind"
     },
@@ -4666,7 +4523,6 @@
       },
       "rank": 2,
       "magicIcon": 150,
-      "isDamage": 3,
       "useType": "masterTree",
       "masteryType": "lightning"
     },
@@ -4752,7 +4608,6 @@
       },
       "rank": 4,
       "magicIcon": 155,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "lightning"
     },
@@ -4775,7 +4630,6 @@
       },
       "rank": 4,
       "magicIcon": 156,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "lightning"
     },
@@ -4934,7 +4788,6 @@
       },
       "rank": 2,
       "magicIcon": 165,
-      "isDamage": 2,
       "useType": "masterTree"
     },
     {
@@ -4948,7 +4801,6 @@
       },
       "rank": 2,
       "magicIcon": 166,
-      "isDamage": 3,
       "useType": "masterTree"
     },
     {
@@ -5134,8 +4986,6 @@
       },
       "rank": 2,
       "magicIcon": 179,
-      "itemSkill": 1,
-      "isDamage": 1,
       "useType": "masterTreeCast"
     },
     {
@@ -5156,7 +5006,6 @@
       },
       "rank": 2,
       "magicIcon": 180,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "lightning"
     },
@@ -5175,7 +5024,6 @@
       },
       "rank": 2,
       "magicIcon": 181,
-      "isDamage": 1,
       "useType": "masterTreeCast"
     },
     {
@@ -5195,8 +5043,6 @@
       },
       "rank": 2,
       "magicIcon": 182,
-      "itemSkill": 1,
-      "isDamage": 1,
       "useType": "masterTreeCast"
     },
     {
@@ -5217,7 +5063,6 @@
       },
       "rank": 3,
       "magicIcon": 183,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "fire"
     },
@@ -5239,7 +5084,6 @@
       },
       "rank": 3,
       "magicIcon": 184,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "lightning"
     },
@@ -5254,7 +5098,6 @@
       },
       "rank": 3,
       "magicIcon": 185,
-      "isDamage": 1,
       "useType": "masterTree"
     },
     {
@@ -5274,7 +5117,6 @@
       },
       "rank": 4,
       "magicIcon": 186,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "fire"
     },
@@ -5296,7 +5138,6 @@
       },
       "rank": 4,
       "magicIcon": 187,
-      "isDamage": 2,
       "useType": "masterTreeCast"
     },
     {
@@ -5310,7 +5151,6 @@
       },
       "rank": 4,
       "magicIcon": 188,
-      "isDamage": 2,
       "useType": "masterTree"
     },
     {
@@ -5331,7 +5171,6 @@
       },
       "rank": 5,
       "magicIcon": 189,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "ice"
     },
@@ -5350,7 +5189,6 @@
       },
       "rank": 5,
       "magicIcon": 190,
-      "isDamage": 1,
       "type": "debuff",
       "useType": "masterTreeCast",
       "masteryType": "poison"
@@ -5393,7 +5231,6 @@
       },
       "rank": 6,
       "magicIcon": 192,
-      "isDamage": 1,
       "useType": "masterTreeCast",
       "masteryType": "fire"
     },
@@ -5454,7 +5291,6 @@
       },
       "rank": 8,
       "magicIcon": 197,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "earth"
     },
@@ -5479,7 +5315,6 @@
       },
       "rank": 7,
       "magicIcon": 199,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "wind"
     },
@@ -5504,7 +5339,6 @@
       },
       "rank": 9,
       "magicIcon": 201,
-      "isDamage": 2,
       "useType": "masterTreeCast",
       "masteryType": "earth"
     },
@@ -5584,7 +5418,6 @@
       },
       "rank": 2,
       "magicIcon": 208,
-      "isDamage": 1,
       "useType": "masterTreeCast"
     },
     {
@@ -5601,7 +5434,6 @@
       },
       "rank": 2,
       "magicIcon": 209,
-      "isDamage": 1,
       "useType": "masterTreeCast"
     },
     {
@@ -5655,7 +5487,6 @@
       },
       "rank": 3,
       "magicIcon": 212,
-      "isDamage": 1,
       "useType": "masterTreeCast",
       "masteryType": "lightning"
     },
@@ -5670,7 +5501,6 @@
       },
       "rank": 3,
       "magicIcon": 213,
-      "isDamage": 1,
       "useType": "masterTree"
     },
     {
@@ -5777,7 +5607,6 @@
       },
       "rank": 5,
       "magicIcon": 218,
-      "isDamage": 1,
       "useType": "masterTreeCast"
     },
     {
@@ -5800,7 +5629,6 @@
       },
       "rank": 6,
       "magicIcon": 219,
-      "isDamage": 1,
       "useType": "masterTreeCast"
     },
     {
@@ -5885,7 +5713,6 @@
       },
       "rank": 7,
       "magicIcon": 223,
-      "isDamage": 1,
       "useType": "masterTreeCast"
     },
     {
@@ -5932,7 +5759,6 @@
       },
       "rank": 2,
       "magicIcon": 227,
-      "isDamage": 1,
       "useType": "masterTree"
     },
     {
@@ -6137,8 +5963,6 @@
       },
       "rank": 2,
       "magicIcon": 251,
-      "itemSkill": 1,
-      "isDamage": 1,
       "useType": "masterTreeCast",
       "masteryType": "earth"
     },
@@ -6156,8 +5980,6 @@
       },
       "rank": 2,
       "magicIcon": 252,
-      "itemSkill": 1,
-      "isDamage": 1,
       "useType": "masterTreeCast",
       "masteryType": "fire"
     },
@@ -6175,7 +5997,6 @@
       },
       "rank": 3,
       "magicIcon": 254,
-      "itemSkill": 1,
       "useType": "masterTreeCast",
       "masteryType": "earth"
     },
@@ -6193,7 +6014,6 @@
       },
       "rank": 3,
       "magicIcon": 255,
-      "itemSkill": 1,
       "useType": "masterTreeCast",
       "masteryType": "fire"
     },
@@ -6242,7 +6062,6 @@
       },
       "rank": 5,
       "magicIcon": 258,
-      "isDamage": 1,
       "useType": "masterTreeCast",
       "masteryType": "ice"
     },
@@ -6263,7 +6082,6 @@
       },
       "rank": 5,
       "magicIcon": 259,
-      "isDamage": 1,
       "useType": "masterTreeCast",
       "masteryType": "wind"
     },
@@ -6286,7 +6104,6 @@
       },
       "rank": 5,
       "magicIcon": 260,
-      "isDamage": 1,
       "useType": "masterTreeCast",
       "masteryType": "earth"
     },
@@ -6309,7 +6126,6 @@
       },
       "rank": 6,
       "magicIcon": 261,
-      "isDamage": 1,
       "type": "debuff",
       "useType": "masterTreeCast",
       "masteryType": "earth"
@@ -6333,7 +6149,6 @@
       },
       "rank": 7,
       "magicIcon": 262,
-      "isDamage": 1,
       "type": "debuff",
       "useType": "masterTreeCast",
       "masteryType": "ice"
@@ -6354,7 +6169,6 @@
       },
       "rank": 7,
       "magicIcon": 263,
-      "isDamage": 1,
       "useType": "masterTreeCast",
       "masteryType": "wind"
     },
@@ -6447,7 +6261,6 @@
       },
       "rank": 2,
       "magicIcon": 268,
-      "isDamage": 1,
       "useType": "masterTree"
     },
     {
@@ -6995,7 +6808,6 @@
       },
       "rank": 5,
       "magicIcon": 61,
-      "isDamage": 1,
       "useType": "masterTree"
     },
     {
@@ -7026,7 +6838,6 @@
       },
       "rank": 6,
       "magicIcon": 64,
-      "isDamage": 1,
       "useType": "masterTree"
     },
     {
