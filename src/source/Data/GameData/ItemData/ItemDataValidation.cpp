@@ -11,6 +11,7 @@
 #include "ItemType.h"
 #include "PartModelSlots.h"
 #include "Core/Text/Utf8.h"
+#include "Data/GameData/SkillData/SkillNumber.h"
 
 #include <algorithm>
 #include <iterator>
@@ -544,8 +545,8 @@ void ValidateDescriptionPlaceholders(std::span<const ItemDefinition> items, cons
                                  "\"" + value +
                                      "\" names no skill or monster: \"skillMana:\" and \"skillName:\" "
                                      "take a skill's number below " +
-                                     std::to_string(MAX_SKILLS) + ", \"monsterName:\" a monster's below " +
-                                     std::to_string(MAX_MONSTER));
+                                     std::to_string(Skills::MaxSkillNumber + 1) +
+                                     ", \"monsterName:\" a monster's below " + std::to_string(MAX_MONSTER));
                     }
                 }
                 else if (!isValue(value))

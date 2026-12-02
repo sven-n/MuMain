@@ -159,9 +159,9 @@ hero as the caster; nothing else reads them yet.
   Increase Health, Increase Block and Berserker's damage (see "What the server
   sends"), and its own formulas for the hero only on a server that sends none.
 - **No values.** Buffs OpenMU doesn't define have none: 9 Swell Mana and the
-  next-season skills' 136, 140, 142 and 149. 143, 150 and 151, which the skill
-  data names for skills 441, 469 and 470, are strip entries; OpenMU casts 6 and
-  81 for those skills (`castsBuff` below).
+  next-season skills' 136, 140, 142 and 149. 143, 150 and 151 are strip
+  entries; skills 441, 469 and 470 cast 6 and 81, as OpenMU does (`buff` in
+  `Data/Skills/Skills.json`).
 - **Texts.** The tooltip lines come from `Data/Buffs/BuffTexts.json`, in the
   format of the item option texts: a value line per attribute
   (`"criticalDamageBonus": "Critical damage +{value}"`), a label per term
@@ -231,13 +231,14 @@ The tooltip of a buff icon shows its name, its value lines and its time:
 ## Master skills
 
 `Data/Skills/MasterSkills.json` says, per master skill, what it adds to the
-buff its skill casts, in OpenMU's shape (`AddMasterSkillDefinition`). Skills as
-data (SK1) takes it over later.
+buff its skill casts, in OpenMU's shape (`AddMasterSkillDefinition`). The file
+also holds the master skill's place in the tree; its format is described in
+[skill-data.md](skill-data.md#master-skills).
 
 ```json
 {"formatVersion": 1, "masterSkills": [
   {"skill": 422, "raises": "greaterDamageBonus", "how": "multiply", "extendsDuration": true},
-  {"skill": 441, "raises": "attackDamageIncrease", "how": "add", "castsBuff": 6}]}
+  {"skill": 441, "raises": "attackDamageIncrease", "how": "add"}]}
 ```
 
 - **The value** is the one the server sends for the hero's skill level
@@ -249,10 +250,10 @@ data (SK1) takes it over later.
 - **Which count.** The tooltip of a skill counts the learned master skills from
   that skill down to its base skills (422, 420, 28), as OpenMU counts the cast
   skill and its base skills, after the value's maximum.
-- **`castsBuff`** names the buff a skill casts where the skill data's `Effect`
-  names another (441 casts 6, 469 and 470 cast 81).
+- **The buff** a master skill adds to is the one its skill casts: the `buff`
+  of the skill in `Skills.json`, or of a base skill below it.
 - **Checks.** A skill twice stops the game; an attribute that is no buff
-  attribute, a `castsBuff` that is no buff and an attribute that is no
+  attribute and an attribute that is no
   power-up of the skill's buff are errors; an entry that adds nothing is a
   warning.
 - **Not yet.** Soul Barrier's extra mana toll per level of its strengthener is

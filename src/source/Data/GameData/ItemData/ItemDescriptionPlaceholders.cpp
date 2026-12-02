@@ -5,6 +5,7 @@
 #include "Data/GameData/ItemData/ItemJsonCommon.h"
 #include "Data/GameData/ItemData/ItemStatProfiles.h"
 #include "Data/Translation/ItemReference.h"
+#include "Data/GameData/SkillData/SkillNumber.h"
 
 #include <algorithm>
 #include <functional>
@@ -184,8 +185,8 @@ struct GameDataValuePrefix
     int limit; // numbers below it
 };
 constexpr GameDataValuePrefix GameDataValuePrefixes[] = {
-    {GameDataValueKind::SkillMana, "skillMana:", MAX_SKILLS},
-    {GameDataValueKind::SkillName, "skillName:", MAX_SKILLS},
+    {GameDataValueKind::SkillMana, "skillMana:", Skills::MaxSkillNumber + 1},
+    {GameDataValueKind::SkillName, "skillName:", Skills::MaxSkillNumber + 1},
     {GameDataValueKind::MonsterName, "monsterName:", MAX_MONSTER},
 };
 } // namespace

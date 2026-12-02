@@ -1,5 +1,6 @@
 
 #include "stdafx.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 
 using namespace SEASON3B;
 using namespace mu::ui::window;
@@ -373,7 +374,7 @@ void mu::ui::window::CSiegeWarBase::FillSkill(SiegeWarfareRmlModel& model)
     if (!model.skillVisible)
         return;
 
-    const int killsNeeded = SkillAttribute[Hero->GuildSkill].KillCount;
+    const int killsNeeded = g_SkillDatabase.Get(Hero->GuildSkill).KillCount;
     const int selectedSkill = *m_iterCurBattleSkill;
     model.skillRect = std::to_string(((selectedSkill - 57) % 8) * 20) + " " +
                       std::to_string(((selectedSkill - 57) / 8) * 28) + " 20 28";

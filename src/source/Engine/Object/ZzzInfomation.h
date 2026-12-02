@@ -25,8 +25,6 @@ extern int64_t ItemValue(const ITEM* ip, int goldType = 1);
 // The monster's name from the monster list; "()" for a number without an entry.
 extern const wchar_t* getMonsterName(int type);
 
-extern SKILL_ATTRIBUTE* SkillAttribute;
-
 BOOL IsValidateSkillIdx(INT iSkillIdx);
 BOOL IsCorrectSkillType(INT iSkillSeq, eTypeSkill iSkillTypeIdx);
 BOOL IsCorrectSkillType_FrendlySkill(INT iSkillSeq);

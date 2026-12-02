@@ -44,6 +44,11 @@ SkillIcon ResolveSkillIcon(const SkillIconSource& skill)
         return {};
     }
 
+    if (skill.dataAtlas != Atlas::None)
+    {
+        return Cell(skill.dataAtlas, skill.dataColumn, skill.dataRow, usable);
+    }
+
     if (skillType >= AT_SKILL_MASTER_BEGIN)
     {
         return Cell(Atlas::Master, magicIcon % kMasterAtlasColumns, magicIcon / kMasterAtlasColumns, usable);

@@ -341,7 +341,7 @@ TEST_CASE("A description line can show a skill's mana [data][items]")
     weapon.nameLines.clear();
 
     // A number that is no skill's.
-    weapon.description[0].values = {{"mana", "skillMana:9999"}};
+    weapon.description[0].values = {{"mana", "skillMana:65536"}};
     const std::vector<ItemDataIssue> unknown = CheckNames(weapon);
     REQUIRE(unknown.size() == 1);
     CHECK(unknown.front().field == "description[0].values.mana");

@@ -394,9 +394,8 @@ constexpr int ITEM_GROUP_ETC = 15;
 
 #define MAX_MONSTER			1024
 
-#define MAX_SKILLS			650
-
-#define MAX_DUTY_CLASS		3
+// Skill slots of the hero: a slot index is a byte on the wire.
+#define MAX_SKILL_SLOTS 256
 
 #define SKILL_SWORD            0
 #define SKILL_MACE             2

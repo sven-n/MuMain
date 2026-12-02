@@ -39,10 +39,10 @@
 #include "GameLogic/Skills/SkillManager.h"
 #include "Data/GameData/ItemData/ItemModelSlots.h"
 #include "Data/GameData/MonsterData/MonsterDatabase.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 
 CLASS_ATTRIBUTE     ClassAttribute[MAX_CLASS];
 GATE_ATTRIBUTE* GateAttribute = NULL;
-SKILL_ATTRIBUTE* SkillAttribute = NULL;
 ITEM_ATTRIBUTE* ItemAttribute = NULL;
 CHARACTER_MACHINE* CharacterMachine = NULL;
 CHARACTER_ATTRIBUTE* CharacterAttribute = NULL;
@@ -187,12 +187,7 @@ void OpenGateScript(const wchar_t* FileName)
 
 BOOL IsValidateSkillIdx(INT iSkillIdx)
 {
-    if (iSkillIdx >= MAX_SKILLS || iSkillIdx < 0)
-    {
-        return FALSE;
-    }
-
-    return TRUE;
+    return g_SkillDatabase.Find(iSkillIdx) != nullptr ? TRUE : FALSE;
 }
 
 BOOL IsCorrectSkillType(INT iSkillSeq, eTypeSkill iSkillTypeIdx)
@@ -202,7 +197,7 @@ BOOL IsCorrectSkillType(INT iSkillSeq, eTypeSkill iSkillTypeIdx)
         return FALSE;
     }
 
-    SKILL_ATTRIBUTE& CurSkillAttribute = SkillAttribute[iSkillSeq];
+    const SKILL_ATTRIBUTE& CurSkillAttribute = g_SkillDatabase.Get(iSkillSeq);
 
     if (CurSkillAttribute.TypeSkill == (BYTE)iSkillTypeIdx)
     {
@@ -1385,7 +1380,7 @@ void CHARACTER_MACHINE::SetCharacter(CLASS_TYPE Class)
 
     InitAddValue();
 
-    for (int j = 0; j < MAX_SKILLS; j++)
+    for (int j = 0; j < MAX_SKILL_SLOTS; j++)
     {
         Character.Skill[j] = AT_SKILL_UNDEFINED;
     }

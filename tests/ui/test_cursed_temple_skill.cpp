@@ -16,6 +16,7 @@
 #include "UI/Events/CursedTempleSystem.h"
 #include "UI/RmlBridge/RmlThemedView.h"
 #include "World/MapInfra/MapManager.h"
+#include "../data/SkillTableScope.h"
 
 #include <array>
 #include <memory>
@@ -106,11 +107,11 @@ class TempleSkillState
 public:
     TempleSkillState()
         : m_previousHero(Hero), m_previousCharacters(CharactersClient), m_previousModels(Models),
-          m_previousMachine(CharacterMachine), m_previousAttribute(CharacterAttribute),
-          m_previousSkills(SkillAttribute), m_previousSocket(SocketClient), m_previousScene(SceneFlag),
-          m_previousWorld(gMapManager.WorldActive), m_previousSelection(SelectedCharacter), m_previousTargetX(TargetX),
-          m_previousTargetY(TargetY), m_previousMousePush(MouseRButtonPush), m_previousActive(g_bWndActive),
-          m_previousLanguage(g_strSelectedML), m_previousDirectory(std::filesystem::current_path()),
+          m_previousMachine(CharacterMachine), m_previousAttribute(CharacterAttribute), m_previousSocket(SocketClient),
+          m_previousScene(SceneFlag), m_previousWorld(gMapManager.WorldActive), m_previousSelection(SelectedCharacter),
+          m_previousTargetX(TargetX), m_previousTargetY(TargetY), m_previousMousePush(MouseRButtonPush),
+          m_previousActive(g_bWndActive), m_previousLanguage(g_strSelectedML),
+          m_previousDirectory(std::filesystem::current_path()),
           m_previousTextureCollector(Render::Textures::GetTextureErrorCollector())
     {
     }
@@ -136,7 +137,6 @@ public:
         UI::RmlBridge::SetContextResolver({});
         Render::Textures::SetTextureErrorCollector(m_previousTextureCollector);
         Render::Sprites::SetGpuUploadsSkipped(false);
-        SkillAttribute = m_previousSkills;
         Hero = m_previousHero;
         CharactersClient = m_previousCharacters;
         Models = m_previousModels;
@@ -160,7 +160,6 @@ private:
     BMD* m_previousModels;
     CHARACTER_MACHINE* m_previousMachine;
     decltype(CharacterAttribute) m_previousAttribute;
-    SKILL_ATTRIBUTE* m_previousSkills;
     decltype(SocketClient) m_previousSocket;
     EGameScene m_previousScene;
     int m_previousWorld;
@@ -178,8 +177,7 @@ private:
 class TempleSkillFixture : public UI::Tests::RmlLayoutFixture
 {
 public:
-    TempleSkillFixture()
-        : m_models(std::make_unique<BMD[]>(MODEL_PLAYER + 1)), m_skills(std::make_unique<SKILL_ATTRIBUTE[]>(MAX_SKILLS))
+    TempleSkillFixture() : m_models(std::make_unique<BMD[]>(MODEL_PLAYER + 1))
     {
         m_state.Activate();
         std::filesystem::current_path(MU_BIN_DIR);
@@ -191,7 +189,6 @@ public:
         CharacterMachine = &m_machine;
         CharacterAttribute = &m_machine.Character;
         CharacterAttribute->Level = TestCharacterLevel;
-        SkillAttribute = m_skills.get();
         g_bWndActive = true;
         g_strSelectedML = L"Eng";
         Models = m_models.get();
@@ -237,8 +234,8 @@ private:
         for (int i = 0; i < TempleSkillCount; ++i)
         {
             const int skill = AT_SKILL_CURSED_TEMPLE_PRODECTION + i;
-            SkillAttribute[skill].Distance = SkillRange;
-            SkillAttribute[skill].KillCount = SkillCost;
+            m_skills[skill].Distance = SkillRange;
+            m_skills[skill].KillCount = SkillCost;
         }
 
         REQUIRE(g_pNewUISystem->Create());
@@ -269,7 +266,7 @@ private:
     GuardedCharacters m_table;
     CHARACTER_MACHINE m_machine{};
     std::unique_ptr<BMD[]> m_models;
-    std::unique_ptr<SKILL_ATTRIBUTE[]> m_skills;
+    SkillTableScope m_skills;
     std::unique_ptr<mu::ui::window::CCursedTempleSystem> m_window;
 };
 } // namespace

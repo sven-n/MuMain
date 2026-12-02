@@ -4,6 +4,7 @@
 #include "Engine/Object/ZzzCharacter.h"
 #include "Engine/Object/ZzzInfomation.h"
 #include "GameLogic/Skills/SkillManager.h"
+#include "../data/SkillTableScope.h"
 #include "GameLogic/Automation/AttackSkillRotation.h"
 #include "GameLogic/Combat/ClassAttack.h"
 #include "GameLogic/Combat/SkillCast.h"
@@ -68,11 +69,10 @@ struct SkillFixture
 {
     CHARACTER hero;
     CHARACTER_MACHINE machine{};
-    std::array<SKILL_ATTRIBUTE, MAX_SKILLS> attributes{};
+    SkillTableScope attributes;
     CHARACTER* previousHero = Hero;
     CHARACTER_MACHINE* previousMachine = CharacterMachine;
     CHARACTER_ATTRIBUTE* previousCharacter = CharacterAttribute;
-    SKILL_ATTRIBUTE* previousAttributes = SkillAttribute;
     EGameScene previousScene = SceneFlag;
     MovementSkill previousMovementSkill = g_MovementSkill;
     int previousSelectedCharacter = SelectedCharacter;
@@ -89,7 +89,6 @@ struct SkillFixture
         hero.Class = CLASS_KNIGHT;
         CharacterMachine = &machine;
         CharacterAttribute = &machine.Character;
-        SkillAttribute = attributes.data();
         machine.Character.Mana = 100;
         machine.Character.SkillMana = 100;
         machine.Character.Strength = 500;
@@ -106,7 +105,6 @@ struct SkillFixture
         Hero = previousHero;
         CharacterMachine = previousMachine;
         CharacterAttribute = previousCharacter;
-        SkillAttribute = previousAttributes;
         SceneFlag = previousScene;
         g_MovementSkill = previousMovementSkill;
         SelectedCharacter = previousSelectedCharacter;
@@ -486,7 +484,7 @@ TEST_CASE("Unconditioned additional attacks rotate with the primary [helper_rota
 TEST_CASE("Automatic selection reads real cooldowns without consuming them [helper_rotation]")
 {
     SkillFixture fixture;
-    SkillAttribute[ExtraOne].Delay = 500;
+    g_SkillDatabase.GetRows()[ExtraOne].Delay = 500;
     CharacterAttribute->SkillDelay[1] = 50;
     CHECK_FALSE(GameLogic::Automation::IsAttackSkillAvailable(ExtraOne));
     CHECK(CharacterAttribute->SkillDelay[1] == 50);
@@ -504,7 +502,7 @@ TEST_CASE("Automatic selection reads real cooldowns without consuming them [help
     CHECK(fixture.Select() == ExtraOne);
     CHECK(CharacterAttribute->SkillDelay[1] == 0);
 
-    SkillAttribute[AT_SKILL_NOVA].Delay = 500;
+    g_SkillDatabase.GetRows()[AT_SKILL_NOVA].Delay = 500;
     CharacterAttribute->Skill[2] = AT_SKILL_NOVA;
     CharacterAttribute->SkillDelay[2] = 5;
     CHECK_FALSE(GameLogic::Automation::IsAttackSkillAvailable(AT_SKILL_NOVA_BEGIN));
@@ -647,8 +645,8 @@ TEST_CASE("Shield Blocking completes after a refusal and emits its targeted pack
 TEST_CASE("Resource shortages reach execution while unlearned skills are skipped [helper_rotation]")
 {
     SkillFixture fixture;
-    SkillAttribute[ExtraOne].Mana = 10;
-    SkillAttribute[ExtraOne].AbilityGuage = 5;
+    g_SkillDatabase.GetRows()[ExtraOne].Mana = 10;
+    g_SkillDatabase.GetRows()[ExtraOne].AbilityGuage = 5;
     CharacterAttribute->Mana = 9;
     CHECK(GameLogic::Automation::IsAttackSkillAvailable(ExtraOne));
     CharacterAttribute->Mana = 10;
@@ -662,19 +660,19 @@ TEST_CASE("Resource shortages reach execution while unlearned skills are skipped
     fixture.rotation.Complete(SkillResult::Cast);
     CHECK(fixture.Select() == ExtraTwo);
     CHECK_FALSE(GameLogic::Automation::IsAttackSkillAvailable(AT_SKILL_UNDEFINED));
-    CHECK_FALSE(GameLogic::Automation::IsAttackSkillAvailable(static_cast<ActionSkillType>(MAX_SKILLS)));
+    CHECK_FALSE(GameLogic::Automation::IsAttackSkillAvailable(static_cast<ActionSkillType>(g_SkillDatabase.Count())));
 }
 
 TEST_CASE("Automatic eligibility retains attributes and skill-use conditions [helper_rotation]")
 {
     SkillFixture fixture;
-    SkillAttribute[ExtraOne].Strength = 501;
+    g_SkillDatabase.GetRows()[ExtraOne].Strength = 501;
     gSkillManager.InvalidateSkillAttributeRequirementsCache();
     CHECK_FALSE(GameLogic::Automation::IsAttackSkillAvailable(ExtraOne));
-    SkillAttribute[ExtraOne].Strength = 500;
+    g_SkillDatabase.GetRows()[ExtraOne].Strength = 500;
     gSkillManager.InvalidateSkillAttributeRequirementsCache();
     CHECK(GameLogic::Automation::IsAttackSkillAvailable(ExtraOne));
-    SkillAttribute[ExtraOne].SkillUseType = SKILL_USE_TYPE_BRAND;
+    g_SkillDatabase.GetRows()[ExtraOne].SkillUseType = SKILL_USE_TYPE_BRAND;
     CHECK_FALSE(GameLogic::Automation::IsAttackSkillAvailable(ExtraOne));
 }
 
@@ -818,7 +816,7 @@ TEST_CASE("Saved unconditioned slots rotate despite inactive condition subfields
 TEST_CASE("Selected extra retains its actual slot after a skipped primary [helper_rotation]")
 {
     SkillFixture fixture;
-    SkillAttribute[Primary].Delay = 500;
+    g_SkillDatabase.GetRows()[Primary].Delay = 500;
     CharacterAttribute->SkillDelay[0] = 50;
     CHECK(fixture.Select() == ExtraOne);
     fixture.rotation.Complete(SkillResult::Approaching);
@@ -918,7 +916,7 @@ TEST_CASE("Helper timer feeds real execution outcomes back into rotation [helper
     fixture.config.iHuntingRange = 6;
     fixture.config.bFallbackBasicAttack = false;
     for (auto skill : fixture.config.aiSkill)
-        SkillAttribute[skill].Distance = 6;
+        g_SkillDatabase.GetRows()[skill].Distance = 6;
     MUHelper::g_MuHelper.Load(fixture.config);
     MUHelper::g_MuHelper.Start();
     MUHelper::g_MuHelper.AddTarget(target.Key, false);
@@ -930,12 +928,12 @@ TEST_CASE("Helper timer feeds real execution outcomes back into rotation [helper
     }
     // The real admission check refuses insufficient AG and advances once.
     Hero->Object.CurrentAction = PLAYER_STOP_MALE;
-    SkillAttribute[Primary].AbilityGuage = 101;
+    g_SkillDatabase.GetRows()[Primary].AbilityGuage = 101;
     MUHelper::CMuHelper::TimerProc(nullptr, 0, 0, 0);
     Hero->Object.CurrentAction = PLAYER_SKILL_CHAIN_LIGHTNING;
     MUHelper::CMuHelper::TimerProc(nullptr, 0, 0, 0);
     CHECK(MUHelper::g_MuHelper.GetCurrentSkill() == ExtraOne);
-    SkillAttribute[Primary].AbilityGuage = 0;
+    g_SkillDatabase.GetRows()[Primary].AbilityGuage = 0;
     MUHelper::g_MuHelper.Load(fixture.config);
     MUHelper::CMuHelper::TimerProc(nullptr, 0, 0, 0);
     CHECK(MUHelper::g_MuHelper.GetCurrentSkill() == Primary);
@@ -958,12 +956,12 @@ TEST_CASE("Helper timer feeds real execution outcomes back into rotation [helper
     MUHelper::CMuHelper::TimerProc(nullptr, 0, 0, 0);
     CHECK(MUHelper::g_MuHelper.GetCurrentSkill() == Primary);
     Hero->Object.CurrentAction = PLAYER_STOP_MALE;
-    SkillAttribute[Primary].AbilityGuage = 101;
+    g_SkillDatabase.GetRows()[Primary].AbilityGuage = 101;
     MUHelper::CMuHelper::TimerProc(nullptr, 0, 0, 0);
     Hero->Object.CurrentAction = PLAYER_SKILL_CHAIN_LIGHTNING;
     MUHelper::CMuHelper::TimerProc(nullptr, 0, 0, 0);
     CHECK(MUHelper::g_MuHelper.GetCurrentSkill() == ExtraOne);
-    SkillAttribute[Primary].AbilityGuage = 0;
+    g_SkillDatabase.GetRows()[Primary].AbilityGuage = 0;
     MUHelper::g_MuHelper.Stop();
     MUHelper::g_MuHelper.Start();
     MUHelper::CMuHelper::TimerProc(nullptr, 0, 0, 0);
@@ -976,8 +974,8 @@ TEST_CASE("Helper timer feeds real execution outcomes back into rotation [helper
 TEST_CASE("Unaffordable primary reaches the normal mana-potion path [helper_rotation]")
 {
     SkillFixture fixture;
-    SkillAttribute[Primary].Mana = 100;
-    SkillAttribute[ExtraOne].Mana = 10;
+    g_SkillDatabase.GetRows()[Primary].Mana = 100;
+    g_SkillDatabase.GetRows()[ExtraOne].Mana = 10;
     CharacterAttribute->Mana = 50;
     CHECK(fixture.Select() == Primary);
     CHECK(CharacterAttribute->Mana == 50);
@@ -987,7 +985,7 @@ TEST_CASE("Unaffordable primary reaches the normal mana-potion path [helper_rota
 TEST_CASE("Zero-delay skills ignore stale delay counters as execution does [helper_rotation]")
 {
     SkillFixture fixture;
-    SkillAttribute[ExtraOne].Delay = 0;
+    g_SkillDatabase.GetRows()[ExtraOne].Delay = 0;
     CharacterAttribute->SkillDelay[1] = 50;
     CHECK(GameLogic::Automation::IsAttackSkillAvailable(ExtraOne));
     CHECK(CharacterAttribute->SkillDelay[1] == 50);

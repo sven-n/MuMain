@@ -13,6 +13,7 @@
 #include "Data/DataHandler/MapData/WarpStorage.h"
 #include "Data/DataHandler/ModelData/ModelFileDataHandler.h"
 #include "Data/DataHandler/SkillData/MasterSkillStorage.h"
+#include "Data/DataHandler/SkillData/SkillStorage.h"
 #include "Data/GameData/ItemData/ItemDatabase.h"
 #include "Data/GameData/ItemData/ItemOptionValidation.h"
 #include "Data/GameData/MapData/LightMood.h"
@@ -20,6 +21,9 @@
 #include "Data/GameData/MapData/MapObjectSoundDatabase.h"
 #include "Data/GameData/MapData/WarpDatabase.h"
 #include "Data/GameData/SkillData/MasterSkillsJson.h"
+#include "Data/GameData/BuffData/BuffDatabase.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
+#include "Data/GameData/SkillData/SkillReferences.h"
 #include "Data/GameData/ServerListData/ServerListJson.h"
 #include "I18N/All.h"
 #include "Render/Look/LookFileSystem.h"
@@ -27,6 +31,7 @@
 #include "imgui.h"
 
 #include <iterator>
+#include <set>
 #include <utility>
 
 namespace MuEditor::DataChecks
@@ -112,8 +117,7 @@ std::unique_ptr<DataCheckArea> CreateBuffCheckArea()
             if (!Data::Items::HasFatal(loaded.issues) && !Data::Items::HasFatal(masters.issues))
             {
                 Data::Skills::ValidateMasterSkillBuffs(
-                    masters.skills, {}, loaded.buffs,
-                    [&](int skill) { return Data::Skills::FindMasterSkillBuff(skill, masters.skills); },
+                    masters.skills, {}, loaded.buffs, [](int skill) { return Data::Skills::FindSkillDataBuff(skill); },
                     Data::Skills::GetMasterSkillsFile().generic_string(), masters.issues);
             }
             Data::Buffs::BuffTextsLoadResult texts = Data::Buffs::LoadBuffTextsFile(Data::Buffs::GetBuffTextsFile());
@@ -125,6 +129,33 @@ std::unique_ptr<DataCheckArea> CreateBuffCheckArea()
             return loaded.issues;
         },
         nullptr, nullptr);
+}
+
+std::unique_ptr<DataCheckArea> CreateSkillCheckArea()
+{
+    return std::make_unique<FileCheckArea>(
+        &I18N::Editor::Skills,
+        []
+        {
+            // The file as the game reads it, and what names a skill checked against its skills: the master skills,
+            // the items as the item tools have them and the buffs.
+            Data::Skills::SkillsLoadResult loaded = Data::Skills::LoadSkillsFile(Data::Skills::GetSkillsFile());
+            std::set<int> numbers;
+            for (const Data::Skills::SkillDefinition& skill : loaded.skills)
+            {
+                numbers.insert(skill.number);
+            }
+            const Data::Skills::SkillExists isSkill = [&numbers](int skill) { return numbers.count(skill) == 1; };
+            const Data::Skills::MasterSkillsLoadResult masters =
+                Data::Skills::LoadMasterSkillsFile(Data::Skills::GetMasterSkillsFile());
+            Data::Skills::ValidateMasterSkillNumbers(
+                masters.skills, isSkill, Data::Skills::GetMasterSkillsFile().generic_string(), loaded.issues);
+            Data::Skills::ValidateItemSkills(g_ItemDatabase.GetAllSlots(), isSkill, loaded.issues);
+            Data::Skills::ValidateBuffCancelSkills(g_BuffDatabase.GetAll(), isSkill,
+                                                   Data::Buffs::GetBuffsFile().generic_string(), loaded.issues);
+            return loaded.issues;
+        },
+        &ToolWindows::skillEditor, WindowIds::SkillEditor);
 }
 
 std::unique_ptr<DataCheckArea> CreateMapSoundCheckArea()

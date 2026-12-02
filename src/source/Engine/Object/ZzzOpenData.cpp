@@ -43,7 +43,7 @@
 #include "GameLogic/Quests/QuestMng.h"
 #include "Network/Server/ServerListManager.h"
 #include "GameLogic/Social/MonkSystem.h"
-#include "Data/DataHandler/SkillData/SkillDataHandler.h"
+#include "Data/DataHandler/SkillData/SkillStorage.h"
 
 #include "Data/DataHandler/EffectData/EffectDataHandler.h"
 #include "Data/DataHandler/ModelData/ModelFileDataHandler.h"
@@ -412,6 +412,16 @@ static void OpenCameraData()
         StopOnDataError("Camera data error", errorMessage);
     }
     CameraManager::Instance().SetZoomLocked(Data::CameraData::CurrentPlayerZoom().lockedAtStart);
+}
+
+// Loads the skill table (Data/Skills/Skills.json); errors stop the game.
+static void OpenSkillData()
+{
+    std::string errorMessage;
+    if (!Data::Skills::LoadSkills(errorMessage))
+    {
+        StopOnDataError("Skill data error", errorMessage);
+    }
 }
 
 // Loads the master skills' buff parts (Data/Skills/MasterSkills.json), after the
@@ -2265,8 +2275,7 @@ static void OpenBasicDataStep9()
     mu_swprintf(Text, L"Data\\Local\\%ls\\Quest_%ls.bmd", g_strSelectedML.c_str(), g_strSelectedML.c_str());
     g_csQuest.OpenQuestScript(Text);
 
-    mu_swprintf(Text, L"Data\\Local\\%ls\\Skill_%ls.bmd", g_strSelectedML.c_str(), g_strSelectedML.c_str());
-    g_SkillDataHandler.Load(Text);
+    OpenSkillData();
     OpenMasterSkillData();
 
     mu_swprintf(Text, L"Data\\Local\\%ls\\SocketItem_%ls.bmd", g_strSelectedML.c_str(), g_strSelectedML.c_str());

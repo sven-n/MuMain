@@ -10,6 +10,7 @@
 #include "MUHelper/MuHelper.h"
 #include "Render/Terrain/ZzzLodTerrain.h"
 #include "Scenes/SceneCore.h"
+#include "../data/SkillTableScope.h"
 
 #include <algorithm>
 #include <array>
@@ -38,13 +39,12 @@ struct HelperActionFixture
 {
     CHARACTER hero;
     CHARACTER_MACHINE machine{};
-    std::array<SKILL_ATTRIBUTE, MAX_SKILLS> attributes{};
+    SkillTableScope attributes;
     std::unique_ptr<CHARACTER[]> characters = std::make_unique<CHARACTER[]>(MAX_CHARACTERS_CLIENT);
     CHARACTER* previousHero = Hero;
     CHARACTER* previousCharacters = CharactersClient;
     CHARACTER_MACHINE* previousMachine = CharacterMachine;
     CHARACTER_ATTRIBUTE* previousCharacter = CharacterAttribute;
-    SKILL_ATTRIBUTE* previousAttributes = SkillAttribute;
     EGameScene previousScene = SceneFlag;
     std::chrono::steady_clock::time_point now;
     std::array<WORD, 9> previousWalls;
@@ -92,7 +92,6 @@ struct HelperActionFixture
         CharactersClient = characters.get();
         CharacterMachine = &machine;
         CharacterAttribute = &machine.Character;
-        SkillAttribute = attributes.data();
         hero.Class = CLASS_KNIGHT;
         hero.Object.Type = MODEL_PLAYER;
         hero.Object.CurrentAction = PLAYER_STOP_MALE;
@@ -141,7 +140,6 @@ struct HelperActionFixture
         CharactersClient = previousCharacters;
         CharacterMachine = previousMachine;
         CharacterAttribute = previousCharacter;
-        SkillAttribute = previousAttributes;
         SceneFlag = previousScene;
         gSkillManager.InvalidateSkillAttributeRequirementsCache();
     }

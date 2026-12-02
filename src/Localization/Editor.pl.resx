@@ -4168,6 +4168,9 @@
   <data name="Sound kind everything else" xml:space="preserve">
     <value>Wszystko inne</value>
   </data>
+  <data name="Skills" xml:space="preserve">
+    <value>Umiejętności</value>
+  </data>
   <data name="Buffs" xml:space="preserve">
     <value>Buffy</value>
   </data>

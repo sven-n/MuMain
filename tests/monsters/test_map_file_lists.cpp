@@ -22,6 +22,7 @@
 #include "World/MapInfra/MapManager.h"
 
 #include "json.hpp"
+#include "../data/SkillTableScope.h"
 
 #include <doctest.h>
 
@@ -205,14 +206,13 @@ bool IsLoaded(const BMD& model)
 struct GameGlobals
 {
     std::vector<GATE_ATTRIBUTE> gates = std::vector<GATE_ATTRIBUTE>(MAX_GATES);
-    std::vector<SKILL_ATTRIBUTE> skills = std::vector<SKILL_ATTRIBUTE>(MAX_SKILLS);
+    SkillTableScope skills;
     std::vector<ITEM_ATTRIBUTE> items = std::vector<ITEM_ATTRIBUTE>(MAX_ITEM);
     std::unique_ptr<CHARACTER_MACHINE> machine = std::make_unique<CHARACTER_MACHINE>();
 
     GameGlobals()
     {
         GateAttribute = gates.data();
-        SkillAttribute = skills.data();
         ItemAttribute = items.data();
         CharacterMachine = machine.get();
         CharacterAttribute = &machine->Character;
@@ -223,7 +223,6 @@ struct GameGlobals
     ~GameGlobals()
     {
         GateAttribute = nullptr;
-        SkillAttribute = nullptr;
         ItemAttribute = nullptr;
         CharacterMachine = nullptr;
         CharacterAttribute = nullptr;

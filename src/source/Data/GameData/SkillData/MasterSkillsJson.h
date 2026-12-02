@@ -28,9 +28,8 @@ std::string WriteMasterSkillsJson(std::span<const MasterSkillDefinition> skills)
 void ValidateMasterSkills(std::span<const MasterSkillDefinition> skills, std::span<const size_t> entries,
                           const std::string& source, std::vector<Items::ItemDataIssue>& issues);
 
-// The checks against the buffs: castsBuff names a buff of the list, and the attribute a skill raises is a power-up of
-// the buff it casts. `castBuff` gives the buff number a skill casts (FindMasterSkillBuff, as the skill tooltip finds
-// it); where it gives 0, or is empty, the entry's own castsBuff counts.
+// The check against the buffs: the attribute a skill raises is a power-up of the buff it casts. `castBuff` gives the
+// buff number a skill casts (FindSkillDataBuff, as the skill tooltip finds it).
 void ValidateMasterSkillBuffs(std::span<const MasterSkillDefinition> skills, std::span<const size_t> entries,
                               std::span<const Buffs::BuffDefinition> buffs,
                               const std::function<int(int skill)>& castBuff, const std::string& source,

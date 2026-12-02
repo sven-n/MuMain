@@ -31,6 +31,7 @@
 #include "GameLogic/Pets/PetStats.h"
 #include "GameLogic/Combat/CriticalDamageBonus.h"
 #include "GameLogic/Combat/CriticalDamageRate.h"
+#include "GameLogic/Skills/MasterSkillLevels.h"
 
 #include <RmlUi/Core/DataModelHandle.h>
 #include <RmlUi/Core/ElementDocument.h>
@@ -43,13 +44,13 @@ namespace
 {
     float GetMasterSkillValue(ActionSkillType skill)
     {
-        return CharacterAttribute->MasterSkillInfo[skill].GetSkillValue();
+        return g_MasterSkillLevels.Get(skill).GetSkillValue();
     }
 
     float GetMasterSkillValue(ActionSkillType firstSkill, ActionSkillType secondSkill)
     {
-        const auto firstSkillInfo = CharacterAttribute->MasterSkillInfo[firstSkill];
-        const auto secondSkillInfo = CharacterAttribute->MasterSkillInfo[secondSkill];
+        const auto firstSkillInfo = g_MasterSkillLevels.Get(firstSkill);
+        const auto secondSkillInfo = g_MasterSkillLevels.Get(secondSkill);
 
         if (secondSkillInfo.GetSkillLevel() > firstSkillInfo.GetSkillLevel())
         {

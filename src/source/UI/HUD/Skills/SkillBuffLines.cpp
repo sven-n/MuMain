@@ -5,6 +5,7 @@
 #include "Data/GameData/BuffData/BuffLineTexts.h"
 #include "GameLogic/Buffs/BuffLineFormat.h"
 #include "Engine/Object/ZzzInfomation.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 
 #include <cmath>
 #include <cwchar>
@@ -172,10 +173,7 @@ void AddMasterLines(Model& model, const SkillBuffValue& value, const ValueStyle&
         }
         Line& line = StartLine(model, LineColor::Gray);
         AppendFilled(line.text, PartIndent, L"");
-        if (master.skill >= 0 && master.skill < MAX_SKILLS && SkillAttribute != nullptr)
-        {
-            AppendFilled(line.text, SkillAttribute[master.skill].Name, L"");
-        }
+        AppendFilled(line.text, g_SkillDatabase.Get(master.skill).Name, L"");
         AppendFilled(line.text, L": ", L"");
         AppendFilled(line.text, amount, L"");
     }

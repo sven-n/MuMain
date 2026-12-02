@@ -7,6 +7,7 @@
 #include "Core/Globals/_define.h"
 #include "Data/GameData/ItemData/ItemJsonCommon.h"
 #include "Data/GameData/ItemData/ItemOptionsJson.h"
+#include "Data/GameData/SkillData/SkillNumber.h"
 
 #include <algorithm>
 #include <cmath>
@@ -490,7 +491,8 @@ private:
 
     bool ReadCancelSkill(const OrderedJson& json, int& skill)
     {
-        return !json.contains(Keys::CancelSkill) || ReadWhole(json, Keys::CancelSkill, 1, MAX_SKILLS - 1, skill);
+        return !json.contains(Keys::CancelSkill) ||
+               ReadWhole(json, Keys::CancelSkill, 1, Skills::MaxSkillNumber, skill);
     }
 
     // Warns about the keys of `json`, the field `field` (a full field name), that `keys` lacks.
