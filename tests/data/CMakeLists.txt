@@ -281,6 +281,7 @@ target_compile_definitions(test_item_database_files PRIVATE
 mu_add_test(
     NAME skill_data_tests
     SOURCES
+        test_skill_buffs.cpp
         test_skill_database.cpp
         test_skill_rows.cpp
         test_skills_json.cpp
@@ -291,6 +292,7 @@ mu_add_test(
 target_compile_definitions(skill_data_tests PRIVATE
     MU_TEST_DATA_DIR="${CMAKE_SOURCE_DIR}/src/bin/Data"
     MU_SKILL_ROWS_BASELINE="${CMAKE_CURRENT_SOURCE_DIR}/baseline/SkillRows.txt"
+    MU_SKILL_BUFFS_BASELINE="${CMAKE_CURRENT_SOURCE_DIR}/baseline/SkillBuffs.txt"
 )
 
 # Animates the shipped player model the way the character pre-pass does, and
