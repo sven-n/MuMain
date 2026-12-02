@@ -11,7 +11,6 @@
 #include "Data/DataHandler/ItemData/ItemDataHandler.h"
 #include "I18N/All.h"
 #include "Data/DataHandler/MonsterData/MonsterDataHandler.h"
-#include "Data/DataHandler/SkillData/SkillDataHandler.h"
 #include "Data/GameData/BuffData/BuffDatabase.h"
 #include "Data/GameData/ItemData/ItemDatabase.h"
 #include "Data/GameData/ItemData/ItemDescriptionPlaceholders.h"

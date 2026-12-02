@@ -17,7 +17,6 @@ src/source/Data/DataHandler/ItemData/ItemDataExportAsCSV.cpp	fopen	1	editor expo
 src/source/Data/DataHandler/ItemData/ItemDataExportS6E3.cpp	fopen	1	editor export, writes a file
 src/source/Data/DataHandler/ItemData/ItemDataLoader.cpp	fopen	1	editor-only import (item .bmd)
 src/source/Data/DataHandler/SkillData/SkillDataExportAsCSV.cpp	fopen	1	editor export, writes a file
-src/source/Data/DataHandler/SkillData/SkillDataExportS6E3.cpp	fopen	1	editor export, writes a file
 src/source/Data/DataHandler/TextFile.cpp	filesystem probe	1	writes content (keeps the old bytes to roll back)
 src/source/Data/DataHandler/TextFile.cpp	ifstream	1	writes content (keeps the old bytes to roll back)
 src/source/Data/GameConfig/PersonalTuning.cpp	filesystem probe	2	per-user file in the user folder, not content

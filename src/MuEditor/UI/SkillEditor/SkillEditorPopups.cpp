@@ -27,10 +27,6 @@ void CSkillEditorPopups::RenderPopups()
     RenderSimplePopup("Save Success", I18N::Editor::SkillsSavedSuccessfully);
     RenderSimplePopup("Save Failed", I18N::Editor::FailedToSaveSkills);
 
-    // Legacy Export popups
-    RenderSimplePopup("Export S6E3 Success", I18N::Editor::ExportedAsLegacyFormatSuccessfully);
-    RenderSimplePopup("Export S6E3 Failed", I18N::Editor::FailedToExportAsLegacyFormat);
-
     // CSV Export popups
     RenderSimplePopup("Export CSV Success", I18N::Editor::SkillsExportedAsCSVSuccessfully);
     RenderSimplePopup("Export CSV Failed", I18N::Editor::FailedToExportSkillAttributesAsCSV);

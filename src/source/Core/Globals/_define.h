@@ -394,8 +394,6 @@ constexpr int ITEM_GROUP_ETC = 15;
 
 #define MAX_MONSTER			1024
 
-// The skill records of Skill_<language>.bmd.
-#define MAX_SKILLS			650
 // Skill slots of the hero: a slot index is a byte on the wire.
 #define MAX_SKILL_SLOTS 256
 

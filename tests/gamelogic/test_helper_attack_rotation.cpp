@@ -660,7 +660,7 @@ TEST_CASE("Resource shortages reach execution while unlearned skills are skipped
     fixture.rotation.Complete(SkillResult::Cast);
     CHECK(fixture.Select() == ExtraTwo);
     CHECK_FALSE(GameLogic::Automation::IsAttackSkillAvailable(AT_SKILL_UNDEFINED));
-    CHECK_FALSE(GameLogic::Automation::IsAttackSkillAvailable(static_cast<ActionSkillType>(MAX_SKILLS)));
+    CHECK_FALSE(GameLogic::Automation::IsAttackSkillAvailable(static_cast<ActionSkillType>(g_SkillDatabase.Count())));
 }
 
 TEST_CASE("Automatic eligibility retains attributes and skill-use conditions [helper_rotation]")

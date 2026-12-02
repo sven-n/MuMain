@@ -11,7 +11,10 @@
 class SkillTableScope
 {
 public:
-    explicit SkillTableScope(int count = MAX_SKILLS)
+    // As many rows as the original skill files had.
+    static constexpr int DefaultRows = 650;
+
+    explicit SkillTableScope(int count = DefaultRows)
         : m_previous(g_SkillDatabase.Replace(std::vector<SKILL_ATTRIBUTE>(static_cast<size_t>(count))))
     {
     }

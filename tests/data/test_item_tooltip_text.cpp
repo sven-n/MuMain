@@ -156,7 +156,7 @@ TEST_CASE("A tooltip text's skill name is looked up when the text is written [da
     CHECK(std::wstring(row, TooltipText::Write(compiled, 0, values, row, std::size(row))) == L"Skill: {skill} (wings)");
 
     // Once the skill list is there, the same compiled text writes the skill's name.
-    std::vector<SKILL_ATTRIBUTE> skills(MAX_SKILLS);
+    std::vector<SKILL_ATTRIBUTE> skills(31);
     std::wcscpy(skills[30].Name, L"Twister");
     g_SkillDatabase.Replace(std::move(skills));
     CHECK(std::wstring(row, TooltipText::Write(compiled, 0, values, row, std::size(row))) == L"Skill: Twister (wings)");
