@@ -778,6 +778,8 @@ TEST_CASE("Moving item models swaps their data and their opened models [data][it
     TestItemModelSlots slots;
     ItemModelDefinition parchment = MakeSharedModelItem(19, "", "Data/Item/rollofpaper.bmd");
     parchment.material.specular = 0.5;
+    parchment.material.roughness = 0.3;
+    parchment.material.metallic = 1.0;
     ItemModelDefinition secondParchment = MakeSharedModelItem(20, "", "Data/Item/rollofpaper.bmd");
     secondParchment.material.specular = 0.25;
     g_ItemModelDatabase.Build(std::vector<ItemModelDefinition>{parchment, secondParchment},
@@ -810,6 +812,8 @@ TEST_CASE("Moving item models swaps their data and their opened models [data][it
         CHECK(g_ItemModelDatabase.GetVersion() != version);
         CHECK(emptySlot.Meshs == parchmentMeshes);
         CHECK(emptySlot.SpecularStrength == 0.5f);
+        CHECK(emptySlot.Roughness == 0.3f);
+        CHECK(emptySlot.Metallic == 1.0f);
         // The data is still the moved slot's alone; it is not shared.
         CHECK_FALSE(emptySlot.SharesData());
         CHECK(emptySlot.GetDataUserCount() == 1);
@@ -817,6 +821,8 @@ TEST_CASE("Moving item models swaps their data and their opened models [data][it
         CHECK(parchmentSlot.NumMeshs == 0);
         CHECK(parchmentSlot.GetDataUserCount() == 0);
         CHECK(parchmentSlot.SpecularStrength == 0.f);
+        CHECK_FALSE(parchmentSlot.Roughness);
+        CHECK_FALSE(parchmentSlot.Metallic);
         CHECK(gLoadData.GetModelFile(ToModelSlot(emptyType)).find(L"rollofpaper") != std::wstring::npos);
 
         // Back again; the data stayed loaded all along.
@@ -824,6 +830,7 @@ TEST_CASE("Moving item models swaps their data and their opened models [data][it
         ModelLoader::SwapOpenedModels(emptyType, parchmentType);
         CHECK(parchmentSlot.Meshs == parchmentMeshes);
         CHECK(parchmentSlot.SpecularStrength == 0.5f);
+        CHECK(parchmentSlot.Metallic == 1.0f);
         CHECK(emptySlot.Meshs == nullptr);
         REQUIRE(g_ItemModelDatabase.Find(parchmentType) != nullptr);
         CHECK(g_ItemModelDatabase.Find(parchmentType)->number == 19);
@@ -838,6 +845,9 @@ TEST_CASE("Moving item models swaps their data and their opened models [data][it
         CHECK(secondSlot.Meshs == parchmentMeshes);
         CHECK(parchmentSlot.SpecularStrength == 0.25f);
         CHECK(secondSlot.SpecularStrength == 0.5f);
+        CHECK_FALSE(parchmentSlot.Roughness);
+        CHECK(secondSlot.Roughness == 0.3f);
+        CHECK(secondSlot.Metallic == 1.0f);
         REQUIRE(g_ItemModelDatabase.Find(parchmentType) != nullptr);
         CHECK(g_ItemModelDatabase.Find(parchmentType)->number == 19);
         CHECK(g_ItemModelDatabase.Find(parchmentType)->material.specular == 0.25);

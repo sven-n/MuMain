@@ -1525,7 +1525,7 @@ and server share.
 | `effect` | What the model does before it is drawn (sprites and particles on its bones, a pulsing glow mesh, ...), see below. Optional. |
 | `effectValues` | The values the item sets for the fields of its effect that each item sets, like `renderStyleValues`. Optional. |
 | `cloth` | `true` for capes that are worn as cloth: when one is put on or taken off, the character's cloth is deleted, so the next cape builds its own. Optional. The flag does not make a cape cloth; which capes are drawn as cloth, and how, is still decided in code. |
-| `material` | `{ "specular": 0.5 }`: the strength of the highlight under Enhanced lighting, 0 (none) to 1; see [enhanced-look.md](enhanced-look.md). Optional. |
+| `material` | `{ "specular": 0.5, "roughness": 0.4, "metallic": 1 }`: `specular` is the strength of the highlight under Enhanced lighting, 0 (none) to 1; see [enhanced-look.md](enhanced-look.md). `roughness` and `metallic` (0 to 1, glTF's metallic-roughness values) are for a surface shading that uses them (a frame extension's `AdjustSurfaceMaterial`); the built-in shading ignores them. Each is optional. |
 
 `inventory` and `ground` hold these values; a missing value has the
 default, which is the look of items without values of their own:

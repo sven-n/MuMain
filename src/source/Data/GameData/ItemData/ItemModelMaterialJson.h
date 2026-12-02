@@ -6,15 +6,15 @@
 
 // The surface of the item model files under Enhanced lighting:
 //
-//   "material": { "specular": 0.6 }
+//   "material": { "specular": 0.6, "roughness": 0.5, "metallic": 1 }
 //
-// Values equal to their default (ItemMaterial) are left out, and so is
-// "material" without other values.
+// Each value is 0 to 1. Values equal to their default (ItemMaterial) are left
+// out, and so is "material" without other values.
 namespace Data::Items::MaterialJson
 {
 constexpr const char* MaterialKey = "material";
 
-constexpr double MaxSpecular = 1.0;
+constexpr double MaxValue = 1.0;
 
 // Adds the material of the model to its JSON object.
 void Write(const ItemModelDefinition& model, Json::OrderedJson& json);
