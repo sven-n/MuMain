@@ -22,6 +22,8 @@ src/bin/Data/Local/ServerList.json text eol=lf
 src/bin/Data/Render/Look.json text eol=lf
 # The monster list is written by the editor's monster tools with LF.
 src/bin/Data/Monsters/**/*.json text eol=lf
+# The skill data is written by the Skill Editor with LF.
+src/bin/Data/Skills/*.json text eol=lf
 # The creation baseline of the effect recorder is compared line by line on every platform.
 tests/effects/baseline/*.txt text eol=lf
 # So is the draw baseline of the render styles in data.
