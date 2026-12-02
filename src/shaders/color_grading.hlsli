@@ -1,8 +1,8 @@
 // color_grading.hlsli — how the composite turns the scene (after its ambient occlusion) and its bloom
 // `glow` into graded display colour: tone_map.hlsli's SceneToDisplay, then the grading table blended
 // in at gradingStrength. A look that grades elsewhere (before the tone map, or baked into the table
-// with it) replaces only SceneToGradedDisplay. The table is the map's, or the one a frame extension
-// supplies (mu::GradingTable); gradingStrength is 0 when none is bound.
+// with it) replaces only SceneToGradedDisplay. The table is the map's, blended at the look's strength, or
+// the one a frame extension supplies (mu::GradingTable), at strength 1; gradingStrength is 0 when none is bound.
 // Included by post_composite.frag.hlsl after tone_map.hlsli and the uniforms and textures it reads.
 #ifndef MU_COLOR_GRADING_HLSLI
 #define MU_COLOR_GRADING_HLSLI

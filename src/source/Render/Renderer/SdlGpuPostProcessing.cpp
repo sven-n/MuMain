@@ -407,8 +407,12 @@ void SdlGpuPostProcessing::DrawComposite(SDL_GPUCommandBuffer* commandBuffer, SD
     // A frame extension's table takes the place of the map's.
     SDL_GPUTexture* const extensionTable = ExtensionGradingTexture(frame);
     SDL_GPUTexture* const table = extensionTable ? extensionTable : m_gradingTexture;
+    using Render::PostProcessing::GradingTableSource;
+    const GradingTableSource tableSource = extensionTable     ? GradingTableSource::Extension
+                                           : m_gradingEnabled ? GradingTableSource::Map
+                                                              : GradingTableSource::None;
     const float gradingStrength = Render::PostProcessing::CompositeGradingStrength(
-        extensionTable || m_gradingEnabled, view != PostProcessingView::Scene, look.gradingStrength);
+        tableSource, view != PostProcessingView::Scene, look.gradingStrength);
     const bool grading = gradingStrength > 0.0f;
     if (view != PostProcessingView::Scene)
     {
@@ -538,18 +542,25 @@ bool SdlGpuPostProcessing::UploadGradingTable(SDL_GPUTexture* texture, const voi
 
 SDL_GPUTexture* SdlGpuPostProcessing::ExtensionGradingTexture(const FrameDescription& frame)
 {
+    using Render::PostProcessing::GradingUpload;
     const mu::GradingTable* table = mu::GradingTableFor(frame, mu::FrameExtensions());
-    constexpr Uint32 HalfTexelBytes = 8u;
-    constexpr Uint32 ByteCount = GradingTableWidth * GradingTableHeight * HalfTexelBytes;
-    if (!table || table->rgbaHalf.size_bytes() != ByteCount)
+    if (!table)
     {
         return nullptr;
     }
-    if (m_extensionGradingRevision == table->revision)
+    constexpr Uint32 HalfTexelBytes = 8u;
+    constexpr Uint32 ByteCount = GradingTableWidth * GradingTableHeight * HalfTexelBytes;
+    const Render::PostProcessing::GradingTableKey key{table, table->revision};
+    switch (Render::PostProcessing::ExtensionGradingUpload(m_extensionGradingUploaded, m_extensionGradingFailed, key))
     {
+    case GradingUpload::UseUploaded:
         return m_extensionGradingTexture;
+    case GradingUpload::Skip:
+        return nullptr;
+    case GradingUpload::Upload:
+        break;
     }
-    if (!m_extensionGradingTexture)
+    if (!m_extensionGradingTexture && table->rgbaHalf.size_bytes() == ByteCount)
     {
         SDL_GPUTextureCreateInfo info{};
         info.type = SDL_GPU_TEXTURETYPE_2D;
@@ -562,12 +573,21 @@ SDL_GPUTexture* SdlGpuPostProcessing::ExtensionGradingTexture(const FrameDescrip
         info.sample_count = SDL_GPU_SAMPLECOUNT_1;
         m_extensionGradingTexture = SDL_CreateGPUTexture(m_device, &info);
     }
-    m_extensionGradingRevision.reset();
-    if (!m_extensionGradingTexture || !UploadGradingTable(m_extensionGradingTexture, table->rgbaHalf.data(), ByteCount))
+    m_extensionGradingUploaded.reset();
+    if (table->rgbaHalf.size_bytes() != ByteCount || !m_extensionGradingTexture ||
+        !UploadGradingTable(m_extensionGradingTexture, table->rgbaHalf.data(), ByteCount))
     {
+        m_extensionGradingFailed = key;
+        const bool sized = table->rgbaHalf.size_bytes() == ByteCount;
+        mu::log::Get("render")->warn("SDL_gpu -- a frame extension's grading table (revision {}) cannot be used, the "
+                                     "map's table stands in: {}",
+                                     table->revision,
+                                     sized ? std::string(SDL_GetError())
+                                           : std::to_string(table->rgbaHalf.size_bytes()) + " bytes, not " +
+                                                 std::to_string(ByteCount));
         return nullptr;
     }
-    m_extensionGradingRevision = table->revision;
+    m_extensionGradingUploaded = key;
     return m_extensionGradingTexture;
 }
 
@@ -583,7 +603,8 @@ void SdlGpuPostProcessing::Release()
     ReleaseTexture(m_device, m_gradingTexture);
     m_gradingEnabled = false;
     ReleaseTexture(m_device, m_extensionGradingTexture);
-    m_extensionGradingRevision.reset();
+    m_extensionGradingUploaded.reset();
+    m_extensionGradingFailed.reset();
     if (m_pointSampler)
     {
         SDL_ReleaseGPUSampler(m_device, m_pointSampler);

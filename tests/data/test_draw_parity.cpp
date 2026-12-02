@@ -445,6 +445,7 @@ TEST_CASE("The parity log tells GPU draws apart by every skinning parameter [dra
     CHECK(differs([](mu::SkinningParameters& p) { p.lightEnabled = true; }));
     CHECK(differs([](mu::SkinningParameters& p) { p.surface.specularStrength = 0.5f; }));
     CHECK(differs([](mu::SkinningParameters& p) { p.surface.mesh = 1; }));
+    CHECK(differs([](mu::SkinningParameters& p) { p.surface.skinOrHair = true; }));
     CHECK(differs([](mu::SkinningParameters& p) { p.surface.model = "Helm"; }));
     CHECK(differs([](mu::SkinningParameters& p) { p.normalTextureId = 3u; }));
     CHECK(differs([](mu::SkinningParameters& p) { p.normalMapScale = 1.f; }));

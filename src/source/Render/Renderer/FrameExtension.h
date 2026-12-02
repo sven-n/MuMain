@@ -5,6 +5,8 @@
 #include <span>
 #include <string_view>
 
+#include "Render/Renderer/SurfaceMaterial.h"
+
 // A graphics feature kept out of the renderer's own code: the renderer asks every registered
 // extension, in order, at fixed points of the frame. With none registered (the default) every frame is
 // drawn as before. An extension registers itself once at startup, from its own source file (a static
@@ -22,26 +24,14 @@ struct DynamicLightsUniform;
 using DrawParameters = std::array<float, 2>;
 // Per-frame values for the composite's tone_map.hlsli (CompositeUniforms::toneMapParameters).
 using ToneMapParameters = std::array<float, 4>;
-// Per-draw values for skinned_lit's surface_shading.hlsli: x the model's specular strength, y to w lanes
-// extensions own.
-using SurfaceMaterial = std::array<float, 4>;
-
 // A colour grading table an extension supplies in place of the map's: the 32x32x32 cube in
 // Render::PostProcessing::ColorGradingTable.h's layout, as RGBA half floats, rows top to bottom.
-// color_grading.hlsli reads it; `revision` changes whenever the texels do, and only then is it uploaded.
+// color_grading.hlsli reads it whole (grading strength 1: the table bakes its own). A table and revision fix
+// the texels: the composite uploads them only when either changes, so new texels need a new revision.
 struct GradingTable
 {
     std::span<const std::uint16_t> rgbaHalf;
     std::uint64_t revision = 0;
-};
-
-// The mesh an Enhanced lit model draw shades, for looking up its surface material.
-struct SurfaceSource
-{
-    std::string_view model; // the model's name (BMD::Name)
-    int mesh = 0;           // the mesh's index in the model
-    bool skinOrHair = false;
-    float specularStrength = 0.0f; // Blinn-Phong strength the item model declares; 0 = no highlight
 };
 
 class FrameExtension
@@ -67,7 +57,8 @@ public:
     // Sets the lanes of the composite's tone-map parameters it owns. They start at 0. The composite shows
     // the HDR scene when frame.hdrScene and frame.view is PostProcessingView::Scene.
     virtual void AdjustToneMapParameters(const FrameDescription& /*frame*/, ToneMapParameters& /*parameters*/) const {}
-    // Sets the lanes of an Enhanced lit model draw's surface material it owns. They start at 0.
+    // Sets the lanes y to w of an Enhanced lit model draw's surface material it owns; they start at 0. Lane x is
+    // the model's specular strength. `source.model` is only valid during the call.
     virtual void AdjustSurfaceMaterial(const FrameDescription& /*frame*/, const SurfaceSource& /*source*/,
                                        SurfaceMaterial& /*material*/) const
     {

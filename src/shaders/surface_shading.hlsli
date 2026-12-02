@@ -17,6 +17,7 @@ struct Surface
     float3 light;          // the model light vector as passed: not unit length in Classic
     float lightDot;        // dot(the shading normal, light), as the diffuse curve reads it
     float sunLight;        // 1 where the sun reaches, less in its shadow and under clouds
+    // Unused by this Blinn-Phong surface; there for a replacement that lights per light (point lights, GGX).
     float3 worldPosition;  // world space, for the point lights
     float3 worldNormal;    // unit, world space
     bool inWorld;          // false for a model drawn for the UI: no point lights, no sun shadow
