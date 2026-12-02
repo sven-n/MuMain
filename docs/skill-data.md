@@ -32,6 +32,7 @@ The entries are sorted by number. A field whose value is 0 is left out.
 | Field | Meaning |
 |---|---|
 | `number` | The skill number the server sends (1 to 65535). The table has a row for every number up to the highest one in the file; a number without an entry reads as an empty row and is no skill. |
+| `name` | Optional: the name other data uses for the skill, letters and digits, used once. |
 | `displayName` | The name, in every language the game has; a language without one shows the English. A name longer than 49 letters is cut. |
 | `requirements` | What the hero needs to use the skill, named as the items name them: `level`, `strength`, `dexterity`, `leadership` and, for a skill without a `level`, `energy`. |
 | `energyPerLevel` | For a skill with a `level`: the factor the energy it needs grows with: 20 + factor × level × 4 / 100 (10 + ... for a Dark Knight, × 3 / 100 for Summon Explosion and Requiem). Only with a `level`. |
@@ -50,7 +51,7 @@ The entries are sorted by number. A field whose value is 0 is left out.
 | `effect` | The buff the skill casts when Data/Skills/MasterSkills.json names none, by buff number; 0 for none. |
 | `icon` | The icon the HUD draws: `{"atlas": "skill2", "column": 3, "row": 8}`, an atlas (`skill1`, `skill2`, `skill3`, `command`: 12 x 9 cells; `master`: 25 x 18) and a cell. Left out, the HUD picks the icon by its rule for the skill number. |
 
-A number used twice, an unknown class, a value out of its field's range or a
+A number or a name used twice, an unknown class, a value out of its field's range or a
 field of the wrong form stops the game. A field the game doesn't know, a text in
 a language the game has no texts in and a name longer than 49 letters (it is
 cut) are warnings. All of them go to the log and show in the editor's Data Checks

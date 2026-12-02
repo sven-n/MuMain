@@ -25,6 +25,7 @@ namespace Keys
 {
 constexpr const char* Skills = "skills";
 constexpr const char* Number = "number";
+constexpr const char* Name = "name";
 constexpr const char* DisplayName = "displayName";
 constexpr const char* ClassRequirements = "classRequirements";
 constexpr const char* Requirements = "requirements";
@@ -110,8 +111,9 @@ template <typename TAttribute, typename TVisit> void VisitFieldsAfterClasses(TAt
 
 Items::Json::KeySet MakeEntryKeys()
 {
-    Items::Json::KeySet keys{Keys::Number,         Keys::DisplayName,       Keys::Requirements,
-                             Keys::EnergyPerLevel, Keys::ClassRequirements, Keys::Icon};
+    Items::Json::KeySet keys{Keys::Number,       Keys::Name,           Keys::DisplayName,
+                             Keys::Requirements, Keys::EnergyPerLevel, Keys::ClassRequirements,
+                             Keys::Icon};
     const SKILL_ATTRIBUTE skill{};
     const auto add = [&](const char* key, const auto&) { keys.insert(key); };
     VisitFieldsBeforeClasses(skill, add);
@@ -175,7 +177,7 @@ public:
             return Fail("", "must be an object");
         }
         SKILL_ATTRIBUTE& attribute = skill.attribute;
-        bool valid = ReadWhole(json, "", Keys::Number, 1, MaxSkillNumber, skill.number) &&
+        bool valid = ReadWhole(json, "", Keys::Number, 1, MaxSkillNumber, skill.number) && ReadName(json, skill.name) &&
                      ReadDisplayName(json, skill.displayName);
         const auto readField = [&](const char* key, auto& value)
         {
@@ -270,6 +272,15 @@ private:
             skill.Energy = factor;
         }
         return true;
+    }
+
+    bool ReadName(const OrderedJson& json, std::string& name)
+    {
+        return !json.contains(Keys::Name) ||
+               Items::Json::ReadNameField(
+                   json, Keys::Name, SkillField(m_index, ""), name,
+                   [this](const std::string& field, const std::string& message)
+                   { AddIssue(m_issues, ItemDataIssueSeverity::Fatal, m_source, field, message); });
     }
 
     // A named field: one of its names, or its missing value when left out.
@@ -416,6 +427,10 @@ OrderedJson WriteEntry(const SkillDefinition& definition)
     const SKILL_ATTRIBUTE& skill = definition.attribute;
     OrderedJson json = OrderedJson::object();
     json[Keys::Number] = definition.number;
+    if (!definition.name.empty())
+    {
+        json[Keys::Name] = definition.name;
+    }
     json[Keys::DisplayName] = Items::Json::WriteLocalizedString(definition.displayName);
     const auto writeField = [&](const char* key, const auto& value)
     {
@@ -540,9 +555,18 @@ void ValidateSkills(std::span<const SkillDefinition> skills, std::span<const siz
 {
     const auto fileEntry = [&](size_t position) { return position < entries.size() ? entries[position] : position; };
     std::map<int, size_t> numbers;
+    std::map<std::string, size_t, std::less<>> names;
     for (size_t position = 0; position < skills.size(); ++position)
     {
         const SkillDefinition& skill = skills[position];
+        if (!skill.name.empty())
+        {
+            if (const auto [found, added] = names.emplace(skill.name, position); !added)
+            {
+                AddIssue(issues, ItemDataIssueSeverity::Fatal, source, SkillField(fileEntry(position), Keys::Name),
+                         skill.name + " is skills[" + std::to_string(fileEntry(found->second)) + "] too");
+            }
+        }
         if (const auto [found, added] = numbers.emplace(skill.number, position); !added)
         {
             AddIssue(issues, ItemDataIssueSeverity::Fatal, source, SkillField(fileEntry(position), Keys::Number),

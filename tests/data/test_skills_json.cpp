@@ -115,6 +115,14 @@ TEST_CASE("Skills.json: a number used twice or an unknown class stops the game, 
 {
     const std::string poison = R"({"number": 1, "displayName": {"en": "Poison"}})";
     CHECK(FatalField(Read(poison + "," + poison)) == "skills[1].number");
+    // The name is optional, and unique among the skills.
+    const ReadResult named = Read(R"({"number": 1, "name": "poison", "displayName": "Poison"})");
+    REQUIRE(named.skills.size() == 1);
+    CHECK(named.skills.front().name == "poison");
+    CHECK(Data::Skills::WriteSkillsJson(named.skills).find(R"("name": "poison")") != std::string::npos);
+    CHECK(FatalField(Read(R"({"number": 1, "name": "poison", "displayName": "A"},
+                            {"number": 2, "name": "poison", "displayName": "B"})")) == "skills[1].name");
+    CHECK(FatalField(Read(R"({"number": 1, "name": "no name", "displayName": "A"})")) == "skills[0].name");
     CHECK(FatalField(Read(R"({"number": 1, "displayName": "Poison", "classRequirements": {"wizard": 1}})")) ==
           "skills[0].classRequirements.wizard");
     // A long name is cut, as the buff names are.

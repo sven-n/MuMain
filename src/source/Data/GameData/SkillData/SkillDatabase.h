@@ -77,6 +77,8 @@ private:
     std::vector<SKILL_ATTRIBUTE> m_rows;
     // By skill number: the name in every language; empty for a number without a skill.
     std::vector<LocalizedString> m_names;
+    // By skill number: the name other data uses (SkillDefinition::name); empty for none.
+    std::vector<std::string> m_ids;
     std::string m_locale{LocalizedString::NeutralLocale};
 };
 } // namespace Data::Skills

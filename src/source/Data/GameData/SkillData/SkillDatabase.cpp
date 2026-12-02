@@ -47,10 +47,12 @@ void SkillDatabase::Build(std::span<const SkillDefinition> skills, std::string_v
     }
     m_rows.assign(static_cast<size_t>(highest + 1), SKILL_ATTRIBUTE{});
     m_names.assign(static_cast<size_t>(highest + 1), LocalizedString{});
+    m_ids.assign(static_cast<size_t>(highest + 1), std::string{});
     for (const SkillDefinition& skill : skills)
     {
         m_rows[skill.number] = skill.attribute;
         m_names[skill.number] = skill.displayName;
+        m_ids[skill.number] = skill.name;
     }
     m_locale = locale;
     FillNames();
@@ -80,6 +82,7 @@ void SkillDatabase::Swap(int first, int second)
     }
     std::swap(m_rows[first], m_rows[second]);
     std::swap(m_names[first], m_names[second]);
+    std::swap(m_ids[first], m_ids[second]);
 }
 
 std::vector<SkillDefinition> SkillDatabase::GetDefinitions() const
@@ -94,6 +97,7 @@ std::vector<SkillDefinition> SkillDatabase::GetDefinitions() const
         }
         SkillDefinition skill;
         skill.number = static_cast<int>(number);
+        skill.name = m_ids[number];
         skill.displayName = m_names[number];
         // A name the table cut is unchanged unless the editor changed it.
         if (row.Name != RowName(skill.displayName.Get(m_locale)))
@@ -111,6 +115,7 @@ std::vector<SKILL_ATTRIBUTE> SkillDatabase::Replace(std::vector<SKILL_ATTRIBUTE>
 {
     std::swap(m_rows, rows);
     m_names.assign(m_rows.size(), LocalizedString{});
+    m_ids.assign(m_rows.size(), std::string{});
     return rows;
 }
 } // namespace Data::Skills

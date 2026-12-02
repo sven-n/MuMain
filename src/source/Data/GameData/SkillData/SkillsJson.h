@@ -31,8 +31,8 @@ void ReadSkillsJson(std::string_view text, const std::string& source, std::vecto
 // The file's text, the entries in their order.
 std::string WriteSkillsJson(std::span<const SkillDefinition> skills);
 
-// What the reader cannot see in one entry: a number used twice (fatal). The problems name skills[i] by `entries` (the
-// file's indices from ReadSkillsJson), or by their position in `skills` without them.
+// What the reader cannot see in one entry: a number or a name used twice (fatal). The problems name skills[i] by
+// `entries` (the file's indices from ReadSkillsJson), or by their position in `skills` without them.
 void ValidateSkills(std::span<const SkillDefinition> skills, std::span<const size_t> entries, const std::string& source,
                     std::vector<Items::ItemDataIssue>& issues);
 
