@@ -40,11 +40,11 @@ The entries are sorted by number. A field whose value is 0 is left out.
 | `mana`, `abilityGauge` | What a cast costs: mana and AG. |
 | `distance` | The range, in tiles. |
 | `delay` | The cooldown, in milliseconds. |
-| `masteryType` | The element whose set options raise the skill's damage: `ice`, `poison`, `lightning`, `fire`, `earth`, `wind` or `water`; left out for none. |
-| `useType` | `master` a master skill, `brand` a brand, `masterTree` a master tree skill, `masterTreeCast` a master tree skill that is cast (`SKILL_USE_TYPE_*`); left out for a normal skill. |
+| `masteryType` | The element whose set options raise the skill's damage: `ice`, `poison`, `lightning`, `fire`, `earth`, `wind` or `water`; left out for none (`none` is not a name). |
+| `useType` | `master` a master skill, `brand` a brand, `masterTree` a master tree skill, `masterTreeCast` a master tree skill that is cast (`SKILL_USE_TYPE_*`); left out for a normal skill (`normal` reads the same). |
 | `killCount` | The kills a guild or Illusion Temple skill costs. |
 | `classRequirements` | The classes that learn the skill and the class stage they need, by class: `darkWizard`, `darkKnight`, `fairyElf`, `magicGladiator`, `darkLord`, `summoner`, `rageFighter`. A class that is left out can't learn it. |
-| `type` | `buff`, `debuff` or `friendly` (`eTypeSkill`); left out for an attack. |
+| `type` | `buff`, `debuff` or `friendly` (`eTypeSkill`); left out for an attack (`attack` reads the same). |
 | `buff` | The buff the skill casts, by buff number (`Data/Buffs/Buffs.json`); a master skill without one casts the buff of the base skill it builds on. Left out for none. |
 | `icon` | The icon the HUD draws: `{"atlas": "skill2", "column": 3, "row": 8}`, an atlas (`skill1`, `skill2`, `skill3`, `command`: 12 x 9 cells; `master`: 25 x 18) and a cell. Left out, the HUD picks the icon by its rule for the skill number. |
 
@@ -85,7 +85,8 @@ The entries are sorted by skill. A field whose value is 0 is left out.
 | `raises`, `how`, `extendsDuration` | What the skill adds to the buff its skill casts ([buff-data.md](buff-data.md#master-skills)). |
 
 The tree layout and its texts are still `MasterSkillTreeData.bmd` and
-`MasterSkillTooltip_<lang>.bmd`.
+`MasterSkillTooltip_<lang>.bmd`. No editor tool writes `MasterSkills.json`
+yet; the Skill Editor edits `Skills.json` only.
 
 Checks across the files: an entry for a number without a skill in
 `Skills.json`, an attribute that is no power-up of the buff the skill casts

@@ -75,14 +75,16 @@ TEST_CASE("Master skills: an entry for a skill the skill table does not have is 
 {
     std::vector<Data::Skills::MasterSkillDefinition> masters(2);
     masters[0].skill = 300;
+    masters[0].brand = 22;
     masters[1].skill = 700;
     std::vector<Data::Items::ItemDataIssue> issues;
     Data::Skills::ValidateMasterSkillNumbers(
         masters, [](int skill) { return skill == 300; }, "MasterSkills.json", issues);
 
-    REQUIRE(issues.size() == 1);
-    CHECK(issues.front().severity == Data::Items::ItemDataIssueSeverity::Error);
-    CHECK(issues.front().field == "masterSkills[1].skill");
+    REQUIRE(issues.size() == 2);
+    CHECK(issues[0].severity == Data::Items::ItemDataIssueSeverity::Error);
+    CHECK(issues[0].field == "masterSkills[0].brand");
+    CHECK(issues[1].field == "masterSkills[1].skill");
 }
 
 TEST_CASE("Skill references: an item's skill and skill values and a buff's cancelSkill name skills of the table")

@@ -99,7 +99,7 @@ TEST_CASE("Skills.json: the table has a row up to the highest number and the edi
     CHECK(changed.front().displayName.GetOwn("pt") == "Veneno");
 }
 
-TEST_CASE("Skills.json: every shipped master skill is a skill of the table")
+TEST_CASE("Skills.json: every shipped master skill and the skill it builds on are skills of the table")
 {
     ClientDataScope client(ClientDirectory);
     SkillTableScope table(0);
@@ -110,10 +110,15 @@ TEST_CASE("Skills.json: every shipped master skill is a skill of the table")
     std::vector<ItemDataIssue> issues;
     Data::Skills::ValidateMasterSkillNumbers(
         masters.skills, [](int skill) { return g_SkillDatabase.Has(skill); }, "MasterSkills.json", issues);
-    for (const ItemDataIssue& issue : issues)
-    {
-        CHECK_MESSAGE(false, issue.ToString());
-    }
+    // Nova Cast Strengthener (395) builds on 58, Nova's charge, which the skill data has no entry for; the tree needs
+    // it learned before 395, as the original client did.
+    REQUIRE(issues.size() == 1);
+    CHECK(issues.front().message.rfind("58 is no skill", 0) == 0);
+    const auto nova = std::find_if(masters.skills.begin(), masters.skills.end(),
+                                   [](const Data::Skills::MasterSkillDefinition& skill) { return skill.skill == 395; });
+    REQUIRE(nova != masters.skills.end());
+    CHECK(issues.front().field ==
+          Data::Skills::MasterSkillField(static_cast<size_t>(nova - masters.skills.begin()), "brand"));
 }
 
 TEST_CASE("Skills.json: a number used twice or an unknown class stops the game, a long name is cut")
@@ -200,4 +205,16 @@ TEST_CASE("Skills.json: every skill the shipped items and buffs name is a skill 
     {
         CHECK_MESSAGE(false, issue.ToString());
     }
+}
+
+TEST_CASE("Skills.json: a type, use type or element without a name in the file is refused")
+{
+    ReadResult read = Read(R"({"number": 1, "displayName": "Poison", "masteryType": "poison"})");
+    REQUIRE(read.skills.size() == 1);
+    read.skills.front().attribute.MasteryType = 7;
+    std::vector<ItemDataIssue> issues;
+    Data::Skills::ValidateSkills(read.skills, {}, "Skills.json", issues);
+    REQUIRE(issues.size() == 1);
+    CHECK(issues.front().field == "skills[0].masteryType");
+    CHECK(issues.front().severity == ItemDataIssueSeverity::Fatal);
 }

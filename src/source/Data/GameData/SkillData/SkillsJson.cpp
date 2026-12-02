@@ -569,6 +569,16 @@ void ValidateSkills(std::span<const SkillDefinition> skills, std::span<const siz
             AddIssue(issues, ItemDataIssueSeverity::Fatal, source, SkillField(fileEntry(position), Keys::Number),
                      std::to_string(skill.number) + " is skills[" + std::to_string(fileEntry(found->second)) + "] too");
         }
+        VisitNamedFields(skill.attribute,
+                         [&](const NamedField& field, const BYTE& value)
+                         {
+                             if (value != field.missing && value >= field.names.size())
+                             {
+                                 AddIssue(issues, ItemDataIssueSeverity::Fatal, source,
+                                          SkillField(fileEntry(position), field.key),
+                                          std::to_string(value) + " has no name in the file");
+                             }
+                         });
     }
 }
 } // namespace Data::Skills

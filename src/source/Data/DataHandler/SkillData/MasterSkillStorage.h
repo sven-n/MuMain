@@ -29,7 +29,7 @@ MasterSkillsLoadResult LoadMasterSkillsFile(const std::filesystem::path& file);
 // this way.
 int FindSkillDataBuff(int skill);
 
-// An entry whose skill `isSkill` says the skill table does not have, as an error: the entry does nothing.
+// An entry whose skill or brand `isSkill` says the skill table does not have, as an error.
 void ValidateMasterSkillNumbers(std::span<const MasterSkillDefinition> skills,
                                 const std::function<bool(int skill)>& isSkill, const std::string& source,
                                 std::vector<Items::ItemDataIssue>& issues);

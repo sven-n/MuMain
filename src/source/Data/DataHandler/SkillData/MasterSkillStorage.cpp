@@ -80,6 +80,14 @@ void ValidateMasterSkillNumbers(std::span<const MasterSkillDefinition> skills,
                               std::to_string(skills[position].skill) +
                                   " is no skill of Data/Skills/Skills.json: the entry does nothing"});
         }
+        if (skills[position].brand != 0 && !isSkill(skills[position].brand))
+        {
+            issues.push_back(
+                {Items::ItemDataIssueSeverity::Error, source, Items::ItemDataIssue::NoItem,
+                 Items::ItemDataIssue::NoItem, MasterSkillField(position, "brand"),
+                 std::to_string(skills[position].brand) +
+                     " is no skill of Data/Skills/Skills.json: the tree waits for a skill the table does not have"});
+        }
     }
 }
 

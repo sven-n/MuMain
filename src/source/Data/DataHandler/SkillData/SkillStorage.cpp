@@ -5,6 +5,7 @@
 #include "Core/Utilities/Log/MuLogger.h"
 #include "Data/DataHandler/DataIssueReport.h"
 #include "Data/DataHandler/TextFile.h"
+#include "Data/DataHandler/BuffData/BuffStorage.h"
 #include "Data/GameData/BuffData/BuffDatabase.h"
 #include "Data/GameData/ItemData/ItemDatabase.h"
 #include "Data/GameData/SkillData/SkillDatabase.h"
@@ -99,7 +100,7 @@ bool LoadSkills(std::string& errorMessage)
     std::vector<Items::ItemDataIssue> references;
     const SkillExists isSkill = [](int skill) { return g_SkillDatabase.Has(skill); };
     ValidateItemSkills(g_ItemDatabase.GetAllSlots(), isSkill, references);
-    ValidateBuffCancelSkills(g_BuffDatabase.GetAll(), isSkill, "Data/Buffs/Buffs.json", references);
+    ValidateBuffCancelSkills(g_BuffDatabase.GetAll(), isSkill, Buffs::GetBuffsFile().generic_string(), references);
     LogDataIssues(SkillsLabel, references);
     const std::chrono::duration<double, std::milli> elapsed = std::chrono::steady_clock::now() - loadStart;
     MU_LOG_INFO(mu::log::Get("data"), "Loaded {} skills from {} in {:.1f} ms", result.skills.size(),
@@ -109,6 +110,14 @@ bool LoadSkills(std::string& errorMessage)
 
 bool SaveSkills(std::string& errorMessage)
 {
-    return WriteTextFile(GetSkillsFile(), WriteSkillsJson(g_SkillDatabase.GetDefinitions()), errorMessage);
+    const std::vector<SkillDefinition> skills = g_SkillDatabase.GetDefinitions();
+    std::vector<Items::ItemDataIssue> issues;
+    ValidateSkills(skills, {}, GetSkillsFile().generic_string(), issues);
+    if (Items::HasFatal(issues))
+    {
+        errorMessage = DescribeFatalIssues(SkillsName, GetSkillsFile(), issues);
+        return false;
+    }
+    return WriteTextFile(GetSkillsFile(), WriteSkillsJson(skills), errorMessage);
 }
 } // namespace Data::Skills

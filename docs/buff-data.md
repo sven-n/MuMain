@@ -159,9 +159,9 @@ hero as the caster; nothing else reads them yet.
   Increase Health, Increase Block and Berserker's damage (see "What the server
   sends"), and its own formulas for the hero only on a server that sends none.
 - **No values.** Buffs OpenMU doesn't define have none: 9 Swell Mana and the
-  next-season skills' 136, 140, 142 and 149. 143, 150 and 151, which the old
-  skill files named for skills 441, 469 and 470, are strip entries; OpenMU casts
-  6 and 81 for those skills, which `Data/Skills/Skills.json` names (`buff`).
+  next-season skills' 136, 140, 142 and 149. 143, 150 and 151 are strip
+  entries; skills 441, 469 and 470 cast 6 and 81, as OpenMU does (`buff` in
+  `Data/Skills/Skills.json`).
 - **Texts.** The tooltip lines come from `Data/Buffs/BuffTexts.json`, in the
   format of the item option texts: a value line per attribute
   (`"criticalDamageBonus": "Critical damage +{value}"`), a label per term

@@ -5,10 +5,8 @@
 #include "ClientDataScope.h"
 #include "SkillTableScope.h"
 
-#include "Data/DataHandler/SkillData/MasterSkillStorage.h"
 #include "Data/DataHandler/SkillData/SkillStorage.h"
 #include "Data/GameData/ItemData/ItemDataIssue.h"
-#include "Data/GameData/SkillData/MasterSkillDatabase.h"
 #include "Data/GameData/SkillData/SkillDatabase.h"
 #include "GameLogic/Buffs/SkillBuffValues.h"
 
@@ -82,11 +80,6 @@ TEST_CASE("Skill buffs: every shipped skill casts the buff of the baseline")
     const Data::Skills::SkillsLoadResult skills = Data::Skills::LoadSkillsFile(Data::Skills::GetSkillsFile());
     REQUIRE_FALSE(Data::Items::HasFatal(skills.issues));
     g_SkillDatabase.Build(skills.skills, "en");
-    const std::vector<Data::Skills::MasterSkillDefinition> previousMasters = g_MasterSkillDatabase.GetAll();
-    const Data::Skills::MasterSkillsLoadResult masters =
-        Data::Skills::LoadMasterSkillsFile(Data::Skills::GetMasterSkillsFile());
-    REQUIRE_FALSE(Data::Items::HasFatal(masters.issues));
-    g_MasterSkillDatabase.Build(masters.skills);
 
     const std::map<int, int> resolved = ResolvedBuffs();
     if (std::getenv("MU_SKILL_BUFFS_WRITE") != nullptr)
@@ -94,7 +87,6 @@ TEST_CASE("Skill buffs: every shipped skill casts the buff of the baseline")
         WriteBaseline(resolved);
     }
     const std::map<int, int> baseline = ReadBaseline();
-    g_MasterSkillDatabase.Build(previousMasters);
 
     REQUIRE_FALSE(baseline.empty());
     for (const auto& [skill, buff] : baseline)

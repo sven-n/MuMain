@@ -31,6 +31,7 @@
 #include "imgui.h"
 
 #include <iterator>
+#include <set>
 #include <utility>
 
 namespace MuEditor::DataChecks
@@ -136,10 +137,15 @@ std::unique_ptr<DataCheckArea> CreateSkillCheckArea()
         &I18N::Editor::Skills,
         []
         {
-            // The file as the game reads it, and what names a skill checked against the skill table as the game has
-            // it: the master skills, the items as the item tools have them and the buffs.
+            // The file as the game reads it, and what names a skill checked against its skills: the master skills,
+            // the items as the item tools have them and the buffs.
             Data::Skills::SkillsLoadResult loaded = Data::Skills::LoadSkillsFile(Data::Skills::GetSkillsFile());
-            const Data::Skills::SkillExists isSkill = [](int skill) { return g_SkillDatabase.Has(skill); };
+            std::set<int> numbers;
+            for (const Data::Skills::SkillDefinition& skill : loaded.skills)
+            {
+                numbers.insert(skill.number);
+            }
+            const Data::Skills::SkillExists isSkill = [&numbers](int skill) { return numbers.count(skill) == 1; };
             const Data::Skills::MasterSkillsLoadResult masters =
                 Data::Skills::LoadMasterSkillsFile(Data::Skills::GetMasterSkillsFile());
             Data::Skills::ValidateMasterSkillNumbers(
