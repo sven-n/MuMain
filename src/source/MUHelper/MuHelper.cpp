@@ -593,6 +593,7 @@ namespace MUHelper
         case AT_SKILL_SOUL_BARRIER_PROFICIENCY:
             return CastIfMissing(g_isCharacterBuff(obj, eBuff_WizDefense), true, true);
 
+        // Some master skills give a buff of their own, not the one of the skill they strengthen.
         case AT_SKILL_SWELL_LIFE:
         case AT_SKILL_SWELL_LIFE_STR:
         case AT_SKILL_SWELL_LIFE_PROFICIENCY:
@@ -600,18 +601,24 @@ namespace MUHelper
             {
                 return 1;
             }
-            return CastIfMissing(g_isCharacterBuff(obj, eBuff_Life), true, false);
+            return CastIfMissing(g_isCharacterBuff(obj, iBuffSkill == AT_SKILL_SWELL_LIFE_PROFICIENCY
+                                                            ? EFFECT_GREATER_LIFE_ENHANCED
+                                                            : eBuff_Life),
+                                 true, false);
 
         case AT_SKILL_EXPANSION_OF_WIZARDRY:
-        case AT_SKILL_EXPANSION_OF_WIZARDRY_STR:
-        case AT_SKILL_EXPANSION_OF_WIZARDRY_MASTERY:
             return CastIfMissing(g_isCharacterBuff(obj, eBuff_SwellOfMagicPower), false, false);
+        case AT_SKILL_EXPANSION_OF_WIZARDRY_STR:
+            return CastIfMissing(g_isCharacterBuff(obj, EFFECT_MAGIC_CIRCLE_IMPROVED), false, false);
+        case AT_SKILL_EXPANSION_OF_WIZARDRY_MASTERY:
+            return CastIfMissing(g_isCharacterBuff(obj, EFFECT_MAGIC_CIRCLE_ENHANCED), false, false);
 
         case AT_SKILL_ADD_CRITICAL:
         case AT_SKILL_ADD_CRITICAL_STR1:
         case AT_SKILL_ADD_CRITICAL_STR2:
-        case AT_SKILL_ADD_CRITICAL_STR3:
             return CastIfMissing(g_isCharacterBuff(obj, eBuff_AddCriticalDamage), false, false);
+        case AT_SKILL_ADD_CRITICAL_STR3:
+            return CastIfMissing(g_isCharacterBuff(obj, EFFECT_GREATER_CRITICAL_DAMAGE_MASTERED), false, false);
 
         case AT_SKILL_ALICE_BERSERKER:
         case AT_SKILL_ALICE_BERSERKER_STR:
