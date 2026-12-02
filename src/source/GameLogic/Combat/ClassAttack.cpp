@@ -63,6 +63,22 @@ extern bool EnableFastInput;
 extern int MouseUpdateTime, MouseUpdateTimeMax;
 extern int g_iFollowCharacter;
 extern int StandTime;
+
+namespace
+{
+constexpr WORD kUndefinedTargetKey = 0xffff;
+
+WORD GetExplicitAttackTargetKey(CHARACTER* c)
+{
+    if (SelectedCharacter == -1 || !CheckAttack())
+    {
+        return kUndefinedTargetKey;
+    }
+
+    const int key = getTargetCharacterKey(c, SelectedCharacter);
+    return key != -1 ? static_cast<WORD>(key) : kUndefinedTargetKey;
+}
+} // namespace
 extern BOOL g_bWhileMovingZone;
 extern DWORD g_dwLatestZoneMoving;
 
@@ -1233,8 +1249,8 @@ void AttackWizard(CHARACTER* c, int Skill, float Distance)
     case AT_SKILL_HELL_FIRE:
     case AT_SKILL_HELL_FIRE_STR:
     {
-        SendRequestMagicContinue(Skill, (c->PositionX),
-            (c->PositionY), (BYTE)(o->Angle[2] / 360.f * 256.f), 0, 0, 0xffff, 0);
+        SendRequestMagicContinue(Skill, (c->PositionX), (c->PositionY), (BYTE)(o->Angle[2] / 360.f * 256.f), 0, 0,
+                                 GetExplicitAttackTargetKey(c), 0);
         c->SkillSuccess = true;
         SetAttackSpeed();
         SetAction(o, PLAYER_SKILL_HELL);
@@ -1245,8 +1261,8 @@ void AttackWizard(CHARACTER* c, int Skill, float Distance)
     case AT_SKILL_INFERNO_STR:
     case AT_SKILL_INFERNO_STR_MG:
     {
-        SendRequestMagicContinue(Skill, (c->PositionX),
-            (c->PositionY), (BYTE)(o->Angle[2] / 360.f * 256.f), 0, 0, 0xffff, 0);
+        SendRequestMagicContinue(Skill, (c->PositionX), (c->PositionY), (BYTE)(o->Angle[2] / 360.f * 256.f), 0, 0,
+                                 GetExplicitAttackTargetKey(c), 0);
         c->SkillSuccess = true;
         SetAttackSpeed();
         SetAction(o, PLAYER_SKILL_INFERNO);
@@ -1391,15 +1407,16 @@ void AttackWizard(CHARACTER* c, int Skill, float Distance)
             case AT_SKILL_EVIL_SPIRIT_STR:
             case AT_SKILL_EVIL_SPIRIT_STR_MG:
             {
-                SendRequestMagicContinue(Skill, (c->PositionX), (c->PositionY), (BYTE)(o->Angle[2] / 360.f * 256.f), 0, 0, 0xffff, &o->m_bySkillSerialNum);
+                SendRequestMagicContinue(Skill, (c->PositionX), (c->PositionY), (BYTE)(o->Angle[2] / 360.f * 256.f), 0,
+                                         0, GetExplicitAttackTargetKey(c), &o->m_bySkillSerialNum);
                 c->SkillSuccess = true;
                 SetPlayerMagic(c);
             }
             return;
             case AT_SKILL_FLASH:
             {
-                SendRequestMagicContinue(Skill, (c->PositionX),
-                    (c->PositionY), (BYTE)(o->Angle[2] / 360.f * 256.f), 0, 0, 0xffff, 0);
+                SendRequestMagicContinue(Skill, (c->PositionX), (c->PositionY), (BYTE)(o->Angle[2] / 360.f * 256.f), 0,
+                                         0, GetExplicitAttackTargetKey(c), 0);
                 c->SkillSuccess = true;
                 SetAttackSpeed();
 
@@ -1415,7 +1432,9 @@ void AttackWizard(CHARACTER* c, int Skill, float Distance)
             case AT_SKILL_FLAME:
             case AT_SKILL_FLAME_STR:
             case AT_SKILL_FLAME_STR_MG:
-                SendRequestMagicContinue(Skill, (BYTE)(c->TargetPosition[0] / TERRAIN_SCALE), (BYTE)(c->TargetPosition[1] / TERRAIN_SCALE), (BYTE)(o->Angle[2] / 360.f * 256.f), 0, 0, 0xffff, 0);
+                SendRequestMagicContinue(Skill, (BYTE)(c->TargetPosition[0] / TERRAIN_SCALE),
+                                         (BYTE)(c->TargetPosition[1] / TERRAIN_SCALE),
+                                         (BYTE)(o->Angle[2] / 360.f * 256.f), 0, 0, GetExplicitAttackTargetKey(c), 0);
                 c->SkillSuccess = true;
                 SetPlayerMagic(c);
                 return;
