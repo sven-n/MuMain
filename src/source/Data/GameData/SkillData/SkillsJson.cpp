@@ -97,15 +97,12 @@ template <typename TAttribute, typename TVisit> void VisitFieldsBeforeClasses(TA
     visit("abilityGauge", skill.AbilityGuage);
     visit("distance", skill.Distance);
     visit("delay", skill.Delay);
-    visit("brand", skill.SkillBrand);
     visit("killCount", skill.KillCount);
 }
 
 // The fields of a row after its class requirements, in the file's order.
 template <typename TAttribute, typename TVisit> void VisitFieldsAfterClasses(TAttribute& skill, TVisit&& visit)
 {
-    visit("rank", skill.SkillRank);
-    visit("magicIcon", skill.Magic_Icon);
     visit("effect", skill.Effect);
 }
 

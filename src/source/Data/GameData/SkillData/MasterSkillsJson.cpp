@@ -22,6 +22,9 @@ namespace Keys
 {
 constexpr const char* MasterSkills = "masterSkills";
 constexpr const char* Skill = "skill";
+constexpr const char* Rank = "rank";
+constexpr const char* Brand = "brand";
+constexpr const char* MagicIcon = "magicIcon";
 constexpr const char* Raises = "raises";
 constexpr const char* How = "how";
 constexpr const char* ExtendsDuration = "extendsDuration";
@@ -31,7 +34,12 @@ constexpr const char* CastsBuff = "castsBuff";
 constexpr const char* AddName = "add";
 constexpr const char* MultiplyName = "multiply";
 
-const Items::Json::KeySet EntryKeys{Keys::Skill, Keys::Raises, Keys::How, Keys::ExtendsDuration, Keys::CastsBuff};
+// The ranks a tree has fit a byte, as the icon number fits a word (the original skill records).
+constexpr int MaxMasterRank = 255;
+constexpr int MaxMagicIcon = 65535;
+
+const Items::Json::KeySet EntryKeys{Keys::Skill,  Keys::Rank, Keys::Brand,           Keys::MagicIcon,
+                                    Keys::Raises, Keys::How,  Keys::ExtendsDuration, Keys::CastsBuff};
 
 void AddIssue(std::vector<ItemDataIssue>& issues, ItemDataIssueSeverity severity, const std::string& source,
               const std::string& field, const std::string& message)
@@ -61,6 +69,13 @@ bool ReadEntry(const OrderedJson& json, size_t index, const std::string& source,
             [&](const std::string& field, const std::string& message) { fail(field, message); });
     };
     if (!whole(Keys::Skill, 1, MaxSkillNumber, skill.skill))
+    {
+        return false;
+    }
+    // The tree fields; left out for 0.
+    if ((json.contains(Keys::Rank) && !whole(Keys::Rank, 1, MaxMasterRank, skill.rank)) ||
+        (json.contains(Keys::Brand) && !whole(Keys::Brand, 1, MaxSkillNumber, skill.brand)) ||
+        (json.contains(Keys::MagicIcon) && !whole(Keys::MagicIcon, 0, MaxMagicIcon, skill.magicIcon)))
     {
         return false;
     }
@@ -102,6 +117,18 @@ OrderedJson WriteEntry(const MasterSkillDefinition& skill)
 {
     OrderedJson json = OrderedJson::object();
     json[Keys::Skill] = skill.skill;
+    if (skill.rank != 0)
+    {
+        json[Keys::Rank] = skill.rank;
+    }
+    if (skill.brand != 0)
+    {
+        json[Keys::Brand] = skill.brand;
+    }
+    if (skill.magicIcon != 0)
+    {
+        json[Keys::MagicIcon] = skill.magicIcon;
+    }
     if (!skill.raises.empty())
     {
         json[Keys::Raises] = skill.raises;
@@ -194,10 +221,12 @@ void ValidateMasterSkills(std::span<const MasterSkillDefinition> skills, std::sp
             AddIssue(issues, ItemDataIssueSeverity::Error, source, MasterSkillField(entry, Keys::Raises),
                      skill.raises + " is no attribute a buff can raise (BuffAttributes.h)");
         }
-        if (skill.raises.empty() && !skill.extendsDuration && skill.castsBuff == 0)
+        if (skill.raises.empty() && !skill.extendsDuration && skill.castsBuff == 0 && skill.rank == 0 &&
+            skill.brand == 0 && skill.magicIcon == 0)
         {
             AddIssue(issues, ItemDataIssueSeverity::Warning, source, MasterSkillField(entry, ""),
-                     "raises nothing, extends no duration and casts no other buff: the entry does nothing");
+                     "has no tree data, raises nothing, extends no duration and casts no other buff: the entry does "
+                     "nothing");
         }
     }
 }

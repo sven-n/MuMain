@@ -4,6 +4,8 @@
 
 namespace Data::Skills
 {
+const MasterSkillDefinition MasterSkillDatabase::Empty{};
+
 MasterSkillDatabase& MasterSkillDatabase::GetInstance()
 {
     static MasterSkillDatabase instance;

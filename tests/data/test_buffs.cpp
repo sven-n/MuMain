@@ -742,7 +742,7 @@ TEST_CASE("Master skills: the file reads back as written, and its checks find wh
 
     std::vector<Data::Skills::MasterSkillDefinition> wrong = skills;
     wrong.push_back({420});
-    wrong.push_back({500, "speed"});
+    wrong.push_back(Data::Skills::MasterSkillDefinition{.skill = 500, .raises = "speed"});
     wrong.push_back({501});
     issues.clear();
     Data::Skills::ValidateMasterSkills(wrong, {}, "MasterSkills.json", issues);

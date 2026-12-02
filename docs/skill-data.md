@@ -42,14 +42,14 @@ The entries are sorted by number. A field whose value is 0 is left out.
 | `delay` | The cooldown, in milliseconds. |
 | `masteryType` | The element whose set options raise the skill's damage: `ice`, `poison`, `lightning`, `fire`, `earth`, `wind` or `water`; left out for none. |
 | `useType` | `master` a master skill, `brand` a brand, `masterTree` a master tree skill, `masterTreeCast` a master tree skill that is cast (`SKILL_USE_TYPE_*`); left out for a normal skill. |
-| `brand` | The skill the master tree needs learned first, and whose name a brand's tooltip shows. |
 | `killCount` | The kills a guild or Illusion Temple skill costs. |
 | `classRequirements` | The classes that learn the skill and the class stage they need, by class: `darkWizard`, `darkKnight`, `fairyElf`, `magicGladiator`, `darkLord`, `summoner`, `rageFighter`. A class that is left out can't learn it. |
-| `rank` | The rank in the master skill tree. |
-| `magicIcon` | The icon number of the master skill tree, which the HUD also uses for master skills. |
 | `type` | `buff`, `debuff` or `friendly` (`eTypeSkill`); left out for an attack. |
 | `effect` | The buff the skill casts when Data/Skills/MasterSkills.json names none, by buff number; 0 for none. |
 | `icon` | The icon the HUD draws: `{"atlas": "skill2", "column": 3, "row": 8}`, an atlas (`skill1`, `skill2`, `skill3`, `command`: 12 x 9 cells; `master`: 25 x 18) and a cell. Left out, the HUD picks the icon by its rule for the skill number. |
+
+A master skill's place in the master skill tree (its rank, the skill it builds on and its icon) is in
+`Data/Skills/MasterSkills.json`.
 
 A number or a name used twice, an unknown class, a value out of its field's range or a
 field of the wrong form stops the game. A field the game doesn't know, a text in

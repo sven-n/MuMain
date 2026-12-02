@@ -8,18 +8,17 @@
 // holds the localized display label for this field.
 // This is the SINGLE SOURCE OF TRUTH for skill field definitions.
 
-#define SKILL_FIELDS_SIMPLE(X) \
-    X(Level, Word, 1, 60.0f, Level) \
-    X(Damage, Word, 1, 70.0f, Damage) \
-    X(Mana, Word, 1, 70.0f, Mana) \
-    X(AbilityGuage, Word, 1, 80.0f, AGCost) \
-    X(Distance, DWord, 1, 80.0f, Range) \
-    X(Delay, Int, 1, 70.0f, Cooldown) \
-    X(Energy, Int, 1, 70.0f, ReqEnergy) \
-    X(Charisma, Word, 1, 80.0f, ReqLeadership) \
-    X(MasteryType, Byte, 1, 80.0f, MasteryType) \
-    X(SkillUseType, Byte, 1, 80.0f, UseType) \
-    X(SkillBrand, DWord, 1, 90.0f, Brand) \
+#define SKILL_FIELDS_SIMPLE(X)                                                                                         \
+    X(Level, Word, 1, 60.0f, Level)                                                                                    \
+    X(Damage, Word, 1, 70.0f, Damage)                                                                                  \
+    X(Mana, Word, 1, 70.0f, Mana)                                                                                      \
+    X(AbilityGuage, Word, 1, 80.0f, AGCost)                                                                            \
+    X(Distance, DWord, 1, 80.0f, Range)                                                                                \
+    X(Delay, Int, 1, 70.0f, Cooldown)                                                                                  \
+    X(Energy, Int, 1, 70.0f, ReqEnergy)                                                                                \
+    X(Charisma, Word, 1, 80.0f, ReqLeadership)                                                                         \
+    X(MasteryType, Byte, 1, 80.0f, MasteryType)                                                                        \
+    X(SkillUseType, Byte, 1, 80.0f, UseType)                                                                           \
     X(KillCount, Byte, 1, 80.0f, KillCount)
 
 #define SKILL_FIELDS_ARRAYS(X)                                                                                         \
@@ -44,8 +43,6 @@
 
 // Fields that come after the arrays (must be in correct order for binary compatibility)
 #define SKILL_FIELDS_AFTER_ARRAYS(X)                                                                                   \
-    X(SkillRank, Byte, 1, 70.0f, Rank)                                                                                 \
-    X(Magic_Icon, Word, 1, 80.0f, Icon)                                                                                \
     X(TypeSkill, Byte, 1, 80.0f, Type)                                                                                 \
     X(Strength, Int, 1, 80.0f, ReqStrength)                                                                            \
     X(Dexterity, Int, 1, 80.0f, ReqDexterity)                                                                          \

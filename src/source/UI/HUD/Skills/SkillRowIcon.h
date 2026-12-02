@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Data/GameData/SkillData/MasterSkillDatabase.h"
 #include "Data/GameData/SkillData/SkillStructs.h"
 #include "UI/HUD/Skills/SkillIconAtlas.h"
 
@@ -18,7 +19,7 @@ inline SkillIcon ResolveRowIcon(int skillType, const SKILL_ATTRIBUTE& row, bool 
 {
     return ResolveSkillIcon({.skillType = skillType,
                              .skillUseType = row.SkillUseType,
-                             .magicIcon = row.Magic_Icon,
+                             .magicIcon = g_MasterSkillDatabase.Get(skillType).magicIcon,
                              .usable = usable,
                              .dataAtlas = static_cast<Atlas>(row.IconAtlas),
                              .dataColumn = row.IconColumn,

@@ -32,7 +32,7 @@ struct SkillIconSource
 {
     // The skill number (ActionSkillType), or the pet command for the pet-command row.
     int skillType = 0;
-    // Its SKILL_ATTRIBUTE::SkillUseType and Magic_Icon.
+    // Its SKILL_ATTRIBUTE::SkillUseType and its master skill icon (MasterSkillDefinition::magicIcon).
     int skillUseType = 0;
     int magicIcon = 0;
     // Whether the caller's game-state checks allow the skill now.

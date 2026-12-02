@@ -2,102 +2,1598 @@
   "formatVersion": 1,
   "masterSkills": [
     {
+      "skill": 300,
+      "rank": 1
+    },
+    {
+      "skill": 301,
+      "rank": 1,
+      "magicIcon": 1
+    },
+    {
+      "skill": 302,
+      "rank": 2,
+      "magicIcon": 2
+    },
+    {
+      "skill": 303,
+      "rank": 2,
+      "magicIcon": 3
+    },
+    {
+      "skill": 304,
+      "rank": 2,
+      "magicIcon": 4
+    },
+    {
+      "skill": 305,
+      "rank": 3,
+      "magicIcon": 5
+    },
+    {
+      "skill": 306,
+      "rank": 3,
+      "magicIcon": 6
+    },
+    {
+      "skill": 307,
+      "rank": 3,
+      "magicIcon": 7
+    },
+    {
+      "skill": 308,
+      "rank": 3,
+      "magicIcon": 8
+    },
+    {
+      "skill": 309,
+      "rank": 4,
+      "magicIcon": 9
+    },
+    {
+      "skill": 310,
+      "rank": 4,
+      "magicIcon": 10
+    },
+    {
+      "skill": 311,
+      "rank": 4,
+      "magicIcon": 11
+    },
+    {
+      "skill": 312,
+      "rank": 5,
+      "magicIcon": 12
+    },
+    {
+      "skill": 313,
+      "rank": 5,
+      "magicIcon": 13
+    },
+    {
+      "skill": 314,
+      "rank": 6,
+      "magicIcon": 14
+    },
+    {
+      "skill": 315,
+      "rank": 6,
+      "magicIcon": 15
+    },
+    {
+      "skill": 316,
+      "rank": 6,
+      "magicIcon": 16
+    },
+    {
+      "skill": 317,
+      "rank": 7,
+      "magicIcon": 17
+    },
+    {
+      "skill": 318,
+      "rank": 7,
+      "magicIcon": 18
+    },
+    {
+      "skill": 319,
+      "rank": 7,
+      "magicIcon": 19
+    },
+    {
+      "skill": 320,
+      "rank": 7,
+      "magicIcon": 20
+    },
+    {
+      "skill": 321,
+      "rank": 8,
+      "magicIcon": 21
+    },
+    {
+      "skill": 322,
+      "rank": 8,
+      "magicIcon": 22
+    },
+    {
+      "skill": 323,
+      "rank": 6,
+      "magicIcon": 14
+    },
+    {
+      "skill": 324,
+      "rank": 9,
+      "magicIcon": 24
+    },
+    {
+      "skill": 325,
+      "rank": 1,
+      "magicIcon": 25
+    },
+    {
+      "skill": 326,
+      "rank": 2,
+      "brand": 22,
+      "magicIcon": 26
+    },
+    {
+      "skill": 327,
+      "rank": 2,
+      "brand": 23,
+      "magicIcon": 27
+    },
+    {
+      "skill": 328,
+      "rank": 2,
+      "brand": 19,
+      "magicIcon": 28
+    },
+    {
+      "skill": 329,
+      "rank": 2,
+      "brand": 20,
+      "magicIcon": 29
+    },
+    {
+      "skill": 330,
+      "rank": 3,
+      "brand": 41,
+      "magicIcon": 30
+    },
+    {
+      "skill": 331,
+      "rank": 3,
+      "brand": 42,
+      "magicIcon": 31
+    },
+    {
+      "skill": 332,
+      "rank": 4,
+      "brand": 330,
+      "magicIcon": 32
+    },
+    {
+      "skill": 333,
+      "rank": 4,
+      "brand": 331,
+      "magicIcon": 33
+    },
+    {
+      "skill": 334,
+      "rank": 4,
+      "magicIcon": 34
+    },
+    {
+      "skill": 335,
+      "rank": 4,
+      "magicIcon": 35
+    },
+    {
+      "skill": 336,
+      "rank": 5,
+      "brand": 43,
+      "magicIcon": 36
+    },
+    {
+      "skill": 337,
+      "rank": 5,
+      "brand": 232,
+      "magicIcon": 37
+    },
+    {
+      "skill": 338,
+      "rank": 5,
+      "magicIcon": 38
+    },
+    {
+      "skill": 339,
+      "rank": 6,
+      "brand": 336,
+      "magicIcon": 39
+    },
+    {
+      "skill": 340,
+      "rank": 6,
+      "brand": 337,
+      "magicIcon": 40
+    },
+    {
+      "skill": 341,
+      "rank": 6,
+      "magicIcon": 41
+    },
+    {
+      "skill": 342,
+      "rank": 7,
+      "brand": 339,
+      "magicIcon": 42
+    },
+    {
+      "skill": 343,
+      "rank": 7,
+      "brand": 340,
+      "magicIcon": 43
+    },
+    {
+      "skill": 344,
+      "rank": 8,
+      "magicIcon": 44
+    },
+    {
+      "skill": 345,
+      "rank": 8,
+      "magicIcon": 45
+    },
+    {
+      "skill": 346,
+      "rank": 9,
+      "brand": 344,
+      "magicIcon": 46
+    },
+    {
+      "skill": 347,
+      "rank": 1,
+      "magicIcon": 47
+    },
+    {
+      "skill": 348,
+      "rank": 2,
+      "magicIcon": 48
+    },
+    {
+      "skill": 349,
+      "rank": 2,
+      "magicIcon": 49
+    },
+    {
+      "skill": 350,
+      "rank": 2,
+      "magicIcon": 50
+    },
+    {
+      "skill": 351,
+      "rank": 2,
+      "magicIcon": 51
+    },
+    {
+      "skill": 352,
+      "rank": 3,
+      "magicIcon": 52
+    },
+    {
+      "skill": 353,
+      "rank": 3,
+      "magicIcon": 53
+    },
+    {
+      "skill": 354,
+      "rank": 3,
+      "magicIcon": 54
+    },
+    {
+      "skill": 355,
+      "rank": 3,
+      "magicIcon": 55
+    },
+    {
       "skill": 356,
+      "rank": 4,
+      "brand": 48,
+      "magicIcon": 56,
       "raises": "swellLifeHealthIncrease",
       "how": "add"
     },
     {
+      "skill": 357,
+      "rank": 4,
+      "magicIcon": 57
+    },
+    {
+      "skill": 358,
+      "rank": 4,
+      "magicIcon": 58
+    },
+    {
+      "skill": 359,
+      "rank": 4,
+      "magicIcon": 59
+    },
+    {
       "skill": 360,
+      "rank": 5,
+      "brand": 356,
+      "magicIcon": 60,
       "raises": "swellLifeManaIncrease",
       "how": "add"
     },
     {
+      "skill": 361,
+      "rank": 5,
+      "magicIcon": 61
+    },
+    {
+      "skill": 362,
+      "rank": 5,
+      "magicIcon": 62
+    },
+    {
+      "skill": 363,
+      "rank": 6,
+      "brand": 360,
+      "magicIcon": 63
+    },
+    {
+      "skill": 364,
+      "rank": 6,
+      "magicIcon": 64
+    },
+    {
+      "skill": 366,
+      "rank": 6,
+      "magicIcon": 66
+    },
+    {
+      "skill": 367,
+      "rank": 7,
+      "magicIcon": 67
+    },
+    {
+      "skill": 368,
+      "rank": 7,
+      "magicIcon": 68
+    },
+    {
+      "skill": 369,
+      "rank": 7,
+      "magicIcon": 69
+    },
+    {
+      "skill": 370,
+      "rank": 8,
+      "magicIcon": 70
+    },
+    {
+      "skill": 371,
+      "rank": 9,
+      "magicIcon": 71
+    },
+    {
+      "skill": 372,
+      "rank": 8,
+      "magicIcon": 72
+    },
+    {
+      "skill": 373,
+      "rank": 9,
+      "magicIcon": 73
+    },
+    {
+      "skill": 374,
+      "rank": 8,
+      "magicIcon": 74
+    },
+    {
+      "skill": 375,
+      "rank": 8,
+      "magicIcon": 75
+    },
+    {
+      "skill": 377,
+      "rank": 9,
+      "magicIcon": 77
+    },
+    {
+      "skill": 378,
+      "rank": 2,
+      "brand": 5,
+      "magicIcon": 78
+    },
+    {
+      "skill": 379,
+      "rank": 2,
+      "brand": 3,
+      "magicIcon": 79
+    },
+    {
       "skill": 380,
+      "rank": 2,
+      "brand": 233,
+      "magicIcon": 80,
       "raises": "maximumWizBaseDmgIncrease",
       "how": "add"
     },
     {
+      "skill": 381,
+      "rank": 3,
+      "brand": 14,
+      "magicIcon": 81
+    },
+    {
+      "skill": 382,
+      "rank": 3,
+      "brand": 13,
+      "magicIcon": 82
+    },
+    {
       "skill": 383,
+      "rank": 3,
+      "brand": 380,
+      "magicIcon": 83,
       "raises": "criticalDamageChance",
       "how": "add"
     },
     {
+      "skill": 384,
+      "rank": 3,
+      "brand": 1,
+      "magicIcon": 84
+    },
+    {
+      "skill": 385,
+      "rank": 4,
+      "brand": 9,
+      "magicIcon": 85
+    },
+    {
+      "skill": 386,
+      "rank": 4,
+      "magicIcon": 86
+    },
+    {
+      "skill": 387,
+      "rank": 4,
+      "brand": 38,
+      "magicIcon": 87
+    },
+    {
+      "skill": 388,
+      "rank": 5,
+      "brand": 10,
+      "magicIcon": 88
+    },
+    {
+      "skill": 389,
+      "rank": 5,
+      "brand": 7,
+      "magicIcon": 89
+    },
+    {
+      "skill": 390,
+      "rank": 6,
+      "brand": 2,
+      "magicIcon": 90
+    },
+    {
+      "skill": 391,
+      "rank": 6,
+      "brand": 39,
+      "magicIcon": 91
+    },
+    {
+      "skill": 392,
+      "rank": 7,
+      "brand": 40,
+      "magicIcon": 92
+    },
+    {
+      "skill": 393,
+      "rank": 7,
+      "brand": 391,
+      "magicIcon": 93
+    },
+    {
+      "skill": 394,
+      "rank": 8,
+      "brand": 390,
+      "magicIcon": 95
+    },
+    {
+      "skill": 395,
+      "rank": 7,
+      "brand": 58,
+      "magicIcon": 92
+    },
+    {
+      "skill": 397,
+      "rank": 2,
+      "magicIcon": 97
+    },
+    {
+      "skill": 398,
+      "rank": 2,
+      "magicIcon": 98
+    },
+    {
+      "skill": 399,
+      "rank": 2,
+      "magicIcon": 99
+    },
+    {
+      "skill": 400,
+      "rank": 3,
+      "magicIcon": 100
+    },
+    {
+      "skill": 401,
+      "rank": 3,
+      "magicIcon": 101
+    },
+    {
+      "skill": 402,
+      "rank": 3,
+      "magicIcon": 102
+    },
+    {
       "skill": 403,
+      "rank": 4,
+      "brand": 16,
+      "magicIcon": 103,
       "raises": "soulBarrierReceiveDecrement",
       "how": "add"
     },
     {
       "skill": 404,
+      "rank": 5,
+      "brand": 403,
+      "magicIcon": 104,
       "extendsDuration": true
     },
     {
+      "skill": 405,
+      "rank": 5,
+      "magicIcon": 105
+    },
+    {
+      "skill": 406,
+      "rank": 6,
+      "brand": 404,
+      "magicIcon": 106
+    },
+    {
+      "skill": 407,
+      "rank": 6,
+      "magicIcon": 107
+    },
+    {
+      "skill": 409,
+      "rank": 8,
+      "magicIcon": 109
+    },
+    {
+      "skill": 410,
+      "rank": 8,
+      "magicIcon": 110
+    },
+    {
+      "skill": 411,
+      "rank": 6,
+      "brand": 235,
+      "magicIcon": 111
+    },
+    {
+      "skill": 412,
+      "rank": 9,
+      "magicIcon": 112
+    },
+    {
+      "skill": 413,
+      "rank": 2,
+      "brand": 26,
+      "magicIcon": 113
+    },
+    {
+      "skill": 414,
+      "rank": 2,
+      "brand": 24,
+      "magicIcon": 114
+    },
+    {
+      "skill": 415,
+      "rank": 2,
+      "magicIcon": 115
+    },
+    {
+      "skill": 416,
+      "rank": 3,
+      "brand": 52,
+      "magicIcon": 116
+    },
+    {
       "skill": 417,
+      "rank": 3,
+      "brand": 27,
+      "magicIcon": 117,
       "raises": "greaterDefenseBonus",
       "how": "multiply"
     },
     {
+      "skill": 418,
+      "rank": 3,
+      "brand": 414,
+      "magicIcon": 118
+    },
+    {
+      "skill": 419,
+      "rank": 3,
+      "magicIcon": 119
+    },
+    {
       "skill": 420,
+      "rank": 4,
+      "brand": 28,
+      "magicIcon": 120,
       "raises": "greaterDamageBonus",
       "how": "multiply"
     },
     {
+      "skill": 421,
+      "rank": 4,
+      "magicIcon": 121
+    },
+    {
       "skill": 422,
+      "rank": 5,
+      "brand": 420,
+      "magicIcon": 122,
       "raises": "greaterDamageBonus",
       "how": "multiply",
       "extendsDuration": true
     },
     {
       "skill": 423,
+      "rank": 5,
+      "brand": 417,
+      "magicIcon": 123,
       "raises": "greaterDefenseBonus",
       "how": "multiply",
       "extendsDuration": true
     },
     {
+      "skill": 424,
+      "rank": 5,
+      "brand": 51,
+      "magicIcon": 124
+    },
+    {
+      "skill": 425,
+      "rank": 6,
+      "magicIcon": 125
+    },
+    {
+      "skill": 426,
+      "rank": 7,
+      "magicIcon": 126
+    },
+    {
+      "skill": 427,
+      "rank": 8,
+      "magicIcon": 127
+    },
+    {
+      "skill": 428,
+      "rank": 7,
+      "magicIcon": 128
+    },
+    {
+      "skill": 429,
+      "rank": 8,
+      "brand": 426,
+      "magicIcon": 129
+    },
+    {
+      "skill": 430,
+      "rank": 8,
+      "magicIcon": 130
+    },
+    {
+      "skill": 431,
+      "rank": 7,
+      "brand": 411,
+      "magicIcon": 243
+    },
+    {
+      "skill": 432,
+      "rank": 8,
+      "magicIcon": 132
+    },
+    {
+      "skill": 433,
+      "rank": 9,
+      "brand": 430,
+      "magicIcon": 133
+    },
+    {
+      "skill": 434,
+      "rank": 9,
+      "brand": 427,
+      "magicIcon": 131
+    },
+    {
+      "skill": 435,
+      "rank": 2,
+      "magicIcon": 135
+    },
+    {
+      "skill": 436,
+      "rank": 2,
+      "magicIcon": 136
+    },
+    {
+      "skill": 437,
+      "rank": 2,
+      "magicIcon": 137
+    },
+    {
+      "skill": 438,
+      "rank": 3,
+      "magicIcon": 138
+    },
+    {
+      "skill": 439,
+      "rank": 3,
+      "magicIcon": 139
+    },
+    {
+      "skill": 440,
+      "rank": 3,
+      "magicIcon": 140
+    },
+    {
       "skill": 441,
+      "rank": 5,
+      "brand": 77,
+      "magicIcon": 141,
       "raises": "attackDamageIncrease",
       "how": "add",
       "castsBuff": 6
     },
     {
+      "skill": 442,
+      "rank": 5,
+      "magicIcon": 61
+    },
+    {
+      "skill": 443,
+      "rank": 6,
+      "magicIcon": 143
+    },
+    {
+      "skill": 445,
+      "rank": 8,
+      "magicIcon": 145
+    },
+    {
+      "skill": 446,
+      "rank": 8,
+      "magicIcon": 146
+    },
+    {
+      "skill": 447,
+      "rank": 9,
+      "magicIcon": 147
+    },
+    {
+      "skill": 448,
+      "rank": 2,
+      "magicIcon": 148
+    },
+    {
+      "skill": 449,
+      "rank": 2,
+      "magicIcon": 149
+    },
+    {
+      "skill": 450,
+      "rank": 2,
+      "magicIcon": 150
+    },
+    {
+      "skill": 451,
+      "rank": 3,
+      "magicIcon": 151
+    },
+    {
+      "skill": 452,
+      "rank": 3,
+      "magicIcon": 152
+    },
+    {
+      "skill": 453,
+      "rank": 3,
+      "magicIcon": 153
+    },
+    {
+      "skill": 454,
+      "rank": 3,
+      "brand": 219,
+      "magicIcon": 154
+    },
+    {
+      "skill": 455,
+      "rank": 4,
+      "brand": 215,
+      "magicIcon": 155
+    },
+    {
+      "skill": 456,
+      "rank": 4,
+      "brand": 230,
+      "magicIcon": 156
+    },
+    {
+      "skill": 457,
+      "rank": 5,
+      "magicIcon": 157
+    },
+    {
+      "skill": 458,
+      "rank": 5,
+      "brand": 214,
+      "magicIcon": 158
+    },
+    {
+      "skill": 459,
+      "rank": 7,
+      "brand": 221,
+      "magicIcon": 159
+    },
+    {
+      "skill": 460,
+      "rank": 6,
+      "brand": 222,
+      "magicIcon": 160
+    },
+    {
+      "skill": 461,
+      "rank": 8,
+      "magicIcon": 161
+    },
+    {
+      "skill": 462,
+      "rank": 7,
+      "brand": 458,
+      "magicIcon": 162
+    },
+    {
+      "skill": 463,
+      "rank": 9,
+      "brand": 461,
+      "magicIcon": 163
+    },
+    {
+      "skill": 465,
+      "rank": 2,
+      "magicIcon": 165
+    },
+    {
+      "skill": 466,
+      "rank": 2,
+      "magicIcon": 166
+    },
+    {
+      "skill": 467,
+      "rank": 3,
+      "magicIcon": 167
+    },
+    {
+      "skill": 468,
+      "rank": 3,
+      "magicIcon": 168
+    },
+    {
       "skill": 469,
+      "rank": 4,
+      "brand": 218,
+      "magicIcon": 169,
       "raises": "berserkerCurseMultiplier",
       "how": "add",
       "castsBuff": 81
     },
     {
       "skill": 470,
+      "rank": 5,
+      "brand": 469,
+      "magicIcon": 170,
       "raises": "berserkerProficiencyMultiplier",
       "how": "add",
       "castsBuff": 81
     },
     {
+      "skill": 471,
+      "rank": 5,
+      "magicIcon": 171
+    },
+    {
+      "skill": 472,
+      "rank": 6,
+      "brand": 470,
+      "magicIcon": 172
+    },
+    {
+      "skill": 473,
+      "rank": 6,
+      "magicIcon": 173
+    },
+    {
+      "skill": 475,
+      "rank": 8,
+      "magicIcon": 175
+    },
+    {
+      "skill": 476,
+      "rank": 8,
+      "magicIcon": 176
+    },
+    {
+      "skill": 478,
+      "rank": 9,
+      "magicIcon": 178
+    },
+    {
+      "skill": 479,
+      "rank": 2,
+      "brand": 22,
+      "magicIcon": 179
+    },
+    {
+      "skill": 480,
+      "rank": 2,
+      "brand": 3,
+      "magicIcon": 180
+    },
+    {
+      "skill": 481,
+      "rank": 2,
+      "brand": 41,
+      "magicIcon": 181
+    },
+    {
+      "skill": 482,
+      "rank": 2,
+      "brand": 56,
+      "magicIcon": 182
+    },
+    {
+      "skill": 483,
+      "rank": 3,
+      "brand": 5,
+      "magicIcon": 183
+    },
+    {
+      "skill": 484,
+      "rank": 3,
+      "brand": 13,
+      "magicIcon": 184
+    },
+    {
+      "skill": 485,
+      "rank": 3,
+      "magicIcon": 185
+    },
+    {
+      "skill": 486,
+      "rank": 4,
+      "brand": 14,
+      "magicIcon": 186
+    },
+    {
+      "skill": 487,
+      "rank": 4,
+      "brand": 9,
+      "magicIcon": 187
+    },
+    {
+      "skill": 488,
+      "rank": 4,
+      "magicIcon": 188
+    },
+    {
+      "skill": 489,
+      "rank": 5,
+      "brand": 7,
+      "magicIcon": 189
+    },
+    {
+      "skill": 490,
+      "rank": 5,
+      "brand": 55,
+      "magicIcon": 190
+    },
+    {
+      "skill": 491,
+      "rank": 6,
+      "brand": 489,
+      "magicIcon": 246
+    },
+    {
+      "skill": 492,
+      "rank": 6,
+      "brand": 236,
+      "magicIcon": 192
+    },
+    {
+      "skill": 493,
+      "rank": 7,
+      "brand": 490,
+      "magicIcon": 193
+    },
+    {
+      "skill": 494,
+      "rank": 7,
+      "brand": 492,
+      "magicIcon": 194
+    },
+    {
+      "skill": 495,
+      "rank": 8,
+      "magicIcon": 197
+    },
+    {
+      "skill": 496,
+      "rank": 7,
+      "brand": 237,
+      "magicIcon": 199
+    },
+    {
+      "skill": 497,
+      "rank": 9,
+      "brand": 495,
+      "magicIcon": 201
+    },
+    {
+      "skill": 504,
+      "rank": 8,
+      "magicIcon": 204
+    },
+    {
+      "skill": 505,
+      "rank": 8,
+      "magicIcon": 205
+    },
+    {
+      "skill": 506,
+      "rank": 8,
+      "magicIcon": 206
+    },
+    {
+      "skill": 507,
+      "rank": 9,
+      "magicIcon": 207
+    },
+    {
+      "skill": 508,
+      "rank": 2,
+      "brand": 61,
+      "magicIcon": 208
+    },
+    {
+      "skill": 509,
+      "rank": 2,
+      "brand": 60,
+      "magicIcon": 209
+    },
+    {
+      "skill": 510,
+      "rank": 2,
+      "magicIcon": 210
+    },
+    {
       "skill": 511,
+      "rank": 3,
+      "brand": 64,
+      "magicIcon": 211,
       "raises": "criticalDamageBonus",
       "how": "add"
     },
     {
+      "skill": 512,
+      "rank": 3,
+      "brand": 62,
+      "magicIcon": 212
+    },
+    {
+      "skill": 513,
+      "rank": 3,
+      "magicIcon": 213
+    },
+    {
+      "skill": 514,
+      "rank": 4,
+      "brand": 508,
+      "magicIcon": 214
+    },
+    {
       "skill": 515,
+      "rank": 4,
+      "brand": 511,
+      "magicIcon": 215,
       "extendsDuration": true
     },
     {
+      "skill": 516,
+      "rank": 4,
+      "brand": 512,
+      "magicIcon": 216
+    },
+    {
       "skill": 517,
+      "rank": 5,
+      "brand": 515,
+      "magicIcon": 217,
       "raises": "criticalDamageChance",
       "how": "add"
     },
     {
+      "skill": 518,
+      "rank": 5,
+      "brand": 78,
+      "magicIcon": 218
+    },
+    {
+      "skill": 519,
+      "rank": 6,
+      "brand": 65,
+      "magicIcon": 219
+    },
+    {
+      "skill": 520,
+      "rank": 6,
+      "brand": 518,
+      "magicIcon": 220
+    },
+    {
+      "skill": 521,
+      "rank": 8,
+      "magicIcon": 23
+    },
+    {
+      "skill": 522,
+      "rank": 7,
+      "brand": 517,
+      "magicIcon": 222
+    },
+    {
+      "skill": 523,
+      "rank": 7,
+      "brand": 238,
+      "magicIcon": 223
+    },
+    {
+      "skill": 524,
+      "rank": 9,
+      "brand": 521,
+      "magicIcon": 224
+    },
+    {
+      "skill": 526,
+      "rank": 2,
+      "magicIcon": 226
+    },
+    {
+      "skill": 527,
+      "rank": 2,
+      "magicIcon": 227
+    },
+    {
+      "skill": 528,
+      "rank": 2,
+      "magicIcon": 228
+    },
+    {
+      "skill": 529,
+      "rank": 2,
+      "magicIcon": 229
+    },
+    {
+      "skill": 530,
+      "rank": 3,
+      "magicIcon": 230
+    },
+    {
+      "skill": 531,
+      "rank": 3,
+      "magicIcon": 231
+    },
+    {
+      "skill": 532,
+      "rank": 3,
+      "magicIcon": 232
+    },
+    {
+      "skill": 533,
+      "rank": 3,
+      "magicIcon": 233
+    },
+    {
+      "skill": 534,
+      "rank": 5,
+      "magicIcon": 234
+    },
+    {
+      "skill": 535,
+      "rank": 5,
+      "magicIcon": 235
+    },
+    {
+      "skill": 536,
+      "rank": 6,
+      "magicIcon": 236
+    },
+    {
+      "skill": 538,
+      "rank": 7,
+      "magicIcon": 238
+    },
+    {
+      "skill": 539,
+      "rank": 8,
+      "magicIcon": 239
+    },
+    {
+      "skill": 548,
+      "rank": 8,
+      "magicIcon": 248
+    },
+    {
+      "skill": 549,
+      "rank": 8,
+      "magicIcon": 249
+    },
+    {
+      "skill": 550,
+      "rank": 9,
+      "magicIcon": 250
+    },
+    {
+      "skill": 551,
+      "rank": 2,
+      "brand": 260,
+      "magicIcon": 251
+    },
+    {
+      "skill": 552,
+      "rank": 2,
+      "brand": 261,
+      "magicIcon": 252
+    },
+    {
+      "skill": 554,
+      "rank": 3,
+      "brand": 551,
+      "magicIcon": 254
+    },
+    {
+      "skill": 555,
+      "rank": 3,
+      "brand": 552,
+      "magicIcon": 255
+    },
+    {
+      "skill": 556,
+      "rank": 4,
+      "magicIcon": 13
+    },
+    {
+      "skill": 557,
+      "rank": 4,
+      "magicIcon": 35
+    },
+    {
+      "skill": 558,
+      "rank": 5,
+      "brand": 262,
+      "magicIcon": 258
+    },
+    {
+      "skill": 559,
+      "rank": 5,
+      "brand": 263,
+      "magicIcon": 259
+    },
+    {
+      "skill": 560,
+      "rank": 5,
+      "brand": 264,
+      "magicIcon": 260
+    },
+    {
+      "skill": 561,
+      "rank": 6,
+      "brand": 560,
+      "magicIcon": 261
+    },
+    {
+      "skill": 562,
+      "rank": 7,
+      "brand": 558,
+      "magicIcon": 262
+    },
+    {
+      "skill": 563,
+      "rank": 7,
+      "brand": 559,
+      "magicIcon": 263
+    },
+    {
+      "skill": 564,
+      "rank": 7,
+      "brand": 265,
+      "magicIcon": 264
+    },
+    {
+      "skill": 565,
+      "rank": 8,
+      "magicIcon": 265
+    },
+    {
+      "skill": 566,
+      "rank": 8,
+      "brand": 564,
+      "magicIcon": 266
+    },
+    {
+      "skill": 567,
+      "rank": 9,
+      "brand": 565,
+      "magicIcon": 267
+    },
+    {
+      "skill": 568,
+      "rank": 2,
+      "magicIcon": 268
+    },
+    {
       "skill": 569,
+      "rank": 2,
+      "brand": 268,
+      "magicIcon": 269,
       "raises": "defenseRatePvmIncrease",
       "how": "add"
     },
     {
+      "skill": 571,
+      "rank": 3,
+      "magicIcon": 271
+    },
+    {
       "skill": 572,
+      "rank": 3,
+      "brand": 569,
+      "magicIcon": 272,
       "raises": "defenseFinal",
       "how": "add"
     },
     {
       "skill": 573,
+      "rank": 4,
+      "brand": 267,
+      "magicIcon": 273,
       "raises": "totalVitality",
       "how": "add"
+    },
+    {
+      "skill": 574,
+      "rank": 4,
+      "magicIcon": 274
+    },
+    {
+      "skill": 578,
+      "rank": 1
+    },
+    {
+      "skill": 579,
+      "rank": 1,
+      "magicIcon": 1
+    },
+    {
+      "skill": 580,
+      "rank": 2,
+      "magicIcon": 2
+    },
+    {
+      "skill": 581,
+      "rank": 2,
+      "magicIcon": 3
+    },
+    {
+      "skill": 582,
+      "rank": 2,
+      "magicIcon": 4
+    },
+    {
+      "skill": 583,
+      "rank": 3,
+      "magicIcon": 5
+    },
+    {
+      "skill": 584,
+      "rank": 3,
+      "magicIcon": 6
+    },
+    {
+      "skill": 585,
+      "rank": 3,
+      "magicIcon": 7
+    },
+    {
+      "skill": 586,
+      "rank": 3,
+      "magicIcon": 8
+    },
+    {
+      "skill": 587,
+      "rank": 4,
+      "magicIcon": 9
+    },
+    {
+      "skill": 588,
+      "rank": 4,
+      "magicIcon": 10
+    },
+    {
+      "skill": 589,
+      "rank": 4,
+      "magicIcon": 11
+    },
+    {
+      "skill": 590,
+      "rank": 5,
+      "magicIcon": 12
+    },
+    {
+      "skill": 591,
+      "rank": 5,
+      "magicIcon": 13
+    },
+    {
+      "skill": 592,
+      "rank": 6,
+      "magicIcon": 14
+    },
+    {
+      "skill": 593,
+      "rank": 6,
+      "magicIcon": 15
+    },
+    {
+      "skill": 594,
+      "rank": 6,
+      "magicIcon": 16
+    },
+    {
+      "skill": 595,
+      "rank": 7,
+      "magicIcon": 17
+    },
+    {
+      "skill": 596,
+      "rank": 7,
+      "magicIcon": 18
+    },
+    {
+      "skill": 597,
+      "rank": 7,
+      "magicIcon": 19
+    },
+    {
+      "skill": 598,
+      "rank": 7,
+      "magicIcon": 20
+    },
+    {
+      "skill": 599,
+      "rank": 1,
+      "magicIcon": 25
+    },
+    {
+      "skill": 600,
+      "rank": 4,
+      "magicIcon": 34
+    },
+    {
+      "skill": 601,
+      "rank": 5,
+      "magicIcon": 38
+    },
+    {
+      "skill": 602,
+      "rank": 6,
+      "magicIcon": 41
+    },
+    {
+      "skill": 603,
+      "rank": 1,
+      "magicIcon": 47
+    },
+    {
+      "skill": 604,
+      "rank": 4,
+      "magicIcon": 57
+    },
+    {
+      "skill": 605,
+      "rank": 4,
+      "magicIcon": 58
+    },
+    {
+      "skill": 606,
+      "rank": 4,
+      "magicIcon": 59
+    },
+    {
+      "skill": 607,
+      "rank": 5,
+      "magicIcon": 61
+    },
+    {
+      "skill": 608,
+      "rank": 5,
+      "magicIcon": 62
+    },
+    {
+      "skill": 609,
+      "rank": 6,
+      "magicIcon": 64
+    },
+    {
+      "skill": 610,
+      "rank": 6,
+      "magicIcon": 66
+    },
+    {
+      "skill": 611,
+      "rank": 7,
+      "magicIcon": 67
+    },
+    {
+      "skill": 612,
+      "rank": 7,
+      "magicIcon": 68
+    },
+    {
+      "skill": 613,
+      "rank": 7,
+      "magicIcon": 69
+    },
+    {
+      "skill": 614,
+      "rank": 8,
+      "magicIcon": 70
+    },
+    {
+      "skill": 615,
+      "rank": 9,
+      "magicIcon": 71
+    },
+    {
+      "skill": 616,
+      "rank": 8,
+      "magicIcon": 72
+    },
+    {
+      "skill": 617,
+      "rank": 9,
+      "magicIcon": 73
     }
   ]
 }

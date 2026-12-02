@@ -26,6 +26,7 @@
 #include "UI/RmlBridge/RmlElementBox.h"
 #include "UI/RmlBridge/RmlTooltip.h"
 #include "UI/Tooltip/LegacyTextListTooltip.h"
+#include "Data/GameData/SkillData/MasterSkillDatabase.h"
 #include "Data/GameData/SkillData/SkillDatabase.h"
 #include "GameLogic/Skills/MasterSkillLevels.h"
 #include <RmlUi/Core/ElementDocument.h>
@@ -665,15 +666,15 @@ void mu::ui::window::CMasterLevel::RebuildNodeModel()
         if (skillData.Group >= MAX_MASTER_SKILL_CATEGORY)
             continue;
 
-        const SKILL_ATTRIBUTE& skillAttribute = g_SkillDatabase.Get(skillData.Skill);
+        const Data::Skills::MasterSkillDefinition& master = g_MasterSkillDatabase.Get(skillData.Skill);
         const bool usable = IsNodeUsable(skillData);
 
         MasterLevelNodeEntry entry;
         entry.id = treeIndex;
         entry.column = skillData.Group;
         entry.slot = UI::Skills::MasterTree::SlotInRank(skillData.Index);
-        entry.rank = skillAttribute.SkillRank;
-        entry.icon = "image(" + UI::Skills::MasterTree::IconSpriteName(skillAttribute.Magic_Icon, usable) + ")";
+        entry.rank = master.rank;
+        entry.icon = "image(" + UI::Skills::MasterTree::IconSpriteName(master.magicIcon, usable) + ")";
         entry.usable = usable;
         entry.arrow = skillData.ArrowDirection;
         entry.levelText = std::to_string(g_MasterSkillLevels.Get(skillData.Skill).GetSkillLevel());
@@ -701,7 +702,7 @@ void mu::ui::window::CMasterLevel::RebuildNodeModel()
 bool mu::ui::window::CMasterLevel::IsNodeUsable(const _MASTER_SKILLTREE_DATA& skillData)
 {
     const auto skill = skillData.Skill;
-    const BYTE rank = g_SkillDatabase.Get(skill).SkillRank;
+    const auto rank = static_cast<BYTE>(g_MasterSkillDatabase.Get(skill).rank);
     const BYTE skillLevel = g_MasterSkillLevels.Get(skill).GetSkillLevel();
 
     return this->CheckParentSkill(skillData) && this->CheckRankPoint(skillData.Group, rank, skillLevel) &&
@@ -783,7 +784,7 @@ int mu::ui::window::CMasterLevel::BuildNodeHintLines(const _MASTER_SKILLTREE_DAT
                                                      const _MASTER_SKILL_TOOLTIP& tooltip)
 {
     const auto Skill = skillData.Skill;
-    const SKILL_ATTRIBUTE* p = &g_SkillDatabase.Get(Skill);
+    const auto rank = static_cast<BYTE>(g_MasterSkillDatabase.Get(Skill).rank);
 
     auto skillInfo = g_MasterSkillLevels.Get(Skill);
     const auto skillLevel = skillInfo.GetSkillLevel();
@@ -804,13 +805,13 @@ int mu::ui::window::CMasterLevel::BuildNodeHintLines(const _MASTER_SKILLTREE_DAT
 
     int lineCount = 0;
 
-    mu_swprintf(TextList[lineCount], L"%ls", p->Name);
+    mu_swprintf(TextList[lineCount], L"%ls", g_SkillDatabase.Get(Skill).Name);
 
     TextBold[lineCount] = true;
 
     lineCount++;
 
-    mu_swprintf(TextList[lineCount], tooltip.Info1, p->SkillRank, skillLevel, skillData.MaxLevel);
+    mu_swprintf(TextList[lineCount], tooltip.Info1, rank, skillLevel, skillData.MaxLevel);
 
     lineCount++;
 
@@ -866,9 +867,9 @@ int mu::ui::window::CMasterLevel::BuildNodeHintLines(const _MASTER_SKILLTREE_DAT
 
     lineCount = this->SetDivideString(buffer, 0, lineCount, iTextColor, 0, true);
 
-    if (skillLevel < skillData.MaxLevel && p->SkillRank != 1)
+    if (skillLevel < skillData.MaxLevel && rank != 1)
     {
-        iTextColor = this->CheckRankPoint(skillData.Group, p->SkillRank, skillLevel) == true ? 0 : 2;
+        iTextColor = this->CheckRankPoint(skillData.Group, rank, skillLevel) == true ? 0 : 2;
 
         mu_swprintf(buffer, tooltip.Info5);
 
@@ -929,9 +930,10 @@ bool mu::ui::window::CMasterLevel::CheckAttributeArea(const _MASTER_SKILLTREE_DA
         return true;
     }
 
-    if (!this->CheckParentSkill(skillData)
-        || !this->CheckRankPoint(skillData.Group, lpskill->SkillRank, skillPoint)
-        || !this->CheckBeforeSkill(skillData.Skill, skillPoint))
+    if (!this->CheckParentSkill(skillData) ||
+        !this->CheckRankPoint(skillData.Group, static_cast<BYTE>(g_MasterSkillDatabase.Get(skillData.Skill).rank),
+                              skillPoint) ||
+        !this->CheckBeforeSkill(skillData.Skill, skillPoint))
     {
         mu::ui::window::CreateOkMessageBox(I18N::Game::YouMustMeetAllSkillRequirements);
 
@@ -1044,7 +1046,7 @@ bool mu::ui::window::CMasterLevel::CheckBeforeSkill(ActionSkillType skill, BYTE 
         return true;
     }
 
-    const auto Index = g_SkillDatabase.Get(skill).SkillBrand;
+    const auto Index = g_MasterSkillDatabase.Get(skill).brand;
 
     if (Index == 0)
     {

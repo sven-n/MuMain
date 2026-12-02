@@ -20,6 +20,12 @@ public:
 
     // The entry of that skill, or nullptr.
     const MasterSkillDefinition* Find(int skill) const;
+    // Like Find, but a skill without an entry reads as an empty one (no rank, brand or icon).
+    const MasterSkillDefinition& Get(int skill) const
+    {
+        const MasterSkillDefinition* found = Find(skill);
+        return found != nullptr ? *found : Empty;
+    }
 
     const std::vector<MasterSkillDefinition>& GetAll() const
     {
@@ -36,6 +42,8 @@ private:
     static constexpr int NoEntry = -1;
 
     MasterSkillDatabase();
+
+    static const MasterSkillDefinition Empty;
 
     std::vector<MasterSkillDefinition> m_skills;
     // The index in m_skills by skill number, or NoEntry; up to the highest skill number of the entries.

@@ -6,6 +6,7 @@
 #include "SkillTableScope.h"
 
 #include "Data/DataHandler/SkillData/MasterSkillStorage.h"
+#include "Data/GameData/SkillData/MasterSkillsJson.h"
 #include "Data/DataHandler/SkillData/SkillStorage.h"
 #include "Data/DataHandler/TextFile.h"
 #include "Data/GameData/SkillData/SkillDatabase.h"
@@ -163,4 +164,18 @@ TEST_CASE("Skills.json: an icon names an atlas and a cell in it")
         "skills[0].icon.column");
     CHECK(FatalField(Read(R"({"number": 1, "displayName": "A", "icon": {"atlas": "items", "column": 0, "row": 0}})")) ==
           "skills[0].icon.atlas");
+}
+
+TEST_CASE("MasterSkills.json: the shipped file loads without problems and saves as it is")
+{
+    ClientDataScope client(ClientDirectory);
+    const Data::Skills::MasterSkillsLoadResult loaded =
+        Data::Skills::LoadMasterSkillsFile(Data::Skills::GetMasterSkillsFile());
+    for (const ItemDataIssue& issue : loaded.issues)
+    {
+        CHECK_MESSAGE(false, issue.ToString());
+    }
+    const std::optional<std::string> text = Data::ReadTextFile(Data::Skills::GetMasterSkillsFile());
+    REQUIRE(text.has_value());
+    CHECK(Data::Skills::WriteMasterSkillsJson(loaded.skills) == *text);
 }

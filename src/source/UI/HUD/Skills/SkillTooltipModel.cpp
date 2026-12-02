@@ -7,6 +7,7 @@
 #include "Engine/Object/ZzzCharacter.h"
 #include "Engine/Object/ZzzInfomation.h"
 #include "Engine/Object/ZzzInventory.h"   // PartyNumber, STRP_*
+#include "Data/GameData/SkillData/MasterSkillDatabase.h"
 #include "GameLogic/Buffs/SkillBuffValues.h"
 #include "GameLogic/Skills/SkillManager.h"
 #include "UI/HUD/Skills/SkillBuffLines.h"
@@ -492,7 +493,7 @@ void EmitBottomBanners(Model& m, const BuildOptions& options, int skillType)
     }
 
     // Skill brand / master info (both modes - data-only).
-    const int BrandType = g_SkillDatabase.Get(skillType).SkillBrand;
+    const int BrandType = g_MasterSkillDatabase.Get(skillType).brand;
     const int SkillUseType = g_SkillDatabase.Get(skillType).SkillUseType;
     if (SkillUseType == SKILL_USE_TYPE_BRAND)
     {

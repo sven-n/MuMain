@@ -25,6 +25,12 @@ enum class MasterSkillHow : std::uint8_t
 struct MasterSkillDefinition
 {
     int skill = 0;
+    // Its rank in the master skill tree; 0 for a skill outside the tree.
+    int rank = 0;
+    // The skill the tree needs learned before this one; 0 for none.
+    int brand = 0;
+    // Its icon in the master skill atlas (25 per row), which the HUD also takes for a master skill that is cast.
+    int magicIcon = 0;
     // The buff attribute it raises (BuffAttributes); empty when it raises none.
     std::string raises;
     MasterSkillHow how = MasterSkillHow::Add;
@@ -39,8 +45,9 @@ struct MasterSkillDefinition
     // The data only: raisesIndex follows from the name.
     bool operator==(const MasterSkillDefinition& other) const
     {
-        return skill == other.skill && raises == other.raises && how == other.how &&
-               extendsDuration == other.extendsDuration && castsBuff == other.castsBuff;
+        return skill == other.skill && rank == other.rank && brand == other.brand && magicIcon == other.magicIcon &&
+               raises == other.raises && how == other.how && extendsDuration == other.extendsDuration &&
+               castsBuff == other.castsBuff;
     }
 };
 } // namespace Data::Skills

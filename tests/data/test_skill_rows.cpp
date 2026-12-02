@@ -7,6 +7,8 @@
 #include "Core/Utilities/StringUtils.h"
 #include "Data/GameData/ItemData/ItemDataIssue.h"
 #include "Data/DataHandler/SkillData/SkillStorage.h"
+#include "Data/DataHandler/SkillData/MasterSkillStorage.h"
+#include "Data/GameData/SkillData/MasterSkillDatabase.h"
 #include "Data/GameData/SkillData/SkillDatabase.h"
 #include "Data/GameData/SkillData/SkillStructs.h"
 
@@ -73,7 +75,7 @@ std::string EscapedName(const SKILL_ATTRIBUTE& row)
 struct Column
 {
     std::string name;
-    long long (*value)(const SKILL_ATTRIBUTE& row);
+    long long (*value)(int skill, const SKILL_ATTRIBUTE& row);
 };
 
 // The fields the client reads, in the order of the old skill records.
@@ -82,31 +84,34 @@ const std::vector<Column>& RowColumns()
     static const std::vector<Column> columns = []
     {
         std::vector<Column> list = {
-            {"Level", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Level; }},
-            {"Damage", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Damage; }},
-            {"Mana", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Mana; }},
-            {"AbilityGuage", [](const SKILL_ATTRIBUTE& row) -> long long { return row.AbilityGuage; }},
-            {"Distance", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Distance; }},
-            {"Delay", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Delay; }},
-            {"Energy", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Energy; }},
-            {"Charisma", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Charisma; }},
-            {"MasteryType", [](const SKILL_ATTRIBUTE& row) -> long long { return row.MasteryType; }},
-            {"SkillUseType", [](const SKILL_ATTRIBUTE& row) -> long long { return row.SkillUseType; }},
-            {"SkillBrand", [](const SKILL_ATTRIBUTE& row) -> long long { return row.SkillBrand; }},
-            {"KillCount", [](const SKILL_ATTRIBUTE& row) -> long long { return row.KillCount; }},
-            {"RequireClass[0]", [](const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[0]; }},
-            {"RequireClass[1]", [](const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[1]; }},
-            {"RequireClass[2]", [](const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[2]; }},
-            {"RequireClass[3]", [](const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[3]; }},
-            {"RequireClass[4]", [](const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[4]; }},
-            {"RequireClass[5]", [](const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[5]; }},
-            {"RequireClass[6]", [](const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[6]; }},
-            {"SkillRank", [](const SKILL_ATTRIBUTE& row) -> long long { return row.SkillRank; }},
-            {"Magic_Icon", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Magic_Icon; }},
-            {"TypeSkill", [](const SKILL_ATTRIBUTE& row) -> long long { return row.TypeSkill; }},
-            {"Strength", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Strength; }},
-            {"Dexterity", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Dexterity; }},
-            {"Effect", [](const SKILL_ATTRIBUTE& row) -> long long { return row.Effect; }},
+            {"Level", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.Level; }},
+            {"Damage", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.Damage; }},
+            {"Mana", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.Mana; }},
+            {"AbilityGuage", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.AbilityGuage; }},
+            {"Distance", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.Distance; }},
+            {"Delay", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.Delay; }},
+            {"Energy", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.Energy; }},
+            {"Charisma", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.Charisma; }},
+            {"MasteryType", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.MasteryType; }},
+            {"SkillUseType", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.SkillUseType; }},
+            {"SkillBrand",
+             [](int skill, const SKILL_ATTRIBUTE&) -> long long { return g_MasterSkillDatabase.Get(skill).brand; }},
+            {"KillCount", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.KillCount; }},
+            {"RequireClass[0]", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[0]; }},
+            {"RequireClass[1]", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[1]; }},
+            {"RequireClass[2]", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[2]; }},
+            {"RequireClass[3]", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[3]; }},
+            {"RequireClass[4]", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[4]; }},
+            {"RequireClass[5]", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[5]; }},
+            {"RequireClass[6]", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.RequireClass[6]; }},
+            {"SkillRank",
+             [](int skill, const SKILL_ATTRIBUTE&) -> long long { return g_MasterSkillDatabase.Get(skill).rank; }},
+            {"Magic_Icon",
+             [](int skill, const SKILL_ATTRIBUTE&) -> long long { return g_MasterSkillDatabase.Get(skill).magicIcon; }},
+            {"TypeSkill", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.TypeSkill; }},
+            {"Strength", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.Strength; }},
+            {"Dexterity", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.Dexterity; }},
+            {"Effect", [](int, const SKILL_ATTRIBUTE& row) -> long long { return row.Effect; }},
         };
         return list;
     }();
@@ -123,13 +128,13 @@ std::string Columns()
     return columns;
 }
 
-std::string Fields(const SKILL_ATTRIBUTE& row)
+std::string Fields(int skill, const SKILL_ATTRIBUTE& row)
 {
     std::ostringstream out;
     out << EscapedName(row);
     for (const Column& column : RowColumns())
     {
-        out << '\t' << column.value(row);
+        out << '\t' << column.value(skill, row);
     }
     return out.str();
 }
@@ -142,7 +147,7 @@ std::string Key(const Language& language, int skill)
 // Key -> fields of every row that loads with a name or a value.
 std::map<std::string, std::string> LoadedRows()
 {
-    const std::string emptyRow = Fields(SKILL_ATTRIBUTE{});
+    const std::string emptyRow = Fields(0, SKILL_ATTRIBUTE{});
     std::map<std::string, std::string> rows;
     for (const Language& language : Languages)
     {
@@ -150,7 +155,7 @@ std::map<std::string, std::string> LoadedRows()
         for (int skill = 0; skill < static_cast<int>(skills.size()); ++skill)
         {
             CHECK_MESSAGE(skills[skill].IconAtlas == SkillIconAtlas::None, "skill ", skill, " names an icon");
-            std::string fields = Fields(skills[skill]);
+            std::string fields = Fields(skill, skills[skill]);
             if (fields != emptyRow)
             {
                 rows.emplace(Key(language, skill), std::move(fields));
@@ -237,6 +242,11 @@ std::string DescribeDifference(const std::string& expected, const std::string& a
 TEST_CASE("Skill rows: the shipped skill files load as the baseline, every field of every row")
 {
     ClientDataScope client(ClientDirectory);
+    const std::vector<Data::Skills::MasterSkillDefinition> previousMasters = g_MasterSkillDatabase.GetAll();
+    const Data::Skills::MasterSkillsLoadResult masters =
+        Data::Skills::LoadMasterSkillsFile(Data::Skills::GetMasterSkillsFile());
+    REQUIRE_FALSE(Data::Items::HasFatal(masters.issues));
+    g_MasterSkillDatabase.Build(masters.skills);
     const std::map<std::string, std::string> loaded = LoadedRows();
     if (std::getenv("MU_SKILL_ROWS_WRITE") != nullptr)
     {
@@ -258,4 +268,5 @@ TEST_CASE("Skill rows: the shipped skill files load as the baseline, every field
     {
         CHECK_MESSAGE(loaded.count(key) == 1, key, " is in the baseline but loads empty: ", fields);
     }
+    g_MasterSkillDatabase.Build(previousMasters);
 }
