@@ -5,7 +5,10 @@
 #include "Core/Utilities/Log/MuLogger.h"
 #include "Data/DataHandler/DataIssueReport.h"
 #include "Data/DataHandler/TextFile.h"
+#include "Data/GameData/BuffData/BuffDatabase.h"
+#include "Data/GameData/ItemData/ItemDatabase.h"
 #include "Data/GameData/SkillData/SkillDatabase.h"
+#include "Data/GameData/SkillData/SkillReferences.h"
 #include "Data/GameData/SkillData/SkillsJson.h"
 #include "I18N/All.h"
 
@@ -92,6 +95,12 @@ bool LoadSkills(std::string& errorMessage)
     }
     g_SkillDatabase.Build(result.skills, I18N::GetCurrentLocale());
     FollowLocaleChanges();
+    // The items and the buffs load before the skills.
+    std::vector<Items::ItemDataIssue> references;
+    const SkillExists isSkill = [](int skill) { return g_SkillDatabase.Has(skill); };
+    ValidateItemSkills(g_ItemDatabase.GetAllSlots(), isSkill, references);
+    ValidateBuffCancelSkills(g_BuffDatabase.GetAll(), isSkill, "Data/Buffs/Buffs.json", references);
+    LogDataIssues(SkillsLabel, references);
     const std::chrono::duration<double, std::milli> elapsed = std::chrono::steady_clock::now() - loadStart;
     MU_LOG_INFO(mu::log::Get("data"), "Loaded {} skills from {} in {:.1f} ms", result.skills.size(),
                 GetSkillsFile().generic_string(), elapsed.count());

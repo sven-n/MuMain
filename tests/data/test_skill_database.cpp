@@ -8,6 +8,7 @@
 
 #include "Core/Globals/_struct.h"
 #include "Data/DataHandler/SkillData/MasterSkillStorage.h"
+#include "Data/GameData/SkillData/SkillReferences.h"
 #include "Data/GameData/SkillData/SkillDatabase.h"
 #include "GameLogic/Skills/MasterSkillLevels.h"
 #include "GameLogic/Skills/SkillManager.h"
@@ -82,4 +83,32 @@ TEST_CASE("Master skills: an entry for a skill the skill table does not have is 
     REQUIRE(issues.size() == 1);
     CHECK(issues.front().severity == Data::Items::ItemDataIssueSeverity::Error);
     CHECK(issues.front().field == "masterSkills[1].skill");
+}
+
+TEST_CASE("Skill references: an item's skill and skill values and a buff's cancelSkill name skills of the table")
+{
+    const auto isSkill = [](int skill) { return skill == 22; };
+    Data::Items::ItemDefinition item;
+    item.group = 12;
+    item.number = 7;
+    item.names.Set("en", "Orb");
+    item.skill = 23;
+    Data::Items::ItemDescriptionLine line;
+    line.text.Set("en", "Mana: {mana}, {name}");
+    line.values = {{"mana", "skillMana:22"}, {"name", "skillName:24"}};
+    item.description.push_back(line);
+    std::vector<Data::Items::ItemDataIssue> issues;
+    Data::Skills::ValidateItemSkills(std::vector<Data::Items::ItemDefinition>{item}, isSkill, issues);
+    REQUIRE(issues.size() == 2);
+    CHECK(issues[0].field == "skill");
+    CHECK(issues[1].field == "description[0].values.name");
+
+    Data::Buffs::BuffDefinition buff;
+    buff.cancelSkill = 77;
+    issues.clear();
+    Data::Skills::ValidateBuffCancelSkills(std::vector<Data::Buffs::BuffDefinition>{buff}, isSkill, "Buffs.json",
+                                           issues);
+    REQUIRE(issues.size() == 1);
+    CHECK(issues.front().field == "buffs[0].cancelSkill");
+    CHECK(issues.front().severity == Data::Items::ItemDataIssueSeverity::Error);
 }

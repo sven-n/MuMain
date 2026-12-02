@@ -171,7 +171,7 @@ TEST_CASE("Buffs: wrong values are fatal and name the entry and field [data][buf
     fatalAbout(R"({ "number": 1, "name": "a", "kind": "buff", "group": 1)" + tail + R"(, "tier": 1 })", "buffs[0].tier",
                "needs a family");
     fatalAbout(R"({ "number": 1, "name": "a", "kind": "buff", "group": 1)" + tail + R"(, "cancelSkill": 65536 })",
-               "buffs[0].cancelSkill", "from 1 to 65535");
+               "buffs[0].cancelSkill", "from 1 to 65534");
     fatalAbout(R"({ "number": 1, "name": "a", "kind": "buff", "group": 1)" + tail + R"(, "hidden": 1 })",
                "buffs[0].hidden", "true or false");
     fatalAbout(R"({ "number": 1, "name": "a", "kind": "buff", "group": 1)" + tail + R"(, "family": "a b" })",

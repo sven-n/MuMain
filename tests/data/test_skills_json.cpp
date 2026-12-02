@@ -11,6 +11,10 @@
 #include "Data/DataHandler/TextFile.h"
 #include "Data/GameData/SkillData/SkillDatabase.h"
 #include "Data/GameData/SkillData/SkillsJson.h"
+#include "Data/GameData/SkillData/SkillReferences.h"
+#include "Data/DataHandler/BuffData/BuffStorage.h"
+#include "Data/DataHandler/ItemData/ItemDataHandler.h"
+#include "Data/GameData/ItemData/ItemDatabase.h"
 
 #include <algorithm>
 #include <filesystem>
@@ -178,4 +182,22 @@ TEST_CASE("MasterSkills.json: the shipped file loads without problems and saves 
     const std::optional<std::string> text = Data::ReadTextFile(Data::Skills::GetMasterSkillsFile());
     REQUIRE(text.has_value());
     CHECK(Data::Skills::WriteMasterSkillsJson(loaded.skills) == *text);
+}
+
+TEST_CASE("Skills.json: every skill the shipped items and buffs name is a skill of the table")
+{
+    ClientDataScope client(ClientDirectory);
+    SkillTableScope table(0);
+    g_SkillDatabase.Build(Data::Skills::LoadSkillsFile(Data::Skills::GetSkillsFile()).skills, "en");
+    std::string error;
+    REQUIRE(g_ItemDataHandler.Load(error));
+    const Data::Buffs::BuffsLoadResult buffs = Data::Buffs::LoadBuffsFile(Data::Buffs::GetBuffsFile());
+    const Data::Skills::SkillExists isSkill = [](int skill) { return g_SkillDatabase.Has(skill); };
+    std::vector<ItemDataIssue> issues;
+    Data::Skills::ValidateItemSkills(g_ItemDatabase.GetAllSlots(), isSkill, issues);
+    Data::Skills::ValidateBuffCancelSkills(buffs.buffs, isSkill, "Buffs.json", issues);
+    for (const ItemDataIssue& issue : issues)
+    {
+        CHECK_MESSAGE(false, issue.ToString());
+    }
 }

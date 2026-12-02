@@ -21,7 +21,9 @@
 #include "Data/GameData/MapData/MapObjectSoundDatabase.h"
 #include "Data/GameData/MapData/WarpDatabase.h"
 #include "Data/GameData/SkillData/MasterSkillsJson.h"
+#include "Data/GameData/BuffData/BuffDatabase.h"
 #include "Data/GameData/SkillData/SkillDatabase.h"
+#include "Data/GameData/SkillData/SkillReferences.h"
 #include "Data/GameData/ServerListData/ServerListJson.h"
 #include "I18N/All.h"
 #include "Render/Look/LookFileSystem.h"
@@ -117,9 +119,6 @@ std::unique_ptr<DataCheckArea> CreateBuffCheckArea()
                     masters.skills, {}, loaded.buffs, [](int skill) { return Data::Skills::FindSkillDataBuff(skill); },
                     Data::Skills::GetMasterSkillsFile().generic_string(), masters.issues);
             }
-            Data::Skills::ValidateMasterSkillNumbers(
-                masters.skills, [](int skill) { return g_SkillDatabase.Has(skill); },
-                Data::Skills::GetMasterSkillsFile().generic_string(), masters.issues);
             Data::Buffs::BuffTextsLoadResult texts = Data::Buffs::LoadBuffTextsFile(Data::Buffs::GetBuffTextsFile());
             for (auto* more : {&masters.issues, &texts.issues})
             {
@@ -134,7 +133,22 @@ std::unique_ptr<DataCheckArea> CreateBuffCheckArea()
 std::unique_ptr<DataCheckArea> CreateSkillCheckArea()
 {
     return std::make_unique<FileCheckArea>(
-        &I18N::Editor::Skills, [] { return Data::Skills::LoadSkillsFile(Data::Skills::GetSkillsFile()).issues; },
+        &I18N::Editor::Skills,
+        []
+        {
+            // The file as the game reads it, and what names a skill checked against the skill table as the game has
+            // it: the master skills, the items as the item tools have them and the buffs.
+            Data::Skills::SkillsLoadResult loaded = Data::Skills::LoadSkillsFile(Data::Skills::GetSkillsFile());
+            const Data::Skills::SkillExists isSkill = [](int skill) { return g_SkillDatabase.Has(skill); };
+            const Data::Skills::MasterSkillsLoadResult masters =
+                Data::Skills::LoadMasterSkillsFile(Data::Skills::GetMasterSkillsFile());
+            Data::Skills::ValidateMasterSkillNumbers(
+                masters.skills, isSkill, Data::Skills::GetMasterSkillsFile().generic_string(), loaded.issues);
+            Data::Skills::ValidateItemSkills(g_ItemDatabase.GetAllSlots(), isSkill, loaded.issues);
+            Data::Skills::ValidateBuffCancelSkills(g_BuffDatabase.GetAll(), isSkill,
+                                                   Data::Buffs::GetBuffsFile().generic_string(), loaded.issues);
+            return loaded.issues;
+        },
         &ToolWindows::skillEditor, WindowIds::SkillEditor);
 }
 
