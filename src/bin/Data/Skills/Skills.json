@@ -1,0 +1,7088 @@
+{
+  "formatVersion": 1,
+  "skills": [
+    {
+      "number": 1,
+      "displayName": {
+        "en": "Poison",
+        "es": "Veneno",
+        "pt": "Veneno"
+      },
+      "level": 30,
+      "damage": 12,
+      "mana": 42,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 1,
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      },
+      "type": 2,
+      "isDamage": 2
+    },
+    {
+      "number": 2,
+      "displayName": {
+        "en": "Meteorite",
+        "es": "Meteorito",
+        "pt": "Meteorito"
+      },
+      "level": 21,
+      "damage": 21,
+      "mana": 12,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 4,
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1,
+        "summoner": 1
+      },
+      "isDamage": 2
+    },
+    {
+      "number": 3,
+      "displayName": {
+        "en": "Lightning",
+        "es": "Relámpago",
+        "pt": "Raio"
+      },
+      "level": 13,
+      "damage": 17,
+      "mana": 15,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 2,
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      },
+      "isDamage": 2
+    },
+    {
+      "number": 4,
+      "displayName": {
+        "en": "Fire Ball",
+        "es": "Bola de Fuego",
+        "pt": "Bola de fogo"
+      },
+      "level": 5,
+      "damage": 8,
+      "mana": 3,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 3,
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1,
+        "summoner": 1
+      },
+      "isDamage": 2
+    },
+    {
+      "number": 5,
+      "displayName": {
+        "en": "Flame",
+        "es": "Llama",
+        "pt": "Chama"
+      },
+      "level": 35,
+      "damage": 25,
+      "mana": 50,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 3,
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      },
+      "isDamage": 2
+    },
+    {
+      "number": 6,
+      "displayName": {
+        "en": "Teleport",
+        "es": "Telepuerto",
+        "pt": "Teletransporte"
+      },
+      "level": 17,
+      "mana": 30,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkWizard": 1
+      }
+    },
+    {
+      "number": 7,
+      "displayName": {
+        "en": "Ice",
+        "es": "Hielo",
+        "pt": "Gelo"
+      },
+      "level": 25,
+      "damage": 10,
+      "mana": 38,
+      "distance": 6,
+      "energy": 100,
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1,
+        "summoner": 1
+      },
+      "type": 2,
+      "isDamage": 2
+    },
+    {
+      "number": 8,
+      "displayName": {
+        "en": "Twister",
+        "es": "Tornado"
+      },
+      "level": 40,
+      "damage": 35,
+      "mana": 60,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 5,
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      },
+      "isDamage": 2
+    },
+    {
+      "number": 9,
+      "displayName": {
+        "en": "Evil Spirit",
+        "es": "Espíritu Maligno",
+        "pt": "Espírito maligno"
+      },
+      "level": 50,
+      "damage": 45,
+      "mana": 90,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      },
+      "isDamage": 2
+    },
+    {
+      "number": 10,
+      "displayName": {
+        "en": "Hellfire",
+        "es": "Fuego infernal",
+        "pt": "Fogo do inferno"
+      },
+      "level": 60,
+      "damage": 120,
+      "mana": 160,
+      "energy": 100,
+      "masteryType": 3,
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      },
+      "isDamage": 2
+    },
+    {
+      "number": 11,
+      "displayName": {
+        "en": "Power Wave",
+        "es": "Onda de Poder",
+        "pt": "Onda de poder"
+      },
+      "level": 9,
+      "damage": 14,
+      "mana": 5,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1,
+        "summoner": 1
+      },
+      "isDamage": 2
+    },
+    {
+      "number": 12,
+      "displayName": {
+        "en": "Aqua Beam",
+        "es": "Columna de Agua",
+        "pt": "Raio de água"
+      },
+      "level": 74,
+      "damage": 80,
+      "mana": 140,
+      "distance": 6,
+      "energy": 110,
+      "masteryType": 6,
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      },
+      "isDamage": 2
+    },
+    {
+      "number": 13,
+      "displayName": {
+        "en": "Cometfall",
+        "es": "Caída de Cometa",
+        "pt": "Queda do cometa"
+      },
+      "level": 80,
+      "damage": 70,
+      "mana": 150,
+      "distance": 3,
+      "energy": 150,
+      "masteryType": 2,
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      },
+      "isDamage": 2
+    },
+    {
+      "number": 14,
+      "displayName": {
+        "en": "Inferno",
+        "es": "Infierno"
+      },
+      "level": 88,
+      "damage": 100,
+      "mana": 200,
+      "energy": 200,
+      "masteryType": 3,
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      },
+      "isDamage": 2
+    },
+    {
+      "number": 15,
+      "displayName": {
+        "en": "Teleport Ally",
+        "es": "Telepuerto Aliado",
+        "pt": "Teletransportar aliado"
+      },
+      "level": 83,
+      "mana": 90,
+      "abilityGauge": 25,
+      "distance": 6,
+      "energy": 188,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkWizard": 2
+      }
+    },
+    {
+      "number": 16,
+      "displayName": {
+        "en": "Soul Barrier",
+        "es": "Barrera de Almas",
+        "pt": "Barreira da alma"
+      },
+      "level": 77,
+      "mana": 70,
+      "abilityGauge": 22,
+      "distance": 6,
+      "energy": 126,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkWizard": 1
+      },
+      "type": 1,
+      "effect": 4
+    },
+    {
+      "number": 17,
+      "displayName": {
+        "en": "Energy Ball",
+        "es": "Bola de Energía",
+        "pt": "Bola de energia"
+      },
+      "level": 1,
+      "damage": 3,
+      "mana": 1,
+      "distance": 6,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      },
+      "isDamage": 2
+    },
+    {
+      "number": 18,
+      "displayName": {
+        "en": "Defense",
+        "es": "Defensa",
+        "pt": "Defesa"
+      },
+      "mana": 30,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1
+      },
+      "itemSkill": 1
+    },
+    {
+      "number": 19,
+      "displayName": {
+        "en": "Falling Slash",
+        "es": "Azote descendente",
+        "pt": "Golpe em queda"
+      },
+      "mana": 9,
+      "distance": 3,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "itemSkill": 1,
+      "isDamage": 1
+    },
+    {
+      "number": 20,
+      "displayName": {
+        "en": "Lunge",
+        "es": "Arremetida",
+        "pt": "Impulso"
+      },
+      "mana": 9,
+      "distance": 2,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1
+      },
+      "itemSkill": 1,
+      "isDamage": 1
+    },
+    {
+      "number": 21,
+      "displayName": {
+        "en": "Uppercut",
+        "es": "Gancho ascendente",
+        "pt": "Gancho"
+      },
+      "mana": 8,
+      "distance": 2,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1
+      },
+      "itemSkill": 1,
+      "isDamage": 1
+    },
+    {
+      "number": 22,
+      "displayName": {
+        "en": "Cyclone",
+        "es": "Ciclón",
+        "pt": "Ciclone"
+      },
+      "mana": 9,
+      "distance": 2,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1
+      },
+      "itemSkill": 1,
+      "isDamage": 1
+    },
+    {
+      "number": 23,
+      "displayName": {
+        "en": "Slash",
+        "es": "Azote",
+        "pt": "Golpe"
+      },
+      "mana": 10,
+      "distance": 2,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1
+      },
+      "itemSkill": 1,
+      "isDamage": 1
+    },
+    {
+      "number": 24,
+      "displayName": {
+        "en": "Triple Shot",
+        "es": "Disparo Triple",
+        "pt": "Tiro triplo"
+      },
+      "mana": 5,
+      "distance": 6,
+      "masteryType": 255,
+      "classRequirements": {
+        "fairyElf": 1
+      },
+      "itemSkill": 1,
+      "isDamage": 1
+    },
+    {
+      "number": 26,
+      "displayName": {
+        "en": "Heal",
+        "es": "Curar",
+        "pt": "Cura"
+      },
+      "level": 8,
+      "mana": 20,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 255,
+      "classRequirements": {
+        "fairyElf": 1
+      },
+      "type": 3,
+      "isDamage": 4
+    },
+    {
+      "number": 27,
+      "displayName": {
+        "en": "Greater Defense",
+        "es": "Mayor Defensa",
+        "pt": "Maior defesa"
+      },
+      "level": 13,
+      "mana": 30,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 255,
+      "classRequirements": {
+        "fairyElf": 1
+      },
+      "type": 1,
+      "isDamage": 4,
+      "effect": 2
+    },
+    {
+      "number": 28,
+      "displayName": {
+        "en": "Greater Damage",
+        "es": "Mayor Daño",
+        "pt": "Maior dano"
+      },
+      "level": 18,
+      "mana": 40,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 255,
+      "classRequirements": {
+        "fairyElf": 1
+      },
+      "type": 1,
+      "isDamage": 4,
+      "effect": 1
+    },
+    {
+      "number": 30,
+      "displayName": {
+        "en": "Summon Goblin",
+        "es": "Invocar Duende",
+        "pt": "Invocar Goblin"
+      },
+      "mana": 40,
+      "energy": 30,
+      "masteryType": 255,
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 31,
+      "displayName": {
+        "en": "Summon Stone Golem",
+        "es": "Invocar Gólem de Piedra",
+        "pt": "Invocar Golem de pedra"
+      },
+      "mana": 70,
+      "energy": 60,
+      "masteryType": 255,
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 32,
+      "displayName": {
+        "en": "Summon Assassin",
+        "es": "Invocar Asesino",
+        "pt": "Invocar Assassino"
+      },
+      "mana": 110,
+      "energy": 90,
+      "masteryType": 255,
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 33,
+      "displayName": {
+        "en": "Summon Elite Yeti",
+        "es": "Invocar Yeti de Élite",
+        "pt": "Invocar Ieti de elite"
+      },
+      "mana": 160,
+      "energy": 130,
+      "masteryType": 255,
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 34,
+      "displayName": {
+        "en": "Summon Dark Knight",
+        "es": "Invocar Caballero Oscuro",
+        "pt": "Invocar Cavaleiro negro"
+      },
+      "mana": 200,
+      "energy": 170,
+      "masteryType": 255,
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 35,
+      "displayName": {
+        "en": "Summon Bali",
+        "es": "Invocar Bali",
+        "pt": "Invocar Bali"
+      },
+      "mana": 250,
+      "energy": 210,
+      "masteryType": 255,
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 36,
+      "displayName": {
+        "en": "Summon Soldier",
+        "es": "Invocar Soldado",
+        "pt": "Invocar Soldado"
+      },
+      "mana": 350,
+      "energy": 300,
+      "masteryType": 255,
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 38,
+      "displayName": {
+        "en": "Decay",
+        "es": "Decadencia",
+        "pt": "Apodrecimento"
+      },
+      "level": 96,
+      "damage": 95,
+      "mana": 110,
+      "abilityGauge": 7,
+      "distance": 6,
+      "energy": 243,
+      "masteryType": 1,
+      "classRequirements": {
+        "darkWizard": 2
+      },
+      "type": 2,
+      "isDamage": 2
+    },
+    {
+      "number": 39,
+      "displayName": {
+        "en": "Ice Storm",
+        "es": "Tormenta de Hielo",
+        "pt": "Tempestade de gelo"
+      },
+      "level": 93,
+      "damage": 80,
+      "mana": 100,
+      "abilityGauge": 5,
+      "distance": 6,
+      "energy": 223,
+      "classRequirements": {
+        "darkWizard": 2
+      },
+      "isDamage": 2
+    },
+    {
+      "number": 40,
+      "displayName": {
+        "en": "Nova"
+      },
+      "level": 100,
+      "mana": 180,
+      "abilityGauge": 45,
+      "distance": 6,
+      "energy": 258,
+      "masteryType": 3,
+      "classRequirements": {
+        "darkWizard": 2
+      },
+      "isDamage": 2
+    },
+    {
+      "number": 41,
+      "displayName": {
+        "en": "Twisting Slash",
+        "es": "Azote Tornado",
+        "pt": "Golpe com torção"
+      },
+      "mana": 10,
+      "abilityGauge": 10,
+      "distance": 2,
+      "masteryType": 5,
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 42,
+      "displayName": {
+        "en": "Rageful Blow",
+        "es": "Golpe Furioso",
+        "pt": "Golpe raivoso"
+      },
+      "level": 170,
+      "damage": 60,
+      "mana": 25,
+      "abilityGauge": 20,
+      "distance": 3,
+      "masteryType": 4,
+      "classRequirements": {
+        "darkKnight": 2
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 43,
+      "displayName": {
+        "en": "Death Stab",
+        "es": "Puñalada de la Muerte",
+        "pt": "Facada da morte"
+      },
+      "level": 160,
+      "damage": 70,
+      "mana": 15,
+      "abilityGauge": 12,
+      "distance": 2,
+      "masteryType": 5,
+      "classRequirements": {
+        "darkKnight": 2
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 44,
+      "displayName": {
+        "en": "Crescent Moon Slash",
+        "es": "Azote de Medialuna",
+        "pt": "Golpe da lua crescente"
+      },
+      "damage": 90,
+      "mana": 22,
+      "abilityGauge": 15,
+      "distance": 4,
+      "masteryType": 255,
+      "brand": 75,
+      "classRequirements": {
+        "darkKnight": 1
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 45,
+      "displayName": {
+        "en": "Lance",
+        "pt": "Lança"
+      },
+      "damage": 90,
+      "mana": 150,
+      "abilityGauge": 10,
+      "distance": 6,
+      "masteryType": 255,
+      "brand": 75,
+      "classRequirements": {
+        "darkWizard": 1,
+        "summoner": 1
+      }
+    },
+    {
+      "number": 46,
+      "displayName": {
+        "en": "Starfall",
+        "es": "Caída de Estrella",
+        "pt": "Chuva de estrelas"
+      },
+      "damage": 120,
+      "mana": 20,
+      "abilityGauge": 15,
+      "distance": 8,
+      "masteryType": 255,
+      "brand": 75,
+      "classRequirements": {
+        "fairyElf": 1
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 47,
+      "displayName": {
+        "en": "Impale",
+        "es": "Atravesar",
+        "pt": "Empalar"
+      },
+      "level": 28,
+      "damage": 15,
+      "mana": 8,
+      "distance": 3,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 48,
+      "displayName": {
+        "en": "Swell Life",
+        "es": "Aumentar Vida",
+        "pt": "Expandir vida"
+      },
+      "level": 120,
+      "mana": 22,
+      "abilityGauge": 24,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkKnight": 1
+      },
+      "type": 1,
+      "effect": 8
+    },
+    {
+      "number": 49,
+      "displayName": {
+        "en": "Fire Breath",
+        "es": "Aliento de Fuego",
+        "pt": "Sopro de fogo"
+      },
+      "level": 110,
+      "damage": 30,
+      "mana": 9,
+      "distance": 3,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkKnight": 1
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 50,
+      "displayName": {
+        "en": "Flame of Evil (Monster)",
+        "es": "Llama del Mal (Monstruo)",
+        "pt": "Chama do mal (Monstro)"
+      },
+      "level": 60,
+      "damage": 120,
+      "mana": 160,
+      "energy": 100,
+      "masteryType": 255
+    },
+    {
+      "number": 51,
+      "displayName": {
+        "en": "Ice Arrow",
+        "es": "Flecha de Hielo",
+        "pt": "Flecha de gelo"
+      },
+      "damage": 105,
+      "mana": 10,
+      "abilityGauge": 12,
+      "distance": 8,
+      "classRequirements": {
+        "fairyElf": 2
+      },
+      "type": 2,
+      "isDamage": 1
+    },
+    {
+      "number": 52,
+      "displayName": {
+        "en": "Penetration",
+        "es": "Penetración",
+        "pt": "Penetração"
+      },
+      "level": 130,
+      "damage": 70,
+      "mana": 7,
+      "abilityGauge": 9,
+      "distance": 6,
+      "masteryType": 5,
+      "classRequirements": {
+        "fairyElf": 1
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 55,
+      "displayName": {
+        "en": "Fire Slash",
+        "es": "Azote de Fuego",
+        "pt": "Golpe de fogo"
+      },
+      "damage": 80,
+      "mana": 15,
+      "abilityGauge": 20,
+      "distance": 2,
+      "masteryType": 1,
+      "classRequirements": {
+        "magicGladiator": 1
+      },
+      "type": 2,
+      "isDamage": 1
+    },
+    {
+      "number": 56,
+      "displayName": {
+        "en": "Power Slash",
+        "es": "Azote de Poder",
+        "pt": "Golpe poderoso"
+      },
+      "mana": 15,
+      "distance": 5,
+      "energy": 100,
+      "masteryType": 255,
+      "classRequirements": {
+        "magicGladiator": 1
+      },
+      "itemSkill": 1,
+      "isDamage": 1
+    },
+    {
+      "number": 57,
+      "displayName": {
+        "en": "Spiral Slash",
+        "es": "Azote en Espiral",
+        "pt": "Golpe em espiral"
+      },
+      "damage": 75,
+      "mana": 20,
+      "abilityGauge": 15,
+      "distance": 5,
+      "masteryType": 255,
+      "brand": 75,
+      "classRequirements": {
+        "magicGladiator": 1
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 60,
+      "displayName": {
+        "en": "Force",
+        "es": "Fuerza",
+        "pt": "Força"
+      },
+      "damage": 10,
+      "mana": 10,
+      "distance": 4,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkLord": 1
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 61,
+      "displayName": {
+        "en": "Fire Burst",
+        "es": "Explosión de Fuego",
+        "pt": "Explosão de fogo"
+      },
+      "level": 74,
+      "damage": 100,
+      "mana": 25,
+      "distance": 6,
+      "energy": 20,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkLord": 1
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 62,
+      "displayName": {
+        "en": "Earthshake",
+        "es": "Sismo",
+        "pt": "Terremoto"
+      },
+      "damage": 150,
+      "abilityGauge": 50,
+      "distance": 10,
+      "delay": 10000,
+      "masteryType": 2,
+      "classRequirements": {
+        "darkLord": 1
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 63,
+      "displayName": {
+        "en": "Summon",
+        "es": "Invocar",
+        "pt": "Invocar"
+      },
+      "level": 98,
+      "mana": 70,
+      "abilityGauge": 30,
+      "delay": 30000,
+      "energy": 34,
+      "charisma": 400,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 64,
+      "displayName": {
+        "en": "Increase Critical Damage",
+        "es": "Incremento Daño Crítico",
+        "pt": "Aumentar dano crítico"
+      },
+      "level": 82,
+      "mana": 50,
+      "abilityGauge": 50,
+      "energy": 25,
+      "charisma": 300,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkLord": 1
+      },
+      "type": 1,
+      "effect": 5
+    },
+    {
+      "number": 65,
+      "displayName": {
+        "en": "Electric Spike",
+        "es": "Descarga Eléctrica",
+        "pt": "Ponta elétrica"
+      },
+      "level": 92,
+      "damage": 250,
+      "abilityGauge": 100,
+      "distance": 10,
+      "delay": 5000,
+      "energy": 29,
+      "charisma": 340,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkLord": 1
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 66,
+      "displayName": {
+        "en": "Force Wave",
+        "es": "Onda de Fuerza",
+        "pt": "Onda de força"
+      },
+      "damage": 50,
+      "mana": 10,
+      "distance": 4,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkLord": 1
+      },
+      "itemSkill": 1,
+      "isDamage": 1
+    },
+    {
+      "number": 67,
+      "displayName": {
+        "en": "Stun",
+        "es": "Aturdir",
+        "pt": "Atordoamento"
+      },
+      "mana": 70,
+      "abilityGauge": 50,
+      "distance": 2,
+      "masteryType": 255,
+      "useType": 1,
+      "killCount": 4,
+      "dutyClassRequirements": [0, 0, 1],
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1
+      },
+      "type": 2
+    },
+    {
+      "number": 68,
+      "displayName": {
+        "en": "Cancel Stun",
+        "es": "Cancelar Aturdir",
+        "pt": "Cancelar atordoamento"
+      },
+      "mana": 25,
+      "abilityGauge": 30,
+      "masteryType": 255,
+      "useType": 1,
+      "killCount": 2,
+      "dutyClassRequirements": [0, 0, 1],
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1
+      }
+    },
+    {
+      "number": 69,
+      "displayName": {
+        "en": "Swell Mana",
+        "es": "Aumentar Maná",
+        "pt": "Expandir mana"
+      },
+      "mana": 35,
+      "abilityGauge": 30,
+      "masteryType": 255,
+      "useType": 1,
+      "killCount": 4,
+      "dutyClassRequirements": [0, 0, 1],
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1
+      },
+      "type": 1,
+      "effect": 9
+    },
+    {
+      "number": 70,
+      "displayName": {
+        "en": "Invisibility",
+        "es": "Invisibilidad",
+        "pt": "Invisibilidade"
+      },
+      "mana": 80,
+      "abilityGauge": 60,
+      "masteryType": 255,
+      "useType": 1,
+      "killCount": 5,
+      "dutyClassRequirements": [1, 1, 0],
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1
+      }
+    },
+    {
+      "number": 71,
+      "displayName": {
+        "en": "Cancel Invisibility",
+        "es": "Cancelar Invisibilidad",
+        "pt": "Cancelar invisibilidade"
+      },
+      "mana": 40,
+      "abilityGauge": 30,
+      "masteryType": 255,
+      "useType": 1,
+      "killCount": 2,
+      "dutyClassRequirements": [1, 1, 0],
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1
+      }
+    },
+    {
+      "number": 72,
+      "displayName": {
+        "en": "Abolish Magic",
+        "es": "Abolir Magia",
+        "pt": "Abolir magia"
+      },
+      "mana": 90,
+      "abilityGauge": 70,
+      "masteryType": 255,
+      "useType": 1,
+      "killCount": 8,
+      "dutyClassRequirements": [1, 0, 0],
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 73,
+      "displayName": {
+        "en": "Mana Rays",
+        "es": "Rayos de Maná",
+        "pt": "Raios de mana"
+      },
+      "damage": 85,
+      "mana": 130,
+      "abilityGauge": 7,
+      "distance": 6,
+      "masteryType": 255,
+      "brand": 75,
+      "classRequirements": {
+        "magicGladiator": 1
+      },
+      "isDamage": 2
+    },
+    {
+      "number": 74,
+      "displayName": {
+        "en": "Fire Blast",
+        "es": "Ráfaga de Fuego",
+        "pt": "Explosão de fogo"
+      },
+      "damage": 150,
+      "mana": 30,
+      "abilityGauge": 10,
+      "distance": 6,
+      "masteryType": 255,
+      "brand": 75,
+      "classRequirements": {
+        "darkLord": 1
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 76,
+      "displayName": {
+        "en": "Plasma Storm",
+        "es": "Tormenta de Plasma",
+        "pt": "Tempestade de plasma"
+      },
+      "level": 110,
+      "damage": 60,
+      "mana": 50,
+      "abilityGauge": 20,
+      "distance": 6,
+      "delay": 1500,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkWizard": 2,
+        "darkKnight": 2,
+        "fairyElf": 2,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 2,
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 77,
+      "displayName": {
+        "en": "Infinity Arrow",
+        "es": "Flecha Infinita",
+        "pt": "Flecha do infinito"
+      },
+      "level": 220,
+      "mana": 50,
+      "abilityGauge": 10,
+      "distance": 6,
+      "delay": 200,
+      "masteryType": 255,
+      "classRequirements": {
+        "fairyElf": 2
+      },
+      "type": 1,
+      "effect": 6
+    },
+    {
+      "number": 78,
+      "displayName": {
+        "en": "Fire Scream",
+        "es": "Alarido de Fuego",
+        "pt": "Grito de fogo"
+      },
+      "level": 102,
+      "damage": 130,
+      "mana": 45,
+      "abilityGauge": 10,
+      "distance": 6,
+      "energy": 32,
+      "charisma": 70,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkLord": 1
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 79,
+      "displayName": {
+        "en": "Explosion",
+        "es": "Explosión",
+        "pt": "Explosão"
+      },
+      "distance": 2,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 200,
+      "displayName": {
+        "en": "Summon Monster",
+        "es": "Invocar Monstruo",
+        "pt": "Invocar monstro"
+      },
+      "mana": 40,
+      "energy": 90,
+      "masteryType": 255
+    },
+    {
+      "number": 201,
+      "displayName": {
+        "en": "Magic Attack Immunity",
+        "es": "Inmunidad de Ataque Mágico",
+        "pt": "Imunidade a ataque de magia"
+      },
+      "mana": 40,
+      "energy": 90,
+      "masteryType": 255
+    },
+    {
+      "number": 202,
+      "displayName": {
+        "en": "Physical Attack Immunity",
+        "es": "Inmunidad de Ataque Físico",
+        "pt": "Imunidade a ataque físico"
+      },
+      "mana": 40,
+      "energy": 90,
+      "masteryType": 255
+    },
+    {
+      "number": 203,
+      "displayName": {
+        "en": "Potion of Bless",
+        "es": "Pócima de Bendición",
+        "pt": "Poção da bênção"
+      },
+      "mana": 40,
+      "energy": 90,
+      "masteryType": 255
+    },
+    {
+      "number": 204,
+      "displayName": {
+        "en": "Potion of Soul",
+        "es": "Pócima de Almas",
+        "pt": "Poção da alma"
+      },
+      "mana": 40,
+      "energy": 90,
+      "masteryType": 255
+    },
+    {
+      "number": 210,
+      "displayName": {
+        "en": "Spell of Protection",
+        "es": "Hechizo de Protección",
+        "pt": "Magia de proteção"
+      },
+      "mana": 30,
+      "killCount": 5,
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1
+      },
+      "type": 1
+    },
+    {
+      "number": 211,
+      "displayName": {
+        "en": "Spell of Restriction",
+        "es": "Hechizo de Restricción",
+        "pt": "Magia de restrição"
+      },
+      "mana": 30,
+      "distance": 3,
+      "killCount": 5,
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1
+      },
+      "type": 2
+    },
+    {
+      "number": 212,
+      "displayName": {
+        "en": "Spell of Pursuit",
+        "es": "Hechizo de Persecución",
+        "pt": "Magia da perseguição"
+      },
+      "mana": 30,
+      "killCount": 10,
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1
+      }
+    },
+    {
+      "number": 213,
+      "displayName": {
+        "en": "Shied-Burn",
+        "es": "Quemar Escudo",
+        "pt": "Escudo queimado"
+      },
+      "mana": 30,
+      "distance": 3,
+      "killCount": 5,
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1
+      }
+    },
+    {
+      "number": 214,
+      "displayName": {
+        "en": "Drain Life",
+        "es": "Drenar Vida",
+        "pt": "Drenar vida"
+      },
+      "level": 35,
+      "damage": 35,
+      "mana": 50,
+      "distance": 6,
+      "energy": 93,
+      "masteryType": 255,
+      "classRequirements": {
+        "summoner": 1
+      }
+    },
+    {
+      "number": 215,
+      "displayName": {
+        "en": "Chain Lightning",
+        "es": "Relámpago Encadenado",
+        "pt": "Relâmpago em cadeia"
+      },
+      "level": 75,
+      "damage": 70,
+      "mana": 85,
+      "distance": 6,
+      "energy": 75,
+      "masteryType": 2,
+      "classRequirements": {
+        "summoner": 1
+      },
+      "isDamage": 2
+    },
+    {
+      "number": 217,
+      "displayName": {
+        "en": "Damage Reflection",
+        "es": "Reflejo de Daño",
+        "pt": "Reflexo de dano"
+      },
+      "level": 80,
+      "mana": 40,
+      "abilityGauge": 10,
+      "distance": 5,
+      "delay": 5000,
+      "energy": 111,
+      "masteryType": 255,
+      "classRequirements": {
+        "summoner": 1
+      },
+      "type": 1,
+      "effect": 71
+    },
+    {
+      "number": 218,
+      "displayName": {
+        "en": "Berserker",
+        "es": "Energúmeno"
+      },
+      "level": 83,
+      "mana": 100,
+      "abilityGauge": 50,
+      "distance": 5,
+      "delay": 5000,
+      "energy": 181,
+      "masteryType": 255,
+      "classRequirements": {
+        "summoner": 1
+      },
+      "type": 1,
+      "effect": 81
+    },
+    {
+      "number": 219,
+      "displayName": {
+        "en": "Sleep",
+        "es": "Dormir",
+        "pt": "Dormir"
+      },
+      "level": 40,
+      "mana": 20,
+      "abilityGauge": 3,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 255,
+      "classRequirements": {
+        "summoner": 1
+      },
+      "type": 2
+    },
+    {
+      "number": 221,
+      "displayName": {
+        "en": "Weakness",
+        "es": "Debilidad",
+        "pt": "Fraqueza"
+      },
+      "level": 93,
+      "mana": 50,
+      "abilityGauge": 15,
+      "distance": 6,
+      "delay": 4000,
+      "energy": 173,
+      "masteryType": 255,
+      "classRequirements": {
+        "summoner": 1
+      }
+    },
+    {
+      "number": 222,
+      "displayName": {
+        "en": "Innovation",
+        "es": "Innovación",
+        "pt": "Inovação"
+      },
+      "level": 111,
+      "mana": 70,
+      "abilityGauge": 15,
+      "distance": 6,
+      "delay": 4000,
+      "energy": 201,
+      "masteryType": 255,
+      "classRequirements": {
+        "summoner": 1
+      }
+    },
+    {
+      "number": 223,
+      "displayName": {
+        "en": "Explosion",
+        "es": "Explosión",
+        "pt": "Explosão"
+      },
+      "level": 50,
+      "damage": 40,
+      "mana": 90,
+      "abilityGauge": 5,
+      "distance": 6,
+      "delay": 4000,
+      "energy": 100,
+      "masteryType": 3,
+      "classRequirements": {
+        "summoner": 1
+      },
+      "isDamage": 4
+    },
+    {
+      "number": 224,
+      "displayName": {
+        "en": "Requiem",
+        "es": "Réquiem"
+      },
+      "level": 75,
+      "damage": 65,
+      "mana": 110,
+      "abilityGauge": 10,
+      "distance": 6,
+      "delay": 4000,
+      "energy": 99,
+      "masteryType": 5,
+      "classRequirements": {
+        "summoner": 1
+      },
+      "itemSkill": 1,
+      "isDamage": 4
+    },
+    {
+      "number": 225,
+      "displayName": {
+        "en": "Pollution",
+        "es": "Contaminación",
+        "pt": "Poluição"
+      },
+      "level": 85,
+      "damage": 80,
+      "mana": 120,
+      "abilityGauge": 15,
+      "distance": 6,
+      "delay": 4000,
+      "energy": 115,
+      "masteryType": 2,
+      "classRequirements": {
+        "summoner": 1
+      },
+      "itemSkill": 1,
+      "isDamage": 4
+    },
+    {
+      "number": 230,
+      "displayName": {
+        "en": "Lightning Shock",
+        "es": "Descarga de Relámpagos",
+        "pt": "Choque de relâmpago"
+      },
+      "level": 93,
+      "damage": 95,
+      "mana": 115,
+      "abilityGauge": 7,
+      "distance": 6,
+      "energy": 216,
+      "masteryType": 2,
+      "classRequirements": {
+        "summoner": 1
+      },
+      "isDamage": 2
+    },
+    {
+      "number": 232,
+      "displayName": {
+        "en": "Strike of Destruction",
+        "es": "Ataque de Destrucción",
+        "pt": "Golpe da destruição"
+      },
+      "level": 100,
+      "damage": 110,
+      "mana": 30,
+      "abilityGauge": 24,
+      "distance": 5,
+      "classRequirements": {
+        "darkKnight": 2
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 233,
+      "displayName": {
+        "en": "Expansion of Wizardry",
+        "es": "Expansión de Magia",
+        "pt": "Expansão de magia"
+      },
+      "level": 220,
+      "mana": 200,
+      "abilityGauge": 50,
+      "distance": 6,
+      "energy": 118,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkWizard": 2
+      },
+      "type": 1,
+      "effect": 82
+    },
+    {
+      "number": 234,
+      "displayName": {
+        "en": "Recovery",
+        "es": "Recuperación",
+        "pt": "Recuperação"
+      },
+      "level": 100,
+      "mana": 40,
+      "abilityGauge": 10,
+      "distance": 6,
+      "energy": 37,
+      "masteryType": 255,
+      "classRequirements": {
+        "fairyElf": 2
+      },
+      "type": 3
+    },
+    {
+      "number": 235,
+      "displayName": {
+        "en": "Multi-Shot",
+        "es": "Disparo Múltiple",
+        "pt": "Multi-disparo"
+      },
+      "level": 100,
+      "damage": 40,
+      "mana": 10,
+      "abilityGauge": 7,
+      "distance": 6,
+      "masteryType": 255,
+      "classRequirements": {
+        "fairyElf": 2
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 236,
+      "displayName": {
+        "en": "Flame Strike",
+        "es": "Ataque con Llamas",
+        "pt": "Ataque de chama"
+      },
+      "level": 100,
+      "damage": 140,
+      "mana": 20,
+      "abilityGauge": 25,
+      "distance": 3,
+      "masteryType": 3,
+      "classRequirements": {
+        "magicGladiator": 1
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 237,
+      "displayName": {
+        "en": "Gigantic Storm",
+        "es": "Tormenta Gigantesca",
+        "pt": "Tempestade gigante"
+      },
+      "level": 220,
+      "damage": 110,
+      "mana": 120,
+      "abilityGauge": 10,
+      "distance": 6,
+      "energy": 118,
+      "masteryType": 5,
+      "classRequirements": {
+        "magicGladiator": 1
+      },
+      "isDamage": 2
+    },
+    {
+      "number": 238,
+      "displayName": {
+        "en": "Chaotic Diseier",
+        "es": "Diseier Caótico",
+        "pt": "Diseier caótico"
+      },
+      "level": 100,
+      "damage": 190,
+      "mana": 50,
+      "abilityGauge": 15,
+      "distance": 6,
+      "energy": 16,
+      "masteryType": 255,
+      "classRequirements": {
+        "darkLord": 1
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 239,
+      "displayName": {
+        "en": "Doppeganger Self Explosion Skill",
+        "es": "Habilidad de Autoexplosión Doppeganger",
+        "pt": "Habilidade de autoexplosão do Doppeganger"
+      },
+      "damage": 140,
+      "mana": 20,
+      "abilityGauge": 25,
+      "distance": 3,
+      "masteryType": 3,
+      "classRequirements": {
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 260,
+      "displayName": {
+        "en": "Killing Blow"
+      },
+      "mana": 9,
+      "distance": 2,
+      "masteryType": 4,
+      "classRequirements": {
+        "rageFighter": 1
+      },
+      "itemSkill": 1,
+      "isDamage": 1
+    },
+    {
+      "number": 261,
+      "displayName": {
+        "en": "Beast Uppercut"
+      },
+      "mana": 9,
+      "distance": 2,
+      "masteryType": 3,
+      "classRequirements": {
+        "rageFighter": 1
+      },
+      "itemSkill": 1,
+      "isDamage": 1
+    },
+    {
+      "number": 262,
+      "displayName": {
+        "en": "Chain Drive"
+      },
+      "level": 150,
+      "mana": 15,
+      "abilityGauge": 20,
+      "distance": 4,
+      "delay": 700,
+      "classRequirements": {
+        "rageFighter": 1
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 263,
+      "displayName": {
+        "en": "Dark Side"
+      },
+      "level": 180,
+      "mana": 70,
+      "distance": 4,
+      "masteryType": 5,
+      "classRequirements": {
+        "rageFighter": 1
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 264,
+      "displayName": {
+        "en": "Dragon Roar"
+      },
+      "level": 150,
+      "mana": 50,
+      "abilityGauge": 30,
+      "distance": 3,
+      "delay": 700,
+      "masteryType": 4,
+      "classRequirements": {
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 265,
+      "displayName": {
+        "en": "Dragon Slasher"
+      },
+      "level": 200,
+      "mana": 100,
+      "abilityGauge": 100,
+      "distance": 4,
+      "delay": 3000,
+      "masteryType": 5,
+      "classRequirements": {
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 266,
+      "displayName": {
+        "en": "Ignore Defense"
+      },
+      "level": 120,
+      "mana": 50,
+      "abilityGauge": 10,
+      "distance": 3,
+      "energy": 80,
+      "masteryType": 255,
+      "classRequirements": {
+        "rageFighter": 1
+      },
+      "type": 1,
+      "effect": 129
+    },
+    {
+      "number": 267,
+      "displayName": {
+        "en": "Increase Health"
+      },
+      "level": 80,
+      "mana": 50,
+      "abilityGauge": 10,
+      "distance": 7,
+      "energy": 35,
+      "masteryType": 255,
+      "classRequirements": {
+        "rageFighter": 1
+      },
+      "type": 1,
+      "effect": 130
+    },
+    {
+      "number": 268,
+      "displayName": {
+        "en": "Increase Block"
+      },
+      "level": 50,
+      "mana": 50,
+      "abilityGauge": 10,
+      "distance": 7,
+      "energy": 30,
+      "masteryType": 255,
+      "classRequirements": {
+        "rageFighter": 1
+      },
+      "type": 1,
+      "effect": 131
+    },
+    {
+      "number": 269,
+      "displayName": {
+        "en": "Charge"
+      },
+      "damage": 90,
+      "mana": 20,
+      "abilityGauge": 15,
+      "distance": 4,
+      "masteryType": 255,
+      "classRequirements": {
+        "rageFighter": 1
+      },
+      "isDamage": 1
+    },
+    {
+      "number": 270,
+      "displayName": {
+        "en": "Phoenix Shot"
+      },
+      "mana": 30,
+      "distance": 4,
+      "delay": 1200,
+      "masteryType": 4,
+      "classRequirements": {
+        "rageFighter": 1
+      },
+      "itemSkill": 1,
+      "isDamage": 1
+    },
+    {
+      "number": 300,
+      "displayName": {
+        "en": "Durability Reduction (1)"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 1
+    },
+    {
+      "number": 301,
+      "displayName": {
+        "en": "PvP Defence Rate Increase"
+      },
+      "damage": 12,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 1,
+      "magicIcon": 1
+    },
+    {
+      "number": 302,
+      "displayName": {
+        "en": "Maximum SD increase"
+      },
+      "damage": 13,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 2,
+      "magicIcon": 2
+    },
+    {
+      "number": 303,
+      "displayName": {
+        "en": "Automatic Mana Recovery Increase"
+      },
+      "damage": 7,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 2,
+      "magicIcon": 3
+    },
+    {
+      "number": 304,
+      "displayName": {
+        "en": "Poison Resistance Increase"
+      },
+      "damage": 1,
+      "masteryType": 1,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 2,
+      "magicIcon": 4
+    },
+    {
+      "number": 305,
+      "displayName": {
+        "en": "Durability Reduction (2)"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 3,
+      "magicIcon": 5
+    },
+    {
+      "number": 306,
+      "displayName": {
+        "en": "SD Recovery Speed Increase"
+      },
+      "damage": 1,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 3,
+      "magicIcon": 6
+    },
+    {
+      "number": 307,
+      "displayName": {
+        "en": "Automatic HP Recovery Increase"
+      },
+      "damage": 1,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 3,
+      "magicIcon": 7
+    },
+    {
+      "number": 308,
+      "displayName": {
+        "en": "Lightning Resistance Increase"
+      },
+      "damage": 1,
+      "masteryType": 2,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 3,
+      "magicIcon": 8
+    },
+    {
+      "number": 309,
+      "displayName": {
+        "en": "Defense Increase"
+      },
+      "damage": 16,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 4,
+      "magicIcon": 9
+    },
+    {
+      "number": 310,
+      "displayName": {
+        "en": "Automatic AG Recovery Increase"
+      },
+      "damage": 1,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 4,
+      "magicIcon": 10
+    },
+    {
+      "number": 311,
+      "displayName": {
+        "en": "Ice Resistance Increase"
+      },
+      "damage": 1,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 4,
+      "magicIcon": 11
+    },
+    {
+      "number": 312,
+      "displayName": {
+        "en": "Durability Reduction (3)"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 5,
+      "magicIcon": 12
+    },
+    {
+      "number": 313,
+      "displayName": {
+        "en": "Defense Success Rate Increase"
+      },
+      "damage": 1,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 5,
+      "magicIcon": 13
+    },
+    {
+      "number": 314,
+      "displayName": {
+        "en": "Cast Invincibility"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 6,
+      "magicIcon": 14
+    },
+    {
+      "number": 315,
+      "displayName": {
+        "en": "Armor Set Bonus Increase"
+      },
+      "damage": 3,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 6,
+      "magicIcon": 15
+    },
+    {
+      "number": 316,
+      "displayName": {
+        "en": "Vengeance"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 6,
+      "magicIcon": 16
+    },
+    {
+      "number": 317,
+      "displayName": {
+        "en": "Energy Increase"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 7,
+      "magicIcon": 17
+    },
+    {
+      "number": 318,
+      "displayName": {
+        "en": "Stamina Increase"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 7,
+      "magicIcon": 18
+    },
+    {
+      "number": 319,
+      "displayName": {
+        "en": "Agility Increase"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 7,
+      "magicIcon": 19
+    },
+    {
+      "number": 320,
+      "displayName": {
+        "en": "Strength Increase"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 7,
+      "magicIcon": 20
+    },
+    {
+      "number": 321,
+      "displayName": {
+        "en": "Wing of Storm Absorption PowUp",
+        "es": "Reforzador de Absorción de Ala de Tormenta",
+        "pt": "Reforço de absorção de Asa da tempestade"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 8,
+      "magicIcon": 21
+    },
+    {
+      "number": 322,
+      "displayName": {
+        "en": "Wing of Storm Defense PowUp",
+        "es": "Reforzador de Defensa de Ala de Tormenta",
+        "pt": "Reforço de defesa de Asa da tempestade"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 8,
+      "magicIcon": 22
+    },
+    {
+      "number": 323,
+      "displayName": {
+        "en": "Iron Defense"
+      },
+      "damage": 1,
+      "masteryType": 255,
+      "useType": 4,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3,
+        "rageFighter": 3
+      },
+      "rank": 6,
+      "magicIcon": 14
+    },
+    {
+      "number": 324,
+      "displayName": {
+        "en": "Wing of Storm Attack PowUp",
+        "es": "Reforzador de Ataque de Ala de Tormenta",
+        "pt": "Reforço de ataque de Asa da tempestade"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 9,
+      "magicIcon": 24
+    },
+    {
+      "number": 325,
+      "displayName": {
+        "en": "Attack Success Rate Increase"
+      },
+      "damage": 13,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 1,
+      "magicIcon": 25
+    },
+    {
+      "number": 326,
+      "displayName": {
+        "en": "Cyclone Strengthener"
+      },
+      "damage": 3,
+      "mana": 9,
+      "distance": 2,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 22,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 2,
+      "magicIcon": 26,
+      "itemSkill": 1,
+      "isDamage": 1
+    },
+    {
+      "number": 327,
+      "displayName": {
+        "en": "Slash Strengthener"
+      },
+      "damage": 4,
+      "mana": 10,
+      "distance": 2,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 23,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 2,
+      "magicIcon": 27,
+      "itemSkill": 1,
+      "isDamage": 1
+    },
+    {
+      "number": 328,
+      "displayName": {
+        "en": "Falling Slash Strengthener"
+      },
+      "damage": 4,
+      "mana": 9,
+      "distance": 3,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 19,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 2,
+      "magicIcon": 28,
+      "itemSkill": 1,
+      "isDamage": 1
+    },
+    {
+      "number": 329,
+      "displayName": {
+        "en": "Lunge Strengthener"
+      },
+      "damage": 4,
+      "mana": 9,
+      "distance": 2,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 20,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 2,
+      "magicIcon": 29,
+      "itemSkill": 1,
+      "isDamage": 1
+    },
+    {
+      "number": 330,
+      "displayName": {
+        "en": "Twisting Slash Strengthener"
+      },
+      "damage": 4,
+      "mana": 10,
+      "abilityGauge": 10,
+      "distance": 2,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 41,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 3,
+      "magicIcon": 30,
+      "isDamage": 1
+    },
+    {
+      "number": 331,
+      "displayName": {
+        "en": "Rageful Blow Strengthener"
+      },
+      "level": 170,
+      "damage": 22,
+      "mana": 25,
+      "abilityGauge": 22,
+      "distance": 3,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 42,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 3,
+      "magicIcon": 31,
+      "isDamage": 1
+    },
+    {
+      "number": 332,
+      "displayName": {
+        "en": "Twisting Slash Mastery"
+      },
+      "damage": 1,
+      "mana": 22,
+      "abilityGauge": 20,
+      "distance": 2,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 330,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 4,
+      "magicIcon": 32
+    },
+    {
+      "number": 333,
+      "displayName": {
+        "en": "Rageful Blow Mastery"
+      },
+      "level": 170,
+      "damage": 1,
+      "mana": 50,
+      "abilityGauge": 30,
+      "distance": 3,
+      "masteryType": 4,
+      "useType": 4,
+      "brand": 331,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 4,
+      "magicIcon": 33
+    },
+    {
+      "number": 334,
+      "displayName": {
+        "en": "Maximum Life Increase"
+      },
+      "damage": 9,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 4,
+      "magicIcon": 34
+    },
+    {
+      "number": 335,
+      "displayName": {
+        "en": "Weapon Mastery"
+      },
+      "damage": 22,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 4,
+      "magicIcon": 35
+    },
+    {
+      "number": 336,
+      "displayName": {
+        "en": "Slash Strengthener"
+      },
+      "level": 160,
+      "damage": 22,
+      "mana": 15,
+      "abilityGauge": 13,
+      "distance": 2,
+      "masteryType": 5,
+      "useType": 4,
+      "brand": 43,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 5,
+      "magicIcon": 36,
+      "isDamage": 1
+    },
+    {
+      "number": 337,
+      "displayName": {
+        "en": "Strike of Destruction Strengthener"
+      },
+      "level": 29285,
+      "mana": 30,
+      "abilityGauge": 24,
+      "distance": 5,
+      "useType": 4,
+      "brand": 232,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 5,
+      "magicIcon": 37,
+      "isDamage": 1
+    },
+    {
+      "number": 338,
+      "displayName": {
+        "en": "Maximum Mana Increase"
+      },
+      "damage": 9,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 5,
+      "magicIcon": 38
+    },
+    {
+      "number": 339,
+      "displayName": {
+        "en": "Death Stab Proficiency"
+      },
+      "level": 160,
+      "damage": 7,
+      "mana": 30,
+      "abilityGauge": 26,
+      "distance": 2,
+      "masteryType": 5,
+      "useType": 4,
+      "brand": 336,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 6,
+      "magicIcon": 39
+    },
+    {
+      "number": 340,
+      "displayName": {
+        "en": "Strike of Destruction Proficiency"
+      },
+      "level": 121,
+      "damage": 7,
+      "mana": 30,
+      "abilityGauge": 24,
+      "distance": 5,
+      "useType": 4,
+      "brand": 337,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 6,
+      "magicIcon": 40
+    },
+    {
+      "number": 341,
+      "displayName": {
+        "en": "Maximum AG Increase"
+      },
+      "damage": 8,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 6,
+      "magicIcon": 41
+    },
+    {
+      "number": 342,
+      "displayName": {
+        "en": "Death Stab Mastery"
+      },
+      "level": 160,
+      "damage": 7,
+      "mana": 30,
+      "abilityGauge": 26,
+      "distance": 2,
+      "masteryType": 5,
+      "useType": 4,
+      "brand": 339,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 7,
+      "magicIcon": 42
+    },
+    {
+      "number": 343,
+      "displayName": {
+        "en": "Strike of Destruction Mastery"
+      },
+      "level": 100,
+      "damage": 1,
+      "mana": 30,
+      "abilityGauge": 24,
+      "distance": 5,
+      "useType": 4,
+      "brand": 340,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 7,
+      "magicIcon": 43
+    },
+    {
+      "number": 344,
+      "displayName": {
+        "en": "Blood Storm"
+      },
+      "damage": 25,
+      "mana": 87,
+      "abilityGauge": 29,
+      "distance": 3,
+      "delay": 10000,
+      "masteryType": 255,
+      "useType": 4,
+      "classRequirements": {
+        "darkKnight": 3,
+        "magicGladiator": 3
+      },
+      "rank": 8,
+      "magicIcon": 44
+    },
+    {
+      "number": 345,
+      "displayName": {
+        "en": "Combo Strengthener"
+      },
+      "damage": 7,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 8,
+      "magicIcon": 45
+    },
+    {
+      "number": 346,
+      "displayName": {
+        "en": "Blood Storm Strengthener"
+      },
+      "damage": 22,
+      "mana": 95,
+      "abilityGauge": 31,
+      "distance": 3,
+      "delay": 10000,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 344,
+      "classRequirements": {
+        "darkKnight": 3,
+        "magicGladiator": 3
+      },
+      "rank": 9,
+      "magicIcon": 46,
+      "isDamage": 1
+    },
+    {
+      "number": 347,
+      "displayName": {
+        "en": "Attack Rate"
+      },
+      "damage": 14,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 1,
+      "magicIcon": 47
+    },
+    {
+      "number": 348,
+      "displayName": {
+        "en": "Two-handed Sword Strengthener"
+      },
+      "damage": 4,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkKnight": 3,
+        "magicGladiator": 3
+      },
+      "rank": 2,
+      "magicIcon": 48,
+      "isDamage": 1
+    },
+    {
+      "number": 349,
+      "displayName": {
+        "en": "One-handed Sword Strengthener"
+      },
+      "damage": 22,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkKnight": 3,
+        "magicGladiator": 3
+      },
+      "rank": 2,
+      "magicIcon": 49,
+      "isDamage": 1
+    },
+    {
+      "number": 350,
+      "displayName": {
+        "en": "Mace Strengthener"
+      },
+      "damage": 3,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 2,
+      "magicIcon": 50,
+      "isDamage": 1
+    },
+    {
+      "number": 351,
+      "displayName": {
+        "en": "Spear Strengthener"
+      },
+      "damage": 3,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 2,
+      "magicIcon": 51,
+      "isDamage": 1
+    },
+    {
+      "number": 352,
+      "displayName": {
+        "en": "Two-handed Sword Mastery"
+      },
+      "damage": 5,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkKnight": 3,
+        "magicGladiator": 3
+      },
+      "rank": 3,
+      "magicIcon": 52
+    },
+    {
+      "number": 353,
+      "displayName": {
+        "en": "One-handed Sword Mastery"
+      },
+      "damage": 23,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkKnight": 3,
+        "magicGladiator": 3
+      },
+      "rank": 3,
+      "magicIcon": 53
+    },
+    {
+      "number": 354,
+      "displayName": {
+        "en": "Mace Mastery"
+      },
+      "damage": 1,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 3,
+      "magicIcon": 54
+    },
+    {
+      "number": 355,
+      "displayName": {
+        "en": "Spear Mastery"
+      },
+      "damage": 1,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 3,
+      "magicIcon": 55
+    },
+    {
+      "number": 356,
+      "displayName": {
+        "en": "Swell Life Strengthener"
+      },
+      "level": 120,
+      "damage": 7,
+      "mana": 24,
+      "abilityGauge": 26,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 48,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 4,
+      "magicIcon": 56,
+      "type": 1,
+      "effect": 8
+    },
+    {
+      "number": 357,
+      "displayName": {
+        "en": "Mana Reduction"
+      },
+      "damage": 18,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 4,
+      "magicIcon": 57
+    },
+    {
+      "number": 358,
+      "displayName": {
+        "en": "Monster Attack SD Increment"
+      },
+      "damage": 11,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 4,
+      "magicIcon": 58
+    },
+    {
+      "number": 359,
+      "displayName": {
+        "en": "Monster Attack Life Increment"
+      },
+      "damage": 6,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 4,
+      "magicIcon": 59
+    },
+    {
+      "number": 360,
+      "displayName": {
+        "en": "Swell Life Proficiency"
+      },
+      "level": 120,
+      "damage": 7,
+      "mana": 26,
+      "abilityGauge": 28,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 356,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 5,
+      "magicIcon": 60,
+      "type": 1,
+      "effect": 135
+    },
+    {
+      "number": 361,
+      "displayName": {
+        "en": "Minimum Attack Power Increase"
+      },
+      "damage": 22,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkKnight": 3,
+        "magicGladiator": 3,
+        "darkLord": 3
+      },
+      "rank": 5,
+      "magicIcon": 61,
+      "isDamage": 1
+    },
+    {
+      "number": 362,
+      "displayName": {
+        "en": "Monster Attack Mana Increment"
+      },
+      "damage": 6,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 5,
+      "magicIcon": 62
+    },
+    {
+      "number": 363,
+      "displayName": {
+        "en": "Swell Life Mastery"
+      },
+      "level": 120,
+      "damage": 7,
+      "mana": 28,
+      "abilityGauge": 30,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 360,
+      "classRequirements": {
+        "darkKnight": 3
+      },
+      "rank": 6,
+      "magicIcon": 63,
+      "type": 1,
+      "effect": 136
+    },
+    {
+      "number": 364,
+      "displayName": {
+        "en": "Maximum Attack Power Increase"
+      },
+      "damage": 3,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkKnight": 3,
+        "magicGladiator": 3,
+        "darkLord": 3
+      },
+      "rank": 6,
+      "magicIcon": 64,
+      "isDamage": 1
+    },
+    {
+      "number": 366,
+      "displayName": {
+        "en": "Increases critical damage rate"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 6,
+      "magicIcon": 66
+    },
+    {
+      "number": 367,
+      "displayName": {
+        "en": "Restores all Mana"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 7,
+      "magicIcon": 67
+    },
+    {
+      "number": 368,
+      "displayName": {
+        "en": "Restores all HP"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 7,
+      "magicIcon": 68
+    },
+    {
+      "number": 369,
+      "displayName": {
+        "en": "Increases excellent damage rate"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 7,
+      "magicIcon": 69
+    },
+    {
+      "number": 370,
+      "displayName": {
+        "en": "Increases double damage rate"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 8,
+      "magicIcon": 70
+    },
+    {
+      "number": 371,
+      "displayName": {
+        "en": "Increases chance of ignore Def",
+        "pt": "Increases chance of ignoring enemy's defense"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 9,
+      "magicIcon": 71
+    },
+    {
+      "number": 372,
+      "displayName": {
+        "en": "Restores all SD"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 8,
+      "magicIcon": 72
+    },
+    {
+      "number": 373,
+      "displayName": {
+        "en": "Increases triple damage rate"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "darkKnight": 3,
+        "fairyElf": 3,
+        "magicGladiator": 3,
+        "darkLord": 3,
+        "summoner": 3
+      },
+      "rank": 9,
+      "magicIcon": 73
+    },
+    {
+      "number": 374,
+      "displayName": {
+        "en": "Eternal Wings Absorption PowUp",
+        "es": "Reforzador de Absorción de Alas Eternas",
+        "pt": "Reforço de absorção de Asas eternas"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 8,
+      "magicIcon": 74
+    },
+    {
+      "number": 375,
+      "displayName": {
+        "en": "Eternal Wings Defense PowUp",
+        "es": "Reforzador de Defensa de Alas Eternas",
+        "pt": "Reforço de defesa de Asas eternas"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 8,
+      "magicIcon": 75
+    },
+    {
+      "number": 377,
+      "displayName": {
+        "en": "Eternal Wings Attack PowUp",
+        "es": "Reforzador de Ataque de Alas Eternas",
+        "pt": "Reforço de ataque de Asas eternas"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 9,
+      "magicIcon": 77
+    },
+    {
+      "number": 378,
+      "displayName": {
+        "en": "Flame Strengthener"
+      },
+      "level": 35,
+      "damage": 4,
+      "mana": 55,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 3,
+      "useType": 4,
+      "brand": 5,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 2,
+      "magicIcon": 78,
+      "isDamage": 2
+    },
+    {
+      "number": 379,
+      "displayName": {
+        "en": "Lightning Strengthener"
+      },
+      "level": 13,
+      "damage": 4,
+      "mana": 20,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 2,
+      "useType": 4,
+      "brand": 3,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 2,
+      "magicIcon": 79,
+      "isDamage": 2
+    },
+    {
+      "number": 380,
+      "displayName": {
+        "en": "Expansion of Wizardry Strengthener"
+      },
+      "level": 29285,
+      "mana": 220,
+      "abilityGauge": 55,
+      "distance": 6,
+      "energy": 118,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 233,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 2,
+      "magicIcon": 80,
+      "type": 1,
+      "isDamage": 2,
+      "effect": 138
+    },
+    {
+      "number": 381,
+      "displayName": {
+        "en": "Inferno Strengthener"
+      },
+      "level": 88,
+      "damage": 22,
+      "mana": 220,
+      "energy": 200,
+      "masteryType": 3,
+      "useType": 4,
+      "brand": 14,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 3,
+      "magicIcon": 81,
+      "isDamage": 2
+    },
+    {
+      "number": 382,
+      "displayName": {
+        "en": "Blast Strengthener"
+      },
+      "level": 80,
+      "damage": 4,
+      "mana": 165,
+      "distance": 3,
+      "energy": 150,
+      "masteryType": 2,
+      "useType": 4,
+      "brand": 13,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 3,
+      "magicIcon": 82,
+      "isDamage": 2
+    },
+    {
+      "number": 383,
+      "displayName": {
+        "en": "Expansion of Wizardry Mastery"
+      },
+      "level": 220,
+      "damage": 1,
+      "mana": 220,
+      "abilityGauge": 55,
+      "distance": 6,
+      "energy": 118,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 380,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 3,
+      "magicIcon": 83,
+      "type": 1,
+      "effect": 139
+    },
+    {
+      "number": 384,
+      "displayName": {
+        "en": "Poison Strengthener"
+      },
+      "level": 30,
+      "damage": 3,
+      "mana": 46,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 1,
+      "useType": 4,
+      "brand": 1,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 3,
+      "magicIcon": 84,
+      "isDamage": 2
+    },
+    {
+      "number": 385,
+      "displayName": {
+        "en": "Evil Spirit Strengthener"
+      },
+      "level": 50,
+      "damage": 3,
+      "mana": 108,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 9,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 4,
+      "magicIcon": 85,
+      "isDamage": 2
+    },
+    {
+      "number": 386,
+      "displayName": {
+        "en": "Magic Mastery"
+      },
+      "level": 50,
+      "damage": 22,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 4,
+      "magicIcon": 86,
+      "isDamage": 2
+    },
+    {
+      "number": 387,
+      "displayName": {
+        "en": "Decay Strengthener"
+      },
+      "level": 96,
+      "damage": 22,
+      "mana": 120,
+      "abilityGauge": 10,
+      "distance": 6,
+      "energy": 243,
+      "masteryType": 1,
+      "useType": 4,
+      "brand": 38,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 4,
+      "magicIcon": 87,
+      "isDamage": 2
+    },
+    {
+      "number": 388,
+      "displayName": {
+        "en": "Hellfire Strengthener"
+      },
+      "level": 60,
+      "damage": 3,
+      "mana": 176,
+      "energy": 100,
+      "masteryType": 3,
+      "useType": 4,
+      "brand": 10,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 5,
+      "magicIcon": 88,
+      "isDamage": 2
+    },
+    {
+      "number": 389,
+      "displayName": {
+        "en": "Ice Strengthener"
+      },
+      "level": 25,
+      "damage": 3,
+      "mana": 42,
+      "distance": 6,
+      "energy": 100,
+      "useType": 4,
+      "brand": 7,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 5,
+      "magicIcon": 89,
+      "isDamage": 2
+    },
+    {
+      "number": 390,
+      "displayName": {
+        "en": "Meteor Strengthener",
+        "es": "Reforzador de Meteorito",
+        "pt": "Reforço de Meteoro"
+      },
+      "level": 21,
+      "damage": 4,
+      "mana": 13,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 4,
+      "useType": 4,
+      "brand": 2,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 6,
+      "magicIcon": 90,
+      "isDamage": 2
+    },
+    {
+      "number": 391,
+      "displayName": {
+        "en": "Ice Storm Strengthener"
+      },
+      "level": 93,
+      "damage": 22,
+      "mana": 110,
+      "abilityGauge": 5,
+      "distance": 6,
+      "energy": 223,
+      "useType": 4,
+      "brand": 39,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 6,
+      "magicIcon": 91,
+      "isDamage": 2
+    },
+    {
+      "number": 392,
+      "displayName": {
+        "en": "Nova Strengthener"
+      },
+      "level": 100,
+      "damage": 22,
+      "mana": 198,
+      "abilityGauge": 49,
+      "distance": 6,
+      "energy": 258,
+      "masteryType": 3,
+      "useType": 4,
+      "brand": 40,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 7,
+      "magicIcon": 92,
+      "isDamage": 2
+    },
+    {
+      "number": 393,
+      "displayName": {
+        "en": "Ice Storm Mastery"
+      },
+      "level": 93,
+      "damage": 1,
+      "mana": 110,
+      "abilityGauge": 5,
+      "distance": 6,
+      "energy": 223,
+      "useType": 4,
+      "brand": 391,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 7,
+      "magicIcon": 93
+    },
+    {
+      "number": 394,
+      "displayName": {
+        "en": "Meteor Mastery",
+        "es": "Maestría de Meteorito",
+        "pt": "Maestria de Meteoro"
+      },
+      "level": 21,
+      "damage": 1,
+      "mana": 14,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 4,
+      "useType": 4,
+      "brand": 390,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 8,
+      "magicIcon": 95
+    },
+    {
+      "number": 395,
+      "displayName": {
+        "en": "Nova Cast Strengthener",
+        "es": "Reforzador de Lanzamiento de Nova",
+        "pt": "Reforço de Lançamento de nova"
+      },
+      "level": 100,
+      "damage": 22,
+      "mana": 198,
+      "abilityGauge": 49,
+      "distance": 6,
+      "energy": 258,
+      "masteryType": 3,
+      "useType": 4,
+      "brand": 58,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 7,
+      "magicIcon": 92,
+      "isDamage": 2
+    },
+    {
+      "number": 397,
+      "displayName": {
+        "en": "One-handed Staff Strengthener"
+      },
+      "damage": 22,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "magicGladiator": 3
+      },
+      "rank": 2,
+      "magicIcon": 97,
+      "isDamage": 2
+    },
+    {
+      "number": 398,
+      "displayName": {
+        "en": "Two-handed Staff Strengthener"
+      },
+      "damage": 4,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "magicGladiator": 3
+      },
+      "rank": 2,
+      "magicIcon": 98,
+      "isDamage": 2
+    },
+    {
+      "number": 399,
+      "displayName": {
+        "en": "Shield Strengthener"
+      },
+      "damage": 10,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 2,
+      "magicIcon": 99
+    },
+    {
+      "number": 400,
+      "displayName": {
+        "en": "One-handed Staff Mastery"
+      },
+      "damage": 23,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "magicGladiator": 3
+      },
+      "rank": 3,
+      "magicIcon": 100
+    },
+    {
+      "number": 401,
+      "displayName": {
+        "en": "Two-handed Staff Mastery"
+      },
+      "damage": 5,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "magicGladiator": 3
+      },
+      "rank": 3,
+      "magicIcon": 101
+    },
+    {
+      "number": 402,
+      "displayName": {
+        "en": "Shield Mastery"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 3,
+      "magicIcon": 102
+    },
+    {
+      "number": 403,
+      "displayName": {
+        "en": "Soul Barrier Strengthener"
+      },
+      "level": 77,
+      "damage": 7,
+      "mana": 77,
+      "abilityGauge": 24,
+      "distance": 6,
+      "energy": 126,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 16,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 4,
+      "magicIcon": 103,
+      "type": 1,
+      "effect": 4
+    },
+    {
+      "number": 404,
+      "displayName": {
+        "en": "Soul Barrier Proficiency"
+      },
+      "level": 77,
+      "damage": 10,
+      "mana": 84,
+      "abilityGauge": 26,
+      "distance": 6,
+      "energy": 126,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 403,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 5,
+      "magicIcon": 104,
+      "type": 1,
+      "effect": 4
+    },
+    {
+      "number": 405,
+      "displayName": {
+        "en": "Minimum Wizardry Increase"
+      },
+      "damage": 22,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "magicGladiator": 3
+      },
+      "rank": 5,
+      "magicIcon": 105,
+      "isDamage": 2
+    },
+    {
+      "number": 406,
+      "displayName": {
+        "en": "Soul Barrier Mastery"
+      },
+      "level": 77,
+      "damage": 7,
+      "mana": 92,
+      "abilityGauge": 28,
+      "distance": 6,
+      "energy": 126,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 404,
+      "classRequirements": {
+        "darkWizard": 3
+      },
+      "rank": 6,
+      "magicIcon": 106,
+      "type": 1,
+      "effect": 140
+    },
+    {
+      "number": 407,
+      "displayName": {
+        "en": "Maximum Wizardry Increase"
+      },
+      "damage": 3,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkWizard": 3,
+        "magicGladiator": 3
+      },
+      "rank": 6,
+      "magicIcon": 107,
+      "isDamage": 2
+    },
+    {
+      "number": 409,
+      "displayName": {
+        "en": "Illusion Wings Absorption PowUp",
+        "es": "Reforzador de Absorción de Ala de Ilusión",
+        "pt": "Reforço de absorção de Asa da ilusão"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 8,
+      "magicIcon": 109
+    },
+    {
+      "number": 410,
+      "displayName": {
+        "en": "Illusion Wings Defense PowUp",
+        "es": "Reforzador de Defensa de Ala de Ilusión",
+        "pt": "Reforço de defesa de Asa da ilusão"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 8,
+      "magicIcon": 110
+    },
+    {
+      "number": 411,
+      "displayName": {
+        "en": "Multi-Shot Strengthener",
+        "es": "Reforzador de Disparo Múltiple",
+        "pt": "Reforço de Multidisparo"
+      },
+      "level": 100,
+      "damage": 22,
+      "mana": 11,
+      "abilityGauge": 7,
+      "distance": 6,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 235,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 6,
+      "magicIcon": 111,
+      "isDamage": 1
+    },
+    {
+      "number": 412,
+      "displayName": {
+        "en": "Illusion Wings Attack PowUp",
+        "es": "Reforzador de Ataque de Ala de Ilusión",
+        "pt": "Reforço de ataque de Asa da ilusão"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 9,
+      "magicIcon": 112
+    },
+    {
+      "number": 413,
+      "displayName": {
+        "en": "Heal Strengthener"
+      },
+      "level": 8,
+      "damage": 22,
+      "mana": 22,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 26,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 2,
+      "magicIcon": 113,
+      "type": 3,
+      "isDamage": 4
+    },
+    {
+      "number": 414,
+      "displayName": {
+        "en": "Triple Shot Strengthener"
+      },
+      "damage": 3,
+      "mana": 5,
+      "distance": 6,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 24,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 2,
+      "magicIcon": 114,
+      "itemSkill": 1,
+      "isDamage": 1
+    },
+    {
+      "number": 415,
+      "displayName": {
+        "en": "Summoned Monster Strengthener (1)"
+      },
+      "level": 41,
+      "damage": 16,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 2,
+      "magicIcon": 115
+    },
+    {
+      "number": 416,
+      "displayName": {
+        "en": "Penetration Strengthener"
+      },
+      "level": 130,
+      "damage": 3,
+      "mana": 10,
+      "abilityGauge": 11,
+      "distance": 6,
+      "masteryType": 5,
+      "useType": 4,
+      "brand": 52,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 3,
+      "magicIcon": 116,
+      "isDamage": 1
+    },
+    {
+      "number": 417,
+      "displayName": {
+        "en": "Defense Increase Strengthener"
+      },
+      "level": 13,
+      "damage": 22,
+      "mana": 33,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 27,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 3,
+      "magicIcon": 117,
+      "type": 1,
+      "isDamage": 4,
+      "effect": 2
+    },
+    {
+      "number": 418,
+      "displayName": {
+        "en": "Triple Shot Mastery"
+      },
+      "mana": 9,
+      "distance": 6,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 414,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 3,
+      "magicIcon": 118,
+      "itemSkill": 1
+    },
+    {
+      "number": 419,
+      "displayName": {
+        "en": "Summoned Monster Strengthener (2)"
+      },
+      "level": 41,
+      "damage": 16,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 3,
+      "magicIcon": 119
+    },
+    {
+      "number": 420,
+      "displayName": {
+        "en": "Attack Increase Strengthener"
+      },
+      "level": 18,
+      "damage": 22,
+      "mana": 44,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 28,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 4,
+      "magicIcon": 120,
+      "type": 1,
+      "isDamage": 4,
+      "effect": 1
+    },
+    {
+      "number": 421,
+      "displayName": {
+        "en": "Weapon Mastery"
+      },
+      "damage": 22,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 4,
+      "magicIcon": 121,
+      "isDamage": 1
+    },
+    {
+      "number": 422,
+      "displayName": {
+        "en": "Attack Increase Mastery"
+      },
+      "level": 18,
+      "damage": 22,
+      "mana": 48,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 420,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 5,
+      "magicIcon": 122,
+      "type": 1,
+      "isDamage": 4,
+      "effect": 1
+    },
+    {
+      "number": 423,
+      "displayName": {
+        "en": "Defense Increase Mastery"
+      },
+      "level": 13,
+      "damage": 22,
+      "mana": 36,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 417,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 5,
+      "magicIcon": 123,
+      "type": 1,
+      "isDamage": 4,
+      "effect": 2
+    },
+    {
+      "number": 424,
+      "displayName": {
+        "en": "Ice Arrow Strengthener"
+      },
+      "damage": 22,
+      "mana": 15,
+      "abilityGauge": 18,
+      "distance": 8,
+      "useType": 4,
+      "brand": 51,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 5,
+      "magicIcon": 124,
+      "isDamage": 1
+    },
+    {
+      "number": 425,
+      "displayName": {
+        "en": "Cure"
+      },
+      "mana": 72,
+      "abilityGauge": 10,
+      "distance": 6,
+      "delay": 3000,
+      "masteryType": 255,
+      "useType": 4,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 6,
+      "magicIcon": 125,
+      "type": 3
+    },
+    {
+      "number": 426,
+      "displayName": {
+        "en": "Party Healing"
+      },
+      "mana": 66,
+      "abilityGauge": 12,
+      "distance": 6,
+      "delay": 10000,
+      "energy": 100,
+      "masteryType": 255,
+      "useType": 4,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 7,
+      "magicIcon": 126,
+      "type": 3,
+      "isDamage": 4
+    },
+    {
+      "number": 427,
+      "displayName": {
+        "en": "Poison Arrow"
+      },
+      "damage": 27,
+      "mana": 22,
+      "abilityGauge": 27,
+      "distance": 6,
+      "delay": 10000,
+      "masteryType": 1,
+      "useType": 4,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 8,
+      "magicIcon": 127,
+      "type": 2
+    },
+    {
+      "number": 428,
+      "displayName": {
+        "en": "Summoned Monster Strengthener (3)"
+      },
+      "level": 41,
+      "damage": 16,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 7,
+      "magicIcon": 128
+    },
+    {
+      "number": 429,
+      "displayName": {
+        "en": "Party Healing Strengthener"
+      },
+      "damage": 22,
+      "mana": 72,
+      "abilityGauge": 13,
+      "distance": 6,
+      "delay": 10000,
+      "energy": 100,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 426,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 8,
+      "magicIcon": 129,
+      "type": 3,
+      "isDamage": 4
+    },
+    {
+      "number": 430,
+      "displayName": {
+        "en": "Bless"
+      },
+      "mana": 108,
+      "abilityGauge": 18,
+      "distance": 6,
+      "delay": 3000,
+      "energy": 100,
+      "masteryType": 255,
+      "useType": 4,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 8,
+      "magicIcon": 130,
+      "type": 1,
+      "isDamage": 4,
+      "effect": 142
+    },
+    {
+      "number": 431,
+      "displayName": {
+        "en": "Multi-Shot Mastery",
+        "es": "Maestría de Disparo Múltiple",
+        "pt": "Maestria de Multidisparo"
+      },
+      "level": 100,
+      "damage": 1,
+      "mana": 12,
+      "abilityGauge": 8,
+      "distance": 6,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 411,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 7,
+      "magicIcon": 243
+    },
+    {
+      "number": 432,
+      "displayName": {
+        "en": "Summon Satyros"
+      },
+      "mana": 525,
+      "abilityGauge": 52,
+      "energy": 280,
+      "masteryType": 255,
+      "useType": 4,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 8,
+      "magicIcon": 132
+    },
+    {
+      "number": 433,
+      "displayName": {
+        "en": "Bless Strengthener"
+      },
+      "damage": 10,
+      "mana": 118,
+      "abilityGauge": 20,
+      "distance": 6,
+      "delay": 3000,
+      "energy": 100,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 430,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 9,
+      "magicIcon": 133,
+      "type": 1,
+      "isDamage": 4,
+      "effect": 142
+    },
+    {
+      "number": 434,
+      "displayName": {
+        "en": "Poison Arrow Strengthener",
+        "es": "Reforzador de Flecha de Veneno",
+        "pt": "Reforço de Flecha envenenada"
+      },
+      "damage": 22,
+      "mana": 24,
+      "abilityGauge": 29,
+      "distance": 6,
+      "delay": 10000,
+      "masteryType": 1,
+      "useType": 4,
+      "brand": 427,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 9,
+      "magicIcon": 131,
+      "isDamage": 1
+    },
+    {
+      "number": 435,
+      "displayName": {
+        "en": "Bow Strengthener"
+      },
+      "damage": 3,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 2,
+      "magicIcon": 135,
+      "isDamage": 1
+    },
+    {
+      "number": 436,
+      "displayName": {
+        "en": "Crossbow Strengthener"
+      },
+      "damage": 3,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 2,
+      "magicIcon": 136,
+      "isDamage": 1
+    },
+    {
+      "number": 437,
+      "displayName": {
+        "en": "Shield Strengthener"
+      },
+      "damage": 10,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 2,
+      "magicIcon": 137
+    },
+    {
+      "number": 438,
+      "displayName": {
+        "en": "Bow Mastery"
+      },
+      "damage": 23,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 3,
+      "magicIcon": 138
+    },
+    {
+      "number": 439,
+      "displayName": {
+        "en": "Crossbow Mastery"
+      },
+      "damage": 5,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 3,
+      "magicIcon": 139
+    },
+    {
+      "number": 440,
+      "displayName": {
+        "en": "Shield Mastery"
+      },
+      "damage": 15,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 3,
+      "magicIcon": 140
+    },
+    {
+      "number": 441,
+      "displayName": {
+        "en": "Infinity Arrow Strengthener"
+      },
+      "level": 220,
+      "damage": 1,
+      "mana": 55,
+      "abilityGauge": 11,
+      "distance": 6,
+      "delay": 200,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 77,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 5,
+      "magicIcon": 141,
+      "type": 1,
+      "effect": 143
+    },
+    {
+      "number": 442,
+      "displayName": {
+        "en": "Minimum Attack Power Increase"
+      },
+      "damage": 22,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 5,
+      "magicIcon": 61,
+      "isDamage": 1
+    },
+    {
+      "number": 443,
+      "displayName": {
+        "en": "Maximum Attack Power Increase"
+      },
+      "damage": 3,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "fairyElf": 3
+      },
+      "rank": 6,
+      "magicIcon": 143,
+      "isDamage": 1
+    },
+    {
+      "number": 445,
+      "displayName": {
+        "en": "DimensionWings Absorb PowUp",
+        "es": "Reforzador de Absorción de Ala de Dimensión",
+        "pt": "Reforço de absorção de Asa da dimensão"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 8,
+      "magicIcon": 145
+    },
+    {
+      "number": 446,
+      "displayName": {
+        "en": "DimensionWings Defense PowUp",
+        "es": "Reforzador de Defensa de Ala de Dimensión",
+        "pt": "Reforço de defesa de Asa da dimensão"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 8,
+      "magicIcon": 146
+    },
+    {
+      "number": 447,
+      "displayName": {
+        "en": "DimensionWings Attack PowUp",
+        "es": "Reforzador de Ataque de Ala de Dimensión",
+        "pt": "Reforço de ataque de Asa da dimensão"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 9,
+      "magicIcon": 147
+    },
+    {
+      "number": 448,
+      "displayName": {
+        "en": "Fire Tome Strengthener"
+      },
+      "damage": 3,
+      "masteryType": 3,
+      "useType": 3,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 2,
+      "magicIcon": 148,
+      "isDamage": 3
+    },
+    {
+      "number": 449,
+      "displayName": {
+        "en": "Wind Tome Strengthener"
+      },
+      "damage": 3,
+      "masteryType": 5,
+      "useType": 3,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 2,
+      "magicIcon": 149,
+      "isDamage": 3
+    },
+    {
+      "number": 450,
+      "displayName": {
+        "en": "Lightning Tome Strengthener"
+      },
+      "damage": 3,
+      "masteryType": 2,
+      "useType": 3,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 2,
+      "magicIcon": 150,
+      "isDamage": 3
+    },
+    {
+      "number": 451,
+      "displayName": {
+        "en": "Fire Tome Mastery"
+      },
+      "damage": 7,
+      "masteryType": 3,
+      "useType": 3,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 3,
+      "magicIcon": 151,
+      "type": 2
+    },
+    {
+      "number": 452,
+      "displayName": {
+        "en": "Wind Tome Mastery"
+      },
+      "damage": 1,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 3,
+      "magicIcon": 152
+    },
+    {
+      "number": 453,
+      "displayName": {
+        "en": "Lightning Tome Mastery"
+      },
+      "damage": 7,
+      "masteryType": 2,
+      "useType": 3,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 3,
+      "magicIcon": 153
+    },
+    {
+      "number": 454,
+      "displayName": {
+        "en": "Sleep Strengthener"
+      },
+      "level": 40,
+      "damage": 1,
+      "mana": 30,
+      "abilityGauge": 7,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 219,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 3,
+      "magicIcon": 154,
+      "type": 2
+    },
+    {
+      "number": 455,
+      "displayName": {
+        "en": "Chain Lightning Strengthener"
+      },
+      "level": 75,
+      "damage": 22,
+      "mana": 103,
+      "distance": 6,
+      "energy": 75,
+      "masteryType": 2,
+      "useType": 4,
+      "brand": 215,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 4,
+      "magicIcon": 155,
+      "isDamage": 2
+    },
+    {
+      "number": 456,
+      "displayName": {
+        "en": "Lightning Shock Strengthener"
+      },
+      "level": 93,
+      "damage": 22,
+      "mana": 125,
+      "abilityGauge": 10,
+      "distance": 6,
+      "energy": 216,
+      "masteryType": 2,
+      "useType": 4,
+      "brand": 230,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 4,
+      "magicIcon": 156,
+      "isDamage": 2
+    },
+    {
+      "number": 457,
+      "displayName": {
+        "en": "Magic Mastery"
+      },
+      "damage": 22,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 5,
+      "magicIcon": 157
+    },
+    {
+      "number": 458,
+      "displayName": {
+        "en": "Drain Life Strengthener"
+      },
+      "level": 35,
+      "damage": 22,
+      "mana": 57,
+      "distance": 6,
+      "energy": 93,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 214,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 5,
+      "magicIcon": 158
+    },
+    {
+      "number": 459,
+      "displayName": {
+        "en": "Weakness Strengthener"
+      },
+      "level": 93,
+      "damage": 3,
+      "mana": 55,
+      "abilityGauge": 17,
+      "distance": 6,
+      "delay": 4000,
+      "energy": 173,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 221,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 7,
+      "magicIcon": 159,
+      "type": 2
+    },
+    {
+      "number": 460,
+      "displayName": {
+        "en": "Innovation Strengthener"
+      },
+      "level": 111,
+      "damage": 3,
+      "mana": 77,
+      "abilityGauge": 17,
+      "distance": 6,
+      "delay": 4000,
+      "energy": 201,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 222,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 6,
+      "magicIcon": 160,
+      "type": 2
+    },
+    {
+      "number": 461,
+      "displayName": {
+        "en": "Blind"
+      },
+      "mana": 115,
+      "abilityGauge": 25,
+      "distance": 3,
+      "delay": 10000,
+      "energy": 201,
+      "masteryType": 255,
+      "useType": 4,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 8,
+      "magicIcon": 161,
+      "type": 2
+    },
+    {
+      "number": 462,
+      "displayName": {
+        "en": "Drain Life Mastery"
+      },
+      "level": 35,
+      "damage": 17,
+      "mana": 62,
+      "distance": 6,
+      "energy": 93,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 458,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 7,
+      "magicIcon": 162,
+      "type": 2
+    },
+    {
+      "number": 463,
+      "displayName": {
+        "en": "Blind Strengthener",
+        "es": "Reforzador de Cegar",
+        "pt": "Reforço de Cegueira"
+      },
+      "damage": 1,
+      "mana": 126,
+      "abilityGauge": 27,
+      "distance": 3,
+      "delay": 10000,
+      "energy": 201,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 461,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 9,
+      "magicIcon": 163,
+      "type": 2
+    },
+    {
+      "number": 465,
+      "displayName": {
+        "en": "Stick Strengthener"
+      },
+      "damage": 22,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 2,
+      "magicIcon": 165,
+      "isDamage": 2
+    },
+    {
+      "number": 466,
+      "displayName": {
+        "en": "Other World Tome Strengthener"
+      },
+      "damage": 3,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 2,
+      "magicIcon": 166,
+      "isDamage": 3
+    },
+    {
+      "number": 467,
+      "displayName": {
+        "en": "Stick Mastery"
+      },
+      "damage": 5,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 3,
+      "magicIcon": 167
+    },
+    {
+      "number": 468,
+      "displayName": {
+        "en": "Other World Tome Mastery"
+      },
+      "damage": 23,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 3,
+      "magicIcon": 168
+    },
+    {
+      "number": 469,
+      "displayName": {
+        "en": "Berserker Strengthener"
+      },
+      "level": 83,
+      "damage": 7,
+      "mana": 150,
+      "abilityGauge": 75,
+      "distance": 5,
+      "delay": 5000,
+      "energy": 181,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 218,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 4,
+      "magicIcon": 169,
+      "type": 1,
+      "effect": 150
+    },
+    {
+      "number": 470,
+      "displayName": {
+        "en": "Berserker Proficiency"
+      },
+      "level": 83,
+      "damage": 7,
+      "mana": 165,
+      "abilityGauge": 82,
+      "distance": 5,
+      "delay": 5000,
+      "energy": 181,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 469,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 5,
+      "magicIcon": 170,
+      "type": 1,
+      "effect": 151
+    },
+    {
+      "number": 471,
+      "displayName": {
+        "en": "Minimum Wizardry/Curse Increase"
+      },
+      "damage": 22,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 5,
+      "magicIcon": 171
+    },
+    {
+      "number": 472,
+      "displayName": {
+        "en": "Berserker Mastery"
+      },
+      "level": 83,
+      "damage": 10,
+      "mana": 181,
+      "abilityGauge": 90,
+      "distance": 5,
+      "delay": 5000,
+      "energy": 181,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 470,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 6,
+      "magicIcon": 172,
+      "type": 1,
+      "effect": 152
+    },
+    {
+      "number": 473,
+      "displayName": {
+        "en": "Maximum Wizardry/Curse Increase"
+      },
+      "damage": 3,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "summoner": 3
+      },
+      "rank": 6,
+      "magicIcon": 173
+    },
+    {
+      "number": 475,
+      "displayName": {
+        "en": "Wing of Ruin Absorption PowUp",
+        "es": "Reforzador de Absorción de Ala de Ruina",
+        "pt": "Reforço de absorção de Asa da dimensão"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "magicGladiator": 3
+      },
+      "rank": 8,
+      "magicIcon": 175
+    },
+    {
+      "number": 476,
+      "displayName": {
+        "en": "Wing of Ruin Defense PowUp",
+        "es": "Reforzador de Defensa de Ala de Ruina",
+        "pt": "Reforço de defesa de Asa da dimensão"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "magicGladiator": 3
+      },
+      "rank": 8,
+      "magicIcon": 176
+    },
+    {
+      "number": 478,
+      "displayName": {
+        "en": "Wing of Ruin Attack PowUp",
+        "es": "Reforzador de Ataque de Ala de Ruina",
+        "pt": "Reforço de ataque de Asa da dimensão"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "magicGladiator": 3
+      },
+      "rank": 9,
+      "magicIcon": 178
+    },
+    {
+      "number": 479,
+      "displayName": {
+        "en": "Cyclone Strengthener"
+      },
+      "damage": 3,
+      "mana": 9,
+      "distance": 2,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 22,
+      "classRequirements": {
+        "magicGladiator": 3
+      },
+      "rank": 2,
+      "magicIcon": 179,
+      "itemSkill": 1,
+      "isDamage": 1
+    },
+    {
+      "number": 480,
+      "displayName": {
+        "en": "Lightning Strengthener"
+      },
+      "level": 13,
+      "damage": 3,
+      "mana": 20,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 2,
+      "useType": 4,
+      "brand": 3,
+      "classRequirements": {
+        "magicGladiator": 3
+      },
+      "rank": 2,
+      "magicIcon": 180,
+      "isDamage": 2
+    },
+    {
+      "number": 481,
+      "displayName": {
+        "en": "Twisting Slash Strengthener"
+      },
+      "damage": 3,
+      "mana": 10,
+      "abilityGauge": 10,
+      "distance": 2,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 41,
+      "classRequirements": {
+        "magicGladiator": 3
+      },
+      "rank": 2,
+      "magicIcon": 181,
+      "isDamage": 1
+    },
+    {
+      "number": 482,
+      "displayName": {
+        "en": "Power Slash Strengthener"
+      },
+      "damage": 3,
+      "mana": 15,
+      "distance": 5,
+      "energy": 100,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 56,
+      "classRequirements": {
+        "magicGladiator": 3
+      },
+      "rank": 2,
+      "magicIcon": 182,
+      "itemSkill": 1,
+      "isDamage": 1
+    },
+    {
+      "number": 483,
+      "displayName": {
+        "en": "Flame Strengthener"
+      },
+      "level": 35,
+      "damage": 3,
+      "mana": 55,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 3,
+      "useType": 4,
+      "brand": 5,
+      "classRequirements": {
+        "magicGladiator": 3
+      },
+      "rank": 3,
+      "magicIcon": 183,
+      "isDamage": 2
+    },
+    {
+      "number": 484,
+      "displayName": {
+        "en": "Blast Strengthener"
+      },
+      "level": 80,
+      "damage": 3,
+      "mana": 165,
+      "distance": 3,
+      "energy": 150,
+      "masteryType": 2,
+      "useType": 4,
+      "brand": 13,
+      "classRequirements": {
+        "magicGladiator": 3
+      },
+      "rank": 3,
+      "magicIcon": 184,
+      "isDamage": 2
+    },
+    {
+      "number": 485,
+      "displayName": {
+        "en": "Weapon Mastery"
+      },
+      "damage": 22,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "magicGladiator": 3
+      },
+      "rank": 3,
+      "magicIcon": 185,
+      "isDamage": 1
+    },
+    {
+      "number": 486,
+      "displayName": {
+        "en": "Inferno Strengthener"
+      },
+      "level": 88,
+      "damage": 22,
+      "mana": 220,
+      "energy": 200,
+      "masteryType": 3,
+      "useType": 4,
+      "brand": 14,
+      "classRequirements": {
+        "magicGladiator": 3
+      },
+      "rank": 4,
+      "magicIcon": 186,
+      "isDamage": 2
+    },
+    {
+      "number": 487,
+      "displayName": {
+        "en": "Evil Spirit Strengthener"
+      },
+      "level": 50,
+      "damage": 3,
+      "mana": 108,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 9,
+      "classRequirements": {
+        "magicGladiator": 3
+      },
+      "rank": 4,
+      "magicIcon": 187,
+      "isDamage": 2
+    },
+    {
+      "number": 488,
+      "displayName": {
+        "en": "Magic Mastery"
+      },
+      "damage": 22,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "magicGladiator": 3
+      },
+      "rank": 4,
+      "magicIcon": 188,
+      "isDamage": 2
+    },
+    {
+      "number": 489,
+      "displayName": {
+        "en": "Ice Strengthener"
+      },
+      "level": 25,
+      "damage": 3,
+      "mana": 42,
+      "distance": 6,
+      "energy": 100,
+      "useType": 4,
+      "brand": 7,
+      "classRequirements": {
+        "magicGladiator": 3
+      },
+      "rank": 5,
+      "magicIcon": 189,
+      "isDamage": 2
+    },
+    {
+      "number": 490,
+      "displayName": {
+        "en": "Blood Attack Strengthener"
+      },
+      "damage": 22,
+      "mana": 15,
+      "abilityGauge": 22,
+      "distance": 3,
+      "masteryType": 1,
+      "useType": 4,
+      "brand": 55,
+      "classRequirements": {
+        "magicGladiator": 3
+      },
+      "rank": 5,
+      "magicIcon": 190,
+      "type": 2,
+      "isDamage": 1
+    },
+    {
+      "number": 491,
+      "displayName": {
+        "en": "Ice Mastery",
+        "es": "Maestría de Hielo",
+        "pt": "Maestria de gelo"
+      },
+      "level": 25,
+      "damage": 1,
+      "mana": 46,
+      "distance": 6,
+      "energy": 100,
+      "useType": 4,
+      "brand": 489,
+      "classRequirements": {
+        "magicGladiator": 3
+      },
+      "rank": 6,
+      "magicIcon": 246
+    },
+    {
+      "number": 492,
+      "displayName": {
+        "en": "Flame Strike Strengthener"
+      },
+      "damage": 22,
+      "mana": 30,
+      "abilityGauge": 37,
+      "distance": 3,
+      "masteryType": 3,
+      "useType": 4,
+      "brand": 236,
+      "classRequirements": {
+        "magicGladiator": 3
+      },
+      "rank": 6,
+      "magicIcon": 192,
+      "isDamage": 1
+    },
+    {
+      "number": 493,
+      "displayName": {
+        "en": "Fire Slash Mastery"
+      },
+      "damage": 7,
+      "mana": 17,
+      "abilityGauge": 24,
+      "distance": 3,
+      "masteryType": 1,
+      "useType": 4,
+      "brand": 490,
+      "classRequirements": {
+        "magicGladiator": 3
+      },
+      "rank": 7,
+      "magicIcon": 193,
+      "type": 2
+    },
+    {
+      "number": 494,
+      "displayName": {
+        "en": "Flame Strike Mastery"
+      },
+      "damage": 7,
+      "mana": 33,
+      "abilityGauge": 40,
+      "distance": 3,
+      "masteryType": 3,
+      "useType": 4,
+      "brand": 492,
+      "classRequirements": {
+        "magicGladiator": 3
+      },
+      "rank": 7,
+      "magicIcon": 194
+    },
+    {
+      "number": 495,
+      "displayName": {
+        "en": "Earth Prison",
+        "es": "Prisión de Tierra",
+        "pt": "Prisão da Terra"
+      },
+      "damage": 26,
+      "mana": 180,
+      "abilityGauge": 15,
+      "delay": 10000,
+      "energy": 127,
+      "masteryType": 4,
+      "useType": 4,
+      "classRequirements": {
+        "darkWizard": 3,
+        "magicGladiator": 3
+      },
+      "rank": 8,
+      "magicIcon": 197,
+      "isDamage": 2
+    },
+    {
+      "number": 496,
+      "displayName": {
+        "en": "Gigantic Storm Strengthener",
+        "es": "Reforzador de Tormenta Colosal",
+        "pt": "Reforço de Tempestade gigante"
+      },
+      "level": 220,
+      "damage": 22,
+      "mana": 132,
+      "abilityGauge": 11,
+      "distance": 6,
+      "energy": 118,
+      "masteryType": 5,
+      "useType": 4,
+      "brand": 237,
+      "classRequirements": {
+        "magicGladiator": 3
+      },
+      "rank": 7,
+      "magicIcon": 199,
+      "isDamage": 2
+    },
+    {
+      "number": 497,
+      "displayName": {
+        "en": "Earth Prison Strengthener",
+        "es": "Reforzador de Prisión de Tierra",
+        "pt": "Reforço de Prisão da Terra"
+      },
+      "damage": 22,
+      "mana": 198,
+      "abilityGauge": 17,
+      "delay": 10000,
+      "energy": 127,
+      "masteryType": 4,
+      "useType": 4,
+      "brand": 495,
+      "classRequirements": {
+        "darkWizard": 3,
+        "magicGladiator": 3
+      },
+      "rank": 9,
+      "magicIcon": 201,
+      "isDamage": 2
+    },
+    {
+      "number": 504,
+      "displayName": {
+        "en": "Emperor Cape Absorption PowUp",
+        "es": "Reforzador de Absorción de la Capa del Emperador",
+        "pt": "Reforço de absorção da Capa do imperador"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 8,
+      "magicIcon": 204
+    },
+    {
+      "number": 505,
+      "displayName": {
+        "en": "Emperor Cape Defense PowUp",
+        "es": "Reforzador de Defensa de la Capa del Emperador",
+        "pt": "Reforço de defesa da Capa do imperador"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 8,
+      "magicIcon": 205
+    },
+    {
+      "number": 506,
+      "displayName": {
+        "en": "Adds Command Stat"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 8,
+      "magicIcon": 206
+    },
+    {
+      "number": 507,
+      "displayName": {
+        "en": "Emperor Cape Attack PowUp",
+        "es": "Reforzador de Ataque de la Capa del Emperador",
+        "pt": "Reforço de ataque da Capa do imperador"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 9,
+      "magicIcon": 207
+    },
+    {
+      "number": 508,
+      "displayName": {
+        "en": "Fire Burst Strengthener"
+      },
+      "level": 74,
+      "damage": 3,
+      "mana": 25,
+      "distance": 6,
+      "energy": 20,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 61,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 2,
+      "magicIcon": 208,
+      "isDamage": 1
+    },
+    {
+      "number": 509,
+      "displayName": {
+        "en": "Force Wave Strengthener"
+      },
+      "damage": 4,
+      "mana": 15,
+      "distance": 4,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 60,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 2,
+      "magicIcon": 209,
+      "isDamage": 1
+    },
+    {
+      "number": 510,
+      "displayName": {
+        "en": "Dark Horse Strengthener (1)"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 2,
+      "magicIcon": 210
+    },
+    {
+      "number": 511,
+      "displayName": {
+        "en": "Critical DMG Increase PowUp"
+      },
+      "level": 82,
+      "damage": 3,
+      "mana": 75,
+      "abilityGauge": 75,
+      "energy": 25,
+      "charisma": 300,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 64,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 3,
+      "magicIcon": 211,
+      "type": 1,
+      "effect": 5
+    },
+    {
+      "number": 512,
+      "displayName": {
+        "en": "Earthshake Strengthener"
+      },
+      "damage": 22,
+      "abilityGauge": 75,
+      "distance": 10,
+      "delay": 10000,
+      "masteryType": 2,
+      "useType": 4,
+      "brand": 62,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 3,
+      "magicIcon": 212,
+      "isDamage": 1
+    },
+    {
+      "number": 513,
+      "displayName": {
+        "en": "Weapon Mastery"
+      },
+      "damage": 22,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 3,
+      "magicIcon": 213,
+      "isDamage": 1
+    },
+    {
+      "number": 514,
+      "displayName": {
+        "en": "Fire Burst Mastery"
+      },
+      "level": 74,
+      "damage": 1,
+      "mana": 27,
+      "distance": 6,
+      "energy": 20,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 508,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 4,
+      "magicIcon": 214
+    },
+    {
+      "number": 515,
+      "displayName": {
+        "en": "Critical DMG Increase PowUp (2)"
+      },
+      "level": 82,
+      "damage": 10,
+      "mana": 82,
+      "abilityGauge": 82,
+      "energy": 25,
+      "charisma": 300,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 511,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 4,
+      "magicIcon": 215,
+      "type": 1,
+      "effect": 5
+    },
+    {
+      "number": 516,
+      "displayName": {
+        "en": "Earthshake Mastery"
+      },
+      "damage": 1,
+      "abilityGauge": 75,
+      "distance": 10,
+      "delay": 10000,
+      "masteryType": 2,
+      "useType": 4,
+      "brand": 512,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 4,
+      "magicIcon": 216
+    },
+    {
+      "number": 517,
+      "displayName": {
+        "en": "Critical DMG Increase PowUp (3)"
+      },
+      "level": 82,
+      "damage": 7,
+      "mana": 100,
+      "abilityGauge": 100,
+      "energy": 25,
+      "charisma": 300,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 515,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 5,
+      "magicIcon": 217,
+      "type": 1,
+      "effect": 148
+    },
+    {
+      "number": 518,
+      "displayName": {
+        "en": "Fire Scream Strengthener"
+      },
+      "level": 102,
+      "damage": 22,
+      "mana": 45,
+      "abilityGauge": 11,
+      "distance": 6,
+      "energy": 32,
+      "charisma": 70,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 78,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 5,
+      "magicIcon": 218,
+      "isDamage": 1
+    },
+    {
+      "number": 519,
+      "displayName": {
+        "en": "Electric Spark Strengthener"
+      },
+      "level": 92,
+      "damage": 3,
+      "abilityGauge": 150,
+      "distance": 10,
+      "delay": 5000,
+      "energy": 29,
+      "charisma": 340,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 65,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 6,
+      "magicIcon": 219,
+      "isDamage": 1
+    },
+    {
+      "number": 520,
+      "displayName": {
+        "en": "Fire Scream Mastery"
+      },
+      "level": 102,
+      "damage": 5,
+      "mana": 49,
+      "abilityGauge": 12,
+      "distance": 6,
+      "energy": 32,
+      "charisma": 70,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 518,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 6,
+      "magicIcon": 220
+    },
+    {
+      "number": 521,
+      "displayName": {
+        "en": "Iron Defense ",
+        "es": "Defensa de hierro",
+        "pt": "Defesa de ferro "
+      },
+      "damage": 28,
+      "mana": 64,
+      "abilityGauge": 29,
+      "delay": 60000,
+      "masteryType": 255,
+      "useType": 4,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 8,
+      "magicIcon": 23,
+      "type": 1
+    },
+    {
+      "number": 522,
+      "displayName": {
+        "en": "Critical Damage Increase Mastery"
+      },
+      "damage": 1,
+      "mana": 110,
+      "abilityGauge": 110,
+      "energy": 25,
+      "charisma": 300,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 517,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 7,
+      "magicIcon": 222,
+      "type": 1,
+      "effect": 149
+    },
+    {
+      "number": 523,
+      "displayName": {
+        "en": "Chaotic Diseier Strengthener"
+      },
+      "level": 100,
+      "damage": 22,
+      "mana": 75,
+      "abilityGauge": 22,
+      "distance": 6,
+      "energy": 16,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 238,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 7,
+      "magicIcon": 223,
+      "isDamage": 1
+    },
+    {
+      "number": 524,
+      "displayName": {
+        "en": "Iron Defense Strengthener",
+        "es": "Reforzador de Defensa de hierro",
+        "pt": "Reforço de Defesa de ferro"
+      },
+      "damage": 3,
+      "mana": 70,
+      "abilityGauge": 31,
+      "delay": 60000,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 521,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 9,
+      "magicIcon": 224,
+      "type": 1
+    },
+    {
+      "number": 526,
+      "displayName": {
+        "en": "Dark Spirit Strengthener"
+      },
+      "damage": 3,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 2,
+      "magicIcon": 226
+    },
+    {
+      "number": 527,
+      "displayName": {
+        "en": "Scepter Strengthener"
+      },
+      "damage": 22,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 2,
+      "magicIcon": 227,
+      "isDamage": 1
+    },
+    {
+      "number": 528,
+      "displayName": {
+        "en": "Shield Strengthener"
+      },
+      "damage": 10,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 2,
+      "magicIcon": 228
+    },
+    {
+      "number": 529,
+      "displayName": {
+        "en": "Use Scepter : Pet Strengthener"
+      },
+      "damage": 3,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 2,
+      "magicIcon": 229
+    },
+    {
+      "number": 530,
+      "displayName": {
+        "en": "Dark Spirit Strengthener (2)"
+      },
+      "damage": 7,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 3,
+      "magicIcon": 230
+    },
+    {
+      "number": 531,
+      "displayName": {
+        "en": "Scepter Mastery"
+      },
+      "damage": 5,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 3,
+      "magicIcon": 231
+    },
+    {
+      "number": 532,
+      "displayName": {
+        "en": "Shield Mastery"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 3,
+      "magicIcon": 232
+    },
+    {
+      "number": 533,
+      "displayName": {
+        "en": "Command Attack Increase"
+      },
+      "damage": 20,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 3,
+      "magicIcon": 233
+    },
+    {
+      "number": 534,
+      "displayName": {
+        "en": "Dark Spirit Strengthener (3)"
+      },
+      "damage": 1,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 5,
+      "magicIcon": 234
+    },
+    {
+      "number": 535,
+      "displayName": {
+        "en": "Pet Durability Strengthener"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 5,
+      "magicIcon": 235
+    },
+    {
+      "number": 536,
+      "displayName": {
+        "en": "Dark Spirit Strengthener (4)"
+      },
+      "damage": 23,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 6,
+      "magicIcon": 236
+    },
+    {
+      "number": 538,
+      "displayName": {
+        "en": "Dark Spirit Strengthener (5)"
+      },
+      "damage": 1,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 7,
+      "magicIcon": 238
+    },
+    {
+      "number": 539,
+      "displayName": {
+        "en": "Spirit Lord"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "darkLord": 3
+      },
+      "rank": 8,
+      "magicIcon": 239
+    },
+    {
+      "number": 548,
+      "displayName": {
+        "en": "Reigning Cloak Absorption PowUp",
+        "es": "Reforzador de Absorción de Camuflaje Reinante",
+        "pt": "Reforço de absorção de Manto reinante"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 8,
+      "magicIcon": 248
+    },
+    {
+      "number": 549,
+      "displayName": {
+        "en": "Reigning Cloak Defense PowUp",
+        "es": "Reforzador de Defensa de Camuflaje Reinante",
+        "pt": "Reforço de defesa de Manto reinante"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 8,
+      "magicIcon": 249
+    },
+    {
+      "number": 550,
+      "displayName": {
+        "en": "Reigning Cloak Attack PowUp",
+        "es": "Reforzador de Ataque de Camuflaje Reinante",
+        "pt": "Reforço de ataque de Manto reinante"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 9,
+      "magicIcon": 250
+    },
+    {
+      "number": 551,
+      "displayName": {
+        "en": "Killing Blow Strengthener"
+      },
+      "damage": 22,
+      "mana": 10,
+      "distance": 2,
+      "masteryType": 4,
+      "useType": 4,
+      "brand": 260,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 2,
+      "magicIcon": 251,
+      "itemSkill": 1,
+      "isDamage": 1
+    },
+    {
+      "number": 552,
+      "displayName": {
+        "en": "Beast Uppercut Strengthener"
+      },
+      "damage": 22,
+      "mana": 10,
+      "distance": 2,
+      "masteryType": 3,
+      "useType": 4,
+      "brand": 261,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 2,
+      "magicIcon": 252,
+      "itemSkill": 1,
+      "isDamage": 1
+    },
+    {
+      "number": 554,
+      "displayName": {
+        "en": "Killing Blow Mastery"
+      },
+      "damage": 1,
+      "mana": 10,
+      "distance": 2,
+      "masteryType": 4,
+      "useType": 4,
+      "brand": 551,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 3,
+      "magicIcon": 254,
+      "itemSkill": 1
+    },
+    {
+      "number": 555,
+      "displayName": {
+        "en": "Beast Uppercut Mastery"
+      },
+      "damage": 1,
+      "mana": 10,
+      "distance": 2,
+      "masteryType": 3,
+      "useType": 4,
+      "brand": 552,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 3,
+      "magicIcon": 255,
+      "itemSkill": 1
+    },
+    {
+      "number": 556,
+      "displayName": {
+        "en": "Def Success Rate Strengthener"
+      },
+      "damage": 5,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 4,
+      "magicIcon": 13
+    },
+    {
+      "number": 557,
+      "displayName": {
+        "en": "Weapon Mastery"
+      },
+      "damage": 22,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 4,
+      "magicIcon": 35
+    },
+    {
+      "number": 558,
+      "displayName": {
+        "en": "Chain Drive Strengthener"
+      },
+      "level": 150,
+      "damage": 22,
+      "mana": 22,
+      "abilityGauge": 22,
+      "distance": 4,
+      "delay": 700,
+      "useType": 4,
+      "brand": 262,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 5,
+      "magicIcon": 258,
+      "isDamage": 1
+    },
+    {
+      "number": 559,
+      "displayName": {
+        "en": "Dark Side Strengthener"
+      },
+      "level": 180,
+      "damage": 22,
+      "mana": 84,
+      "distance": 4,
+      "masteryType": 5,
+      "useType": 4,
+      "brand": 263,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 5,
+      "magicIcon": 259,
+      "isDamage": 1
+    },
+    {
+      "number": 560,
+      "displayName": {
+        "en": "Dragon Roar Strengthener"
+      },
+      "level": 150,
+      "damage": 22,
+      "mana": 60,
+      "abilityGauge": 33,
+      "distance": 3,
+      "delay": 700,
+      "masteryType": 4,
+      "useType": 4,
+      "brand": 264,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 5,
+      "magicIcon": 260,
+      "isDamage": 1
+    },
+    {
+      "number": 561,
+      "displayName": {
+        "en": "Dragon Roar Mastery"
+      },
+      "level": 150,
+      "damage": 1,
+      "mana": 66,
+      "abilityGauge": 36,
+      "distance": 3,
+      "delay": 700,
+      "masteryType": 4,
+      "useType": 4,
+      "brand": 560,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 6,
+      "magicIcon": 261,
+      "type": 2,
+      "isDamage": 1
+    },
+    {
+      "number": 562,
+      "displayName": {
+        "en": "Chain Drive Mastery"
+      },
+      "level": 150,
+      "damage": 1,
+      "mana": 24,
+      "abilityGauge": 22,
+      "distance": 4,
+      "delay": 700,
+      "useType": 4,
+      "brand": 558,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 7,
+      "magicIcon": 262,
+      "type": 2,
+      "isDamage": 1
+    },
+    {
+      "number": 563,
+      "displayName": {
+        "en": "Dark Side Mastery"
+      },
+      "level": 180,
+      "mana": 92,
+      "distance": 6,
+      "masteryType": 5,
+      "useType": 4,
+      "brand": 559,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 7,
+      "magicIcon": 263,
+      "isDamage": 1
+    },
+    {
+      "number": 564,
+      "displayName": {
+        "en": "Dragon Slasher Strengthener"
+      },
+      "level": 200,
+      "damage": 1,
+      "mana": 110,
+      "abilityGauge": 110,
+      "distance": 4,
+      "delay": 3000,
+      "masteryType": 5,
+      "useType": 4,
+      "brand": 265,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 7,
+      "magicIcon": 264
+    },
+    {
+      "number": 565,
+      "displayName": {
+        "en": "Blood Howling"
+      },
+      "mana": 100,
+      "abilityGauge": 200,
+      "delay": 120000,
+      "masteryType": 255,
+      "useType": 4,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 8,
+      "magicIcon": 265,
+      "type": 1
+    },
+    {
+      "number": 566,
+      "displayName": {
+        "en": "Dragon Slasher Mastery"
+      },
+      "level": 200,
+      "damage": 38,
+      "mana": 121,
+      "abilityGauge": 121,
+      "distance": 4,
+      "delay": 3000,
+      "masteryType": 5,
+      "useType": 4,
+      "brand": 564,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 8,
+      "magicIcon": 266
+    },
+    {
+      "number": 567,
+      "displayName": {
+        "en": "Blood Howling Strengthener"
+      },
+      "damage": 38,
+      "mana": 110,
+      "abilityGauge": 220,
+      "delay": 120000,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 565,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 9,
+      "magicIcon": 267,
+      "type": 1
+    },
+    {
+      "number": 568,
+      "displayName": {
+        "en": "Equipped Weapon Strengthener"
+      },
+      "damage": 22,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 2,
+      "magicIcon": 268,
+      "isDamage": 1
+    },
+    {
+      "number": 569,
+      "displayName": {
+        "en": "Def SuccessRate Increase PowUp"
+      },
+      "level": 50,
+      "damage": 22,
+      "mana": 55,
+      "abilityGauge": 11,
+      "distance": 7,
+      "energy": 30,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 268,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 2,
+      "magicIcon": 269,
+      "type": 1,
+      "effect": 153
+    },
+    {
+      "number": 571,
+      "displayName": {
+        "en": "Equipped Weapon Mastery"
+      },
+      "damage": 1,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 3,
+      "magicIcon": 271
+    },
+    {
+      "number": 572,
+      "displayName": {
+        "en": "DefSuccessRate Increase Mastery"
+      },
+      "level": 50,
+      "damage": 22,
+      "mana": 60,
+      "abilityGauge": 12,
+      "distance": 7,
+      "energy": 30,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 569,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 3,
+      "magicIcon": 272,
+      "type": 1,
+      "effect": 154
+    },
+    {
+      "number": 573,
+      "displayName": {
+        "en": "Stamina Increase Strengthener"
+      },
+      "level": 80,
+      "damage": 5,
+      "mana": 55,
+      "abilityGauge": 11,
+      "distance": 7,
+      "energy": 35,
+      "masteryType": 255,
+      "useType": 4,
+      "brand": 267,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 4,
+      "magicIcon": 273,
+      "type": 1,
+      "effect": 155
+    },
+    {
+      "number": 574,
+      "displayName": {
+        "en": "Defense Switch"
+      },
+      "damage": 20,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 4,
+      "magicIcon": 274
+    },
+    {
+      "number": 578,
+      "displayName": {
+        "en": "Durability Reduction (1)",
+        "es": "Reducción de Durabilidad (1)",
+        "pt": "Redução de durabilidade (1)"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 1
+    },
+    {
+      "number": 579,
+      "displayName": {
+        "en": "Increase PvP Defense Rate",
+        "es": "Incrementar Índice de Defensa PVP",
+        "pt": "Aumentar taxa de defesa pvp"
+      },
+      "damage": 29,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 1,
+      "magicIcon": 1
+    },
+    {
+      "number": 580,
+      "displayName": {
+        "en": "Increase Maximum SD",
+        "es": "Incrementar SD Máximo",
+        "pt": "Aumentar SD máximo"
+      },
+      "damage": 33,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 2,
+      "magicIcon": 2
+    },
+    {
+      "number": 581,
+      "displayName": {
+        "en": "Increase Mana Recovery Rate",
+        "es": "Incrementar Índice de Recuperación de Mana",
+        "pt": "Aumentar taxa de recuperação de mana"
+      },
+      "damage": 7,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 2,
+      "magicIcon": 3
+    },
+    {
+      "number": 582,
+      "displayName": {
+        "en": "Increase Poison Resistance",
+        "es": "Incrementar Resistencia del Veneno",
+        "pt": "Aumentar resistência a veneno"
+      },
+      "damage": 1,
+      "masteryType": 1,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 2,
+      "magicIcon": 4
+    },
+    {
+      "number": 583,
+      "displayName": {
+        "en": "Durability Reduction (2)",
+        "es": "Reducción de Durabilidad (2)",
+        "pt": "Redução de durabilidade (2)"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 3,
+      "magicIcon": 5
+    },
+    {
+      "number": 584,
+      "displayName": {
+        "en": "Increase SD Recovery Rate",
+        "es": "Incrementar Índice de Recuperación de SD",
+        "pt": "Aumentar taxa de recuperação de SD"
+      },
+      "damage": 1,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 3,
+      "magicIcon": 6
+    },
+    {
+      "number": 585,
+      "displayName": {
+        "en": "Increase HP Recovery Rate",
+        "es": "Incrementar Índice de Recuperación de HP",
+        "pt": "Aumentar taxa de recuperação de PV"
+      },
+      "damage": 1,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 3,
+      "magicIcon": 7
+    },
+    {
+      "number": 586,
+      "displayName": {
+        "en": "Increase Lightning Resistance",
+        "es": "Incrementar Resistencia del Relámpago",
+        "pt": "Aumentar resistência a relâmpago"
+      },
+      "damage": 1,
+      "masteryType": 2,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 3,
+      "magicIcon": 8
+    },
+    {
+      "number": 587,
+      "displayName": {
+        "en": "Increases Defense",
+        "es": "Aumenta la Defensa",
+        "pt": "Aumenta a defesa"
+      },
+      "damage": 35,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 4,
+      "magicIcon": 9
+    },
+    {
+      "number": 588,
+      "displayName": {
+        "en": "Increases AG Recovery Rate",
+        "es": "Aumenta el Índice de Recuperación de AG",
+        "pt": "Aumenta a taxa de recuperação de AG"
+      },
+      "damage": 1,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 4,
+      "magicIcon": 10
+    },
+    {
+      "number": 589,
+      "displayName": {
+        "en": "Increase Ice Resistance",
+        "es": "Aumentar Resistencia del Hielo",
+        "pt": "Aumentar Resistência ao gelo"
+      },
+      "damage": 1,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 4,
+      "magicIcon": 11
+    },
+    {
+      "number": 590,
+      "displayName": {
+        "en": "Durability Reduction(3)",
+        "es": "Reducción de Durabilidad (3)",
+        "pt": "Redução de durabilidade (3)"
+      },
+      "damage": 17,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 5,
+      "magicIcon": 12
+    },
+    {
+      "number": 591,
+      "displayName": {
+        "en": "Increase Defense Success Rate",
+        "es": "Incrementar Índice de Éxito de la Defensa",
+        "pt": "Aumentar taxa de sucesso de defesa"
+      },
+      "damage": 1,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 5,
+      "magicIcon": 13
+    },
+    {
+      "number": 592,
+      "displayName": {
+        "en": "Cast Invincibility",
+        "es": "Lanzar Invencibilidad",
+        "pt": "Lançar Invencibilidade"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 6,
+      "magicIcon": 14
+    },
+    {
+      "number": 593,
+      "displayName": {
+        "en": "Increase Set Defense",
+        "es": "Incrementar Defensa Completa",
+        "pt": "Aumentar defesa de conjunto"
+      },
+      "damage": 3,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 6,
+      "magicIcon": 15
+    },
+    {
+      "number": 594,
+      "displayName": {
+        "en": "Vengeance",
+        "es": "Venganza",
+        "pt": "Vingança"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 6,
+      "magicIcon": 16
+    },
+    {
+      "number": 595,
+      "displayName": {
+        "en": "Increase Energy",
+        "es": "Incrementar Energía",
+        "pt": "Aumentar energia"
+      },
+      "damage": 36,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 7,
+      "magicIcon": 17
+    },
+    {
+      "number": 596,
+      "displayName": {
+        "en": "Increase HP",
+        "es": "Incrementar HP",
+        "pt": "Aumentar PV"
+      },
+      "damage": 36,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 7,
+      "magicIcon": 18
+    },
+    {
+      "number": 597,
+      "displayName": {
+        "en": "Increase Agility",
+        "es": "Incrementar Agilidad",
+        "pt": "Aumentar agilidade"
+      },
+      "damage": 36,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 7,
+      "magicIcon": 19
+    },
+    {
+      "number": 598,
+      "displayName": {
+        "en": "Increase Strength",
+        "es": "Incrementar Fuerza",
+        "pt": "Aumentar força"
+      },
+      "damage": 36,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 7,
+      "magicIcon": 20
+    },
+    {
+      "number": 599,
+      "displayName": {
+        "en": "Increase Attack Success Rate",
+        "es": "Incrementar Índice de Éxito de Ataque",
+        "pt": "Aumentar taxa de sucesso de ataque"
+      },
+      "damage": 30,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 1,
+      "magicIcon": 25
+    },
+    {
+      "number": 600,
+      "displayName": {
+        "en": "Increase Maximum HP",
+        "es": "Incrementar HP Máximo",
+        "pt": "Aumentar PV máximo"
+      },
+      "damage": 34,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 4,
+      "magicIcon": 34
+    },
+    {
+      "number": 601,
+      "displayName": {
+        "en": "Increase Maximum Mana",
+        "es": "Incrementar Mana Máximo",
+        "pt": "Aumentar mana máxima"
+      },
+      "damage": 34,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 5,
+      "magicIcon": 38
+    },
+    {
+      "number": 602,
+      "displayName": {
+        "en": "Increase Maximum AG",
+        "es": "Incrementar AG Máximo",
+        "pt": "Aumentar AG máxima"
+      },
+      "damage": 37,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 6,
+      "magicIcon": 41
+    },
+    {
+      "number": 603,
+      "displayName": {
+        "en": "Increase PvP Attack Rate",
+        "es": "Incrementar Índice de Ataque PVP",
+        "pt": "Aumentar taxa de ataque pvp"
+      },
+      "damage": 31,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 1,
+      "magicIcon": 47
+    },
+    {
+      "number": 604,
+      "displayName": {
+        "en": "Decrease Mana",
+        "es": "Reducir Mana",
+        "pt": "Diminuir mana"
+      },
+      "damage": 18,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 4,
+      "magicIcon": 57
+    },
+    {
+      "number": 605,
+      "displayName": {
+        "en": "Recover SD from Monster Kills",
+        "es": "Recuperar SD al Asesinar de Monstruos",
+        "pt": "Recuperar SD de morte de monstros"
+      },
+      "damage": 11,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 4,
+      "magicIcon": 58
+    },
+    {
+      "number": 606,
+      "displayName": {
+        "en": "Recover HP from Monster Kills",
+        "es": "Recuperar HP al Asesinar de Monstruos",
+        "pt": "Recuperar PV de morte de monstros"
+      },
+      "damage": 6,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 4,
+      "magicIcon": 59
+    },
+    {
+      "number": 607,
+      "displayName": {
+        "en": "Increase Minimum Attack Power",
+        "es": "Incrementar Poder de Ataque Mínimo",
+        "pt": "Aumentar poder de ataque mínimo"
+      },
+      "damage": 22,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 5,
+      "magicIcon": 61,
+      "isDamage": 1
+    },
+    {
+      "number": 608,
+      "displayName": {
+        "en": "Recover Mana from Monster Kills",
+        "es": "Recuperar Mana al Asesinar de Monstruos",
+        "pt": "Recuperar mana de morte de monstros"
+      },
+      "damage": 6,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 5,
+      "magicIcon": 62
+    },
+    {
+      "number": 609,
+      "displayName": {
+        "en": "Increase Maximum Attack Power",
+        "es": "Incrementar Poder de Ataque Máximo",
+        "pt": "Aumentar poder de ataque máximo"
+      },
+      "damage": 3,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 6,
+      "magicIcon": 64,
+      "isDamage": 1
+    },
+    {
+      "number": 610,
+      "displayName": {
+        "en": "Increases Critical Damage Chance",
+        "es": "Incrementa la Probabilidad de Daño Crítico",
+        "pt": "Aumenta a chance de dano crítico"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 6,
+      "magicIcon": 66
+    },
+    {
+      "number": 611,
+      "displayName": {
+        "en": "Recover Mana Fully",
+        "es": "Recuperar Mana Completamente",
+        "pt": "Recuperar mana completamente"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 7,
+      "magicIcon": 67
+    },
+    {
+      "number": 612,
+      "displayName": {
+        "en": "Recovers HP Fully",
+        "es": "Recupera HP Completamente",
+        "pt": "Recuperar PV completamente"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 7,
+      "magicIcon": 68
+    },
+    {
+      "number": 613,
+      "displayName": {
+        "en": "Increase Excellent Damage Chance",
+        "es": "Incrementar Probabilidad de Daño Superior",
+        "pt": "Aumentar chance de dano excelente"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 7,
+      "magicIcon": 69
+    },
+    {
+      "number": 614,
+      "displayName": {
+        "en": "Increase Double Damage Chance",
+        "es": "Incrementar Probabilidad de Daño Doble",
+        "pt": "Aumentar chance de dobro do dano"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 8,
+      "magicIcon": 70
+    },
+    {
+      "number": 615,
+      "displayName": {
+        "en": "Increase Ignore Def Chance",
+        "es": "Incrementar Probabilidad de Ignorar Defensa Enemiga",
+        "pt": "Aumentar chance de ignorar defesa do inimigo"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 9,
+      "magicIcon": 71
+    },
+    {
+      "number": 616,
+      "displayName": {
+        "en": "Recovers SD Fully",
+        "es": "Recupera SD Completamente",
+        "pt": "Recuperar SD completamente"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 8,
+      "magicIcon": 72
+    },
+    {
+      "number": 617,
+      "displayName": {
+        "en": "Increase Triple Damage Chance",
+        "es": "Incrementar Probabilidad de Daño Triple",
+        "pt": "Aumentar chance de triplo do dano"
+      },
+      "damage": 38,
+      "masteryType": 255,
+      "useType": 3,
+      "classRequirements": {
+        "rageFighter": 3
+      },
+      "rank": 9,
+      "magicIcon": 73
+    }
+  ]
+}

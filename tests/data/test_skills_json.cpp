@@ -1,0 +1,130 @@
+#include "stdafx.h"
+
+#include "doctest.h"
+
+#include "ClientDataScope.h"
+#include "SkillTableScope.h"
+
+#include "Data/DataHandler/SkillData/SkillStorage.h"
+#include "Data/DataHandler/TextFile.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
+#include "Data/GameData/SkillData/SkillsJson.h"
+
+#include <algorithm>
+#include <filesystem>
+#include <string>
+#include <vector>
+
+namespace
+{
+using Data::Items::ItemDataIssue;
+using Data::Items::ItemDataIssueSeverity;
+using Data::Skills::SkillDefinition;
+
+const std::filesystem::path ClientDirectory = std::filesystem::path(MU_TEST_DATA_DIR).parent_path();
+
+struct ReadResult
+{
+    std::vector<SkillDefinition> skills;
+    std::vector<ItemDataIssue> issues;
+};
+
+ReadResult Read(const std::string& entries)
+{
+    ReadResult result;
+    const std::string text = R"({"formatVersion": 1, "skills": [)" + entries + "]}";
+    std::vector<size_t> fileEntries;
+    Data::Skills::ReadSkillsJson(text, "Skills.json", result.skills, result.issues, &fileEntries);
+    Data::Skills::ValidateSkills(result.skills, fileEntries, "Skills.json", result.issues);
+    return result;
+}
+
+// The field of the first fatal problem, or "" for none.
+std::string FatalField(const ReadResult& result)
+{
+    const auto fatal = std::find_if(result.issues.begin(), result.issues.end(), [](const ItemDataIssue& issue)
+                                    { return issue.severity == ItemDataIssueSeverity::Fatal; });
+    return fatal != result.issues.end() ? fatal->field : "";
+}
+} // namespace
+
+TEST_CASE("Skills.json: the shipped file loads without problems and saves as it is")
+{
+    ClientDataScope client(ClientDirectory);
+    const Data::Skills::SkillsLoadResult loaded = Data::Skills::LoadSkillsFile(Data::Skills::GetSkillsFile());
+    // Only the warning that one Spanish name is longer than the table keeps.
+    for (const ItemDataIssue& issue : loaded.issues)
+    {
+        CHECK_MESSAGE(issue.severity == ItemDataIssueSeverity::Warning, issue.ToString());
+    }
+    REQUIRE(loaded.skills.size() == 399);
+    CHECK(std::is_sorted(loaded.skills.begin(), loaded.skills.end(),
+                         [](const SkillDefinition& a, const SkillDefinition& b) { return a.number < b.number; }));
+
+    const std::optional<std::string> text = Data::ReadTextFile(Data::Skills::GetSkillsFile());
+    REQUIRE(text.has_value());
+    CHECK(Data::Skills::WriteSkillsJson(loaded.skills) == *text);
+}
+
+TEST_CASE("Skills.json: the table has a row up to the highest number and the editor's rows save as they load")
+{
+    ClientDataScope client(ClientDirectory);
+    SkillTableScope table(0);
+    const Data::Skills::SkillsLoadResult loaded = Data::Skills::LoadSkillsFile(Data::Skills::GetSkillsFile());
+    g_SkillDatabase.Build(loaded.skills, "pt");
+
+    CHECK(g_SkillDatabase.Count() == loaded.skills.back().number + 1);
+    CHECK(std::wstring(g_SkillDatabase.Get(1).Name) == L"Veneno");
+    g_SkillDatabase.SetDisplayLocale("en");
+    CHECK(std::wstring(g_SkillDatabase.Get(1).Name) == L"Poison");
+
+    const std::optional<std::string> text = Data::ReadTextFile(Data::Skills::GetSkillsFile());
+    REQUIRE(text.has_value());
+    CHECK(Data::Skills::WriteSkillsJson(g_SkillDatabase.GetDefinitions()) == *text);
+    // A Spanish name is longer than the row holds; the row keeps it cut, the file whole.
+    g_SkillDatabase.SetDisplayLocale("es");
+    CHECK(Data::Skills::WriteSkillsJson(g_SkillDatabase.GetDefinitions()) == *text);
+    g_SkillDatabase.SetDisplayLocale("en");
+
+    // A name the editor changes goes to the display language's text only.
+    std::wcscpy(table[1].Name, L"Gift");
+    const std::vector<SkillDefinition> changed = g_SkillDatabase.GetDefinitions();
+    CHECK(changed.front().displayName.GetNeutral() == "Gift");
+    CHECK(changed.front().displayName.GetOwn("pt") == "Veneno");
+}
+
+TEST_CASE("Skills.json: a number used twice or an unknown class stops the game, a long name is cut")
+{
+    const std::string poison = R"({"number": 1, "displayName": {"en": "Poison"}})";
+    CHECK(FatalField(Read(poison + "," + poison)) == "skills[1].number");
+    CHECK(FatalField(Read(R"({"number": 1, "displayName": "Poison", "classRequirements": {"wizard": 1}})")) ==
+          "skills[0].classRequirements.wizard");
+    // A long name is cut, as the buff names are.
+    const ReadResult longName =
+        Read(R"({"number": 1, "displayName": {"en": "Poison", "pt": ")" + std::string(50, 'a') + R"("}})");
+    CHECK(FatalField(longName).empty());
+    REQUIRE(longName.issues.size() == 1);
+    CHECK(longName.issues.front().field == "skills[0].displayName.pt");
+    CHECK(Read(R"({"number": 1, "displayName": {"en": ")" + std::string(49, 'a') + R"("}})").issues.empty());
+    CHECK(FatalField(Read(R"({"number": 1, "displayName": {"pt": "Veneno"}})")) == "skills[0].displayName");
+    CHECK(FatalField(Read(R"({"number": 1, "displayName": "Poison", "level": 70000})")) == "skills[0].level");
+    CHECK(FatalField(Read(R"({"number": 65536, "displayName": "Poison"})")) == "skills[0].number");
+}
+
+TEST_CASE("Skills.json: an icon names an atlas and a cell in it")
+{
+    const ReadResult read =
+        Read(R"({"number": 700, "displayName": "Test", "icon": {"atlas": "master", "column": 24, "row": 17}})");
+    REQUIRE(read.skills.size() == 1);
+    const SKILL_ATTRIBUTE& skill = read.skills.front().attribute;
+    CHECK(skill.IconAtlas == SkillIconAtlas::Master);
+    CHECK(skill.IconColumn == 24);
+    CHECK(skill.IconRow == 17);
+    CHECK(Data::Skills::WriteSkillsJson(read.skills).find(R"("icon": {)") != std::string::npos);
+
+    CHECK(
+        FatalField(Read(R"({"number": 1, "displayName": "A", "icon": {"atlas": "skill1", "column": 12, "row": 0}})")) ==
+        "skills[0].icon.column");
+    CHECK(FatalField(Read(R"({"number": 1, "displayName": "A", "icon": {"atlas": "items", "column": 0, "row": 0}})")) ==
+          "skills[0].icon.atlas");
+}

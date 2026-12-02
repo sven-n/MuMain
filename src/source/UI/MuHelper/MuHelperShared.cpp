@@ -4,6 +4,7 @@
 #include "Core/Globals/_enum.h"
 #include "Engine/Object/ZzzInfomation.h"
 #include "UI/HUD/Skills/SkillIconAtlas.h"
+#include "UI/HUD/Skills/SkillRowIcon.h"
 #include "Data/GameData/SkillData/SkillDatabase.h"
 
 #include <cwchar>
@@ -84,9 +85,7 @@ namespace UI::MuHelper
             return "none";
 
         const std::string sprite = UI::Skills::Icon::IconSpriteName(
-            UI::Skills::Icon::ResolveSkillIcon({.skillType = skillType,
-                                                .skillUseType = g_SkillDatabase.Get(skillType).SkillUseType,
-                                                .magicIcon = g_SkillDatabase.Get(skillType).Magic_Icon}));
+            UI::Skills::Icon::ResolveRowIcon(skillType, g_SkillDatabase.Get(skillType)));
         return sprite.empty() ? std::string("none") : "image(" + sprite + ")";
     }
 }

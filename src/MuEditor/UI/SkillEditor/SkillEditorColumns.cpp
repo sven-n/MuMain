@@ -202,8 +202,7 @@ void CSkillEditorColumns::RenderIndexColumn(int& colIdx, int skillIndex, bool& r
 
         if (targetName[0] == '\0')
         {
-            const std::span<SKILL_ATTRIBUTE> skills = g_SkillDatabase.GetRows();
-            std::swap(skills[skillIndex], skills[newIndex]);
+            g_SkillDatabase.Swap(skillIndex, newIndex);
 
             g_MuEditorConsoleUI.LogEditor("Moved skill from index " + std::to_string(skillIndex) + " to " + std::to_string(newIndex));
 

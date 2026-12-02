@@ -37,10 +37,14 @@ struct SkillIconSource
     int magicIcon = 0;
     // Whether the caller's game-state checks allow the skill now.
     bool usable = true;
+    // The icon the skill data names (SKILL_ATTRIBUTE::IconAtlas, IconColumn, IconRow); Atlas::None: the rule picks it.
+    Atlas dataAtlas = Atlas::None;
+    int dataColumn = 0;
+    int dataRow = 0;
 };
 
-// Skill 0 has no icon. Mirrors the original CNewUISkillList::RenderSkillIcon() cell choice,
-// special cases included.
+// Skill 0 has no icon. The icon the skill data names, else the original
+// CNewUISkillList::RenderSkillIcon() cell choice, special cases included.
 SkillIcon ResolveSkillIcon(const SkillIconSource& skill);
 
 // The @spritesheet sprite of an icon (skill_icons.rcss / master_skill_icons.rcss), or an empty

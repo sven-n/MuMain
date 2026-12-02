@@ -99,3 +99,15 @@ TEST_CASE("skills from Spiral Slash on use the second atlas eight per row [ui][s
     CheckCell(ResolveSkillIcon(Plain(AT_SKILL_SPIRAL_SLASH)), Atlas::Skill2, 0, 0);
     CheckCell(ResolveSkillIcon(Plain(AT_SKILL_SPIRAL_SLASH + 10)), Atlas::Skill2, 2, 1);
 }
+
+TEST_CASE("an icon the skill data names wins over the rule, skill 0 still has none [ui][skills]")
+{
+    SkillIconSource named = Plain(AT_SKILL_SPIRAL_SLASH);
+    named.dataAtlas = Atlas::Master;
+    named.dataColumn = 24;
+    named.dataRow = 17;
+    CheckCell(ResolveSkillIcon(named), Atlas::Master, 24, 17);
+
+    named.skillType = 0;
+    CHECK(ResolveSkillIcon(named).atlas == Atlas::None);
+}

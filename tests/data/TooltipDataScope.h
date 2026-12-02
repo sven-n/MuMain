@@ -8,7 +8,7 @@
 #include "Data/DataHandler/MonsterData/MonsterDataHandler.h"
 #include "Data/GameData/BuffData/BuffDatabase.h"
 #include "doctest.h"
-#include "Data/DataHandler/SkillData/SkillDataHandler.h"
+#include "Data/DataHandler/SkillData/SkillStorage.h"
 #include "Data/GameData/SkillData/SkillDatabase.h"
 #include "Engine/Object/ZzzInfomation.h"
 #include "GameLogic/Buffs/w_BuffStateSystem.h"
@@ -37,8 +37,9 @@ public:
     {
         g_strSelectedML = L"Eng";
         wchar_t path[MAX_PATH];
-        mu_swprintf(path, L"Data\\Local\\%ls\\Skill_%ls.bmd", g_strSelectedML.c_str(), g_strSelectedML.c_str());
-        g_SkillDataHandler.Load(path);
+        const Data::Skills::SkillsLoadResult skills = Data::Skills::LoadSkillsFile(Data::Skills::GetSkillsFile());
+        CHECK_FALSE(Data::Items::HasFatal(skills.issues));
+        g_SkillDatabase.Build(skills.skills, "en");
         mu_swprintf(path, L"Data\\Local\\%ls\\SocketItem_%ls.bmd", g_strSelectedML.c_str(), g_strSelectedML.c_str());
         g_SocketItemMgr.OpenSocketItemScript(path);
         g_csItemOption.OpenItemSetScript();

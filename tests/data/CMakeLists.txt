@@ -275,13 +275,15 @@ target_compile_definitions(test_item_database_files PRIVATE
     MU_TEST_CHAIN_TEXTS_BEFORE="${CMAKE_CURRENT_SOURCE_DIR}/item_chain_texts_before.json"
 )
 
-# The skill table (Data/Local/<language>/Skill_<language>.bmd) as the game loads it, against a baseline of every row.
+# The skill table (Data/Skills/Skills.json): its reader and writer, and the table as the game loads it against a
+# baseline of every row.
 # The loader pulls in client globals defined in Winmain.cpp.
 mu_add_test(
     NAME skill_data_tests
     SOURCES
         test_skill_database.cpp
         test_skill_rows.cpp
+        test_skills_json.cpp
         ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
     LINK_LIBS
         MuClient

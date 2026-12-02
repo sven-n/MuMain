@@ -21,6 +21,7 @@
 #include "Character/CharacterManager.h"
 #include "GameLogic/Skills/SkillManager.h"
 #include "UI/HUD/Skills/SkillIconAtlas.h"
+#include "UI/HUD/Skills/SkillRowIcon.h"
 #include "UI/HUD/Skills/SkillTooltip.h"
 #include "UI/Scaling/UITransform.h"
 #include "Core/Time/CTimCheck.h"
@@ -636,10 +637,7 @@ Rml::String mu::ui::window::CSkillList::GetSkillIconDecorator(int iIndex)
     }
 
     const UI::Skills::Icon::SkillIcon icon =
-        UI::Skills::Icon::ResolveSkillIcon({.skillType = bySkillType,
-                                            .skillUseType = g_SkillDatabase.Get(bySkillType).SkillUseType,
-                                            .magicIcon = g_SkillDatabase.Get(bySkillType).Magic_Icon,
-                                            .usable = IsHudSkillUsable(bySkillType)});
+        UI::Skills::Icon::ResolveRowIcon(bySkillType, g_SkillDatabase.Get(bySkillType), IsHudSkillUsable(bySkillType));
     const std::string sprite = UI::Skills::Icon::IconSpriteName(icon);
     return sprite.empty() ? Rml::String("none") : "image(" + sprite + ")";
 }

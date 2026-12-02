@@ -681,6 +681,14 @@ Buff names and descriptions are not in the `.resx` files either. They are in
 `displayName` and `description` hold the texts by language code. The game
 shows them in the UI language and falls back to English.
 
+## Skill names
+
+Skill names are in `src/bin/Data/Skills/Skills.json`
+([skill-data.md](skill-data.md)): each skill's `displayName` holds the names by
+language code (`en`, `es` and `pt`, from the original client's skill files).
+The game shows them in the UI language and falls back to English; the skill
+table is renamed when the language changes.
+
 ## Warp names
 
 The names of the M window's warps are in `src/bin/Data/Maps/Warps.json`

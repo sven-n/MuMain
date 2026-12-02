@@ -5,7 +5,8 @@
 #include "ClientDataScope.h"
 
 #include "Core/Utilities/StringUtils.h"
-#include "Data/DataHandler/SkillData/SkillDataHandler.h"
+#include "Data/GameData/ItemData/ItemDataIssue.h"
+#include "Data/DataHandler/SkillData/SkillStorage.h"
 #include "Data/GameData/SkillData/SkillDatabase.h"
 #include "Data/GameData/SkillData/SkillStructs.h"
 
@@ -20,30 +21,34 @@
 #include <utility>
 #include <vector>
 
-// The skill rows of the shipped skill files as the game loads them, every field of every row, against
-// tests/data/baseline/SkillRows.txt. MU_SKILL_ROWS_WRITE=1 writes the baseline from what loads now.
+// The skill table as the game loads it from Data/Skills/Skills.json in English, Portuguese and Spanish, every field of
+// every row, against tests/data/baseline/SkillRows.txt. MU_SKILL_ROWS_WRITE=1 writes the baseline from what loads now.
 namespace
 {
 const std::filesystem::path ClientDirectory = std::filesystem::path(MU_TEST_DATA_DIR).parent_path();
 const std::filesystem::path Baseline = MU_SKILL_ROWS_BASELINE;
-const wchar_t* const Languages[] = {L"Eng", L"Por", L"Spn"};
+// The baseline's name of a language (the old skill files') and its locale.
+struct Language
+{
+    const char* name;
+    const char* locale;
+};
+constexpr Language Languages[] = {{"Eng", "en"}, {"Por", "pt"}, {"Spn", "es"}};
 
 constexpr const char* BaselineHeader =
-    "# Every field of every skill row of Data/Local/<language>/Skill_<language>.bmd as the game loads it: the "
-    "language,\n"
-    "# the skill number, the name (UTF-8, control characters as \\xNN), then the fields in the columns below. Rows "
-    "with\n"
-    "# no name and every field zero are left out. The skill data must load as this whatever stores it.\n";
+    "# Every field of every skill row as the game loads it, in English (Eng), Portuguese (Por) and Spanish (Spn):\n"
+    "# the language, the skill number, the name (UTF-8, control characters as \\xNN), then the fields in the\n"
+    "# columns below. Rows with no name and every field zero are left out. Written from Skill_<language>.bmd; the\n"
+    "# Portuguese and Spanish rows took the English fields and their names read as Windows-1252 when the skills moved\n"
+    "# to Data/Skills/Skills.json.\n";
 
-std::vector<SKILL_ATTRIBUTE> LoadSkillFile(const wchar_t* language)
+std::vector<SKILL_ATTRIBUTE> LoadSkills(const char* locale)
 {
+    const Data::Skills::SkillsLoadResult loaded = Data::Skills::LoadSkillsFile(Data::Skills::GetSkillsFile());
+    REQUIRE_FALSE(Data::Items::HasFatal(loaded.issues));
     std::vector<SKILL_ATTRIBUTE> previous = g_SkillDatabase.Replace({});
-    wchar_t path[MAX_PATH];
-    mu_swprintf(path, L"Data\\Local\\%ls\\Skill_%ls.bmd", language, language);
-    const bool loaded = g_SkillDataHandler.Load(path);
-    std::vector<SKILL_ATTRIBUTE> rows = g_SkillDatabase.Replace(std::move(previous));
-    REQUIRE(loaded);
-    return rows;
+    g_SkillDatabase.Build(loaded.skills, locale);
+    return g_SkillDatabase.Replace(std::move(previous));
 }
 
 std::string EscapedName(const SKILL_ATTRIBUTE& row)
@@ -100,9 +105,9 @@ std::string Fields(const SKILL_ATTRIBUTE& row)
 #undef MU_SKILL_ROW_COLUMN
 #undef MU_SKILL_ROW_VALUE
 
-std::string Key(const wchar_t* language, int skill)
+std::string Key(const Language& language, int skill)
 {
-    return StringUtils::WideToNarrow(language) + "\t" + std::to_string(skill);
+    return std::string(language.name) + "\t" + std::to_string(skill);
 }
 
 // Key -> fields of every row that loads with a name or a value.
@@ -110,12 +115,12 @@ std::map<std::string, std::string> LoadedRows()
 {
     const std::string emptyRow = Fields(SKILL_ATTRIBUTE{});
     std::map<std::string, std::string> rows;
-    for (const wchar_t* language : Languages)
+    for (const Language& language : Languages)
     {
-        const std::vector<SKILL_ATTRIBUTE> skills = LoadSkillFile(language);
-        CHECK(skills.size() == MAX_SKILLS);
+        const std::vector<SKILL_ATTRIBUTE> skills = LoadSkills(language.locale);
         for (int skill = 0; skill < static_cast<int>(skills.size()); ++skill)
         {
+            CHECK_MESSAGE(skills[skill].IconAtlas == SkillIconAtlas::None, "skill ", skill, " names an icon");
             std::string fields = Fields(skills[skill]);
             if (fields != emptyRow)
             {
@@ -153,9 +158,9 @@ void WriteBaseline(const std::map<std::string, std::string>& rows)
     std::ofstream out(Baseline, std::ios::binary);
     out << BaselineHeader << Columns() << '\n';
     // Sorted by language, then by skill number.
-    for (const wchar_t* language : Languages)
+    for (const Language& language : Languages)
     {
-        for (int skill = 0; skill < MAX_SKILLS; ++skill)
+        for (int skill = 0; skill <= Data::Skills::MaxSkillNumber; ++skill)
         {
             const auto row = rows.find(Key(language, skill));
             if (row != rows.end())

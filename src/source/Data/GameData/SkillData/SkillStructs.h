@@ -35,12 +35,27 @@ typedef struct
     SKILL_ATTRIBUTE_FIELDS
 } SKILL_ATTRIBUTE_FILE;
 
+// The atlas of an icon the skill data names (Skills.json "icon").
+enum class SkillIconAtlas : BYTE
+{
+    None,
+    Skill1,
+    Skill2,
+    Skill3,
+    Command,
+    Master,
+};
+
 // Runtime structure with wide-character name
 // Used in-memory during gameplay/editor
 typedef struct
 {
     wchar_t Name[MAX_SKILL_NAME];
     SKILL_ATTRIBUTE_FIELDS
+    // None: the HUD's rule picks the icon.
+    SkillIconAtlas IconAtlas;
+    BYTE IconColumn;
+    BYTE IconRow;
 } SKILL_ATTRIBUTE;
 
 // ============================================================================

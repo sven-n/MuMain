@@ -1,0 +1,73 @@
+# Skill data
+
+The skills the game knows are data in `Data/Skills/Skills.json`, loaded at
+start into the skill table; a problem in the file stops the game with a
+message that names the entry and the field. The file replaces
+`Skill_<lang>.bmd`. The skill editor (**Windows > Skill Editor**) saves it.
+
+## The file
+
+```json
+{
+  "formatVersion": 1,
+  "skills": [
+    {
+      "number": 1,
+      "displayName": {"en": "Poison", "es": "Veneno", "pt": "Veneno"},
+      "level": 30,
+      "damage": 12,
+      "mana": 42,
+      "distance": 6,
+      "energy": 100,
+      "masteryType": 1,
+      "classRequirements": {"darkWizard": 1, "magicGladiator": 1},
+      "type": 2,
+      "isDamage": 2
+    }
+  ]
+}
+```
+
+The entries are sorted by number. A field whose value is 0 is left out.
+
+| Field | Meaning |
+|---|---|
+| `number` | The skill number the server sends (1 to 65535). The table has a row for every number up to the highest one in the file; a number without an entry reads as an empty row and is no skill. |
+| `displayName` | The name, in every language the game has; a language without one shows the English. A name longer than 49 letters is cut. |
+| `level`, `strength`, `dexterity`, `energy`, `charisma` | What the hero needs to use the skill. For a skill with a `level`, `energy` is a factor the needed energy grows with (SkillManager). |
+| `damage` | The skill's damage; for a brand skill, how many seconds the skill it gives can be used. |
+| `mana`, `abilityGauge` | What a cast costs: mana and AG. |
+| `distance` | The range, in tiles. |
+| `delay` | The cooldown, in milliseconds. |
+| `masteryType` | The mastery whose set options raise the skill's damage; 255 for none. |
+| `useType` | 0 a normal skill, 1 a master skill, 2 a brand, 3 a master tree skill, 4 a master tree skill that is cast (`SKILL_USE_TYPE_*`). |
+| `brand` | The skill the master tree needs learned first, and whose name a brand's tooltip shows. |
+| `killCount` | The kills a guild or Illusion Temple skill costs. |
+| `classRequirements` | The classes that learn the skill and the class stage they need, by class: `darkWizard`, `darkKnight`, `fairyElf`, `magicGladiator`, `darkLord`, `summoner`, `rageFighter`. A class that is left out can't learn it. |
+| `rank` | The rank in the master skill tree. |
+| `magicIcon` | The icon number of the master skill tree, which the HUD also uses for master skills. |
+| `type` | 0 an attack, 1 a buff, 2 a debuff, 3 a friendly skill (`eTypeSkill`). |
+| `effect` | The buff the skill casts when Data/Skills/MasterSkills.json names none, by buff number; 0 for none. |
+| `dutyClassRequirements`, `itemSkill`, `isDamage` | Kept from the original file; the client does not read them. `dutyClassRequirements` is a list of three, left out when all are 0. |
+| `icon` | The icon the HUD draws: `{"atlas": "skill2", "column": 3, "row": 8}`, an atlas (`skill1`, `skill2`, `skill3`, `command`: 12 x 9 cells; `master`: 25 x 18) and a cell. Left out, the HUD picks the icon by its rule for the skill number. |
+
+A number used twice, an unknown class, a value out of its field's range or a
+field of the wrong form stops the game. A field the game doesn't know, a text in
+a language the game has no texts in and a name longer than 49 letters (it is
+cut) are warnings. All of them go to the log and show in the editor's Data Checks
+(area **Skills**, [dev-editor.md](dev-editor.md#data-checks)).
+
+## Compared with the original client
+
+- The original client read the skills from `Skill_<lang>.bmd`, one file per
+  language, in English, Portuguese and Spanish, each with all 650 records.
+  The JSON has one entry per skill and the names in every language.
+- The Portuguese and Spanish files were older copies: their Summon Goblin and
+  Summon Soldier needed other energy, Energy Ball another level, and about
+  forty names longer than 32 letters ran into the record and overwrote the
+  level, damage, mana and range of their skill. The file takes every value
+  from the English one; a player's language no longer changes a skill.
+- The Portuguese and Spanish names were written in Windows-1252 and read as
+  UTF-8, so every accented letter showed wrong; the JSON is UTF-8.
+- The class requirements were seven columns in a fixed order; the JSON names
+  the classes.

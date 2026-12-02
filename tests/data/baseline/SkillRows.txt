@@ -1,6 +1,8 @@
-# Every field of every skill row of Data/Local/<language>/Skill_<language>.bmd as the game loads it: the language,
-# the skill number, the name (UTF-8, control characters as \xNN), then the fields in the columns below. Rows with
-# no name and every field zero are left out. The skill data must load as this whatever stores it.
+# Every field of every skill row as the game loads it, in English (Eng), Portuguese (Por) and Spanish (Spn):
+# the language, the skill number, the name (UTF-8, control characters as \xNN), then the fields in the
+# columns below. Rows with no name and every field zero are left out. Written from Skill_<language>.bmd; the
+# Portuguese and Spanish rows took the English fields and their names read as Windows-1252 when the skills moved
+# to Data/Skills/Skills.json.
 # language	skill	name	Level	Damage	Mana	AbilityGuage	Distance	Delay	Energy	Charisma	MasteryType	SkillUseType	SkillBrand	KillCount	RequireDutyClass[0]	RequireDutyClass[1]	RequireDutyClass[2]	RequireClass[0]	RequireClass[1]	RequireClass[2]	RequireClass[3]	RequireClass[4]	RequireClass[5]	RequireClass[6]	SkillRank	Magic_Icon	TypeSkill	Strength	Dexterity	ItemSkill	IsDamage	Effect
 Eng	1	Poison	30	12	42	0	6	0	100	0	1	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	2	0	0	0	2	0
 Eng	2	Meteorite	21	21	12	0	6	0	100	0	4	0	0	0	0	0	0	1	0	0	1	0	1	0	0	0	0	0	0	0	2	0
@@ -409,15 +411,15 @@ Por	5	Chama	35	25	50	0	6	0	100	0	3	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
 Por	6	Teletransporte	17	0	30	0	6	0	100	0	255	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 Por	7	Gelo	25	10	38	0	6	0	100	0	0	0	0	0	0	0	0	1	0	0	1	0	1	0	0	0	2	0	0	0	2	0
 Por	8	Twister	40	35	60	0	6	0	100	0	5	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
-Por	9	Esp�rito maligno	50	45	90	0	6	0	100	0	255	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
+Por	9	Espírito maligno	50	45	90	0	6	0	100	0	255	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
 Por	10	Fogo do inferno	60	120	160	0	0	0	100	0	3	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
 Por	11	Onda de poder	9	14	5	0	6	0	100	0	255	0	0	0	0	0	0	1	0	0	1	0	1	0	0	0	0	0	0	0	2	0
-Por	12	Raio de �gua	74	80	140	0	6	0	110	0	6	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
+Por	12	Raio de água	74	80	140	0	6	0	110	0	6	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
 Por	13	Queda do cometa	80	70	150	0	3	0	150	0	2	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
 Por	14	Inferno	88	100	200	0	0	0	200	0	3	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
 Por	15	Teletransportar aliado	83	0	90	25	6	0	188	0	255	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 Por	16	Barreira da alma	77	0	70	22	6	0	126	0	255	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0	0	0	0	4
-Por	17	Bola de energia	2	3	1	0	6	0	0	0	255	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
+Por	17	Bola de energia	1	3	1	0	6	0	0	0	255	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
 Por	18	Defesa	0	0	30	0	0	0	0	0	255	0	0	0	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	1	0	0
 Por	19	Golpe em queda	0	0	9	0	3	0	0	0	255	0	0	0	0	0	0	0	1	0	1	1	0	1	0	0	0	0	0	1	1	0
 Por	20	Impulso	0	0	9	0	2	0	0	0	255	0	0	0	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	1	1	0
@@ -428,38 +430,38 @@ Por	24	Tiro triplo	0	0	5	0	6	0	0	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	1	1	0
 Por	26	Cura	8	0	20	0	6	0	100	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	3	0	0	0	4	0
 Por	27	Maior defesa	13	0	30	0	6	0	100	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	1	0	0	0	4	2
 Por	28	Maior dano	18	0	40	0	6	0	100	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	1	0	0	0	4	1
-Por	30	Invocar Goblin	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
-Por	31	Invocar Golem de pedra	0	0	70	0	0	0	170	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
-Por	32	Invocar Assassino	0	0	110	0	0	0	190	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
-Por	33	Invocar Ieti de elite	0	0	160	0	0	0	230	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
-Por	34	Invocar Cavaleiro negro	0	0	200	0	0	0	250	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
-Por	35	Invocar Bali	0	0	250	0	0	0	260	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
-Por	36	Invocar Soldado	0	0	350	0	0	0	280	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+Por	30	Invocar Goblin	0	0	40	0	0	0	30	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+Por	31	Invocar Golem de pedra	0	0	70	0	0	0	60	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+Por	32	Invocar Assassino	0	0	110	0	0	0	90	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+Por	33	Invocar Ieti de elite	0	0	160	0	0	0	130	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+Por	34	Invocar Cavaleiro negro	0	0	200	0	0	0	170	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+Por	35	Invocar Bali	0	0	250	0	0	0	210	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+Por	36	Invocar Soldado	0	0	350	0	0	0	300	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
 Por	38	Apodrecimento	96	95	110	7	6	0	243	0	1	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	2	0	0	0	2	0
 Por	39	Tempestade de gelo	93	80	100	5	6	0	223	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	2	0
 Por	40	Nova	100	0	180	45	6	0	258	0	3	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	2	0
-Por	41	Golpe com tor��o	0	0	10	10	2	0	0	0	5	0	0	0	0	0	0	0	1	0	1	0	0	0	0	0	0	0	0	0	1	0
+Por	41	Golpe com torção	0	0	10	10	2	0	0	0	5	0	0	0	0	0	0	0	1	0	1	0	0	0	0	0	0	0	0	0	1	0
 Por	42	Golpe raivoso	170	60	25	20	3	0	0	0	4	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0
 Por	43	Facada da morte	160	70	15	12	2	0	0	0	5	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0
 Por	44	Golpe da lua crescente	0	90	22	15	4	0	0	0	255	0	75	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	1	0
-Por	45	Lan�a	0	90	150	10	6	0	0	0	255	0	75	0	0	0	0	1	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Por	45	Lança	0	90	150	10	6	0	0	0	255	0	75	0	0	0	0	1	0	0	0	0	1	0	0	0	0	0	0	0	0	0
 Por	46	Chuva de estrelas	0	120	20	15	8	0	0	0	255	0	75	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	1	0
 Por	47	Empalar	28	15	8	0	3	0	0	0	255	0	0	0	0	0	0	0	1	0	1	0	0	0	0	0	0	0	0	0	1	0
 Por	48	Expandir vida	120	0	22	24	0	0	0	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	1	0	0	0	0	8
 Por	49	Sopro de fogo	110	30	9	0	3	0	0	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	1	0
 Por	50	Chama do mal (Monstro)	60	120	160	0	0	0	100	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 Por	51	Flecha de gelo	0	105	10	12	8	0	0	0	0	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	2	0	0	0	1	0
-Por	52	Penetra��o	130	70	7	9	6	0	0	0	5	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	1	0
+Por	52	Penetração	130	70	7	9	6	0	0	0	5	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	1	0
 Por	55	Golpe de fogo	0	80	15	20	2	0	0	0	1	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	2	0	0	0	1	0
 Por	56	Golpe poderoso	0	0	15	0	5	0	100	0	255	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	1	0
 Por	57	Golpe em espiral	0	75	20	15	5	0	0	0	255	0	75	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	1	0
-Por	60	For�a	0	10	10	0	4	0	0	0	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
-Por	61	Explos�o de fogo	74	100	25	0	6	0	20	0	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
+Por	60	Força	0	10	10	0	4	0	0	0	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
+Por	61	Explosão de fogo	74	100	25	0	6	0	20	0	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
 Por	62	Terremoto	0	150	0	50	10	10000	0	0	2	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
 Por	63	Invocar	98	0	70	30	0	30000	34	400	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
-Por	64	Aumentar dano cr�tico	82	0	50	50	0	0	25	300	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	1	0	0	0	0	5
-Por	65	Ponta el�trica	92	250	0	100	10	5000	29	340	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
-Por	66	Onda de for�a	0	50	10	0	4	0	0	0	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	1	1	0
+Por	64	Aumentar dano crítico	82	0	50	50	0	0	25	300	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	1	0	0	0	0	5
+Por	65	Ponta elétrica	92	250	0	100	10	5000	29	340	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
+Por	66	Onda de força	0	50	10	0	4	0	0	0	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	1	1	0
 Por	67	Atordoamento	0	0	70	50	2	0	0	0	255	1	0	4	0	0	1	1	1	1	1	1	1	0	0	0	2	0	0	0	0	0
 Por	68	Cancelar atordoamento	0	0	25	30	0	0	0	0	255	1	0	2	0	0	1	1	1	1	1	1	1	0	0	0	0	0	0	0	0	0
 Por	69	Expandir mana	0	0	35	30	0	0	0	0	255	1	0	4	0	0	1	1	1	1	1	1	1	0	0	0	1	0	0	0	0	9
@@ -467,39 +469,39 @@ Por	70	Invisibilidade	0	0	80	60	0	0	0	0	255	1	0	5	1	1	0	1	1	1	1	1	1	0	0	0	0	0	0	
 Por	71	Cancelar invisibilidade	0	0	40	30	0	0	0	0	255	1	0	2	1	1	0	1	1	1	1	1	1	0	0	0	0	0	0	0	0	0
 Por	72	Abolir magia	0	0	90	70	0	0	0	0	255	1	0	8	1	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
 Por	73	Raios de mana	0	85	130	7	6	0	0	0	255	0	75	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	2	0
-Por	74	Explos�o de fogo	0	150	30	10	6	0	0	0	255	0	75	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
+Por	74	Explosão de fogo	0	150	30	10	6	0	0	0	255	0	75	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
 Por	76	Tempestade de plasma	110	60	50	20	6	1500	0	0	255	0	0	0	0	0	0	2	2	2	1	1	2	1	0	0	0	0	0	0	0	0
 Por	77	Flecha do infinito	220	0	50	10	6	200	0	0	255	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	1	0	0	0	0	6
 Por	78	Grito de fogo	102	130	45	10	6	0	32	70	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
-Por	79	Explos�o	0	0	0	0	2	0	0	0	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Por	79	Explosão	0	0	0	0	2	0	0	0	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
 Por	200	Invocar monstro	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 Por	201	Imunidade a ataque de magia	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-Por	202	Imunidade a ataque f�sico	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-Por	203	Po��o da b�n��o	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-Por	204	Po��o da alma	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-Por	210	Magia de prote��o	0	0	30	0	0	0	0	0	0	0	0	5	0	0	0	1	1	1	1	1	1	0	0	0	1	0	0	0	0	0
-Por	211	Magia de restri��o	0	0	30	0	3	0	0	0	0	0	0	5	0	0	0	1	1	1	1	1	1	0	0	0	2	0	0	0	0	0
-Por	212	Magia da persegui��o	0	0	30	0	0	0	0	0	0	0	0	10	0	0	0	1	1	1	1	1	1	0	0	0	0	0	0	0	0	0
+Por	202	Imunidade a ataque físico	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Por	203	Poção da bênção	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Por	204	Poção da alma	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Por	210	Magia de proteção	0	0	30	0	0	0	0	0	0	0	0	5	0	0	0	1	1	1	1	1	1	0	0	0	1	0	0	0	0	0
+Por	211	Magia de restrição	0	0	30	0	3	0	0	0	0	0	0	5	0	0	0	1	1	1	1	1	1	0	0	0	2	0	0	0	0	0
+Por	212	Magia da perseguição	0	0	30	0	0	0	0	0	0	0	0	10	0	0	0	1	1	1	1	1	1	0	0	0	0	0	0	0	0	0
 Por	213	Escudo queimado	0	0	30	0	3	0	0	0	0	0	0	5	0	0	0	1	1	1	1	1	1	0	0	0	0	0	0	0	0	0
 Por	214	Drenar vida	35	35	50	0	6	0	93	0	255	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
-Por	215	Rel�mpago em cadeia	75	70	85	0	6	0	75	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	2	0
+Por	215	Relâmpago em cadeia	75	70	85	0	6	0	75	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	2	0
 Por	217	Reflexo de dano	80	0	40	10	5	5000	111	0	255	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	1	0	0	0	0	71
 Por	218	Berserker	83	0	100	50	5	5000	181	0	255	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	1	0	0	0	0	81
 Por	219	Dormir	40	0	20	3	6	0	100	0	255	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	2	0	0	0	0	0
 Por	221	Fraqueza	93	0	50	15	6	4000	173	0	255	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
-Por	222	Inova��o	111	0	70	15	6	4000	201	0	255	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
-Por	223	Explos�o	50	40	90	5	6	4000	100	0	3	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	4	0
+Por	222	Inovação	111	0	70	15	6	4000	201	0	255	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Por	223	Explosão	50	40	90	5	6	4000	100	0	3	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	4	0
 Por	224	Requiem	75	65	110	10	6	4000	99	0	5	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	1	4	0
-Por	225	Polui��o	85	80	120	15	6	4000	115	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	1	4	0
-Por	230	Choque de rel�mpago	93	95	115	7	6	0	216	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	2	0
-Por	232	Golpe da destrui��o	100	110	30	24	5	0	0	0	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0
-Por	233	Expans�o de magia	220	0	200	50	6	0	118	0	255	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	1	0	0	0	0	82
-Por	234	Recupera��o	100	0	40	10	6	0	37	0	255	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	3	0	0	0	0	0
+Por	225	Poluição	85	80	120	15	6	4000	115	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	1	4	0
+Por	230	Choque de relâmpago	93	95	115	7	6	0	216	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	2	0
+Por	232	Golpe da destruição	100	110	30	24	5	0	0	0	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0
+Por	233	Expansão de magia	220	0	200	50	6	0	118	0	255	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	1	0	0	0	0	82
+Por	234	Recuperação	100	0	40	10	6	0	37	0	255	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	3	0	0	0	0	0
 Por	235	Multi-disparo	100	40	10	7	6	0	0	0	255	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	1	0
 Por	236	Ataque de chama	100	140	20	25	3	0	0	0	3	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	1	0
 Por	237	Tempestade gigante	220	110	120	10	6	0	118	0	5	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	2	0
-Por	238	Diseier ca�tico	100	190	50	15	6	0	16	0	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
-Por	239	Habilidade de autoexplos�o do Doppeganger	28784	26469	28257	25959	114	0	0	0	3	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0
+Por	238	Diseier caótico	100	190	50	15	6	0	16	0	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
+Por	239	Habilidade de autoexplosão do Doppeganger	0	140	20	25	3	0	0	0	3	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0
 Por	260	Killing Blow	0	0	9	0	2	0	0	0	4	0	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	1	1	0
 Por	261	Beast Uppercut	0	0	9	0	2	0	0	0	3	0	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	1	1	0
 Por	262	Chain Drive	150	0	15	20	4	700	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	1	0
@@ -532,10 +534,10 @@ Por	317	Energy Increase	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	7	17	0	0	
 Por	318	Stamina Increase	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	7	18	0	0	0	0	0	0
 Por	319	Agility Increase	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	7	19	0	0	0	0	0	0
 Por	320	Strength Increase	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	7	20	0	0	0	0	0	0
-Por	321	Refor�o de absor��o de Asa da tempestade	28781	29541	24948	25956	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	0	0	0	8	21	0	0	0	0	0	0
-Por	322	Refor�o de defesa de Asa da tempestade	29541	24948	25956	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	0	0	0	8	22	0	0	0	0	0	0
+Por	321	Reforço de absorção de Asa da tempestade	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	0	0	0	8	21	0	0	0	0	0	0
+Por	322	Reforço de defesa de Asa da tempestade	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	0	0	0	8	22	0	0	0	0	0	0
 Por	323	Iron Defense	0	1	0	0	0	0	0	0	255	4	0	0	0	0	0	3	3	3	3	3	3	3	6	14	0	0	0	0	0	0
-Por	324	Refor�o de ataque de Asa da tempestade	29541	24948	25956	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	0	0	0	9	24	0	0	0	0	0	0
+Por	324	Reforço de ataque de Asa da tempestade	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	0	0	0	9	24	0	0	0	0	0	0
 Por	325	Attack Success Rate Increase	0	13	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	1	25	0	0	0	0	0	0
 Por	326	Cyclone Strengthener	0	3	9	0	2	0	0	0	255	4	22	0	0	0	0	0	3	0	0	0	0	0	2	26	0	0	0	1	1	0
 Por	327	Slash Strengthener	0	4	10	0	2	0	0	0	255	4	23	0	0	0	0	0	3	0	0	0	0	0	2	27	0	0	0	1	1	0
@@ -581,12 +583,12 @@ Por	367	Restores all Mana	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	7	67	0	
 Por	368	Restores all HP	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	7	68	0	0	0	0	0	0
 Por	369	Increases excellent damage rate	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	7	69	0	0	0	0	0	0
 Por	370	Increases double damage rate	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	8	70	0	0	0	0	0	0
-Por	371	Increases chance of ignoring enemy's defense	31085	29479	25632	26213	1702063717	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	9	71	0	0	0	0	0	0
+Por	371	Increases chance of ignoring enemy's defense	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	9	71	0	0	0	0	0	0
 Por	372	Restores all SD	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	8	72	0	0	0	0	0	0
 Por	373	Increases triple damage rate	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	9	73	0	0	0	0	0	0
-Por	374	Refor�o de absor��o de Asas eternas	24942	115	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	0	0	0	8	74	0	0	0	0	0	0
-Por	375	Refor�o de defesa de Asas eternas	115	17	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	0	0	0	8	75	0	0	0	0	0	0
-Por	377	Refor�o de ataque de Asas eternas	115	17	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	0	0	0	9	77	0	0	0	0	0	0
+Por	374	Reforço de absorção de Asas eternas	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	0	0	0	8	74	0	0	0	0	0	0
+Por	375	Reforço de defesa de Asas eternas	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	0	0	0	8	75	0	0	0	0	0	0
+Por	377	Reforço de ataque de Asas eternas	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	0	0	0	9	77	0	0	0	0	0	0
 Por	378	Flame Strengthener	35	4	55	0	6	0	100	0	3	4	5	0	0	0	0	3	0	0	0	0	0	0	2	78	0	0	0	0	2	0
 Por	379	Lightning Strengthener	13	4	20	0	6	0	100	0	2	4	3	0	0	0	0	3	0	0	0	0	0	0	2	79	0	0	0	0	2	0
 Por	380	Expansion of Wizardry Strengthener	29285	0	220	55	6	0	118	0	255	4	233	0	0	0	0	3	0	0	0	0	0	0	2	80	1	0	0	0	2	138
@@ -599,12 +601,12 @@ Por	386	Magic Mastery	50	22	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	0	0	0	4	86	0	0	0
 Por	387	Decay Strengthener	96	22	120	10	6	0	243	0	1	4	38	0	0	0	0	3	0	0	0	0	0	0	4	87	0	0	0	0	2	0
 Por	388	Hellfire Strengthener	60	3	176	0	0	0	100	0	3	4	10	0	0	0	0	3	0	0	0	0	0	0	5	88	0	0	0	0	2	0
 Por	389	Ice Strengthener	25	3	42	0	6	0	100	0	0	4	7	0	0	0	0	3	0	0	0	0	0	0	5	89	0	0	0	0	2	0
-Por	390	Refor�o de Meteoro	21	4	13	0	6	0	100	0	4	4	2	0	0	0	0	3	0	0	0	0	0	0	6	90	0	0	0	0	2	0
+Por	390	Reforço de Meteoro	21	4	13	0	6	0	100	0	4	4	2	0	0	0	0	3	0	0	0	0	0	0	6	90	0	0	0	0	2	0
 Por	391	Ice Storm Strengthener	93	22	110	5	6	0	223	0	0	4	39	0	0	0	0	3	0	0	0	0	0	0	6	91	0	0	0	0	2	0
 Por	392	Nova Strengthener	100	22	198	49	6	0	258	0	3	4	40	0	0	0	0	3	0	0	0	0	0	0	7	92	0	0	0	0	2	0
 Por	393	Ice Storm Mastery	93	1	110	5	6	0	223	0	0	4	391	0	0	0	0	3	0	0	0	0	0	0	7	93	0	0	0	0	0	0
 Por	394	Maestria de Meteoro	21	1	14	0	6	0	100	0	4	4	390	0	0	0	0	3	0	0	0	0	0	0	8	95	0	0	0	0	0	0
-Por	395	Refor�o de Lan�amento de nova	100	22	198	49	6	0	258	0	3	4	58	0	0	0	0	3	0	0	0	0	0	0	7	92	0	0	0	0	2	0
+Por	395	Reforço de Lançamento de nova	100	22	198	49	6	0	258	0	3	4	58	0	0	0	0	3	0	0	0	0	0	0	7	92	0	0	0	0	2	0
 Por	397	One-handed Staff Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	3	0	0	0	2	97	0	0	0	0	2	0
 Por	398	Two-handed Staff Strengthener	0	4	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	3	0	0	0	2	98	0	0	0	0	2	0
 Por	399	Shield Strengthener	0	10	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	0	0	0	2	99	0	0	0	0	0	0
@@ -616,10 +618,10 @@ Por	404	Soul Barrier Proficiency	77	10	84	26	6	0	126	0	255	4	403	0	0	0	0	3	0	0	0
 Por	405	Minimum Wizardry Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	3	0	0	0	5	105	0	0	0	0	2	0
 Por	406	Soul Barrier Mastery	77	7	92	28	6	0	126	0	255	4	404	0	0	0	0	3	0	0	0	0	0	0	6	106	1	0	0	0	0	140
 Por	407	Maximum Wizardry Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	3	0	0	0	6	107	0	0	0	0	2	0
-Por	409	Refor�o de absor��o de Asa da ilus�o	29557	28643	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	8	109	0	0	0	0	0	0
-Por	410	Refor�o de defesa de Asa da ilus�o	28643	0	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	8	110	0	0	0	0	0	0
-Por	411	Refor�o de Multidisparo	100	22	11	7	6	0	0	0	255	4	235	0	0	0	0	0	0	3	0	0	0	0	6	111	0	0	0	0	1	0
-Por	412	Refor�o de ataque de Asa da ilus�o	28643	0	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	9	112	0	0	0	0	0	0
+Por	409	Reforço de absorção de Asa da ilusão	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	8	109	0	0	0	0	0	0
+Por	410	Reforço de defesa de Asa da ilusão	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	8	110	0	0	0	0	0	0
+Por	411	Reforço de Multidisparo	100	22	11	7	6	0	0	0	255	4	235	0	0	0	0	0	0	3	0	0	0	0	6	111	0	0	0	0	1	0
+Por	412	Reforço de ataque de Asa da ilusão	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	9	112	0	0	0	0	0	0
 Por	413	Heal Strengthener	8	22	22	0	6	0	100	0	255	4	26	0	0	0	0	0	0	3	0	0	0	0	2	113	3	0	0	0	4	0
 Por	414	Triple Shot Strengthener	0	3	5	0	6	0	0	0	255	4	24	0	0	0	0	0	0	3	0	0	0	0	2	114	0	0	0	1	1	0
 Por	415	Summoned Monster Strengthener (1)	41	16	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	2	115	0	0	0	0	0	0
@@ -641,7 +643,7 @@ Por	430	Bless	0	0	108	18	6	3000	100	0	255	4	0	0	0	0	0	0	0	3	0	0	0	0	8	130	1	0	0	
 Por	431	Maestria de Multidisparo	100	1	12	8	6	0	0	0	255	4	411	0	0	0	0	0	0	3	0	0	0	0	7	243	0	0	0	0	0	0
 Por	432	Summon Satyros	0	0	525	52	0	0	280	0	255	4	0	0	0	0	0	0	0	3	0	0	0	0	8	132	0	0	0	0	0	0
 Por	433	Bless Strengthener	0	10	118	20	6	3000	100	0	255	4	430	0	0	0	0	0	0	3	0	0	0	0	9	133	1	0	0	0	4	142
-Por	434	Refor�o de Flecha envenenada	0	22	24	29	6	10000	0	0	1	4	427	0	0	0	0	0	0	3	0	0	0	0	9	131	0	0	0	0	1	0
+Por	434	Reforço de Flecha envenenada	0	22	24	29	6	10000	0	0	1	4	427	0	0	0	0	0	0	3	0	0	0	0	9	131	0	0	0	0	1	0
 Por	435	Bow Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	2	135	0	0	0	0	1	0
 Por	436	Crossbow Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	2	136	0	0	0	0	1	0
 Por	437	Shield Strengthener	0	10	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	2	137	0	0	0	0	0	0
@@ -651,9 +653,9 @@ Por	440	Shield Mastery	0	15	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	3	140	0	0	
 Por	441	Infinity Arrow Strengthener	220	1	55	11	6	200	0	0	255	4	77	0	0	0	0	0	0	3	0	0	0	0	5	141	1	0	0	0	0	143
 Por	442	Minimum Attack Power Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	5	61	0	0	0	0	1	0
 Por	443	Maximum Attack Power Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	6	143	0	0	0	0	1	0
-Por	445	Refor�o de absor��o de Asa da dimens�o	25965	29550	28643	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	3	0	8	145	0	0	0	0	0	0
-Por	446	Refor�o de defesa de Asa da dimens�o	29550	28643	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	3	0	8	146	0	0	0	0	0	0
-Por	447	Refor�o de ataque de Asa da dimens�o	29550	28643	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	3	0	9	147	0	0	0	0	0	0
+Por	445	Reforço de absorção de Asa da dimensão	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	3	0	8	145	0	0	0	0	0	0
+Por	446	Reforço de defesa de Asa da dimensão	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	3	0	8	146	0	0	0	0	0	0
+Por	447	Reforço de ataque de Asa da dimensão	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	3	0	9	147	0	0	0	0	0	0
 Por	448	Fire Tome Strengthener	0	3	0	0	0	0	0	0	3	3	0	0	0	0	0	0	0	0	0	0	3	0	2	148	0	0	0	0	3	0
 Por	449	Wind Tome Strengthener	0	3	0	0	0	0	0	0	5	3	0	0	0	0	0	0	0	0	0	0	3	0	2	149	0	0	0	0	3	0
 Por	450	Lightning Tome Strengthener	0	3	0	0	0	0	0	0	2	3	0	0	0	0	0	0	0	0	0	0	3	0	2	150	0	0	0	0	3	0
@@ -669,7 +671,7 @@ Por	459	Weakness Strengthener	93	3	55	17	6	4000	173	0	255	4	221	0	0	0	0	0	0	0	0	
 Por	460	Innovation Strengthener	111	3	77	17	6	4000	201	0	255	4	222	0	0	0	0	0	0	0	0	0	3	0	6	160	2	0	0	0	0	0
 Por	461	Blind	0	0	115	25	3	10000	201	0	255	4	0	0	0	0	0	0	0	0	0	0	3	0	8	161	2	0	0	0	0	0
 Por	462	Drain Life Mastery	35	17	62	0	6	0	93	0	255	4	458	0	0	0	0	0	0	0	0	0	3	0	7	162	2	0	0	0	0	0
-Por	463	Refor�o de Cegueira	0	1	126	27	3	10000	201	0	255	4	461	0	0	0	0	0	0	0	0	0	3	0	9	163	2	0	0	0	0	0
+Por	463	Reforço de Cegueira	0	1	126	27	3	10000	201	0	255	4	461	0	0	0	0	0	0	0	0	0	3	0	9	163	2	0	0	0	0	0
 Por	465	Stick Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	3	0	2	165	0	0	0	0	2	0
 Por	466	Other World Tome Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	3	0	2	166	0	0	0	0	3	0
 Por	467	Stick Mastery	0	5	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	3	0	3	167	0	0	0	0	0	0
@@ -679,9 +681,9 @@ Por	470	Berserker Proficiency	83	7	165	82	5	5000	181	0	255	4	469	0	0	0	0	0	0	0	0
 Por	471	Minimum Wizardry/Curse Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	3	0	5	171	0	0	0	0	0	0
 Por	472	Berserker Mastery	83	10	181	90	5	5000	181	0	255	4	470	0	0	0	0	0	0	0	0	0	3	0	6	172	1	0	0	0	0	152
 Por	473	Maximum Wizardry/Curse Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	3	0	6	173	0	0	0	0	0	0
-Por	475	Refor�o de absor��o de Asa da dimens�o	25965	29550	28643	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	0	0	0	8	175	0	0	0	0	0	0
-Por	476	Refor�o de defesa de Asa da dimens�o	29550	28643	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	0	0	0	8	176	0	0	0	0	0	0
-Por	478	Refor�o de ataque de Asa da dimens�o	29550	28643	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	0	0	0	9	178	0	0	0	0	0	0
+Por	475	Reforço de absorção de Asa da dimensão	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	0	0	0	8	175	0	0	0	0	0	0
+Por	476	Reforço de defesa de Asa da dimensão	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	0	0	0	8	176	0	0	0	0	0	0
+Por	478	Reforço de ataque de Asa da dimensão	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	0	0	0	9	178	0	0	0	0	0	0
 Por	479	Cyclone Strengthener	0	3	9	0	2	0	0	0	255	4	22	0	0	0	0	0	0	0	3	0	0	0	2	179	0	0	0	1	1	0
 Por	480	Lightning Strengthener	13	3	20	0	6	0	100	0	2	4	3	0	0	0	0	0	0	0	3	0	0	0	2	180	0	0	0	0	2	0
 Por	481	Twisting Slash Strengthener	0	3	10	10	2	0	0	0	255	4	41	0	0	0	0	0	0	0	3	0	0	0	2	181	0	0	0	0	1	0
@@ -698,13 +700,13 @@ Por	491	Maestria de gelo	25	1	46	0	6	0	100	0	0	4	489	0	0	0	0	0	0	0	3	0	0	0	6	246
 Por	492	Flame Strike Strengthener	0	22	30	37	3	0	0	0	3	4	236	0	0	0	0	0	0	0	3	0	0	0	6	192	0	0	0	0	1	0
 Por	493	Fire Slash Mastery	0	7	17	24	3	0	0	0	1	4	490	0	0	0	0	0	0	0	3	0	0	0	7	193	2	0	0	0	0	0
 Por	494	Flame Strike Mastery	0	7	33	40	3	0	0	0	3	4	492	0	0	0	0	0	0	0	3	0	0	0	7	194	0	0	0	0	0	0
-Por	495	Pris�o da Terra	0	26	180	15	0	10000	127	0	4	4	0	0	0	0	0	3	0	0	3	0	0	0	8	197	0	0	0	0	2	0
-Por	496	Refor�o de Tempestade gigante	220	22	132	11	6	0	118	0	5	4	237	0	0	0	0	0	0	0	3	0	0	0	7	199	0	0	0	0	2	0
-Por	497	Refor�o de Pris�o da Terra	0	22	198	17	0	10000	127	0	4	4	495	0	0	0	0	3	0	0	3	0	0	0	9	201	0	0	0	0	2	0
-Por	504	Refor�o de absor��o da Capa do imperador	28781	29285	25697	29295	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	8	204	0	0	0	0	0	0
-Por	505	Refor�o de defesa da Capa do imperador	29285	25697	29295	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	8	205	0	0	0	0	0	0
+Por	495	Prisão da Terra	0	26	180	15	0	10000	127	0	4	4	0	0	0	0	0	3	0	0	3	0	0	0	8	197	0	0	0	0	2	0
+Por	496	Reforço de Tempestade gigante	220	22	132	11	6	0	118	0	5	4	237	0	0	0	0	0	0	0	3	0	0	0	7	199	0	0	0	0	2	0
+Por	497	Reforço de Prisão da Terra	0	22	198	17	0	10000	127	0	4	4	495	0	0	0	0	3	0	0	3	0	0	0	9	201	0	0	0	0	2	0
+Por	504	Reforço de absorção da Capa do imperador	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	8	204	0	0	0	0	0	0
+Por	505	Reforço de defesa da Capa do imperador	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	8	205	0	0	0	0	0	0
 Por	506	Adds Command Stat	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	8	206	0	0	0	0	0	0
-Por	507	Refor�o de ataque da Capa do imperador	29285	25697	29295	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	9	207	0	0	0	0	0	0
+Por	507	Reforço de ataque da Capa do imperador	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	9	207	0	0	0	0	0	0
 Por	508	Fire Burst Strengthener	74	3	25	0	6	0	20	0	255	4	61	0	0	0	0	0	0	0	0	3	0	0	2	208	0	0	0	0	1	0
 Por	509	Force Wave Strengthener	0	4	15	0	4	0	0	0	255	4	60	0	0	0	0	0	0	0	0	3	0	0	2	209	0	0	0	0	1	0
 Por	510	Dark Horse Strengthener (1)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	2	210	0	0	0	0	0	0
@@ -721,7 +723,7 @@ Por	520	Fire Scream Mastery	102	5	49	12	6	0	32	70	255	4	518	0	0	0	0	0	0	0	0	3	0	
 Por	521	Defesa de ferro 	0	28	64	29	0	60000	0	0	255	4	0	0	0	0	0	0	0	0	0	3	0	0	8	23	1	0	0	0	0	0
 Por	522	Critical Damage Increase Mastery	0	1	110	110	0	0	25	300	255	4	517	0	0	0	0	0	0	0	0	3	0	0	7	222	1	0	0	0	0	149
 Por	523	Chaotic Diseier Strengthener	100	22	75	22	6	0	16	0	255	4	238	0	0	0	0	0	0	0	0	3	0	0	7	223	0	0	0	0	1	0
-Por	524	Refor�o de Defesa de ferro	0	3	70	31	0	60000	0	0	255	4	521	0	0	0	0	0	0	0	0	3	0	0	9	224	1	0	0	0	0	0
+Por	524	Reforço de Defesa de ferro	0	3	70	31	0	60000	0	0	255	4	521	0	0	0	0	0	0	0	0	3	0	0	9	224	1	0	0	0	0	0
 Por	526	Dark Spirit Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	2	226	0	0	0	0	0	0
 Por	527	Scepter Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	2	227	0	0	0	0	1	0
 Por	528	Shield Strengthener	0	10	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	2	228	0	0	0	0	0	0
@@ -735,9 +737,9 @@ Por	535	Pet Durability Strengthener	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0
 Por	536	Dark Spirit Strengthener (4)	0	23	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	6	236	0	0	0	0	0	0
 Por	538	Dark Spirit Strengthener (5)	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	7	238	0	0	0	0	0	0
 Por	539	Spirit Lord	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	8	239	0	0	0	0	0	0
-Por	548	Refor�o de absor��o de Manto reinante	24942	29806	101	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	8	248	0	0	0	0	0	0
-Por	549	Refor�o de defesa de Manto reinante	29806	101	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	8	249	0	0	0	0	0	0
-Por	550	Refor�o de ataque de Manto reinante	29806	101	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	9	250	0	0	0	0	0	0
+Por	548	Reforço de absorção de Manto reinante	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	8	248	0	0	0	0	0	0
+Por	549	Reforço de defesa de Manto reinante	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	8	249	0	0	0	0	0	0
+Por	550	Reforço de ataque de Manto reinante	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	9	250	0	0	0	0	0	0
 Por	551	Killing Blow Strengthener	0	22	10	0	2	0	0	0	4	4	260	0	0	0	0	0	0	0	0	0	0	3	2	251	0	0	0	1	1	0
 Por	552	Beast Uppercut Strengthener	0	22	10	0	2	0	0	0	3	4	261	0	0	0	0	0	0	0	0	0	0	3	2	252	0	0	0	1	1	0
 Por	554	Killing Blow Mastery	0	1	10	0	2	0	0	0	4	4	551	0	0	0	0	0	0	0	0	0	0	3	3	254	0	0	0	1	0	0
@@ -760,145 +762,145 @@ Por	571	Equipped Weapon Mastery	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	3	
 Por	572	DefSuccessRate Increase Mastery	50	22	60	12	7	0	30	0	255	4	569	0	0	0	0	0	0	0	0	0	0	3	3	272	1	0	0	0	0	154
 Por	573	Stamina Increase Strengthener	80	5	55	11	7	0	35	0	255	4	267	0	0	0	0	0	0	0	0	0	0	3	4	273	1	0	0	0	0	155
 Por	574	Defense Switch	0	20	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	274	0	0	0	0	0	0
-Por	578	Redu��o de durabilidade (1)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	1	0	0	0	0	0	0	0
+Por	578	Redução de durabilidade (1)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	1	0	0	0	0	0	0	0
 Por	579	Aumentar taxa de defesa pvp	0	29	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	1	1	0	0	0	0	0	0
-Por	580	Aumentar SD m�ximo	0	33	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	2	2	0	0	0	0	0	0
-Por	581	Aumentar taxa de recupera��o de mana	24941	24942	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	2	3	0	0	0	0	0	0
-Por	582	Aumentar resist�ncia a veneno	0	1	0	0	0	0	0	0	1	3	0	0	0	0	0	0	0	0	0	0	0	3	2	4	0	0	0	0	0	0
-Por	583	Redu��o de durabilidade (2)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	3	5	0	0	0	0	0	0
-Por	584	Aumentar taxa de recupera��o de SD	17491	0	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	3	6	0	0	0	0	0	0
-Por	585	Aumentar taxa de recupera��o de PV	22096	0	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	3	7	0	0	0	0	0	0
-Por	586	Aumentar resist�ncia a rel�mpago	0	1	0	0	0	0	0	0	2	3	0	0	0	0	0	0	0	0	0	0	0	3	3	8	0	0	0	0	0	0
+Por	580	Aumentar SD máximo	0	33	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	2	2	0	0	0	0	0	0
+Por	581	Aumentar taxa de recuperação de mana	0	7	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	2	3	0	0	0	0	0	0
+Por	582	Aumentar resistência a veneno	0	1	0	0	0	0	0	0	1	3	0	0	0	0	0	0	0	0	0	0	0	3	2	4	0	0	0	0	0	0
+Por	583	Redução de durabilidade (2)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	3	5	0	0	0	0	0	0
+Por	584	Aumentar taxa de recuperação de SD	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	3	6	0	0	0	0	0	0
+Por	585	Aumentar taxa de recuperação de PV	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	3	7	0	0	0	0	0	0
+Por	586	Aumentar resistência a relâmpago	0	1	0	0	0	0	0	0	2	3	0	0	0	0	0	0	0	0	0	0	0	3	3	8	0	0	0	0	0	0
 Por	587	Aumenta a defesa	0	35	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	9	0	0	0	0	0	0
-Por	588	Aumenta a taxa de recupera��o de AG	16672	71	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	10	0	0	0	0	0	0
-Por	589	Aumentar Resist�ncia ao gelo	0	1	0	0	0	0	0	0	0	3	0	0	0	0	0	0	0	0	0	0	0	3	4	11	0	0	0	0	0	0
-Por	590	Redu��o de durabilidade (3)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	5	12	0	0	0	0	0	0
-Por	591	Aumentar taxa de sucesso de defesa	24947	0	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	5	13	0	0	0	0	0	0
-Por	592	Lan�ar Invencibilidade	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	6	14	0	0	0	0	0	0
+Por	588	Aumenta a taxa de recuperação de AG	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	10	0	0	0	0	0	0
+Por	589	Aumentar Resistência ao gelo	0	1	0	0	0	0	0	0	0	3	0	0	0	0	0	0	0	0	0	0	0	3	4	11	0	0	0	0	0	0
+Por	590	Redução de durabilidade (3)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	5	12	0	0	0	0	0	0
+Por	591	Aumentar taxa de sucesso de defesa	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	5	13	0	0	0	0	0	0
+Por	592	Lançar Invencibilidade	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	6	14	0	0	0	0	0	0
 Por	593	Aumentar defesa de conjunto	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	6	15	0	0	0	0	0	0
-Por	594	Vingan�a	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	6	16	0	0	0	0	0	0
+Por	594	Vingança	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	6	16	0	0	0	0	0	0
 Por	595	Aumentar energia	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	7	17	0	0	0	0	0	0
 Por	596	Aumentar PV	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	7	18	0	0	0	0	0	0
 Por	597	Aumentar agilidade	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	7	19	0	0	0	0	0	0
-Por	598	Aumentar for�a	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	7	20	0	0	0	0	0	0
-Por	599	Aumentar taxa de sucesso de ataque	25973	0	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	1	25	0	0	0	0	0	0
-Por	600	Aumentar PV m�ximo	0	34	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	34	0	0	0	0	0	0
-Por	601	Aumentar mana m�xima	0	34	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	5	38	0	0	0	0	0	0
-Por	602	Aumentar AG m�xima	0	37	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	6	41	0	0	0	0	0	0
+Por	598	Aumentar força	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	7	20	0	0	0	0	0	0
+Por	599	Aumentar taxa de sucesso de ataque	0	30	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	1	25	0	0	0	0	0	0
+Por	600	Aumentar PV máximo	0	34	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	34	0	0	0	0	0	0
+Por	601	Aumentar mana máxima	0	34	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	5	38	0	0	0	0	0	0
+Por	602	Aumentar AG máxima	0	37	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	6	41	0	0	0	0	0	0
 Por	603	Aumentar taxa de ataque pvp	0	31	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	1	47	0	0	0	0	0	0
 Por	604	Diminuir mana	0	18	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	57	0	0	0	0	0	0
-Por	605	Recuperar SD de morte de monstros	115	11	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	58	0	0	0	0	0	0
-Por	606	Recuperar PV de morte de monstros	115	6	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	59	0	0	0	0	0	0
-Por	607	Aumentar poder de ataque m�nimo	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	5	61	0	0	0	0	1	0
-Por	608	Recuperar mana de morte de monstros	28530	115	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	5	62	0	0	0	0	0	0
-Por	609	Aumentar poder de ataque m�ximo	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	6	64	0	0	0	0	1	0
-Por	610	Aumenta a chance de dano cr�tico	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	6	66	0	0	0	0	0	0
+Por	605	Recuperar SD de morte de monstros	0	11	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	58	0	0	0	0	0	0
+Por	606	Recuperar PV de morte de monstros	0	6	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	59	0	0	0	0	0	0
+Por	607	Aumentar poder de ataque mínimo	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	5	61	0	0	0	0	1	0
+Por	608	Recuperar mana de morte de monstros	0	6	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	5	62	0	0	0	0	0	0
+Por	609	Aumentar poder de ataque máximo	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	6	64	0	0	0	0	1	0
+Por	610	Aumenta a chance de dano crítico	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	6	66	0	0	0	0	0	0
 Por	611	Recuperar mana completamente	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	7	67	0	0	0	0	0	0
 Por	612	Recuperar PV completamente	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	7	68	0	0	0	0	0	0
-Por	613	Aumentar chance de dano excelente	101	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	7	69	0	0	0	0	0	0
+Por	613	Aumentar chance de dano excelente	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	7	69	0	0	0	0	0	0
 Por	614	Aumentar chance de dobro do dano	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	8	70	0	0	0	0	0	0
-Por	615	Aumentar chance de ignorar defesa do inimigo	8289	28516	26912	26990	1869048173	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	9	71	0	0	0	0	0	0
+Por	615	Aumentar chance de ignorar defesa do inimigo	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	9	71	0	0	0	0	0	0
 Por	616	Recuperar SD completamente	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	8	72	0	0	0	0	0	0
-Por	617	Aumentar chance de triplo do dano	111	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	9	73	0	0	0	0	0	0
+Por	617	Aumentar chance de triplo do dano	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	9	73	0	0	0	0	0	0
 Spn	1	Veneno	30	12	42	0	6	0	100	0	1	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	2	0	0	0	2	0
 Spn	2	Meteorito	21	21	12	0	6	0	100	0	4	0	0	0	0	0	0	1	0	0	1	0	1	0	0	0	0	0	0	0	2	0
-Spn	3	Rel�mpago	13	17	15	0	6	0	100	0	2	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
+Spn	3	Relámpago	13	17	15	0	6	0	100	0	2	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
 Spn	4	Bola de Fuego	5	8	3	0	6	0	100	0	3	0	0	0	0	0	0	1	0	0	1	0	1	0	0	0	0	0	0	0	2	0
 Spn	5	Llama	35	25	50	0	6	0	100	0	3	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
 Spn	6	Telepuerto	17	0	30	0	6	0	100	0	255	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 Spn	7	Hielo	25	10	38	0	6	0	100	0	0	0	0	0	0	0	0	1	0	0	1	0	1	0	0	0	2	0	0	0	2	0
 Spn	8	Tornado	40	35	60	0	6	0	100	0	5	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
-Spn	9	Esp�ritu Maligno	50	45	90	0	6	0	100	0	255	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
+Spn	9	Espíritu Maligno	50	45	90	0	6	0	100	0	255	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
 Spn	10	Fuego infernal	60	120	160	0	0	0	100	0	3	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
 Spn	11	Onda de Poder	9	14	5	0	6	0	100	0	255	0	0	0	0	0	0	1	0	0	1	0	1	0	0	0	0	0	0	0	2	0
 Spn	12	Columna de Agua	74	80	140	0	6	0	110	0	6	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
-Spn	13	Ca�da de Cometa	80	70	150	0	3	0	150	0	2	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
+Spn	13	Caída de Cometa	80	70	150	0	3	0	150	0	2	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
 Spn	14	Infierno	88	100	200	0	0	0	200	0	3	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
 Spn	15	Telepuerto Aliado	83	0	90	25	6	0	188	0	255	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 Spn	16	Barrera de Almas	77	0	70	22	6	0	126	0	255	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0	0	0	0	4
-Spn	17	Bola de Energ�a	2	3	1	0	6	0	0	0	255	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
+Spn	17	Bola de Energía	1	3	1	0	6	0	0	0	255	0	0	0	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0	2	0
 Spn	18	Defensa	0	0	30	0	0	0	0	0	255	0	0	0	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	1	0	0
 Spn	19	Azote descendente	0	0	9	0	3	0	0	0	255	0	0	0	0	0	0	0	1	0	1	1	0	1	0	0	0	0	0	1	1	0
 Spn	20	Arremetida	0	0	9	0	2	0	0	0	255	0	0	0	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	1	1	0
 Spn	21	Gancho ascendente	0	0	8	0	2	0	0	0	255	0	0	0	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	1	1	0
-Spn	22	Cicl�n	0	0	9	0	2	0	0	0	255	0	0	0	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	1	1	0
+Spn	22	Ciclón	0	0	9	0	2	0	0	0	255	0	0	0	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	1	1	0
 Spn	23	Azote	0	0	10	0	2	0	0	0	255	0	0	0	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	1	1	0
 Spn	24	Disparo Triple	0	0	5	0	6	0	0	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	1	1	0
 Spn	26	Curar	8	0	20	0	6	0	100	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	3	0	0	0	4	0
 Spn	27	Mayor Defensa	13	0	30	0	6	0	100	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	1	0	0	0	4	2
-Spn	28	Mayor Da�o	18	0	40	0	6	0	100	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	1	0	0	0	4	1
-Spn	30	Invocar Duende	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
-Spn	31	Invocar G�lem de Piedra	0	0	70	0	0	0	170	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
-Spn	32	Invocar Asesino	0	0	110	0	0	0	190	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
-Spn	33	Invocar Yeti de �lite	0	0	160	0	0	0	230	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
-Spn	34	Invocar Caballero Oscuro	0	0	200	0	0	0	250	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
-Spn	35	Invocar Bali	0	0	250	0	0	0	260	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
-Spn	36	Invocar Soldado	0	0	350	0	0	0	280	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	28	Mayor Daño	18	0	40	0	6	0	100	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	1	0	0	0	4	1
+Spn	30	Invocar Duende	0	0	40	0	0	0	30	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	31	Invocar Gólem de Piedra	0	0	70	0	0	0	60	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	32	Invocar Asesino	0	0	110	0	0	0	90	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	33	Invocar Yeti de Élite	0	0	160	0	0	0	130	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	34	Invocar Caballero Oscuro	0	0	200	0	0	0	170	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	35	Invocar Bali	0	0	250	0	0	0	210	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	36	Invocar Soldado	0	0	350	0	0	0	300	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
 Spn	38	Decadencia	96	95	110	7	6	0	243	0	1	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	2	0	0	0	2	0
 Spn	39	Tormenta de Hielo	93	80	100	5	6	0	223	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	2	0
 Spn	40	Nova	100	0	180	45	6	0	258	0	3	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	2	0
 Spn	41	Azote Tornado	0	0	10	10	2	0	0	0	5	0	0	0	0	0	0	0	1	0	1	0	0	0	0	0	0	0	0	0	1	0
 Spn	42	Golpe Furioso	170	60	25	20	3	0	0	0	4	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0
-Spn	43	Pu�alada de la Muerte	160	70	15	12	2	0	0	0	5	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0
+Spn	43	Puñalada de la Muerte	160	70	15	12	2	0	0	0	5	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0
 Spn	44	Azote de Medialuna	0	90	22	15	4	0	0	0	255	0	75	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	1	0
 Spn	45	Lance	0	90	150	10	6	0	0	0	255	0	75	0	0	0	0	1	0	0	0	0	1	0	0	0	0	0	0	0	0	0
-Spn	46	Ca�da de Estrella	0	120	20	15	8	0	0	0	255	0	75	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	1	0
+Spn	46	Caída de Estrella	0	120	20	15	8	0	0	0	255	0	75	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	1	0
 Spn	47	Atravesar	28	15	8	0	3	0	0	0	255	0	0	0	0	0	0	0	1	0	1	0	0	0	0	0	0	0	0	0	1	0
 Spn	48	Aumentar Vida	120	0	22	24	0	0	0	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	1	0	0	0	0	8
 Spn	49	Aliento de Fuego	110	30	9	0	3	0	0	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	1	0
 Spn	50	Llama del Mal (Monstruo)	60	120	160	0	0	0	100	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 Spn	51	Flecha de Hielo	0	105	10	12	8	0	0	0	0	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	2	0	0	0	1	0
-Spn	52	Penetraci�n	130	70	7	9	6	0	0	0	5	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	1	0
+Spn	52	Penetración	130	70	7	9	6	0	0	0	5	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	1	0
 Spn	55	Azote de Fuego	0	80	15	20	2	0	0	0	1	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	2	0	0	0	1	0
 Spn	56	Azote de Poder	0	0	15	0	5	0	100	0	255	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	1	0
 Spn	57	Azote en Espiral	0	75	20	15	5	0	0	0	255	0	75	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	1	0
 Spn	60	Fuerza	0	10	10	0	4	0	0	0	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
-Spn	61	Explosi�n de Fuego	74	100	25	0	6	0	20	0	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
+Spn	61	Explosión de Fuego	74	100	25	0	6	0	20	0	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
 Spn	62	Sismo	0	150	0	50	10	10000	0	0	2	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
 Spn	63	Invocar	98	0	70	30	0	30000	34	400	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
-Spn	64	Incremento Da�o Cr�tico	82	0	50	50	0	0	25	300	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	1	0	0	0	0	5
-Spn	65	Descarga El�ctrica	92	250	0	100	10	5000	29	340	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
+Spn	64	Incremento Daño Crítico	82	0	50	50	0	0	25	300	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	1	0	0	0	0	5
+Spn	65	Descarga Eléctrica	92	250	0	100	10	5000	29	340	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
 Spn	66	Onda de Fuerza	0	50	10	0	4	0	0	0	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	1	1	0
 Spn	67	Aturdir	0	0	70	50	2	0	0	0	255	1	0	4	0	0	1	1	1	1	1	1	1	0	0	0	2	0	0	0	0	0
 Spn	68	Cancelar Aturdir	0	0	25	30	0	0	0	0	255	1	0	2	0	0	1	1	1	1	1	1	1	0	0	0	0	0	0	0	0	0
-Spn	69	Aumentar Man�	0	0	35	30	0	0	0	0	255	1	0	4	0	0	1	1	1	1	1	1	1	0	0	0	1	0	0	0	0	9
+Spn	69	Aumentar Maná	0	0	35	30	0	0	0	0	255	1	0	4	0	0	1	1	1	1	1	1	1	0	0	0	1	0	0	0	0	9
 Spn	70	Invisibilidad	0	0	80	60	0	0	0	0	255	1	0	5	1	1	0	1	1	1	1	1	1	0	0	0	0	0	0	0	0	0
 Spn	71	Cancelar Invisibilidad	0	0	40	30	0	0	0	0	255	1	0	2	1	1	0	1	1	1	1	1	1	0	0	0	0	0	0	0	0	0
 Spn	72	Abolir Magia	0	0	90	70	0	0	0	0	255	1	0	8	1	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
-Spn	73	Rayos de Man�	0	85	130	7	6	0	0	0	255	0	75	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	2	0
-Spn	74	R�faga de Fuego	0	150	30	10	6	0	0	0	255	0	75	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
+Spn	73	Rayos de Maná	0	85	130	7	6	0	0	0	255	0	75	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	2	0
+Spn	74	Ráfaga de Fuego	0	150	30	10	6	0	0	0	255	0	75	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
 Spn	76	Tormenta de Plasma	110	60	50	20	6	1500	0	0	255	0	0	0	0	0	0	2	2	2	1	1	2	1	0	0	0	0	0	0	0	0
 Spn	77	Flecha Infinita	220	0	50	10	6	200	0	0	255	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	1	0	0	0	0	6
 Spn	78	Alarido de Fuego	102	130	45	10	6	0	32	70	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
-Spn	79	Explosi�n	0	0	0	0	2	0	0	0	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Spn	79	Explosión	0	0	0	0	2	0	0	0	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
 Spn	200	Invocar Monstruo	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-Spn	201	Inmunidad de Ataque M�gico	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-Spn	202	Inmunidad de Ataque F�sico	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-Spn	203	P�cima de Bendici�n	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-Spn	204	P�cima de Almas	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-Spn	210	Hechizo de Protecci�n	0	0	30	0	0	0	0	0	0	0	0	5	0	0	0	1	1	1	1	1	1	0	0	0	1	0	0	0	0	0
-Spn	211	Hechizo de Restricci�n	0	0	30	0	3	0	0	0	0	0	0	5	0	0	0	1	1	1	1	1	1	0	0	0	2	0	0	0	0	0
-Spn	212	Hechizo de Persecuci�n	0	0	30	0	0	0	0	0	0	0	0	10	0	0	0	1	1	1	1	1	1	0	0	0	0	0	0	0	0	0
+Spn	201	Inmunidad de Ataque Mágico	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	202	Inmunidad de Ataque Físico	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	203	Pócima de Bendición	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	204	Pócima de Almas	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	210	Hechizo de Protección	0	0	30	0	0	0	0	0	0	0	0	5	0	0	0	1	1	1	1	1	1	0	0	0	1	0	0	0	0	0
+Spn	211	Hechizo de Restricción	0	0	30	0	3	0	0	0	0	0	0	5	0	0	0	1	1	1	1	1	1	0	0	0	2	0	0	0	0	0
+Spn	212	Hechizo de Persecución	0	0	30	0	0	0	0	0	0	0	0	10	0	0	0	1	1	1	1	1	1	0	0	0	0	0	0	0	0	0
 Spn	213	Quemar Escudo	0	0	30	0	3	0	0	0	0	0	0	5	0	0	0	1	1	1	1	1	1	0	0	0	0	0	0	0	0	0
 Spn	214	Drenar Vida	35	35	50	0	6	0	93	0	255	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
-Spn	215	Rel�mpago Encadenado	75	70	85	0	6	0	75	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	2	0
-Spn	217	Reflejo de Da�o	80	0	40	10	5	5000	111	0	255	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	1	0	0	0	0	71
-Spn	218	Energ�meno	83	0	100	50	5	5000	181	0	255	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	1	0	0	0	0	81
+Spn	215	Relámpago Encadenado	75	70	85	0	6	0	75	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	2	0
+Spn	217	Reflejo de Daño	80	0	40	10	5	5000	111	0	255	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	1	0	0	0	0	71
+Spn	218	Energúmeno	83	0	100	50	5	5000	181	0	255	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	1	0	0	0	0	81
 Spn	219	Dormir	40	0	20	3	6	0	100	0	255	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	2	0	0	0	0	0
 Spn	221	Debilidad	93	0	50	15	6	4000	173	0	255	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
-Spn	222	Innovaci�n	111	0	70	15	6	4000	201	0	255	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
-Spn	223	Explosi�n	50	40	90	5	6	4000	100	0	3	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	4	0
-Spn	224	R�quiem	75	65	110	10	6	4000	99	0	5	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	1	4	0
-Spn	225	Contaminaci�n	85	80	120	15	6	4000	115	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	1	4	0
-Spn	230	Descarga de Rel�mpagos	93	95	115	7	6	0	216	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	2	0
-Spn	232	Ataque de Destrucci�n	100	110	30	24	5	0	0	0	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0
-Spn	233	Expansi�n de Magia	220	0	200	50	6	0	118	0	255	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	1	0	0	0	0	82
-Spn	234	Recuperaci�n	100	0	40	10	6	0	37	0	255	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	3	0	0	0	0	0
-Spn	235	Disparo M�ltiple	100	40	10	7	6	0	0	0	255	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	1	0
+Spn	222	Innovación	111	0	70	15	6	4000	201	0	255	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Spn	223	Explosión	50	40	90	5	6	4000	100	0	3	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	4	0
+Spn	224	Réquiem	75	65	110	10	6	4000	99	0	5	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	1	4	0
+Spn	225	Contaminación	85	80	120	15	6	4000	115	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	1	4	0
+Spn	230	Descarga de Relámpagos	93	95	115	7	6	0	216	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	2	0
+Spn	232	Ataque de Destrucción	100	110	30	24	5	0	0	0	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	1	0
+Spn	233	Expansión de Magia	220	0	200	50	6	0	118	0	255	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	1	0	0	0	0	82
+Spn	234	Recuperación	100	0	40	10	6	0	37	0	255	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	3	0	0	0	0	0
+Spn	235	Disparo Múltiple	100	40	10	7	6	0	0	0	255	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	1	0
 Spn	236	Ataque con Llamas	100	140	20	25	3	0	0	0	3	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	1	0
 Spn	237	Tormenta Gigantesca	220	110	120	10	6	0	118	0	5	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	2	0
-Spn	238	Diseier Ca�tico	100	190	50	15	6	0	16	0	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
-Spn	239	Habilidad de Autoexplosi�n Doppeganger	24935	26478	29285	0	3	0	0	0	3	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0
+Spn	238	Diseier Caótico	100	190	50	15	6	0	16	0	255	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0
+Spn	239	Habilidad de Autoexplosión Doppeganger	0	140	20	25	3	0	0	0	3	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0
 Spn	260	Killing Blow	0	0	9	0	2	0	0	0	4	0	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	1	1	0
 Spn	261	Beast Uppercut	0	0	9	0	2	0	0	0	3	0	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	1	1	0
 Spn	262	Chain Drive	150	0	15	20	4	700	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	1	0
@@ -931,10 +933,10 @@ Spn	317	Energy Increase	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	7	17	0	0	
 Spn	318	Stamina Increase	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	7	18	0	0	0	0	0	0
 Spn	319	Agility Increase	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	7	19	0	0	0	0	0	0
 Spn	320	Strength Increase	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	7	20	0	0	0	0	0	0
-Spn	321	Reforzador de Absorci�n de Ala de Tormenta	8293	28500	28018	28261	24948	0	0	0	255	3	0	0	0	0	0	0	3	0	0	0	0	0	8	21	0	0	0	0	0	0
-Spn	322	Reforzador de Defensa de Ala de Tormenta	28500	28018	28261	24948	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	0	0	0	8	22	0	0	0	0	0	0
+Spn	321	Reforzador de Absorción de Ala de Tormenta	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	0	0	0	8	21	0	0	0	0	0	0
+Spn	322	Reforzador de Defensa de Ala de Tormenta	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	0	0	0	8	22	0	0	0	0	0	0
 Spn	323	Iron Defense	0	1	0	0	0	0	0	0	255	4	0	0	0	0	0	3	3	3	3	3	3	3	6	14	0	0	0	0	0	0
-Spn	324	Reforzador de Ataque de Ala de Tormenta	29295	25965	29806	97	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	0	0	0	9	24	0	0	0	0	0	0
+Spn	324	Reforzador de Ataque de Ala de Tormenta	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	0	0	0	9	24	0	0	0	0	0	0
 Spn	325	Attack Success Rate Increase	0	13	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	1	25	0	0	0	0	0	0
 Spn	326	Cyclone Strengthener	0	3	9	0	2	0	0	0	255	4	22	0	0	0	0	0	3	0	0	0	0	0	2	26	0	0	0	1	1	0
 Spn	327	Slash Strengthener	0	4	10	0	2	0	0	0	255	4	23	0	0	0	0	0	3	0	0	0	0	0	2	27	0	0	0	1	1	0
@@ -983,9 +985,9 @@ Spn	370	Increases double damage rate	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	
 Spn	371	Increases chance of ignore Def	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	9	71	0	0	0	0	0	0
 Spn	372	Restores all SD	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	8	72	0	0	0	0	0	0
 Spn	373	Increases triple damage rate	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	3	3	3	3	3	3	0	9	73	0	0	0	0	0	0
-Spn	374	Reforzador de Absorci�n de Alas Eternas	29765	29285	24942	115	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	0	0	0	8	74	0	0	0	0	0	0
-Spn	375	Reforzador de Defensa de Alas Eternas	29285	24942	115	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	0	0	0	8	75	0	0	0	0	0	0
-Spn	377	Reforzador de Ataque de Alas Eternas	28274	29537	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	0	0	0	9	77	0	0	0	0	0	0
+Spn	374	Reforzador de Absorción de Alas Eternas	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	0	0	0	8	74	0	0	0	0	0	0
+Spn	375	Reforzador de Defensa de Alas Eternas	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	0	0	0	8	75	0	0	0	0	0	0
+Spn	377	Reforzador de Ataque de Alas Eternas	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	0	0	0	9	77	0	0	0	0	0	0
 Spn	378	Flame Strengthener	35	4	55	0	6	0	100	0	3	4	5	0	0	0	0	3	0	0	0	0	0	0	2	78	0	0	0	0	2	0
 Spn	379	Lightning Strengthener	13	4	20	0	6	0	100	0	2	4	3	0	0	0	0	3	0	0	0	0	0	0	2	79	0	0	0	0	2	0
 Spn	380	Expansion of Wizardry Strengthener	29285	0	220	55	6	0	118	0	255	4	233	0	0	0	0	3	0	0	0	0	0	0	2	80	1	0	0	0	2	138
@@ -1002,8 +1004,8 @@ Spn	390	Reforzador de Meteorito	21	4	13	0	6	0	100	0	4	4	2	0	0	0	0	3	0	0	0	0	0	0	
 Spn	391	Ice Storm Strengthener	93	22	110	5	6	0	223	0	0	4	39	0	0	0	0	3	0	0	0	0	0	0	6	91	0	0	0	0	2	0
 Spn	392	Nova Strengthener	100	22	198	49	6	0	258	0	3	4	40	0	0	0	0	3	0	0	0	0	0	0	7	92	0	0	0	0	2	0
 Spn	393	Ice Storm Mastery	93	1	110	5	6	0	223	0	0	4	391	0	0	0	0	3	0	0	0	0	0	0	7	93	0	0	0	0	0	0
-Spn	394	Maestr�a de Meteorito	21	1	14	0	6	0	100	0	4	4	390	0	0	0	0	3	0	0	0	0	0	0	8	95	0	0	0	0	0	0
-Spn	395	Reforzador de Lanzamiento de Nova	97	22	198	49	6	0	258	0	3	4	58	0	0	0	0	3	0	0	0	0	0	0	7	92	0	0	0	0	2	0
+Spn	394	Maestría de Meteorito	21	1	14	0	6	0	100	0	4	4	390	0	0	0	0	3	0	0	0	0	0	0	8	95	0	0	0	0	0	0
+Spn	395	Reforzador de Lanzamiento de Nova	100	22	198	49	6	0	258	0	3	4	58	0	0	0	0	3	0	0	0	0	0	0	7	92	0	0	0	0	2	0
 Spn	397	One-handed Staff Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	3	0	0	0	2	97	0	0	0	0	2	0
 Spn	398	Two-handed Staff Strengthener	0	4	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	3	0	0	0	2	98	0	0	0	0	2	0
 Spn	399	Shield Strengthener	0	10	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	0	0	0	2	99	0	0	0	0	0	0
@@ -1015,10 +1017,10 @@ Spn	404	Soul Barrier Proficiency	77	10	84	26	6	0	126	0	255	4	403	0	0	0	0	3	0	0	0
 Spn	405	Minimum Wizardry Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	3	0	0	0	5	105	0	0	0	0	2	0
 Spn	406	Soul Barrier Mastery	77	7	92	28	6	0	126	0	255	4	404	0	0	0	0	3	0	0	0	0	0	0	6	106	1	0	0	0	0	140
 Spn	407	Maximum Wizardry Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	3	0	0	0	6	107	0	0	0	0	2	0
-Spn	409	Reforzador de Absorci�n de Ala de Ilusi�n	8293	27721	29557	62313	110	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	8	109	0	0	0	0	0	0
-Spn	410	Reforzador de Defensa de Ala de Ilusi�n	27721	29557	62313	110	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	8	110	0	0	0	0	0	0
-Spn	411	Reforzador de Disparo M�ltiple	100	22	11	7	6	0	0	0	255	4	235	0	0	0	0	0	0	3	0	0	0	0	6	111	0	0	0	0	1	0
-Spn	412	Reforzador de Ataque de Ala de Ilusi�n	30060	26995	28403	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	9	112	0	0	0	0	0	0
+Spn	409	Reforzador de Absorción de Ala de Ilusión	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	8	109	0	0	0	0	0	0
+Spn	410	Reforzador de Defensa de Ala de Ilusión	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	8	110	0	0	0	0	0	0
+Spn	411	Reforzador de Disparo Múltiple	100	22	11	7	6	0	0	0	255	4	235	0	0	0	0	0	0	3	0	0	0	0	6	111	0	0	0	0	1	0
+Spn	412	Reforzador de Ataque de Ala de Ilusión	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	9	112	0	0	0	0	0	0
 Spn	413	Heal Strengthener	8	22	22	0	6	0	100	0	255	4	26	0	0	0	0	0	0	3	0	0	0	0	2	113	3	0	0	0	4	0
 Spn	414	Triple Shot Strengthener	0	3	5	0	6	0	0	0	255	4	24	0	0	0	0	0	0	3	0	0	0	0	2	114	0	0	0	1	1	0
 Spn	415	Summoned Monster Strengthener (1)	41	16	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	2	115	0	0	0	0	0	0
@@ -1037,7 +1039,7 @@ Spn	427	Poison Arrow	0	27	22	27	6	10000	0	0	1	4	0	0	0	0	0	0	0	3	0	0	0	0	8	127	2	
 Spn	428	Summoned Monster Strengthener (3)	41	16	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	7	128	0	0	0	0	0	0
 Spn	429	Party Healing Strengthener	0	22	72	13	6	10000	100	0	255	4	426	0	0	0	0	0	0	3	0	0	0	0	8	129	3	0	0	0	4	0
 Spn	430	Bless	0	0	108	18	6	3000	100	0	255	4	0	0	0	0	0	0	0	3	0	0	0	0	8	130	1	0	0	0	4	142
-Spn	431	Maestr�a de Disparo M�ltiple	100	1	12	8	6	0	0	0	255	4	411	0	0	0	0	0	0	3	0	0	0	0	7	243	0	0	0	0	0	0
+Spn	431	Maestría de Disparo Múltiple	100	1	12	8	6	0	0	0	255	4	411	0	0	0	0	0	0	3	0	0	0	0	7	243	0	0	0	0	0	0
 Spn	432	Summon Satyros	0	0	525	52	0	0	280	0	255	4	0	0	0	0	0	0	0	3	0	0	0	0	8	132	0	0	0	0	0	0
 Spn	433	Bless Strengthener	0	10	118	20	6	3000	100	0	255	4	430	0	0	0	0	0	0	3	0	0	0	0	9	133	1	0	0	0	4	142
 Spn	434	Reforzador de Flecha de Veneno	0	22	24	29	6	10000	0	0	1	4	427	0	0	0	0	0	0	3	0	0	0	0	9	131	0	0	0	0	1	0
@@ -1050,9 +1052,9 @@ Spn	440	Shield Mastery	0	15	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	3	140	0	0	
 Spn	441	Infinity Arrow Strengthener	220	1	55	11	6	200	0	0	255	4	77	0	0	0	0	0	0	3	0	0	0	0	5	141	1	0	0	0	0	143
 Spn	442	Minimum Attack Power Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	5	61	0	0	0	0	1	0
 Spn	443	Maximum Attack Power Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	0	0	0	6	143	0	0	0	0	1	0
-Spn	445	Reforzador de Absorci�n de Ala de Dimensi�n	8293	26948	25965	29550	7271273	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	3	0	8	145	0	0	0	0	0	0
-Spn	446	Reforzador de Defensa de Ala de Dimensi�n	26948	25965	29550	62313	110	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	3	0	8	146	0	0	0	0	0	0
-Spn	447	Reforzador de Ataque de Ala de Dimensi�n	28009	28261	26995	28403	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	3	0	9	147	0	0	0	0	0	0
+Spn	445	Reforzador de Absorción de Ala de Dimensión	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	3	0	8	145	0	0	0	0	0	0
+Spn	446	Reforzador de Defensa de Ala de Dimensión	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	3	0	8	146	0	0	0	0	0	0
+Spn	447	Reforzador de Ataque de Ala de Dimensión	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	3	0	9	147	0	0	0	0	0	0
 Spn	448	Fire Tome Strengthener	0	3	0	0	0	0	0	0	3	3	0	0	0	0	0	0	0	0	0	0	3	0	2	148	0	0	0	0	3	0
 Spn	449	Wind Tome Strengthener	0	3	0	0	0	0	0	0	5	3	0	0	0	0	0	0	0	0	0	0	3	0	2	149	0	0	0	0	3	0
 Spn	450	Lightning Tome Strengthener	0	3	0	0	0	0	0	0	2	3	0	0	0	0	0	0	0	0	0	0	3	0	2	150	0	0	0	0	3	0
@@ -1078,9 +1080,9 @@ Spn	470	Berserker Proficiency	83	7	165	82	5	5000	181	0	255	4	469	0	0	0	0	0	0	0	0
 Spn	471	Minimum Wizardry/Curse Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	3	0	5	171	0	0	0	0	0	0
 Spn	472	Berserker Mastery	83	10	181	90	5	5000	181	0	255	4	470	0	0	0	0	0	0	0	0	0	3	0	6	172	1	0	0	0	0	152
 Spn	473	Maximum Wizardry/Curse Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	3	0	6	173	0	0	0	0	0	0
-Spn	475	Reforzador de Absorci�n de Ala de Ruina	8293	30034	28265	97	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	0	0	0	8	175	0	0	0	0	0	0
-Spn	476	Reforzador de Defensa de Ala de Ruina	30034	28265	97	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	0	0	0	8	176	0	0	0	0	0	0
-Spn	478	Reforzador de Ataque de Ala de Ruina	26997	24942	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	0	0	0	9	178	0	0	0	0	0	0
+Spn	475	Reforzador de Absorción de Ala de Ruina	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	0	0	0	8	175	0	0	0	0	0	0
+Spn	476	Reforzador de Defensa de Ala de Ruina	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	0	0	0	8	176	0	0	0	0	0	0
+Spn	478	Reforzador de Ataque de Ala de Ruina	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	0	0	0	9	178	0	0	0	0	0	0
 Spn	479	Cyclone Strengthener	0	3	9	0	2	0	0	0	255	4	22	0	0	0	0	0	0	0	3	0	0	0	2	179	0	0	0	1	1	0
 Spn	480	Lightning Strengthener	13	3	20	0	6	0	100	0	2	4	3	0	0	0	0	0	0	0	3	0	0	0	2	180	0	0	0	0	2	0
 Spn	481	Twisting Slash Strengthener	0	3	10	10	2	0	0	0	255	4	41	0	0	0	0	0	0	0	3	0	0	0	2	181	0	0	0	0	1	0
@@ -1093,17 +1095,17 @@ Spn	487	Evil Spirit Strengthener	50	3	108	0	6	0	100	0	255	4	9	0	0	0	0	0	0	0	3	0	
 Spn	488	Magic Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	0	0	0	4	188	0	0	0	0	2	0
 Spn	489	Ice Strengthener	25	3	42	0	6	0	100	0	0	4	7	0	0	0	0	0	0	0	3	0	0	0	5	189	0	0	0	0	2	0
 Spn	490	Blood Attack Strengthener	0	22	15	22	3	0	0	0	1	4	55	0	0	0	0	0	0	0	3	0	0	0	5	190	2	0	0	0	1	0
-Spn	491	Maestr�a de Hielo	25	1	46	0	6	0	100	0	0	4	489	0	0	0	0	0	0	0	3	0	0	0	6	246	0	0	0	0	0	0
+Spn	491	Maestría de Hielo	25	1	46	0	6	0	100	0	0	4	489	0	0	0	0	0	0	0	3	0	0	0	6	246	0	0	0	0	0	0
 Spn	492	Flame Strike Strengthener	0	22	30	37	3	0	0	0	3	4	236	0	0	0	0	0	0	0	3	0	0	0	6	192	0	0	0	0	1	0
 Spn	493	Fire Slash Mastery	0	7	17	24	3	0	0	0	1	4	490	0	0	0	0	0	0	0	3	0	0	0	7	193	2	0	0	0	0	0
 Spn	494	Flame Strike Mastery	0	7	33	40	3	0	0	0	3	4	492	0	0	0	0	0	0	0	3	0	0	0	7	194	0	0	0	0	0	0
-Spn	495	Prisi�n de Tierra	0	26	180	15	0	10000	127	0	4	4	0	0	0	0	0	3	0	0	3	0	0	0	8	197	0	0	0	0	2	0
+Spn	495	Prisión de Tierra	0	26	180	15	0	10000	127	0	4	4	0	0	0	0	0	3	0	0	3	0	0	0	8	197	0	0	0	0	2	0
 Spn	496	Reforzador de Tormenta Colosal	220	22	132	11	6	0	118	0	5	4	237	0	0	0	0	0	0	0	3	0	0	0	7	199	0	0	0	0	2	0
-Spn	497	Reforzador de Prisi�n de Tierra	0	22	198	17	0	10000	127	0	4	4	495	0	0	0	0	3	0	0	3	0	0	0	9	201	0	0	0	0	2	0
-Spn	504	Reforzador de Absorci�n de la Capa del Emperador	24944	25632	27749	17696	1919250541	1919902817	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	8	204	0	0	0	0	0	0
-Spn	505	Reforzador de Defensa de la Capa del Emperador	25632	27749	17696	28781	1684107877	29295	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	8	205	0	0	0	0	0	0
+Spn	497	Reforzador de Prisión de Tierra	0	22	198	17	0	10000	127	0	4	4	495	0	0	0	0	3	0	0	3	0	0	0	9	201	0	0	0	0	2	0
+Spn	504	Reforzador de Absorción de la Capa del Emperador	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	8	204	0	0	0	0	0	0
+Spn	505	Reforzador de Defensa de la Capa del Emperador	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	8	205	0	0	0	0	0	0
 Spn	506	Adds Command Stat	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	8	206	0	0	0	0	0	0
-Spn	507	Reforzador de Ataque de la Capa del Emperador	25956	8300	27973	25968	1868849522	114	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	9	207	0	0	0	0	0	0
+Spn	507	Reforzador de Ataque de la Capa del Emperador	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	9	207	0	0	0	0	0	0
 Spn	508	Fire Burst Strengthener	74	3	25	0	6	0	20	0	255	4	61	0	0	0	0	0	0	0	0	3	0	0	2	208	0	0	0	0	1	0
 Spn	509	Force Wave Strengthener	0	4	15	0	4	0	0	0	255	4	60	0	0	0	0	0	0	0	0	3	0	0	2	209	0	0	0	0	1	0
 Spn	510	Dark Horse Strengthener (1)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	2	210	0	0	0	0	0	0
@@ -1134,9 +1136,9 @@ Spn	535	Pet Durability Strengthener	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0
 Spn	536	Dark Spirit Strengthener (4)	0	23	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	6	236	0	0	0	0	0	0
 Spn	538	Dark Spirit Strengthener (5)	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	7	238	0	0	0	0	0	0
 Spn	539	Spirit Lord	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	3	0	0	8	239	0	0	0	0	0	0
-Spn	548	Reforzador de Absorci�n de Camuflaje Reinante	24940	25962	21024	26981	1953390958	101	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	8	248	0	0	0	0	0	0
-Spn	549	Reforzador de Defensa de Camuflaje Reinante	25962	21024	26981	24942	6648942	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	8	249	0	0	0	0	0	0
-Spn	550	Reforzador de Ataque de Camuflaje Reinante	8293	25938	28265	28257	25972	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	9	250	0	0	0	0	0	0
+Spn	548	Reforzador de Absorción de Camuflaje Reinante	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	8	248	0	0	0	0	0	0
+Spn	549	Reforzador de Defensa de Camuflaje Reinante	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	8	249	0	0	0	0	0	0
+Spn	550	Reforzador de Ataque de Camuflaje Reinante	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	9	250	0	0	0	0	0	0
 Spn	551	Killing Blow Strengthener	0	22	10	0	2	0	0	0	4	4	260	0	0	0	0	0	0	0	0	0	0	3	2	251	0	0	0	1	1	0
 Spn	552	Beast Uppercut Strengthener	0	22	10	0	2	0	0	0	3	4	261	0	0	0	0	0	0	0	0	0	0	3	2	252	0	0	0	1	1	0
 Spn	554	Killing Blow Mastery	0	1	10	0	2	0	0	0	4	4	551	0	0	0	0	0	0	0	0	0	0	3	3	254	0	0	0	1	0	0
@@ -1159,43 +1161,43 @@ Spn	571	Equipped Weapon Mastery	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	3	
 Spn	572	DefSuccessRate Increase Mastery	50	22	60	12	7	0	30	0	255	4	569	0	0	0	0	0	0	0	0	0	0	3	3	272	1	0	0	0	0	154
 Spn	573	Stamina Increase Strengthener	80	5	55	11	7	0	35	0	255	4	267	0	0	0	0	0	0	0	0	0	0	3	4	273	1	0	0	0	0	155
 Spn	574	Defense Switch	0	20	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	274	0	0	0	0	0	0
-Spn	578	Reducci�n de Durabilidad (1)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	1	0	0	0	0	0	0	0
-Spn	579	Incrementar �ndice de Defensa PVP	80	29	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	1	1	0	0	0	0	0	0
-Spn	580	Incrementar SD M�ximo	0	33	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	2	2	0	0	0	0	0	0
-Spn	581	Incrementar �ndice de Recuperaci�n de Mana	28403	25632	8293	24909	24942	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	2	3	0	0	0	0	0	0
-Spn	582	Incrementar Resistencia del Veneno	28526	0	0	0	0	0	0	0	1	3	0	0	0	0	0	0	0	0	0	0	0	3	2	4	0	0	0	0	0	0
-Spn	583	Reducci�n de Durabilidad (2)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	3	5	0	0	0	0	0	0
-Spn	584	Incrementar �ndice de Recuperaci�n de SD	28403	25632	8293	17491	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	3	6	0	0	0	0	0	0
-Spn	585	Incrementar �ndice de Recuperaci�n de HP	28403	25632	8293	20552	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	3	7	0	0	0	0	0	0
-Spn	586	Incrementar Resistencia del Rel�mpago	28781	26465	111	0	0	0	0	0	2	3	0	0	0	0	0	0	0	0	0	0	0	3	3	8	0	0	0	0	0	0
+Spn	578	Reducción de Durabilidad (1)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	1	0	0	0	0	0	0	0
+Spn	579	Incrementar Índice de Defensa PVP	0	29	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	1	1	0	0	0	0	0	0
+Spn	580	Incrementar SD Máximo	0	33	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	2	2	0	0	0	0	0	0
+Spn	581	Incrementar Índice de Recuperación de Mana	0	7	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	2	3	0	0	0	0	0	0
+Spn	582	Incrementar Resistencia del Veneno	0	1	0	0	0	0	0	0	1	3	0	0	0	0	0	0	0	0	0	0	0	3	2	4	0	0	0	0	0	0
+Spn	583	Reducción de Durabilidad (2)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	3	5	0	0	0	0	0	0
+Spn	584	Incrementar Índice de Recuperación de SD	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	3	6	0	0	0	0	0	0
+Spn	585	Incrementar Índice de Recuperación de HP	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	3	7	0	0	0	0	0	0
+Spn	586	Incrementar Resistencia del Relámpago	0	1	0	0	0	0	0	0	2	3	0	0	0	0	0	0	0	0	0	0	0	3	3	8	0	0	0	0	0	0
 Spn	587	Aumenta la Defensa	0	35	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	9	0	0	0	0	0	0
-Spn	588	Aumenta el �ndice de Recuperaci�n de AG	8302	25956	16672	71	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	10	0	0	0	0	0	0
+Spn	588	Aumenta el Índice de Recuperación de AG	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	10	0	0	0	0	0	0
 Spn	589	Aumentar Resistencia del Hielo	0	1	0	0	0	0	0	0	0	3	0	0	0	0	0	0	0	0	0	0	0	3	4	11	0	0	0	0	0	0
-Spn	590	Reducci�n de Durabilidad (3)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	5	12	0	0	0	0	0	0
-Spn	591	Incrementar �ndice de �xito de la Defensa	8289	25924	25958	29550	97	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	5	13	0	0	0	0	0	0
+Spn	590	Reducción de Durabilidad (3)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	5	12	0	0	0	0	0	0
+Spn	591	Incrementar Índice de Éxito de la Defensa	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	5	13	0	0	0	0	0	0
 Spn	592	Lanzar Invencibilidad	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	6	14	0	0	0	0	0	0
 Spn	593	Incrementar Defensa Completa	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	6	15	0	0	0	0	0	0
 Spn	594	Venganza	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	6	16	0	0	0	0	0	0
-Spn	595	Incrementar Energ�a	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	7	17	0	0	0	0	0	0
+Spn	595	Incrementar Energía	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	7	17	0	0	0	0	0	0
 Spn	596	Incrementar HP	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	7	18	0	0	0	0	0	0
 Spn	597	Incrementar Agilidad	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	7	19	0	0	0	0	0	0
 Spn	598	Incrementar Fuerza	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	7	20	0	0	0	0	0	0
-Spn	599	Incrementar �ndice de �xito de Ataque	24948	30065	101	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	1	25	0	0	0	0	0	0
-Spn	600	Incrementar HP M�ximo	0	34	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	34	0	0	0	0	0	0
-Spn	601	Incrementar Mana M�ximo	0	34	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	5	38	0	0	0	0	0	0
-Spn	602	Incrementar AG M�ximo	0	37	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	6	41	0	0	0	0	0	0
-Spn	603	Incrementar �ndice de Ataque PVP	0	31	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	1	47	0	0	0	0	0	0
+Spn	599	Incrementar Índice de Éxito de Ataque	0	30	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	1	25	0	0	0	0	0	0
+Spn	600	Incrementar HP Máximo	0	34	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	34	0	0	0	0	0	0
+Spn	601	Incrementar Mana Máximo	0	34	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	5	38	0	0	0	0	0	0
+Spn	602	Incrementar AG Máximo	0	37	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	6	41	0	0	0	0	0	0
+Spn	603	Incrementar Índice de Ataque PVP	0	31	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	1	47	0	0	0	0	0	0
 Spn	604	Reducir Mana	0	18	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	57	0	0	0	0	0	0
-Spn	605	Recuperar SD al Asesinar de Monstruos	29300	28533	115	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	58	0	0	0	0	0	0
-Spn	606	Recuperar HP al Asesinar de Monstruos	29300	28533	115	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	59	0	0	0	0	0	0
-Spn	607	Incrementar Poder de Ataque M�nimo	28525	0	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	5	61	0	0	0	0	1	0
-Spn	608	Recuperar Mana al Asesinar de Monstruos	29550	29300	28533	115	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	5	62	0	0	0	0	0	0
-Spn	609	Incrementar Poder de Ataque M�ximo	28525	0	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	6	64	0	0	0	0	1	0
-Spn	610	Incrementa la Probabilidad de Da�o Cr�tico	28657	17184	60786	26996	28515	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	6	66	0	0	0	0	0	0
+Spn	605	Recuperar SD al Asesinar de Monstruos	0	11	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	58	0	0	0	0	0	0
+Spn	606	Recuperar HP al Asesinar de Monstruos	0	6	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	4	59	0	0	0	0	0	0
+Spn	607	Incrementar Poder de Ataque Mínimo	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	5	61	0	0	0	0	1	0
+Spn	608	Recuperar Mana al Asesinar de Monstruos	0	6	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	5	62	0	0	0	0	0	0
+Spn	609	Incrementar Poder de Ataque Máximo	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	6	64	0	0	0	0	1	0
+Spn	610	Incrementa la Probabilidad de Daño Crítico	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	6	66	0	0	0	0	0	0
 Spn	611	Recuperar Mana Completamente	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	7	67	0	0	0	0	0	0
 Spn	612	Recupera HP Completamente	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	7	68	0	0	0	0	0	0
-Spn	613	Incrementar Probabilidad de Da�o Superior	21280	28789	29285	28521	114	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	7	69	0	0	0	0	0	0
-Spn	614	Incrementar Probabilidad de Da�o Doble	17440	25199	25964	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	8	70	0	0	0	0	0	0
-Spn	615	Incrementar Probabilidad de Ignorar Defensa Enemig	24946	8306	25924	25958	543257454	1835363909	6383465	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	9	71	0	0	0	0	0	0
+Spn	613	Incrementar Probabilidad de Daño Superior	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	7	69	0	0	0	0	0	0
+Spn	614	Incrementar Probabilidad de Daño Doble	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	8	70	0	0	0	0	0	0
+Spn	615	Incrementar Probabilidad de Ignorar Defensa Enemi	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	9	71	0	0	0	0	0	0
 Spn	616	Recupera SD Completamente	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	8	72	0	0	0	0	0	0
-Spn	617	Incrementar Probabilidad de Da�o Triple	21536	26994	27760	101	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	9	73	0	0	0	0	0	0
+Spn	617	Incrementar Probabilidad de Daño Triple	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	0	0	0	3	9	73	0	0	0	0	0	0

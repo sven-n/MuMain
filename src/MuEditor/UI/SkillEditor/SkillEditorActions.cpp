@@ -12,6 +12,7 @@
 #include <sstream>
 
 #include "Data/DataHandler/SkillData/SkillDataHandler.h"
+#include "Data/DataHandler/SkillData/SkillStorage.h"
 
 extern std::wstring g_strSelectedML;
 
@@ -134,29 +135,16 @@ void CSkillEditorActions::RenderSaveButton()
 
     if (ImGui::Button(I18N::Editor::SaveSkills))
     {
-        wchar_t fileName[256];
-        swprintf_s(fileName, _countof(fileName), L"Data\\Local\\%ls\\Skill_%ls.bmd", g_strSelectedML.c_str(), g_strSelectedML.c_str());
-
-        std::string changeLog;
-        if (g_SkillDataHandler.Save(fileName, &changeLog))
+        std::string error;
+        if (Data::Skills::SaveSkills(error))
         {
-            // Log change details first, then save completion message
-            g_MuEditorConsoleUI.LogEditor(changeLog);
-            g_MuEditorConsoleUI.LogEditor("=== SAVE COMPLETED ===");
+            g_MuEditorConsoleUI.LogEditor("Saved the skills to " + Data::Skills::GetSkillsFile().generic_string());
             ImGui::OpenPopup("Save Success");
         }
         else
         {
-            // Check if it failed due to no changes
-            if (!changeLog.empty() && changeLog.find("No changes") != std::string::npos)
-            {
-                g_MuEditorConsoleUI.LogEditor(changeLog);
-            }
-            else
-            {
-                g_MuEditorConsoleUI.LogEditor(I18N::Editor::FailedToSaveItems);
-                ImGui::OpenPopup("Save Failed");
-            }
+            g_MuEditorConsoleUI.LogEditor(std::string(I18N::Editor::FailedToSaveSkills) + ": " + error);
+            ImGui::OpenPopup("Save Failed");
         }
     }
 

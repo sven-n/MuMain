@@ -5605,6 +5605,9 @@
   <data name="Name cases note" xml:space="preserve">
     <value>The cases each language declines item names in (Data/Items/Tooltips/NameCases.json).</value>
   </data>
+  <data name="Skills" xml:space="preserve">
+    <value>Skills</value>
+  </data>
   <data name="Buffs" xml:space="preserve">
     <value>Buffs</value>
   </data>

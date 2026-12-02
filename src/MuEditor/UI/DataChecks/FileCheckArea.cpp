@@ -13,6 +13,7 @@
 #include "Data/DataHandler/MapData/WarpStorage.h"
 #include "Data/DataHandler/ModelData/ModelFileDataHandler.h"
 #include "Data/DataHandler/SkillData/MasterSkillStorage.h"
+#include "Data/DataHandler/SkillData/SkillStorage.h"
 #include "Data/GameData/ItemData/ItemDatabase.h"
 #include "Data/GameData/ItemData/ItemOptionValidation.h"
 #include "Data/GameData/MapData/LightMood.h"
@@ -125,6 +126,13 @@ std::unique_ptr<DataCheckArea> CreateBuffCheckArea()
             return loaded.issues;
         },
         nullptr, nullptr);
+}
+
+std::unique_ptr<DataCheckArea> CreateSkillCheckArea()
+{
+    return std::make_unique<FileCheckArea>(
+        &I18N::Editor::Skills, [] { return Data::Skills::LoadSkillsFile(Data::Skills::GetSkillsFile()).issues; },
+        &ToolWindows::skillEditor, WindowIds::SkillEditor);
 }
 
 std::unique_ptr<DataCheckArea> CreateMapSoundCheckArea()
