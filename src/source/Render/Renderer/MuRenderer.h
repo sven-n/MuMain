@@ -10,7 +10,7 @@
 #pragma once
 
 #include "FrameDescription.h"
-#include "FrameExtension.h"
+#include "SurfaceMaterial.h"
 #include "FramePixelReadback.h"
 #include "SceneLighting.h"
 

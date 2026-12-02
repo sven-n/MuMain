@@ -1,6 +1,6 @@
 // post_composite.frag.hlsl — the processed 3D scene: the scene image darkened by its ambient
-// occlusion (an HDR scene then tone mapped),
-// with its bloom on top (tone_map.hlsli), colour graded through the map's lookup table and dithered.
+// occlusion, with its bloom, turned into graded display colour (color_grading.hlsli: the tone map of
+// tone_map.hlsli, then the grading table) and dithered.
 // Draws into the frame's destination before the UI.
 // CompositeUniforms mirrors mu::SdlGpuCompositeUniform.
 Texture2D scene : register(t0, space2);
@@ -17,7 +17,7 @@ cbuffer CompositeUniforms : register(b0, space3)
 {
     float2 inverseTargetSize;
     float bloomScale;     // 0: no bloom
-    float gradingStrength; // 0: ungraded; else blend of the graded colour with the ungraded one
+    float gradingStrength; // 0: no table bound; else the look's grading strength
     float toneMapKnee;     // channels above it roll off towards 1; 1: none
     float ditherAmount;    // 0: no dither
     float ambientOcclusionStrength; // 0: no ambient occlusion
@@ -30,15 +30,10 @@ struct FSInput
     float2 uv : TEXCOORD0;
 };
 
-// The lookup table is a 32x32x32 colour cube stored as 32 slices of 32x32 side by side
-// (1024x32): red runs along x inside a slice, green along y, blue picks the slice.
-static const float kGradingSize = 32.0;
-
 // Defined after main so the compiled shader declares its textures in binding order (scene,
 // bloom, grading): spirv-cross numbers Metal textures in that order.
-float3 Grade(float3 color);
 float AmbientOcclusion(float2 uv);
-float3 SceneToDisplay(float3 color, float3 glow);
+float3 SceneToGradedDisplay(float3 color, float3 glow);
 
 // Interleaved gradient noise in [0, 1): an ordered dither pattern without a texture.
 float DitherNoise(float2 pixel)
@@ -55,32 +50,10 @@ float4 main(FSInput input) : SV_Target
     float3 glow = 0.0;
     if (bloomScale > 0.0)
         glow = bloom.Sample(bloomSampler, uv).rgb * bloomScale;
-    color.rgb = SceneToDisplay(color.rgb, glow);
-    if (gradingStrength > 0.0)
-    {
-        // Render::PostProcessing::BlendGrading mirrors this blend.
-        color.rgb = lerp(color.rgb, Grade(color.rgb), gradingStrength);
-    }
+    color.rgb = SceneToGradedDisplay(color.rgb, glow);
     if (ditherAmount > 0.0)
         color.rgb += (DitherNoise(input.pos.xy) - 0.5) * ditherAmount;
     return color;
-}
-
-float3 Grade(float3 color)
-{
-    const float lastEntry = kGradingSize - 1.0;
-    const float blue = color.b * lastEntry;
-    const float lowerSlice = floor(blue);
-    const float upperSlice = min(lowerSlice + 1.0, lastEntry);
-    const float sliceBlend = blue - lowerSlice;
-
-    // Texel centres of the red/green entry inside one slice.
-    const float x = (color.r * lastEntry + 0.5) / (kGradingSize * kGradingSize);
-    const float y = (color.g * lastEntry + 0.5) / kGradingSize;
-    const float sliceWidth = 1.0 / kGradingSize;
-    const float3 lower = grading.Sample(gradingSampler, float2(x + lowerSlice * sliceWidth, y)).rgb;
-    const float3 upper = grading.Sample(gradingSampler, float2(x + upperSlice * sliceWidth, y)).rgb;
-    return lerp(lower, upper, sliceBlend);
 }
 
 // The share of the scene's light its ambient occlusion leaves. Additive light (effects, glows) is
@@ -97,3 +70,4 @@ float AmbientOcclusion(float2 uv)
 }
 
 #include "tone_map.hlsli"
+#include "color_grading.hlsli"

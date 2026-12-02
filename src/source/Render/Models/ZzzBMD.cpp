@@ -2297,7 +2297,7 @@ void BMD::DrawMesh(const Render::ModelDrawing::MeshDraw& draw) const
             .textureCoordinates = textureCoordinates,
             .translate = draw.skin.translate,
             .lightEnabled = usesCpuLighting,
-            .surface = {.model = Name,
+            .surface = {.model = std::string_view(Name, strnlen(Name, sizeof(Name))),
                         .mesh = meshIndex,
                         .skinOrHair = texture->IsSkin || texture->IsHair,
                         .specularStrength = texture->IsSkin || texture->IsHair ? 0.0f : SpecularStrength},

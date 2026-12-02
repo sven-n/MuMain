@@ -404,8 +404,15 @@ void SdlGpuPostProcessing::DrawComposite(SDL_GPUCommandBuffer* commandBuffer, SD
     SDL_GPUTexture* shown = m_sceneTexture;
     SDL_GPUSampler* shownSampler = m_pointSampler;
     bool bloom = bloomRendered;
+    // A frame extension's table takes the place of the map's.
+    SDL_GPUTexture* const extensionTable = ExtensionGradingTexture(frame);
+    SDL_GPUTexture* const table = extensionTable ? extensionTable : m_gradingTexture;
+    using Render::PostProcessing::GradingTableSource;
+    const GradingTableSource tableSource = extensionTable     ? GradingTableSource::Extension
+                                           : m_gradingEnabled ? GradingTableSource::Map
+                                                              : GradingTableSource::None;
     const float gradingStrength = Render::PostProcessing::CompositeGradingStrength(
-        m_gradingEnabled, view != PostProcessingView::Scene, look.gradingStrength);
+        tableSource, view != PostProcessingView::Scene, look.gradingStrength);
     const bool grading = gradingStrength > 0.0f;
     if (view != PostProcessingView::Scene)
     {
@@ -437,7 +444,7 @@ void SdlGpuPostProcessing::DrawComposite(SDL_GPUCommandBuffer* commandBuffer, SD
     const SDL_GPUTextureSamplerBinding bindings[] = {
         {shown, shownSampler},
         {bloom ? m_bloomLevels[0].texture : m_sceneTexture, m_linearSampler},
-        {grading ? m_gradingTexture : m_sceneTexture, m_linearSampler},
+        {grading ? table : m_sceneTexture, m_linearSampler},
         {ambientOcclusion ? ambientOcclusion : m_sceneTexture, m_linearSampler},
         {m_bloomSourceRendered ? m_bloomSourceTexture : m_sceneTexture, m_pointSampler},
     };
@@ -479,7 +486,12 @@ bool SdlGpuPostProcessing::SetGradingTable(std::span<const std::uint8_t> rgba)
     {
         return false;
     }
+    m_gradingEnabled = UploadGradingTable(m_gradingTexture, rgba.data(), byteCount);
+    return m_gradingEnabled;
+}
 
+bool SdlGpuPostProcessing::UploadGradingTable(SDL_GPUTexture* texture, const void* texels, Uint32 byteCount)
+{
     SDL_GPUTransferBufferCreateInfo transferInfo{};
     transferInfo.usage = SDL_GPU_TRANSFERBUFFERUSAGE_UPLOAD;
     transferInfo.size = byteCount;
@@ -494,7 +506,7 @@ bool SdlGpuPostProcessing::SetGradingTable(std::span<const std::uint8_t> rgba)
         SDL_ReleaseGPUTransferBuffer(m_device, transfer);
         return false;
     }
-    std::memcpy(mapped, rgba.data(), byteCount);
+    std::memcpy(mapped, texels, byteCount);
     SDL_UnmapGPUTransferBuffer(m_device, transfer);
 
     // Its own command buffer, submitted at once: it runs before the frame being
@@ -516,7 +528,7 @@ bool SdlGpuPostProcessing::SetGradingTable(std::span<const std::uint8_t> rgba)
     source.pixels_per_row = GradingTableWidth;
     source.rows_per_layer = GradingTableHeight;
     SDL_GPUTextureRegion destination{};
-    destination.texture = m_gradingTexture;
+    destination.texture = texture;
     destination.w = GradingTableWidth;
     destination.h = GradingTableHeight;
     destination.d = 1u;
@@ -525,8 +537,58 @@ bool SdlGpuPostProcessing::SetGradingTable(std::span<const std::uint8_t> rgba)
     SDL_EndGPUCopyPass(copyPass);
     const bool submitted = SDL_SubmitGPUCommandBuffer(commandBuffer);
     SDL_ReleaseGPUTransferBuffer(m_device, transfer);
-    m_gradingEnabled = submitted;
     return submitted;
+}
+
+SDL_GPUTexture* SdlGpuPostProcessing::ExtensionGradingTexture(const FrameDescription& frame)
+{
+    using Render::PostProcessing::GradingUpload;
+    const mu::GradingTable* table = mu::GradingTableFor(frame, mu::FrameExtensions());
+    if (!table)
+    {
+        return nullptr;
+    }
+    constexpr Uint32 HalfTexelBytes = 8u;
+    constexpr Uint32 ByteCount = GradingTableWidth * GradingTableHeight * HalfTexelBytes;
+    const Render::PostProcessing::GradingTableKey key{table, table->revision};
+    switch (Render::PostProcessing::ExtensionGradingUpload(m_extensionGradingUploaded, m_extensionGradingFailed, key))
+    {
+    case GradingUpload::UseUploaded:
+        return m_extensionGradingTexture;
+    case GradingUpload::Skip:
+        return nullptr;
+    case GradingUpload::Upload:
+        break;
+    }
+    if (!m_extensionGradingTexture && table->rgbaHalf.size_bytes() == ByteCount)
+    {
+        SDL_GPUTextureCreateInfo info{};
+        info.type = SDL_GPU_TEXTURETYPE_2D;
+        info.format = SDL_GPU_TEXTUREFORMAT_R16G16B16A16_FLOAT;
+        info.usage = SDL_GPU_TEXTUREUSAGE_SAMPLER;
+        info.width = GradingTableWidth;
+        info.height = GradingTableHeight;
+        info.layer_count_or_depth = 1u;
+        info.num_levels = 1u;
+        info.sample_count = SDL_GPU_SAMPLECOUNT_1;
+        m_extensionGradingTexture = SDL_CreateGPUTexture(m_device, &info);
+    }
+    m_extensionGradingUploaded.reset();
+    if (table->rgbaHalf.size_bytes() != ByteCount || !m_extensionGradingTexture ||
+        !UploadGradingTable(m_extensionGradingTexture, table->rgbaHalf.data(), ByteCount))
+    {
+        m_extensionGradingFailed = key;
+        const bool sized = table->rgbaHalf.size_bytes() == ByteCount;
+        mu::log::Get("render")->warn("SDL_gpu -- a frame extension's grading table (revision {}) cannot be used, the "
+                                     "map's table stands in: {}",
+                                     table->revision,
+                                     sized ? std::string(SDL_GetError())
+                                           : std::to_string(table->rgbaHalf.size_bytes()) + " bytes, not " +
+                                                 std::to_string(ByteCount));
+        return nullptr;
+    }
+    m_extensionGradingUploaded = key;
+    return m_extensionGradingTexture;
 }
 
 bool SdlGpuPostProcessing::HasGradingTable() const
@@ -540,6 +602,9 @@ void SdlGpuPostProcessing::Release()
     ReleaseTargets();
     ReleaseTexture(m_device, m_gradingTexture);
     m_gradingEnabled = false;
+    ReleaseTexture(m_device, m_extensionGradingTexture);
+    m_extensionGradingUploaded.reset();
+    m_extensionGradingFailed.reset();
     if (m_pointSampler)
     {
         SDL_ReleaseGPUSampler(m_device, m_pointSampler);

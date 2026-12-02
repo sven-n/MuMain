@@ -175,6 +175,36 @@ TEST_CASE("frame extensions set a surface material's lanes after the model's spe
     CHECK(mu::SurfaceMaterialFor(kFrame, skin, mu::FrameExtensions()) == mu::SurfaceMaterial{0.0f, 0.0f, 5.0f, 0.0f});
 }
 
+TEST_CASE("the first frame extension with a grading table supplies it [render][frame_extension]")
+{
+    // Supplies its table only for HDR frames.
+    class TableExtension final : public mu::FrameExtension
+    {
+    public:
+        explicit TableExtension(std::uint64_t revision) : m_table{{}, revision} {}
+        [[nodiscard]] const mu::GradingTable* ProvideGradingTable(const mu::FrameDescription& frame) const override
+        {
+            return frame.hdrScene ? &m_table : nullptr;
+        }
+
+    private:
+        mu::GradingTable m_table;
+    };
+
+    CHECK(mu::GradingTableFor(kHdrFrame, mu::FrameExtensions()) == nullptr);
+    mu::FrameExtension none;
+    TableExtension first(1u);
+    TableExtension second(2u);
+    Unregister unregister{{&none, &first, &second}};
+    mu::RegisterFrameExtension(&none);
+    mu::RegisterFrameExtension(&first);
+    mu::RegisterFrameExtension(&second);
+    const mu::GradingTable* table = mu::GradingTableFor(kHdrFrame, mu::FrameExtensions());
+    REQUIRE(table != nullptr);
+    CHECK(table->revision == 1u);
+    CHECK(mu::GradingTableFor(kFrame, mu::FrameExtensions()) == nullptr);
+}
+
 TEST_CASE("a frame extension's defaults leave the frame as it is [render][frame_extension]")
 {
     mu::FrameExtension defaults;
@@ -188,5 +218,6 @@ TEST_CASE("a frame extension's defaults leave the frame as it is [render][frame_
     mu::SurfaceMaterial material{0.5f, 0.0f, 0.0f, 0.0f};
     defaults.AdjustSurfaceMaterial(kFrame, {.model = "Helm01"}, material);
     CHECK(material == mu::SurfaceMaterial{0.5f, 0.0f, 0.0f, 0.0f});
+    CHECK(defaults.ProvideGradingTable(kHdrFrame) == nullptr);
     CHECK_FALSE(defaults.HandleDeveloperCommand(L"$look linear on"));
 }

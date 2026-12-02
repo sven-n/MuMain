@@ -15,13 +15,23 @@ float BloomWeightSum(std::size_t levelCount, float levelFalloff)
     return sum;
 }
 
-float CompositeGradingStrength(bool hasTable, bool diagnosticView, float strength)
+float CompositeGradingStrength(GradingTableSource source, bool diagnosticView, float strength)
 {
-    if (!hasTable || diagnosticView)
+    if (source == GradingTableSource::None || diagnosticView)
     {
         return 0.0f;
     }
-    return strength;
+    return source == GradingTableSource::Extension ? 1.0f : strength;
+}
+
+GradingUpload ExtensionGradingUpload(const std::optional<GradingTableKey>& uploaded,
+                                     const std::optional<GradingTableKey>& failed, const GradingTableKey& wanted)
+{
+    if (uploaded == wanted)
+    {
+        return GradingUpload::UseUploaded;
+    }
+    return failed == wanted ? GradingUpload::Skip : GradingUpload::Upload;
 }
 
 float BlendGrading(float ungraded, float graded, float strength)

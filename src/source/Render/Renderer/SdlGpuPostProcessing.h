@@ -2,6 +2,7 @@
 
 #include "SdlGpuPixelFormat.h"
 #include "MuRenderer.h"
+#include "Render/PostProcessing/BloomComposite.h"
 #include "Render/PostProcessing/ColorGradingTable.h"
 
 #include <SDL3/SDL_gpu.h>
@@ -9,6 +10,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <span>
 
 namespace mu
@@ -145,6 +147,11 @@ private:
 
     [[nodiscard]] bool CreateSamplers();
     [[nodiscard]] bool CreateGradingTexture();
+    // Uploads a whole grading table's `texels` into `texture`, on its own command buffer submitted at once.
+    [[nodiscard]] bool UploadGradingTable(SDL_GPUTexture* texture, const void* texels, Uint32 byteCount);
+    // The grading table a frame extension supplies for `frame`, uploaded when its revision changed; null
+    // when none supplies one or it cannot be uploaded.
+    [[nodiscard]] SDL_GPUTexture* ExtensionGradingTexture(const FrameDescription& frame);
     void ReleaseTargets();
     void RunBloomPass(SDL_GPUCommandBuffer* commandBuffer, SDL_GPUGraphicsPipeline* pipeline, const BloomLevel& target,
                       SDL_GPULoadOp loadOp, SDL_GPUTexture* source, SdlGpuTargetSize sourceSize, float levelWeight);
@@ -169,6 +176,10 @@ private:
 
     SDL_GPUTexture* m_gradingTexture = nullptr;
     bool m_gradingEnabled = false;
+    // A frame extension's table (mu::GradingTable), half floats: the one it holds, and the one whose upload failed.
+    SDL_GPUTexture* m_extensionGradingTexture = nullptr;
+    std::optional<Render::PostProcessing::GradingTableKey> m_extensionGradingUploaded;
+    std::optional<Render::PostProcessing::GradingTableKey> m_extensionGradingFailed;
 };
 
 } // namespace mu
