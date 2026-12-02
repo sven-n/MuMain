@@ -313,7 +313,7 @@
       "classRequirements": {
         "darkWizard": 1
       },
-      "effect": 4,
+      "buff": 4,
       "type": "buff"
     },
     {
@@ -471,7 +471,7 @@
       "classRequirements": {
         "fairyElf": 1
       },
-      "effect": 2,
+      "buff": 2,
       "type": "buff"
     },
     {
@@ -490,7 +490,7 @@
       "classRequirements": {
         "fairyElf": 1
       },
-      "effect": 1,
+      "buff": 1,
       "type": "buff"
     },
     {
@@ -788,7 +788,7 @@
       "classRequirements": {
         "darkKnight": 1
       },
-      "effect": 8,
+      "buff": 8,
       "type": "buff"
     },
     {
@@ -990,7 +990,7 @@
       "classRequirements": {
         "darkLord": 1
       },
-      "effect": 5,
+      "buff": 5,
       "type": "buff"
     },
     {
@@ -1087,7 +1087,7 @@
         "darkLord": 1,
         "summoner": 1
       },
-      "effect": 9,
+      "buff": 9,
       "type": "buff",
       "useType": "master"
     },
@@ -1218,7 +1218,7 @@
       "classRequirements": {
         "fairyElf": 2
       },
-      "effect": 6,
+      "buff": 6,
       "type": "buff"
     },
     {
@@ -1448,7 +1448,7 @@
       "classRequirements": {
         "summoner": 1
       },
-      "effect": 71,
+      "buff": 71,
       "type": "buff"
     },
     {
@@ -1468,7 +1468,7 @@
       "classRequirements": {
         "summoner": 1
       },
-      "effect": 81,
+      "buff": 81,
       "type": "buff"
     },
     {
@@ -1646,7 +1646,7 @@
       "classRequirements": {
         "darkWizard": 2
       },
-      "effect": 82,
+      "buff": 82,
       "type": "buff"
     },
     {
@@ -1865,7 +1865,7 @@
       "classRequirements": {
         "rageFighter": 1
       },
-      "effect": 129,
+      "buff": 129,
       "type": "buff"
     },
     {
@@ -1883,7 +1883,7 @@
       "classRequirements": {
         "rageFighter": 1
       },
-      "effect": 130,
+      "buff": 130,
       "type": "buff"
     },
     {
@@ -1901,7 +1901,7 @@
       "classRequirements": {
         "rageFighter": 1
       },
-      "effect": 131,
+      "buff": 131,
       "type": "buff"
     },
     {
@@ -2787,7 +2787,7 @@
       "classRequirements": {
         "darkKnight": 3
       },
-      "effect": 8,
+      "buff": 8,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -2853,7 +2853,7 @@
       "classRequirements": {
         "darkKnight": 3
       },
-      "effect": 135,
+      "buff": 135,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -2900,7 +2900,7 @@
       "classRequirements": {
         "darkKnight": 3
       },
-      "effect": 136,
+      "buff": 136,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -3136,7 +3136,7 @@
       "classRequirements": {
         "darkWizard": 3
       },
-      "effect": 138,
+      "buff": 138,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -3191,7 +3191,7 @@
       "classRequirements": {
         "darkWizard": 3
       },
-      "effect": 139,
+      "buff": 139,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -3502,7 +3502,7 @@
       "classRequirements": {
         "darkWizard": 3
       },
-      "effect": 4,
+      "buff": 4,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -3522,7 +3522,7 @@
       "classRequirements": {
         "darkWizard": 3
       },
-      "effect": 4,
+      "buff": 4,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -3554,7 +3554,7 @@
       "classRequirements": {
         "darkWizard": 3
       },
-      "effect": 140,
+      "buff": 140,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -3706,7 +3706,7 @@
       "classRequirements": {
         "fairyElf": 3
       },
-      "effect": 2,
+      "buff": 2,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -3751,7 +3751,7 @@
       "classRequirements": {
         "fairyElf": 3
       },
-      "effect": 1,
+      "buff": 1,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -3781,7 +3781,7 @@
       "classRequirements": {
         "fairyElf": 3
       },
-      "effect": 1,
+      "buff": 1,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -3800,7 +3800,7 @@
       "classRequirements": {
         "fairyElf": 3
       },
-      "effect": 2,
+      "buff": 2,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -3917,7 +3917,7 @@
       "classRequirements": {
         "fairyElf": 3
       },
-      "effect": 142,
+      "buff": 142,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -3971,7 +3971,7 @@
       "classRequirements": {
         "fairyElf": 3
       },
-      "effect": 142,
+      "buff": 142,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -4075,7 +4075,7 @@
       "classRequirements": {
         "fairyElf": 3
       },
-      "effect": 143,
+      "buff": 6,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -4454,7 +4454,7 @@
       "classRequirements": {
         "summoner": 3
       },
-      "effect": 150,
+      "buff": 81,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -4475,7 +4475,7 @@
       "classRequirements": {
         "summoner": 3
       },
-      "effect": 151,
+      "buff": 81,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -4507,7 +4507,7 @@
       "classRequirements": {
         "summoner": 3
       },
-      "effect": 152,
+      "buff": 152,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -4984,7 +4984,7 @@
       "classRequirements": {
         "darkLord": 3
       },
-      "effect": 5,
+      "buff": 5,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -5047,7 +5047,7 @@
       "classRequirements": {
         "darkLord": 3
       },
-      "effect": 5,
+      "buff": 5,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -5082,7 +5082,7 @@
       "classRequirements": {
         "darkLord": 3
       },
-      "effect": 148,
+      "buff": 148,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -5175,7 +5175,7 @@
       "classRequirements": {
         "darkLord": 3
       },
-      "effect": 149,
+      "buff": 149,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -5679,7 +5679,7 @@
       "classRequirements": {
         "rageFighter": 3
       },
-      "effect": 153,
+      "buff": 153,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -5710,7 +5710,7 @@
       "classRequirements": {
         "rageFighter": 3
       },
-      "effect": 154,
+      "buff": 154,
       "type": "buff",
       "useType": "masterTreeCast"
     },
@@ -5730,7 +5730,7 @@
       "classRequirements": {
         "rageFighter": 3
       },
-      "effect": 155,
+      "buff": 155,
       "type": "buff",
       "useType": "masterTreeCast"
     },

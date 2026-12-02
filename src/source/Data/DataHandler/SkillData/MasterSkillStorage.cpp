@@ -67,28 +67,6 @@ int FindSkillDataBuff(int skill)
     return 0;
 }
 
-int FindMasterSkillBuff(int skill, std::span<const MasterSkillDefinition> skills)
-{
-    auto at = static_cast<ActionSkillType>(skill);
-    for (int step = 0; step < MaxSkillChainSteps && static_cast<int>(at) >= 0 && static_cast<int>(at) <= MaxSkillNumber;
-         ++step)
-    {
-        const auto master = std::find_if(skills.begin(), skills.end(),
-                                         [at](const MasterSkillDefinition& entry) { return entry.skill == at; });
-        if (master != skills.end() && master->castsBuff != 0)
-        {
-            return master->castsBuff;
-        }
-        const auto next = SKILL_REPLACEMENTS.find(at);
-        if (next == SKILL_REPLACEMENTS.end())
-        {
-            break;
-        }
-        at = next->second;
-    }
-    return FindSkillDataBuff(skill);
-}
-
 void ValidateMasterSkillNumbers(std::span<const MasterSkillDefinition> skills,
                                 const std::function<bool(int skill)>& isSkill, const std::string& source,
                                 std::vector<Items::ItemDataIssue>& issues)
@@ -111,8 +89,7 @@ bool LoadMasterSkills(std::string& errorMessage)
     if (!Items::HasFatal(result.issues))
     {
         ValidateMasterSkillBuffs(
-            result.skills, {}, g_BuffDatabase.GetAll(),
-            [&](int skill) { return FindMasterSkillBuff(skill, result.skills); },
+            result.skills, {}, g_BuffDatabase.GetAll(), [](int skill) { return FindSkillDataBuff(skill); },
             GetMasterSkillsFile().generic_string(), result.issues);
     }
     // The skill table loads before the master skills.

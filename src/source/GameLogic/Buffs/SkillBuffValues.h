@@ -54,8 +54,8 @@ struct SkillBuffValues
     SkillBuffValue duration;
 };
 
-// The buff the skill casts: the castsBuff of the skill or of a base skill in Data/Skills/MasterSkills.json (B20), else
-// the skill data's (Data::Skills::FindSkillDataBuff); 0 for none.
+// The buff the skill casts: the skill data's, of the skill or a base skill (Data::Skills::FindSkillDataBuff); 0 for
+// none.
 int FindSkillBuff(int skill);
 
 // The skill's buff with the caster's attributes (`stats`) and learned master skills

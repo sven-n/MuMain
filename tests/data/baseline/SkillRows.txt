@@ -251,7 +251,7 @@ Eng	437	Shield Strengthener	0	10	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	2	137	0	0	0
 Eng	438	Bow Mastery	0	23	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	138	0	0	0	0
 Eng	439	Crossbow Mastery	0	5	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	139	0	0	0	0
 Eng	440	Shield Mastery	0	15	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	140	0	0	0	0
-Eng	441	Infinity Arrow Strengthener	220	1	55	11	6	200	0	0	255	4	77	0	0	0	3	0	0	0	0	5	141	1	0	0	143
+Eng	441	Infinity Arrow Strengthener	220	1	55	11	6	200	0	0	255	4	77	0	0	0	3	0	0	0	0	5	141	1	0	0	6
 Eng	442	Minimum Attack Power Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	5	61	0	0	0	0
 Eng	443	Maximum Attack Power Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	6	143	0	0	0	0
 Eng	445	DimensionWings Absorb PowUp	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	8	145	0	0	0	0
@@ -277,8 +277,8 @@ Eng	465	Stick Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	2	165	0	0	0	
 Eng	466	Other World Tome Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	2	166	0	0	0	0
 Eng	467	Stick Mastery	0	5	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	3	167	0	0	0	0
 Eng	468	Other World Tome Mastery	0	23	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	3	168	0	0	0	0
-Eng	469	Berserker Strengthener	83	7	150	75	5	5000	181	0	255	4	218	0	0	0	0	0	0	3	0	4	169	1	0	0	150
-Eng	470	Berserker Proficiency	83	7	165	82	5	5000	181	0	255	4	469	0	0	0	0	0	0	3	0	5	170	1	0	0	151
+Eng	469	Berserker Strengthener	83	7	150	75	5	5000	181	0	255	4	218	0	0	0	0	0	0	3	0	4	169	1	0	0	81
+Eng	470	Berserker Proficiency	83	7	165	82	5	5000	181	0	255	4	469	0	0	0	0	0	0	3	0	5	170	1	0	0	81
 Eng	471	Minimum Wizardry/Curse Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	5	171	0	0	0	0
 Eng	472	Berserker Mastery	83	10	181	90	5	5000	181	0	255	4	470	0	0	0	0	0	0	3	0	6	172	1	0	0	152
 Eng	473	Maximum Wizardry/Curse Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	6	173	0	0	0	0
@@ -650,7 +650,7 @@ Por	437	Shield Strengthener	0	10	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	2	137	0	0	0
 Por	438	Bow Mastery	0	23	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	138	0	0	0	0
 Por	439	Crossbow Mastery	0	5	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	139	0	0	0	0
 Por	440	Shield Mastery	0	15	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	140	0	0	0	0
-Por	441	Infinity Arrow Strengthener	220	1	55	11	6	200	0	0	255	4	77	0	0	0	3	0	0	0	0	5	141	1	0	0	143
+Por	441	Infinity Arrow Strengthener	220	1	55	11	6	200	0	0	255	4	77	0	0	0	3	0	0	0	0	5	141	1	0	0	6
 Por	442	Minimum Attack Power Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	5	61	0	0	0	0
 Por	443	Maximum Attack Power Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	6	143	0	0	0	0
 Por	445	Reforço de absorção de Asa da dimensão	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	8	145	0	0	0	0
@@ -676,8 +676,8 @@ Por	465	Stick Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	2	165	0	0	0	
 Por	466	Other World Tome Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	2	166	0	0	0	0
 Por	467	Stick Mastery	0	5	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	3	167	0	0	0	0
 Por	468	Other World Tome Mastery	0	23	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	3	168	0	0	0	0
-Por	469	Berserker Strengthener	83	7	150	75	5	5000	181	0	255	4	218	0	0	0	0	0	0	3	0	4	169	1	0	0	150
-Por	470	Berserker Proficiency	83	7	165	82	5	5000	181	0	255	4	469	0	0	0	0	0	0	3	0	5	170	1	0	0	151
+Por	469	Berserker Strengthener	83	7	150	75	5	5000	181	0	255	4	218	0	0	0	0	0	0	3	0	4	169	1	0	0	81
+Por	470	Berserker Proficiency	83	7	165	82	5	5000	181	0	255	4	469	0	0	0	0	0	0	3	0	5	170	1	0	0	81
 Por	471	Minimum Wizardry/Curse Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	5	171	0	0	0	0
 Por	472	Berserker Mastery	83	10	181	90	5	5000	181	0	255	4	470	0	0	0	0	0	0	3	0	6	172	1	0	0	152
 Por	473	Maximum Wizardry/Curse Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	6	173	0	0	0	0
@@ -1049,7 +1049,7 @@ Spn	437	Shield Strengthener	0	10	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	2	137	0	0	0
 Spn	438	Bow Mastery	0	23	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	138	0	0	0	0
 Spn	439	Crossbow Mastery	0	5	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	139	0	0	0	0
 Spn	440	Shield Mastery	0	15	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	140	0	0	0	0
-Spn	441	Infinity Arrow Strengthener	220	1	55	11	6	200	0	0	255	4	77	0	0	0	3	0	0	0	0	5	141	1	0	0	143
+Spn	441	Infinity Arrow Strengthener	220	1	55	11	6	200	0	0	255	4	77	0	0	0	3	0	0	0	0	5	141	1	0	0	6
 Spn	442	Minimum Attack Power Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	5	61	0	0	0	0
 Spn	443	Maximum Attack Power Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	6	143	0	0	0	0
 Spn	445	Reforzador de Absorción de Ala de Dimensión	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	8	145	0	0	0	0
@@ -1075,8 +1075,8 @@ Spn	465	Stick Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	2	165	0	0	0	
 Spn	466	Other World Tome Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	2	166	0	0	0	0
 Spn	467	Stick Mastery	0	5	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	3	167	0	0	0	0
 Spn	468	Other World Tome Mastery	0	23	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	3	168	0	0	0	0
-Spn	469	Berserker Strengthener	83	7	150	75	5	5000	181	0	255	4	218	0	0	0	0	0	0	3	0	4	169	1	0	0	150
-Spn	470	Berserker Proficiency	83	7	165	82	5	5000	181	0	255	4	469	0	0	0	0	0	0	3	0	5	170	1	0	0	151
+Spn	469	Berserker Strengthener	83	7	150	75	5	5000	181	0	255	4	218	0	0	0	0	0	0	3	0	4	169	1	0	0	81
+Spn	470	Berserker Proficiency	83	7	165	82	5	5000	181	0	255	4	469	0	0	0	0	0	0	3	0	5	170	1	0	0	81
 Spn	471	Minimum Wizardry/Curse Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	5	171	0	0	0	0
 Spn	472	Berserker Mastery	83	10	181	90	5	5000	181	0	255	4	470	0	0	0	0	0	0	3	0	6	172	1	0	0	152
 Spn	473	Maximum Wizardry/Curse Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	6	173	0	0	0	0

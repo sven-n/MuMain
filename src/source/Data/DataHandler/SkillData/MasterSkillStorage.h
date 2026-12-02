@@ -24,14 +24,10 @@ struct MasterSkillsLoadResult
 // Reads the file and its own checks (ValidateMasterSkills).
 MasterSkillsLoadResult LoadMasterSkillsFile(const std::filesystem::path& file);
 
-// The buff a skill casts by the skill data (SKILL_ATTRIBUTE::Effect), following a master skill down to its base
-// skills until one names a buff; 0 for none.
+// The buff a skill casts by the skill data (SKILL_ATTRIBUTE::Effect, "buff" in Skills.json), following a master skill
+// down to its base skills until one names a buff; 0 for none. The skill tooltip and the checks find a skill's buff
+// this way.
 int FindSkillDataBuff(int skill);
-
-// The buff a skill casts (buffs design B20): the castsBuff of the skill or of a base skill below it among `skills`
-// (Data/Skills/MasterSkills.json), else the skill data's (FindSkillDataBuff); 0 for none. The skill tooltip and the
-// checks of the file find a skill's buff the same way.
-int FindMasterSkillBuff(int skill, std::span<const MasterSkillDefinition> skills);
 
 // An entry whose skill `isSkill` says the skill table does not have, as an error: the entry does nothing.
 void ValidateMasterSkillNumbers(std::span<const MasterSkillDefinition> skills,

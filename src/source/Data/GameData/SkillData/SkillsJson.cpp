@@ -103,7 +103,7 @@ template <typename TAttribute, typename TVisit> void VisitFieldsBeforeClasses(TA
 // The fields of a row after its class requirements, in the file's order.
 template <typename TAttribute, typename TVisit> void VisitFieldsAfterClasses(TAttribute& skill, TVisit&& visit)
 {
-    visit("effect", skill.Effect);
+    visit("buff", skill.Effect);
 }
 
 Items::Json::KeySet MakeEntryKeys()

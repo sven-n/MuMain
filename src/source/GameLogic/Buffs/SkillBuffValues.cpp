@@ -127,7 +127,7 @@ void AddMasterPart(SkillBuffValue& value, const LearnedMaster& master, MasterSki
 
 int FindSkillBuff(int skill)
 {
-    return Data::Skills::FindMasterSkillBuff(skill, g_MasterSkillDatabase.GetAll());
+    return Data::Skills::FindSkillDataBuff(skill);
 }
 
 bool ComputeSkillBuff(int skill, const MasterSkillLevels& masters, const BuffCasterStats& stats,

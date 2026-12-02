@@ -727,7 +727,7 @@ TEST_CASE("Master skills: the file reads back as written, and its checks find wh
     const std::string text = R"({ "formatVersion": 1, "masterSkills": [
         {"skill": 420, "raises": "greaterDamageBonus", "how": "multiply"},
         {"skill": 422, "raises": "greaterDamageBonus", "how": "multiply", "extendsDuration": true},
-        {"skill": 441, "raises": "attackDamageIncrease", "how": "add", "castsBuff": 6}] })";
+        {"skill": 441, "raises": "attackDamageIncrease", "how": "add"}] })";
     std::vector<Data::Skills::MasterSkillDefinition> skills;
     std::vector<ItemDataIssue> issues;
     Data::Skills::ReadMasterSkillsJson(text, "MasterSkills.json", skills, issues);
@@ -735,7 +735,6 @@ TEST_CASE("Master skills: the file reads back as written, and its checks find wh
     REQUIRE(skills.size() == 3);
     CHECK(skills[1].how == Data::Skills::MasterSkillHow::Multiply);
     CHECK(skills[1].extendsDuration);
-    CHECK(skills[2].castsBuff == 6);
     std::vector<Data::Skills::MasterSkillDefinition> again;
     Data::Skills::ReadMasterSkillsJson(Data::Skills::WriteMasterSkillsJson(skills), "MasterSkills.json", again, issues);
     CHECK(again == skills);
@@ -750,20 +749,17 @@ TEST_CASE("Master skills: the file reads back as written, and its checks find wh
     CHECK(HasIssueAbout(issues, ItemDataIssueSeverity::Error, "masterSkills[4].raises", "no attribute"));
     CHECK(HasIssueAbout(issues, ItemDataIssueSeverity::Warning, "masterSkills[5]", "does nothing"));
 
-    // Against the buffs: castsBuff names a buff of the list, and what a skill raises is a power-up of its buff.
+    // Against the buffs: what a skill raises is a power-up of the buff it casts.
     BuffDefinition infinity = InfinityArrow();
     infinity.powerUps.push_back({"attackDamageIncrease", Data::Items::ItemOptionAdd::Add, Data::Buffs::BuffValue{}});
     issues.clear();
     Data::Skills::ValidateMasterSkillBuffs(
         skills, {}, std::vector<BuffDefinition>{infinity},
-        [](int skill) { return skill == 420 || skill == 422 ? 1 : 0; }, "MasterSkills.json", issues);
+        [](int skill) { return skill == 441                   ? 6
+                               : skill == 420 || skill == 422 ? 1
+                                                              : 0; }, "MasterSkills.json", issues);
     CHECK(HasIssueAbout(issues, ItemDataIssueSeverity::Error, "masterSkills[0].raises", "casts no buff"));
     CHECK_FALSE(HasIssueAbout(issues, ItemDataIssueSeverity::Error, "masterSkills[2].raises", ""));
-    skills[2].castsBuff = 99;
-    issues.clear();
-    Data::Skills::ValidateMasterSkillBuffs(skills, {}, std::vector<BuffDefinition>{infinity}, {}, "MasterSkills.json",
-                                           issues);
-    CHECK(HasIssueAbout(issues, ItemDataIssueSeverity::Error, "masterSkills[2].castsBuff", "no buff of Buffs.json"));
 }
 
 TEST_CASE(

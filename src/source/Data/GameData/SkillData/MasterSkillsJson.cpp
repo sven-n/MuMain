@@ -28,7 +28,6 @@ constexpr const char* MagicIcon = "magicIcon";
 constexpr const char* Raises = "raises";
 constexpr const char* How = "how";
 constexpr const char* ExtendsDuration = "extendsDuration";
-constexpr const char* CastsBuff = "castsBuff";
 } // namespace Keys
 
 constexpr const char* AddName = "add";
@@ -38,8 +37,8 @@ constexpr const char* MultiplyName = "multiply";
 constexpr int MaxMasterRank = 255;
 constexpr int MaxMagicIcon = 65535;
 
-const Items::Json::KeySet EntryKeys{Keys::Skill,  Keys::Rank, Keys::Brand,           Keys::MagicIcon,
-                                    Keys::Raises, Keys::How,  Keys::ExtendsDuration, Keys::CastsBuff};
+const Items::Json::KeySet EntryKeys{Keys::Skill,  Keys::Rank, Keys::Brand,          Keys::MagicIcon,
+                                    Keys::Raises, Keys::How,  Keys::ExtendsDuration};
 
 void AddIssue(std::vector<ItemDataIssue>& issues, ItemDataIssueSeverity severity, const std::string& source,
               const std::string& field, const std::string& message)
@@ -103,10 +102,6 @@ bool ReadEntry(const OrderedJson& json, size_t index, const std::string& source,
         }
         skill.extendsDuration = extends->get<bool>();
     }
-    if (json.contains(Keys::CastsBuff) && !whole(Keys::CastsBuff, 1, Buffs::MaxBuffNumber, skill.castsBuff))
-    {
-        return false;
-    }
     Items::Json::WarnAboutUnknownKeys(json, EntryKeys, MasterSkillField(index, "") + ".",
                                       [&](const std::string& field, const std::string& message)
                                       { AddIssue(issues, ItemDataIssueSeverity::Warning, source, field, message); });
@@ -137,10 +132,6 @@ OrderedJson WriteEntry(const MasterSkillDefinition& skill)
     if (skill.extendsDuration)
     {
         json[Keys::ExtendsDuration] = true;
-    }
-    if (skill.castsBuff != 0)
-    {
-        json[Keys::CastsBuff] = skill.castsBuff;
     }
     return json;
 }
@@ -221,12 +212,11 @@ void ValidateMasterSkills(std::span<const MasterSkillDefinition> skills, std::sp
             AddIssue(issues, ItemDataIssueSeverity::Error, source, MasterSkillField(entry, Keys::Raises),
                      skill.raises + " is no attribute a buff can raise (BuffAttributes.h)");
         }
-        if (skill.raises.empty() && !skill.extendsDuration && skill.castsBuff == 0 && skill.rank == 0 &&
-            skill.brand == 0 && skill.magicIcon == 0)
+        if (skill.raises.empty() && !skill.extendsDuration && skill.rank == 0 && skill.brand == 0 &&
+            skill.magicIcon == 0)
         {
             AddIssue(issues, ItemDataIssueSeverity::Warning, source, MasterSkillField(entry, ""),
-                     "has no tree data, raises nothing, extends no duration and casts no other buff: the entry does "
-                     "nothing");
+                     "has no tree data, raises nothing and extends no duration: the entry does nothing");
         }
     }
 }
@@ -246,18 +236,11 @@ void ValidateMasterSkillBuffs(std::span<const MasterSkillDefinition> skills, std
     {
         const MasterSkillDefinition& skill = skills[position];
         const size_t entry = FileEntry(entries, position);
-        if (skill.castsBuff != 0 && findBuff(skill.castsBuff) == nullptr)
-        {
-            AddIssue(issues, ItemDataIssueSeverity::Error, source, MasterSkillField(entry, Keys::CastsBuff),
-                     std::to_string(skill.castsBuff) + " is no buff of Buffs.json");
-            continue;
-        }
         if (skill.raises.empty())
         {
             continue;
         }
-        const int cast = castBuff ? castBuff(skill.skill) : 0;
-        const int number = cast != 0 ? cast : skill.castsBuff;
+        const int number = castBuff ? castBuff(skill.skill) : 0;
         const Buffs::BuffDefinition* buff = number != 0 ? findBuff(number) : nullptr;
         if (buff == nullptr)
         {

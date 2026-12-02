@@ -64,8 +64,8 @@ public:
         Data::Skills::MasterSkillsLoadResult masters =
             Data::Skills::LoadMasterSkillsFile(Data::Skills::GetMasterSkillsFile());
         Data::Skills::ValidateMasterSkillBuffs(
-            masters.skills, {}, buffs.buffs, [&](int skill)
-            { return Data::Skills::FindMasterSkillBuff(skill, masters.skills); }, "MasterSkills.json", masters.issues);
+            masters.skills, {}, buffs.buffs, [&](int skill) { return Data::Skills::FindSkillDataBuff(skill); },
+            "MasterSkills.json", masters.issues);
         Data::Buffs::BuffTextsLoadResult texts = Data::Buffs::LoadBuffTextsFile(Data::Buffs::GetBuffTextsFile());
         for (const auto* issues : {&masters.issues, &texts.issues})
         {

@@ -764,8 +764,7 @@
       "brand": 77,
       "magicIcon": 141,
       "raises": "attackDamageIncrease",
-      "how": "add",
-      "castsBuff": 6
+      "how": "add"
     },
     {
       "skill": 442,
@@ -906,8 +905,7 @@
       "brand": 218,
       "magicIcon": 169,
       "raises": "berserkerCurseMultiplier",
-      "how": "add",
-      "castsBuff": 81
+      "how": "add"
     },
     {
       "skill": 470,
@@ -915,8 +913,7 @@
       "brand": 469,
       "magicIcon": 170,
       "raises": "berserkerProficiencyMultiplier",
-      "how": "add",
-      "castsBuff": 81
+      "how": "add"
     },
     {
       "skill": 471,

@@ -114,8 +114,7 @@ std::unique_ptr<DataCheckArea> CreateBuffCheckArea()
             if (!Data::Items::HasFatal(loaded.issues) && !Data::Items::HasFatal(masters.issues))
             {
                 Data::Skills::ValidateMasterSkillBuffs(
-                    masters.skills, {}, loaded.buffs,
-                    [&](int skill) { return Data::Skills::FindMasterSkillBuff(skill, masters.skills); },
+                    masters.skills, {}, loaded.buffs, [](int skill) { return Data::Skills::FindSkillDataBuff(skill); },
                     Data::Skills::GetMasterSkillsFile().generic_string(), masters.issues);
             }
             Data::Skills::ValidateMasterSkillNumbers(

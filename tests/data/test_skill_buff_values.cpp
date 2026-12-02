@@ -511,27 +511,28 @@ TEST_CASE("MasterSkills.json's check finds a skill's buff as the tooltip does, d
 {
     SkillBuffScope scope;
     REQUIRE(scope.loaded);
-    // A castsBuff on the Strengthener counts for the Mastery above it, which has none, in the tooltip and the check:
-    // with Berserker (81) there, the Mastery's greaterDamageBonus is no power-up of its buff.
-    std::vector<Data::Skills::MasterSkillDefinition> skills = g_MasterSkillDatabase.GetAll();
-    const auto find = [&](int number)
-    {
-        return std::find_if(skills.begin(), skills.end(), [number](const Data::Skills::MasterSkillDefinition& skill)
-                            { return skill.skill == number; });
-    };
-    REQUIRE(find(AT_SKILL_ATTACK_STR) != skills.end());
-    REQUIRE(find(AT_SKILL_ATTACK_MASTERY) != skills.end());
-    REQUIRE(find(AT_SKILL_ATTACK_MASTERY)->castsBuff == 0);
-    CHECK(Data::Skills::FindMasterSkillBuff(AT_SKILL_ATTACK_MASTERY, skills) == 1);
-    find(AT_SKILL_ATTACK_STR)->castsBuff = 81;
-    CHECK(Data::Skills::FindMasterSkillBuff(AT_SKILL_ATTACK_MASTERY, skills) == 81);
+    // The buff of a base skill counts for a Mastery above it that names none, in the tooltip and the check: with
+    // Berserker (81) on the Strengthener, the Mastery's greaterDamageBonus is no power-up of its buff.
+    CHECK(Data::Skills::FindSkillDataBuff(AT_SKILL_ATTACK_MASTERY) == 1);
+    WORD& masteryBuff = g_SkillDatabase.GetRows()[AT_SKILL_ATTACK_MASTERY].Effect;
+    WORD& strengthenerBuff = g_SkillDatabase.GetRows()[AT_SKILL_ATTACK_STR].Effect;
+    const WORD previousMasteryBuff = masteryBuff;
+    const WORD previousBuff = strengthenerBuff;
+    masteryBuff = 0;
+    strengthenerBuff = 81;
+    CHECK(Data::Skills::FindSkillDataBuff(AT_SKILL_ATTACK_MASTERY) == 81);
 
+    const std::vector<Data::Skills::MasterSkillDefinition>& skills = g_MasterSkillDatabase.GetAll();
     std::vector<Data::Items::ItemDataIssue> issues;
     Data::Skills::ValidateMasterSkillBuffs(
-        skills, {}, g_BuffDatabase.GetAll(),
-        [&](int skill) { return Data::Skills::FindMasterSkillBuff(skill, skills); }, "MasterSkills.json", issues);
-    const auto mastery = static_cast<size_t>(find(AT_SKILL_ATTACK_MASTERY) - skills.begin());
-    const std::string field = Data::Skills::MasterSkillField(mastery, "raises");
+        skills, {}, g_BuffDatabase.GetAll(), [](int skill) { return Data::Skills::FindSkillDataBuff(skill); },
+        "MasterSkills.json", issues);
+    strengthenerBuff = previousBuff;
+    masteryBuff = previousMasteryBuff;
+    const auto mastery = std::find_if(skills.begin(), skills.end(), [](const Data::Skills::MasterSkillDefinition& skill)
+                                      { return skill.skill == AT_SKILL_ATTACK_MASTERY; });
+    REQUIRE(mastery != skills.end());
+    const std::string field = Data::Skills::MasterSkillField(static_cast<size_t>(mastery - skills.begin()), "raises");
     INFO(field);
     CHECK(std::any_of(issues.begin(), issues.end(), [&](const Data::Items::ItemDataIssue& issue)
                       { return issue.field == field && issue.message.find("berserker (81)") != std::string::npos; }));

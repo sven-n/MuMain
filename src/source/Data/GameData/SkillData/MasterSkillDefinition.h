@@ -36,9 +36,6 @@ struct MasterSkillDefinition
     MasterSkillHow how = MasterSkillHow::Add;
     // Its value in seconds is added to the buff's duration, after the duration's maximum.
     bool extendsDuration = false;
-    // The buff the skill casts when the skill data's Effect names another (OpenMU casts 6 for 441); 0 for the
-    // Effect's.
-    int castsBuff = 0;
     // The index of `raises` in BuffAttributes, which the table resolves (MasterSkillDatabase::Build).
     int raisesIndex = Buffs::NoBuffAttribute;
 
@@ -46,8 +43,7 @@ struct MasterSkillDefinition
     bool operator==(const MasterSkillDefinition& other) const
     {
         return skill == other.skill && rank == other.rank && brand == other.brand && magicIcon == other.magicIcon &&
-               raises == other.raises && how == other.how && extendsDuration == other.extendsDuration &&
-               castsBuff == other.castsBuff;
+               raises == other.raises && how == other.how && extendsDuration == other.extendsDuration;
     }
 };
 } // namespace Data::Skills
