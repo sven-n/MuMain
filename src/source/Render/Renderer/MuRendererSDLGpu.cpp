@@ -1154,6 +1154,17 @@ static void PushSceneLightingUniforms()
     s_dbgFragmentUniformPushesThisFrame += 2;
 }
 
+// The UI models' slots 1 and 2: the scene's lighting as the frame extensions give it to them.
+static void PushUiModelLightingUniforms()
+{
+    mu::SceneLightingUniform lighting = s_sceneLightingUniform;
+    mu::AdjustUiModelLightingFor(s_frame, lighting, mu::FrameExtensions());
+    SDL_PushGPUFragmentUniformData(s_cmdBuf, k_FragmentUniformSlotSceneLighting, &lighting, sizeof(lighting));
+    SDL_PushGPUFragmentUniformData(s_cmdBuf, k_FragmentUniformSlotDynamicLights, &s_dynamicLightsUniform,
+                                   sizeof(s_dynamicLightsUniform));
+    s_dbgFragmentUniformPushesThisFrame += 2;
+}
+
 // The world-lit ground's slot 1: this frame's shadow mask once it holds its shadows, otherwise white,
 // which leaves the ground unshadowed.
 static SDL_GPUTextureSamplerBinding GroundShadowMaskBinding();
@@ -8367,7 +8378,7 @@ private:
             mu::log::Get("render")->warn("SDL_gpu -- UI model atlas pass failed: {}", SDL_GetError());
             return;
         }
-        PushSceneLightingUniforms();
+        PushUiModelLightingUniforms();
         BindLitSamplers();
         s_hdrScenePass = true;
         Render::SdlGpuReplayState replayState;
@@ -8400,12 +8411,13 @@ private:
         }
     }
 
-    // The tone map of the models drawn for the UI: the scene's, without bloom or grading.
+    // The tone map of the models drawn for the UI: the scene's, without bloom or grading, as the frame
+    // extensions give it to them.
     [[nodiscard]] static mu::SdlGpuUiModelResolveUniform UiModelResolveUniform()
     {
         mu::SdlGpuUiModelResolveUniform uniform;
         uniform.toneMapKnee = mu::HdrToneMapKnee;
-        const mu::ToneMapParameters toneMap = mu::ToneMapParametersFor(s_frame, mu::FrameExtensions());
+        const mu::ToneMapParameters toneMap = mu::UiModelToneMapParametersFor(s_frame, mu::FrameExtensions());
         std::copy(toneMap.begin(), toneMap.end(), uniform.toneMapParameters);
         return uniform;
     }
@@ -8429,7 +8441,7 @@ private:
         }
         const SDL_Rect scissor{0, 0, static_cast<int>(capture.width), static_cast<int>(capture.height)};
         SDL_SetGPUScissor(s_renderPass, &scissor);
-        PushSceneLightingUniforms();
+        PushUiModelLightingUniforms();
         BindLitSamplers();
         s_hdrScenePass = true;
         Render::SdlGpuReplayState replayState;

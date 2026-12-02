@@ -57,6 +57,12 @@ public:
     // Sets the lanes of the composite's tone-map parameters it owns. They start at 0. The composite shows
     // the HDR scene when frame.hdrScene and frame.view is PostProcessingView::Scene.
     virtual void AdjustToneMapParameters(const FrameDescription& /*frame*/, ToneMapParameters& /*parameters*/) const {}
+    // The scene lighting the models drawn for the UI through the UI model atlas and its render-target views
+    // (frame.uiModelAtlas) are lit with, starting as the scene's: may give them a light of their own. Without the
+    // atlas, or when a view can't be drawn, they take the scene's lighting and tone map.
+    virtual void AdjustUiModelLighting(const FrameDescription& /*frame*/, SceneLightingUniform& /*lighting*/) const {}
+    // The tone-map parameters the UI models are resolved with, starting as the composite's.
+    virtual void AdjustUiModelToneMap(const FrameDescription& /*frame*/, ToneMapParameters& /*parameters*/) const {}
     // Sets the lanes y to w of an Enhanced lit model draw's surface material it owns; they start at 0. Lane x is
     // the model's specular strength. `source.model` is only valid during the call.
     virtual void AdjustSurfaceMaterial(const FrameDescription& /*frame*/, const SurfaceSource& /*source*/,
@@ -91,6 +97,12 @@ void UnregisterFrameExtension(FrameExtension* extension);
 // The composite's tone-map parameters: zeros, then each extension's adjustment in order.
 [[nodiscard]] ToneMapParameters ToneMapParametersFor(const FrameDescription& frame,
                                                      std::span<FrameExtension* const> extensions);
+// The UI models' scene lighting: `lighting` (the scene's) after each extension's adjustment in order.
+void AdjustUiModelLightingFor(const FrameDescription& frame, SceneLightingUniform& lighting,
+                              std::span<FrameExtension* const> extensions);
+// The UI models' tone-map parameters: the composite's, then each extension's adjustment in order.
+[[nodiscard]] ToneMapParameters UiModelToneMapParametersFor(const FrameDescription& frame,
+                                                            std::span<FrameExtension* const> extensions);
 // A draw's surface material: the source's specular strength in x, then each extension's adjustment in order.
 [[nodiscard]] SurfaceMaterial SurfaceMaterialFor(const FrameDescription& frame, const SurfaceSource& source,
                                                  std::span<FrameExtension* const> extensions);
