@@ -52,7 +52,7 @@
 	pointer-events: none;
 	decorator: image(msgbox-top-image);
 }
-/* Single stretched fill (not tiled), as the confirm dialog's .gcd-sprite-middle. */
+/* The 15 px strip repeated down from the top piece, as the confirm dialog's .gcd-sprite-middle. */
 .window-shell-sprite-middle {
 	position: absolute;
 	left: 0;
@@ -60,7 +60,7 @@
 	top: 67dp;
 	bottom: 50dp;
 	pointer-events: none;
-	decorator: image(msgbox-middle-image);
+	decorator: image(msgbox-middle-image repeat-y left top);
 }
 .window-shell-sprite-bottom {
 	position: absolute;
