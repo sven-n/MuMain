@@ -8,11 +8,13 @@
         "es": "Veneno",
         "pt": "Veneno"
       },
-      "level": 30,
+      "requirements": {
+        "level": 30
+      },
+      "energyPerLevel": 100,
       "damage": 12,
       "mana": 42,
       "distance": 6,
-      "energy": 100,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
@@ -28,11 +30,13 @@
         "es": "Meteorito",
         "pt": "Meteorito"
       },
-      "level": 21,
+      "requirements": {
+        "level": 21
+      },
+      "energyPerLevel": 100,
       "damage": 21,
       "mana": 12,
       "distance": 6,
-      "energy": 100,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1,
@@ -48,11 +52,13 @@
         "es": "Relámpago",
         "pt": "Raio"
       },
-      "level": 13,
+      "requirements": {
+        "level": 13
+      },
+      "energyPerLevel": 100,
       "damage": 17,
       "mana": 15,
       "distance": 6,
-      "energy": 100,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
@@ -67,11 +73,13 @@
         "es": "Bola de Fuego",
         "pt": "Bola de fogo"
       },
-      "level": 5,
+      "requirements": {
+        "level": 5
+      },
+      "energyPerLevel": 100,
       "damage": 8,
       "mana": 3,
       "distance": 6,
-      "energy": 100,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1,
@@ -87,11 +95,13 @@
         "es": "Llama",
         "pt": "Chama"
       },
-      "level": 35,
+      "requirements": {
+        "level": 35
+      },
+      "energyPerLevel": 100,
       "damage": 25,
       "mana": 50,
       "distance": 6,
-      "energy": 100,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
@@ -106,10 +116,12 @@
         "es": "Telepuerto",
         "pt": "Teletransporte"
       },
-      "level": 17,
+      "requirements": {
+        "level": 17
+      },
+      "energyPerLevel": 100,
       "mana": 30,
       "distance": 6,
-      "energy": 100,
       "classRequirements": {
         "darkWizard": 1
       }
@@ -121,11 +133,13 @@
         "es": "Hielo",
         "pt": "Gelo"
       },
-      "level": 25,
+      "requirements": {
+        "level": 25
+      },
+      "energyPerLevel": 100,
       "damage": 10,
       "mana": 38,
       "distance": 6,
-      "energy": 100,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1,
@@ -141,11 +155,13 @@
         "en": "Twister",
         "es": "Tornado"
       },
-      "level": 40,
+      "requirements": {
+        "level": 40
+      },
+      "energyPerLevel": 100,
       "damage": 35,
       "mana": 60,
       "distance": 6,
-      "energy": 100,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
@@ -160,11 +176,13 @@
         "es": "Espíritu Maligno",
         "pt": "Espírito maligno"
       },
-      "level": 50,
+      "requirements": {
+        "level": 50
+      },
+      "energyPerLevel": 100,
       "damage": 45,
       "mana": 90,
       "distance": 6,
-      "energy": 100,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
@@ -178,10 +196,12 @@
         "es": "Fuego infernal",
         "pt": "Fogo do inferno"
       },
-      "level": 60,
+      "requirements": {
+        "level": 60
+      },
+      "energyPerLevel": 100,
       "damage": 120,
       "mana": 160,
-      "energy": 100,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
@@ -196,11 +216,13 @@
         "es": "Onda de Poder",
         "pt": "Onda de poder"
       },
-      "level": 9,
+      "requirements": {
+        "level": 9
+      },
+      "energyPerLevel": 100,
       "damage": 14,
       "mana": 5,
       "distance": 6,
-      "energy": 100,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1,
@@ -215,11 +237,13 @@
         "es": "Columna de Agua",
         "pt": "Raio de água"
       },
-      "level": 74,
+      "requirements": {
+        "level": 74
+      },
+      "energyPerLevel": 110,
       "damage": 80,
       "mana": 140,
       "distance": 6,
-      "energy": 110,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
@@ -234,11 +258,13 @@
         "es": "Caída de Cometa",
         "pt": "Queda do cometa"
       },
-      "level": 80,
+      "requirements": {
+        "level": 80
+      },
+      "energyPerLevel": 150,
       "damage": 70,
       "mana": 150,
       "distance": 3,
-      "energy": 150,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
@@ -252,10 +278,12 @@
         "en": "Inferno",
         "es": "Infierno"
       },
-      "level": 88,
+      "requirements": {
+        "level": 88
+      },
+      "energyPerLevel": 200,
       "damage": 100,
       "mana": 200,
-      "energy": 200,
       "classRequirements": {
         "darkWizard": 1,
         "magicGladiator": 1
@@ -270,11 +298,13 @@
         "es": "Telepuerto Aliado",
         "pt": "Teletransportar aliado"
       },
-      "level": 83,
+      "requirements": {
+        "level": 83
+      },
+      "energyPerLevel": 188,
       "mana": 90,
       "abilityGauge": 25,
       "distance": 6,
-      "energy": 188,
       "classRequirements": {
         "darkWizard": 2
       }
@@ -286,11 +316,13 @@
         "es": "Barrera de Almas",
         "pt": "Barreira da alma"
       },
-      "level": 77,
+      "requirements": {
+        "level": 77
+      },
+      "energyPerLevel": 126,
       "mana": 70,
       "abilityGauge": 22,
       "distance": 6,
-      "energy": 126,
       "classRequirements": {
         "darkWizard": 1
       },
@@ -304,7 +336,9 @@
         "es": "Bola de Energía",
         "pt": "Bola de energia"
       },
-      "level": 1,
+      "requirements": {
+        "level": 1
+      },
       "damage": 3,
       "mana": 1,
       "distance": 6,
@@ -437,10 +471,12 @@
         "es": "Curar",
         "pt": "Cura"
       },
-      "level": 8,
+      "requirements": {
+        "level": 8
+      },
+      "energyPerLevel": 100,
       "mana": 20,
       "distance": 6,
-      "energy": 100,
       "classRequirements": {
         "fairyElf": 1
       },
@@ -454,10 +490,12 @@
         "es": "Mayor Defensa",
         "pt": "Maior defesa"
       },
-      "level": 13,
+      "requirements": {
+        "level": 13
+      },
+      "energyPerLevel": 100,
       "mana": 30,
       "distance": 6,
-      "energy": 100,
       "classRequirements": {
         "fairyElf": 1
       },
@@ -472,10 +510,12 @@
         "es": "Mayor Daño",
         "pt": "Maior dano"
       },
-      "level": 18,
+      "requirements": {
+        "level": 18
+      },
+      "energyPerLevel": 100,
       "mana": 40,
       "distance": 6,
-      "energy": 100,
       "classRequirements": {
         "fairyElf": 1
       },
@@ -490,8 +530,10 @@
         "es": "Invocar Duende",
         "pt": "Invocar Goblin"
       },
+      "requirements": {
+        "energy": 30
+      },
       "mana": 40,
-      "energy": 30,
       "classRequirements": {
         "fairyElf": 1
       }
@@ -503,8 +545,10 @@
         "es": "Invocar Gólem de Piedra",
         "pt": "Invocar Golem de pedra"
       },
+      "requirements": {
+        "energy": 60
+      },
       "mana": 70,
-      "energy": 60,
       "classRequirements": {
         "fairyElf": 1
       }
@@ -516,8 +560,10 @@
         "es": "Invocar Asesino",
         "pt": "Invocar Assassino"
       },
+      "requirements": {
+        "energy": 90
+      },
       "mana": 110,
-      "energy": 90,
       "classRequirements": {
         "fairyElf": 1
       }
@@ -529,8 +575,10 @@
         "es": "Invocar Yeti de Élite",
         "pt": "Invocar Ieti de elite"
       },
+      "requirements": {
+        "energy": 130
+      },
       "mana": 160,
-      "energy": 130,
       "classRequirements": {
         "fairyElf": 1
       }
@@ -542,8 +590,10 @@
         "es": "Invocar Caballero Oscuro",
         "pt": "Invocar Cavaleiro negro"
       },
+      "requirements": {
+        "energy": 170
+      },
       "mana": 200,
-      "energy": 170,
       "classRequirements": {
         "fairyElf": 1
       }
@@ -555,8 +605,10 @@
         "es": "Invocar Bali",
         "pt": "Invocar Bali"
       },
+      "requirements": {
+        "energy": 210
+      },
       "mana": 250,
-      "energy": 210,
       "classRequirements": {
         "fairyElf": 1
       }
@@ -568,8 +620,10 @@
         "es": "Invocar Soldado",
         "pt": "Invocar Soldado"
       },
+      "requirements": {
+        "energy": 300
+      },
       "mana": 350,
-      "energy": 300,
       "classRequirements": {
         "fairyElf": 1
       }
@@ -581,12 +635,14 @@
         "es": "Decadencia",
         "pt": "Apodrecimento"
       },
-      "level": 96,
+      "requirements": {
+        "level": 96
+      },
+      "energyPerLevel": 243,
       "damage": 95,
       "mana": 110,
       "abilityGauge": 7,
       "distance": 6,
-      "energy": 243,
       "classRequirements": {
         "darkWizard": 2
       },
@@ -601,12 +657,14 @@
         "es": "Tormenta de Hielo",
         "pt": "Tempestade de gelo"
       },
-      "level": 93,
+      "requirements": {
+        "level": 93
+      },
+      "energyPerLevel": 223,
       "damage": 80,
       "mana": 100,
       "abilityGauge": 5,
       "distance": 6,
-      "energy": 223,
       "classRequirements": {
         "darkWizard": 2
       },
@@ -618,11 +676,13 @@
       "displayName": {
         "en": "Nova"
       },
-      "level": 100,
+      "requirements": {
+        "level": 100
+      },
+      "energyPerLevel": 258,
       "mana": 180,
       "abilityGauge": 45,
       "distance": 6,
-      "energy": 258,
       "classRequirements": {
         "darkWizard": 2
       },
@@ -653,7 +713,9 @@
         "es": "Golpe Furioso",
         "pt": "Golpe raivoso"
       },
-      "level": 170,
+      "requirements": {
+        "level": 170
+      },
       "damage": 60,
       "mana": 25,
       "abilityGauge": 20,
@@ -671,7 +733,9 @@
         "es": "Puñalada de la Muerte",
         "pt": "Facada da morte"
       },
-      "level": 160,
+      "requirements": {
+        "level": 160
+      },
       "damage": 70,
       "mana": 15,
       "abilityGauge": 12,
@@ -739,7 +803,9 @@
         "es": "Atravesar",
         "pt": "Empalar"
       },
-      "level": 28,
+      "requirements": {
+        "level": 28
+      },
       "damage": 15,
       "mana": 8,
       "distance": 3,
@@ -756,7 +822,9 @@
         "es": "Aumentar Vida",
         "pt": "Expandir vida"
       },
-      "level": 120,
+      "requirements": {
+        "level": 120
+      },
       "mana": 22,
       "abilityGauge": 24,
       "classRequirements": {
@@ -772,7 +840,9 @@
         "es": "Aliento de Fuego",
         "pt": "Sopro de fogo"
       },
-      "level": 110,
+      "requirements": {
+        "level": 110
+      },
       "damage": 30,
       "mana": 9,
       "distance": 3,
@@ -788,10 +858,12 @@
         "es": "Llama del Mal (Monstruo)",
         "pt": "Chama do mal (Monstro)"
       },
-      "level": 60,
+      "requirements": {
+        "level": 60
+      },
+      "energyPerLevel": 100,
       "damage": 120,
-      "mana": 160,
-      "energy": 100
+      "mana": 160
     },
     {
       "number": 51,
@@ -818,7 +890,9 @@
         "es": "Penetración",
         "pt": "Penetração"
       },
-      "level": 130,
+      "requirements": {
+        "level": 130
+      },
       "damage": 70,
       "mana": 7,
       "abilityGauge": 9,
@@ -854,9 +928,11 @@
         "es": "Azote de Poder",
         "pt": "Golpe poderoso"
       },
+      "requirements": {
+        "energy": 100
+      },
       "mana": 15,
       "distance": 5,
-      "energy": 100,
       "classRequirements": {
         "magicGladiator": 1
       },
@@ -902,11 +978,13 @@
         "es": "Explosión de Fuego",
         "pt": "Explosão de fogo"
       },
-      "level": 74,
+      "requirements": {
+        "level": 74
+      },
+      "energyPerLevel": 20,
       "damage": 100,
       "mana": 25,
       "distance": 6,
-      "energy": 20,
       "classRequirements": {
         "darkLord": 1
       },
@@ -936,12 +1014,14 @@
         "es": "Invocar",
         "pt": "Invocar"
       },
-      "level": 98,
+      "requirements": {
+        "level": 98,
+        "leadership": 400
+      },
+      "energyPerLevel": 34,
       "mana": 70,
       "abilityGauge": 30,
       "delay": 30000,
-      "energy": 34,
-      "charisma": 400,
       "classRequirements": {
         "darkLord": 1
       }
@@ -953,11 +1033,13 @@
         "es": "Incremento Daño Crítico",
         "pt": "Aumentar dano crítico"
       },
-      "level": 82,
+      "requirements": {
+        "level": 82,
+        "leadership": 300
+      },
+      "energyPerLevel": 25,
       "mana": 50,
       "abilityGauge": 50,
-      "energy": 25,
-      "charisma": 300,
       "classRequirements": {
         "darkLord": 1
       },
@@ -971,13 +1053,15 @@
         "es": "Descarga Eléctrica",
         "pt": "Ponta elétrica"
       },
-      "level": 92,
+      "requirements": {
+        "level": 92,
+        "leadership": 340
+      },
+      "energyPerLevel": 29,
       "damage": 250,
       "abilityGauge": 100,
       "distance": 10,
       "delay": 5000,
-      "energy": 29,
-      "charisma": 340,
       "classRequirements": {
         "darkLord": 1
       },
@@ -1165,7 +1249,9 @@
         "es": "Tormenta de Plasma",
         "pt": "Tempestade de plasma"
       },
-      "level": 110,
+      "requirements": {
+        "level": 110
+      },
       "damage": 60,
       "mana": 50,
       "abilityGauge": 20,
@@ -1188,7 +1274,9 @@
         "es": "Flecha Infinita",
         "pt": "Flecha do infinito"
       },
-      "level": 220,
+      "requirements": {
+        "level": 220
+      },
       "mana": 50,
       "abilityGauge": 10,
       "distance": 6,
@@ -1206,13 +1294,15 @@
         "es": "Alarido de Fuego",
         "pt": "Grito de fogo"
       },
-      "level": 102,
+      "requirements": {
+        "level": 102,
+        "leadership": 70
+      },
+      "energyPerLevel": 32,
       "damage": 130,
       "mana": 45,
       "abilityGauge": 10,
       "distance": 6,
-      "energy": 32,
-      "charisma": 70,
       "classRequirements": {
         "darkLord": 1
       },
@@ -1237,8 +1327,10 @@
         "es": "Invocar Monstruo",
         "pt": "Invocar monstro"
       },
-      "mana": 40,
-      "energy": 90
+      "requirements": {
+        "energy": 90
+      },
+      "mana": 40
     },
     {
       "number": 201,
@@ -1247,8 +1339,10 @@
         "es": "Inmunidad de Ataque Mágico",
         "pt": "Imunidade a ataque de magia"
       },
-      "mana": 40,
-      "energy": 90
+      "requirements": {
+        "energy": 90
+      },
+      "mana": 40
     },
     {
       "number": 202,
@@ -1257,8 +1351,10 @@
         "es": "Inmunidad de Ataque Físico",
         "pt": "Imunidade a ataque físico"
       },
-      "mana": 40,
-      "energy": 90
+      "requirements": {
+        "energy": 90
+      },
+      "mana": 40
     },
     {
       "number": 203,
@@ -1267,8 +1363,10 @@
         "es": "Pócima de Bendición",
         "pt": "Poção da bênção"
       },
-      "mana": 40,
-      "energy": 90
+      "requirements": {
+        "energy": 90
+      },
+      "mana": 40
     },
     {
       "number": 204,
@@ -1277,8 +1375,10 @@
         "es": "Pócima de Almas",
         "pt": "Poção da alma"
       },
-      "mana": 40,
-      "energy": 90
+      "requirements": {
+        "energy": 90
+      },
+      "mana": 40
     },
     {
       "number": 210,
@@ -1367,11 +1467,13 @@
         "es": "Drenar Vida",
         "pt": "Drenar vida"
       },
-      "level": 35,
+      "requirements": {
+        "level": 35
+      },
+      "energyPerLevel": 93,
       "damage": 35,
       "mana": 50,
       "distance": 6,
-      "energy": 93,
       "classRequirements": {
         "summoner": 1
       }
@@ -1383,11 +1485,13 @@
         "es": "Relámpago Encadenado",
         "pt": "Relâmpago em cadeia"
       },
-      "level": 75,
+      "requirements": {
+        "level": 75
+      },
+      "energyPerLevel": 75,
       "damage": 70,
       "mana": 85,
       "distance": 6,
-      "energy": 75,
       "classRequirements": {
         "summoner": 1
       },
@@ -1401,12 +1505,14 @@
         "es": "Reflejo de Daño",
         "pt": "Reflexo de dano"
       },
-      "level": 80,
+      "requirements": {
+        "level": 80
+      },
+      "energyPerLevel": 111,
       "mana": 40,
       "abilityGauge": 10,
       "distance": 5,
       "delay": 5000,
-      "energy": 111,
       "classRequirements": {
         "summoner": 1
       },
@@ -1419,12 +1525,14 @@
         "en": "Berserker",
         "es": "Energúmeno"
       },
-      "level": 83,
+      "requirements": {
+        "level": 83
+      },
+      "energyPerLevel": 181,
       "mana": 100,
       "abilityGauge": 50,
       "distance": 5,
       "delay": 5000,
-      "energy": 181,
       "classRequirements": {
         "summoner": 1
       },
@@ -1438,11 +1546,13 @@
         "es": "Dormir",
         "pt": "Dormir"
       },
-      "level": 40,
+      "requirements": {
+        "level": 40
+      },
+      "energyPerLevel": 100,
       "mana": 20,
       "abilityGauge": 3,
       "distance": 6,
-      "energy": 100,
       "classRequirements": {
         "summoner": 1
       },
@@ -1455,12 +1565,14 @@
         "es": "Debilidad",
         "pt": "Fraqueza"
       },
-      "level": 93,
+      "requirements": {
+        "level": 93
+      },
+      "energyPerLevel": 173,
       "mana": 50,
       "abilityGauge": 15,
       "distance": 6,
       "delay": 4000,
-      "energy": 173,
       "classRequirements": {
         "summoner": 1
       }
@@ -1472,12 +1584,14 @@
         "es": "Innovación",
         "pt": "Inovação"
       },
-      "level": 111,
+      "requirements": {
+        "level": 111
+      },
+      "energyPerLevel": 201,
       "mana": 70,
       "abilityGauge": 15,
       "distance": 6,
       "delay": 4000,
-      "energy": 201,
       "classRequirements": {
         "summoner": 1
       }
@@ -1489,13 +1603,15 @@
         "es": "Explosión",
         "pt": "Explosão"
       },
-      "level": 50,
+      "requirements": {
+        "level": 50
+      },
+      "energyPerLevel": 100,
       "damage": 40,
       "mana": 90,
       "abilityGauge": 5,
       "distance": 6,
       "delay": 4000,
-      "energy": 100,
       "classRequirements": {
         "summoner": 1
       },
@@ -1508,13 +1624,15 @@
         "en": "Requiem",
         "es": "Réquiem"
       },
-      "level": 75,
+      "requirements": {
+        "level": 75
+      },
+      "energyPerLevel": 99,
       "damage": 65,
       "mana": 110,
       "abilityGauge": 10,
       "distance": 6,
       "delay": 4000,
-      "energy": 99,
       "classRequirements": {
         "summoner": 1
       },
@@ -1529,13 +1647,15 @@
         "es": "Contaminación",
         "pt": "Poluição"
       },
-      "level": 85,
+      "requirements": {
+        "level": 85
+      },
+      "energyPerLevel": 115,
       "damage": 80,
       "mana": 120,
       "abilityGauge": 15,
       "distance": 6,
       "delay": 4000,
-      "energy": 115,
       "classRequirements": {
         "summoner": 1
       },
@@ -1550,12 +1670,14 @@
         "es": "Descarga de Relámpagos",
         "pt": "Choque de relâmpago"
       },
-      "level": 93,
+      "requirements": {
+        "level": 93
+      },
+      "energyPerLevel": 216,
       "damage": 95,
       "mana": 115,
       "abilityGauge": 7,
       "distance": 6,
-      "energy": 216,
       "classRequirements": {
         "summoner": 1
       },
@@ -1569,7 +1691,9 @@
         "es": "Ataque de Destrucción",
         "pt": "Golpe da destruição"
       },
-      "level": 100,
+      "requirements": {
+        "level": 100
+      },
       "damage": 110,
       "mana": 30,
       "abilityGauge": 24,
@@ -1587,11 +1711,13 @@
         "es": "Expansión de Magia",
         "pt": "Expansão de magia"
       },
-      "level": 220,
+      "requirements": {
+        "level": 220
+      },
+      "energyPerLevel": 118,
       "mana": 200,
       "abilityGauge": 50,
       "distance": 6,
-      "energy": 118,
       "classRequirements": {
         "darkWizard": 2
       },
@@ -1605,11 +1731,13 @@
         "es": "Recuperación",
         "pt": "Recuperação"
       },
-      "level": 100,
+      "requirements": {
+        "level": 100
+      },
+      "energyPerLevel": 37,
       "mana": 40,
       "abilityGauge": 10,
       "distance": 6,
-      "energy": 37,
       "classRequirements": {
         "fairyElf": 2
       },
@@ -1622,7 +1750,9 @@
         "es": "Disparo Múltiple",
         "pt": "Multi-disparo"
       },
-      "level": 100,
+      "requirements": {
+        "level": 100
+      },
       "damage": 40,
       "mana": 10,
       "abilityGauge": 7,
@@ -1639,7 +1769,9 @@
         "es": "Ataque con Llamas",
         "pt": "Ataque de chama"
       },
-      "level": 100,
+      "requirements": {
+        "level": 100
+      },
       "damage": 140,
       "mana": 20,
       "abilityGauge": 25,
@@ -1657,12 +1789,14 @@
         "es": "Tormenta Gigantesca",
         "pt": "Tempestade gigante"
       },
-      "level": 220,
+      "requirements": {
+        "level": 220
+      },
+      "energyPerLevel": 118,
       "damage": 110,
       "mana": 120,
       "abilityGauge": 10,
       "distance": 6,
-      "energy": 118,
       "classRequirements": {
         "magicGladiator": 1
       },
@@ -1676,12 +1810,14 @@
         "es": "Diseier Caótico",
         "pt": "Diseier caótico"
       },
-      "level": 100,
+      "requirements": {
+        "level": 100
+      },
+      "energyPerLevel": 16,
       "damage": 190,
       "mana": 50,
       "abilityGauge": 15,
       "distance": 6,
-      "energy": 16,
       "classRequirements": {
         "darkLord": 1
       },
@@ -1736,7 +1872,9 @@
       "displayName": {
         "en": "Chain Drive"
       },
-      "level": 150,
+      "requirements": {
+        "level": 150
+      },
       "mana": 15,
       "abilityGauge": 20,
       "distance": 4,
@@ -1752,7 +1890,9 @@
       "displayName": {
         "en": "Dark Side"
       },
-      "level": 180,
+      "requirements": {
+        "level": 180
+      },
       "mana": 70,
       "distance": 4,
       "classRequirements": {
@@ -1766,7 +1906,9 @@
       "displayName": {
         "en": "Dragon Roar"
       },
-      "level": 150,
+      "requirements": {
+        "level": 150
+      },
       "mana": 50,
       "abilityGauge": 30,
       "distance": 3,
@@ -1781,7 +1923,9 @@
       "displayName": {
         "en": "Dragon Slasher"
       },
-      "level": 200,
+      "requirements": {
+        "level": 200
+      },
       "mana": 100,
       "abilityGauge": 100,
       "distance": 4,
@@ -1796,11 +1940,13 @@
       "displayName": {
         "en": "Ignore Defense"
       },
-      "level": 120,
+      "requirements": {
+        "level": 120
+      },
+      "energyPerLevel": 80,
       "mana": 50,
       "abilityGauge": 10,
       "distance": 3,
-      "energy": 80,
       "classRequirements": {
         "rageFighter": 1
       },
@@ -1812,11 +1958,13 @@
       "displayName": {
         "en": "Increase Health"
       },
-      "level": 80,
+      "requirements": {
+        "level": 80
+      },
+      "energyPerLevel": 35,
       "mana": 50,
       "abilityGauge": 10,
       "distance": 7,
-      "energy": 35,
       "classRequirements": {
         "rageFighter": 1
       },
@@ -1828,11 +1976,13 @@
       "displayName": {
         "en": "Increase Block"
       },
-      "level": 50,
+      "requirements": {
+        "level": 50
+      },
+      "energyPerLevel": 30,
       "mana": 50,
       "abilityGauge": 10,
       "distance": 7,
-      "energy": 30,
       "classRequirements": {
         "rageFighter": 1
       },
@@ -2425,7 +2575,9 @@
       "displayName": {
         "en": "Rageful Blow Strengthener"
       },
-      "level": 170,
+      "requirements": {
+        "level": 170
+      },
       "damage": 22,
       "mana": 25,
       "abilityGauge": 22,
@@ -2461,7 +2613,9 @@
       "displayName": {
         "en": "Rageful Blow Mastery"
       },
-      "level": 170,
+      "requirements": {
+        "level": 170
+      },
       "damage": 1,
       "mana": 50,
       "abilityGauge": 30,
@@ -2511,7 +2665,9 @@
       "displayName": {
         "en": "Slash Strengthener"
       },
-      "level": 160,
+      "requirements": {
+        "level": 160
+      },
       "damage": 22,
       "mana": 15,
       "abilityGauge": 13,
@@ -2531,7 +2687,9 @@
       "displayName": {
         "en": "Strike of Destruction Strengthener"
       },
-      "level": 29285,
+      "requirements": {
+        "level": 29285
+      },
       "mana": 30,
       "abilityGauge": 24,
       "distance": 5,
@@ -2568,7 +2726,9 @@
       "displayName": {
         "en": "Death Stab Proficiency"
       },
-      "level": 160,
+      "requirements": {
+        "level": 160
+      },
       "damage": 7,
       "mana": 30,
       "abilityGauge": 26,
@@ -2587,7 +2747,9 @@
       "displayName": {
         "en": "Strike of Destruction Proficiency"
       },
-      "level": 121,
+      "requirements": {
+        "level": 121
+      },
       "damage": 7,
       "mana": 30,
       "abilityGauge": 24,
@@ -2624,7 +2786,9 @@
       "displayName": {
         "en": "Death Stab Mastery"
       },
-      "level": 160,
+      "requirements": {
+        "level": 160
+      },
       "damage": 7,
       "mana": 30,
       "abilityGauge": 26,
@@ -2643,7 +2807,9 @@
       "displayName": {
         "en": "Strike of Destruction Mastery"
       },
-      "level": 100,
+      "requirements": {
+        "level": 100
+      },
       "damage": 1,
       "mana": 30,
       "abilityGauge": 24,
@@ -2843,7 +3009,9 @@
       "displayName": {
         "en": "Swell Life Strengthener"
       },
-      "level": 120,
+      "requirements": {
+        "level": 120
+      },
       "damage": 7,
       "mana": 24,
       "abilityGauge": 26,
@@ -2916,7 +3084,9 @@
       "displayName": {
         "en": "Swell Life Proficiency"
       },
-      "level": 120,
+      "requirements": {
+        "level": 120
+      },
       "damage": 7,
       "mana": 26,
       "abilityGauge": 28,
@@ -2969,7 +3139,9 @@
       "displayName": {
         "en": "Swell Life Mastery"
       },
-      "level": 120,
+      "requirements": {
+        "level": 120
+      },
       "damage": 7,
       "mana": 28,
       "abilityGauge": 30,
@@ -3194,11 +3366,13 @@
       "displayName": {
         "en": "Flame Strengthener"
       },
-      "level": 35,
+      "requirements": {
+        "level": 35
+      },
+      "energyPerLevel": 100,
       "damage": 4,
       "mana": 55,
       "distance": 6,
-      "energy": 100,
       "brand": 5,
       "classRequirements": {
         "darkWizard": 3
@@ -3214,11 +3388,13 @@
       "displayName": {
         "en": "Lightning Strengthener"
       },
-      "level": 13,
+      "requirements": {
+        "level": 13
+      },
+      "energyPerLevel": 100,
       "damage": 4,
       "mana": 20,
       "distance": 6,
-      "energy": 100,
       "brand": 3,
       "classRequirements": {
         "darkWizard": 3
@@ -3234,11 +3410,13 @@
       "displayName": {
         "en": "Expansion of Wizardry Strengthener"
       },
-      "level": 29285,
+      "requirements": {
+        "level": 29285
+      },
+      "energyPerLevel": 118,
       "mana": 220,
       "abilityGauge": 55,
       "distance": 6,
-      "energy": 118,
       "brand": 233,
       "classRequirements": {
         "darkWizard": 3
@@ -3255,10 +3433,12 @@
       "displayName": {
         "en": "Inferno Strengthener"
       },
-      "level": 88,
+      "requirements": {
+        "level": 88
+      },
+      "energyPerLevel": 200,
       "damage": 22,
       "mana": 220,
-      "energy": 200,
       "brand": 14,
       "classRequirements": {
         "darkWizard": 3
@@ -3274,11 +3454,13 @@
       "displayName": {
         "en": "Blast Strengthener"
       },
-      "level": 80,
+      "requirements": {
+        "level": 80
+      },
+      "energyPerLevel": 150,
       "damage": 4,
       "mana": 165,
       "distance": 3,
-      "energy": 150,
       "brand": 13,
       "classRequirements": {
         "darkWizard": 3
@@ -3294,12 +3476,14 @@
       "displayName": {
         "en": "Expansion of Wizardry Mastery"
       },
-      "level": 220,
+      "requirements": {
+        "level": 220
+      },
+      "energyPerLevel": 118,
       "damage": 1,
       "mana": 220,
       "abilityGauge": 55,
       "distance": 6,
-      "energy": 118,
       "brand": 380,
       "classRequirements": {
         "darkWizard": 3
@@ -3315,11 +3499,13 @@
       "displayName": {
         "en": "Poison Strengthener"
       },
-      "level": 30,
+      "requirements": {
+        "level": 30
+      },
+      "energyPerLevel": 100,
       "damage": 3,
       "mana": 46,
       "distance": 6,
-      "energy": 100,
       "brand": 1,
       "classRequirements": {
         "darkWizard": 3
@@ -3335,11 +3521,13 @@
       "displayName": {
         "en": "Evil Spirit Strengthener"
       },
-      "level": 50,
+      "requirements": {
+        "level": 50
+      },
+      "energyPerLevel": 100,
       "damage": 3,
       "mana": 108,
       "distance": 6,
-      "energy": 100,
       "brand": 9,
       "classRequirements": {
         "darkWizard": 3
@@ -3354,7 +3542,9 @@
       "displayName": {
         "en": "Magic Mastery"
       },
-      "level": 50,
+      "requirements": {
+        "level": 50
+      },
       "damage": 22,
       "classRequirements": {
         "darkWizard": 3
@@ -3369,12 +3559,14 @@
       "displayName": {
         "en": "Decay Strengthener"
       },
-      "level": 96,
+      "requirements": {
+        "level": 96
+      },
+      "energyPerLevel": 243,
       "damage": 22,
       "mana": 120,
       "abilityGauge": 10,
       "distance": 6,
-      "energy": 243,
       "brand": 38,
       "classRequirements": {
         "darkWizard": 3
@@ -3390,10 +3582,12 @@
       "displayName": {
         "en": "Hellfire Strengthener"
       },
-      "level": 60,
+      "requirements": {
+        "level": 60
+      },
+      "energyPerLevel": 100,
       "damage": 3,
       "mana": 176,
-      "energy": 100,
       "brand": 10,
       "classRequirements": {
         "darkWizard": 3
@@ -3409,11 +3603,13 @@
       "displayName": {
         "en": "Ice Strengthener"
       },
-      "level": 25,
+      "requirements": {
+        "level": 25
+      },
+      "energyPerLevel": 100,
       "damage": 3,
       "mana": 42,
       "distance": 6,
-      "energy": 100,
       "brand": 7,
       "classRequirements": {
         "darkWizard": 3
@@ -3431,11 +3627,13 @@
         "es": "Reforzador de Meteorito",
         "pt": "Reforço de Meteoro"
       },
-      "level": 21,
+      "requirements": {
+        "level": 21
+      },
+      "energyPerLevel": 100,
       "damage": 4,
       "mana": 13,
       "distance": 6,
-      "energy": 100,
       "brand": 2,
       "classRequirements": {
         "darkWizard": 3
@@ -3451,12 +3649,14 @@
       "displayName": {
         "en": "Ice Storm Strengthener"
       },
-      "level": 93,
+      "requirements": {
+        "level": 93
+      },
+      "energyPerLevel": 223,
       "damage": 22,
       "mana": 110,
       "abilityGauge": 5,
       "distance": 6,
-      "energy": 223,
       "brand": 39,
       "classRequirements": {
         "darkWizard": 3
@@ -3472,12 +3672,14 @@
       "displayName": {
         "en": "Nova Strengthener"
       },
-      "level": 100,
+      "requirements": {
+        "level": 100
+      },
+      "energyPerLevel": 258,
       "damage": 22,
       "mana": 198,
       "abilityGauge": 49,
       "distance": 6,
-      "energy": 258,
       "brand": 40,
       "classRequirements": {
         "darkWizard": 3
@@ -3493,12 +3695,14 @@
       "displayName": {
         "en": "Ice Storm Mastery"
       },
-      "level": 93,
+      "requirements": {
+        "level": 93
+      },
+      "energyPerLevel": 223,
       "damage": 1,
       "mana": 110,
       "abilityGauge": 5,
       "distance": 6,
-      "energy": 223,
       "brand": 391,
       "classRequirements": {
         "darkWizard": 3
@@ -3515,11 +3719,13 @@
         "es": "Maestría de Meteorito",
         "pt": "Maestria de Meteoro"
       },
-      "level": 21,
+      "requirements": {
+        "level": 21
+      },
+      "energyPerLevel": 100,
       "damage": 1,
       "mana": 14,
       "distance": 6,
-      "energy": 100,
       "brand": 390,
       "classRequirements": {
         "darkWizard": 3
@@ -3536,12 +3742,14 @@
         "es": "Reforzador de Lanzamiento de Nova",
         "pt": "Reforço de Lançamento de nova"
       },
-      "level": 100,
+      "requirements": {
+        "level": 100
+      },
+      "energyPerLevel": 258,
       "damage": 22,
       "mana": 198,
       "abilityGauge": 49,
       "distance": 6,
-      "energy": 258,
       "brand": 58,
       "classRequirements": {
         "darkWizard": 3
@@ -3641,12 +3849,14 @@
       "displayName": {
         "en": "Soul Barrier Strengthener"
       },
-      "level": 77,
+      "requirements": {
+        "level": 77
+      },
+      "energyPerLevel": 126,
       "damage": 7,
       "mana": 77,
       "abilityGauge": 24,
       "distance": 6,
-      "energy": 126,
       "brand": 16,
       "classRequirements": {
         "darkWizard": 3
@@ -3662,12 +3872,14 @@
       "displayName": {
         "en": "Soul Barrier Proficiency"
       },
-      "level": 77,
+      "requirements": {
+        "level": 77
+      },
+      "energyPerLevel": 126,
       "damage": 10,
       "mana": 84,
       "abilityGauge": 26,
       "distance": 6,
-      "energy": 126,
       "brand": 403,
       "classRequirements": {
         "darkWizard": 3
@@ -3698,12 +3910,14 @@
       "displayName": {
         "en": "Soul Barrier Mastery"
       },
-      "level": 77,
+      "requirements": {
+        "level": 77
+      },
+      "energyPerLevel": 126,
       "damage": 7,
       "mana": 92,
       "abilityGauge": 28,
       "distance": 6,
-      "energy": 126,
       "brand": 404,
       "classRequirements": {
         "darkWizard": 3
@@ -3766,7 +3980,9 @@
         "es": "Reforzador de Disparo Múltiple",
         "pt": "Reforço de Multidisparo"
       },
-      "level": 100,
+      "requirements": {
+        "level": 100
+      },
       "damage": 22,
       "mana": 11,
       "abilityGauge": 7,
@@ -3800,11 +4016,13 @@
       "displayName": {
         "en": "Heal Strengthener"
       },
-      "level": 8,
+      "requirements": {
+        "level": 8
+      },
+      "energyPerLevel": 100,
       "damage": 22,
       "mana": 22,
       "distance": 6,
-      "energy": 100,
       "brand": 26,
       "classRequirements": {
         "fairyElf": 3
@@ -3838,7 +4056,9 @@
       "displayName": {
         "en": "Summoned Monster Strengthener (1)"
       },
-      "level": 41,
+      "requirements": {
+        "level": 41
+      },
       "damage": 16,
       "classRequirements": {
         "fairyElf": 3
@@ -3852,7 +4072,9 @@
       "displayName": {
         "en": "Penetration Strengthener"
       },
-      "level": 130,
+      "requirements": {
+        "level": 130
+      },
       "damage": 3,
       "mana": 10,
       "abilityGauge": 11,
@@ -3872,11 +4094,13 @@
       "displayName": {
         "en": "Defense Increase Strengthener"
       },
-      "level": 13,
+      "requirements": {
+        "level": 13
+      },
+      "energyPerLevel": 100,
       "damage": 22,
       "mana": 33,
       "distance": 6,
-      "energy": 100,
       "brand": 27,
       "classRequirements": {
         "fairyElf": 3
@@ -3909,7 +4133,9 @@
       "displayName": {
         "en": "Summoned Monster Strengthener (2)"
       },
-      "level": 41,
+      "requirements": {
+        "level": 41
+      },
       "damage": 16,
       "classRequirements": {
         "fairyElf": 3
@@ -3923,11 +4149,13 @@
       "displayName": {
         "en": "Attack Increase Strengthener"
       },
-      "level": 18,
+      "requirements": {
+        "level": 18
+      },
+      "energyPerLevel": 100,
       "damage": 22,
       "mana": 44,
       "distance": 6,
-      "energy": 100,
       "brand": 28,
       "classRequirements": {
         "fairyElf": 3
@@ -3958,11 +4186,13 @@
       "displayName": {
         "en": "Attack Increase Mastery"
       },
-      "level": 18,
+      "requirements": {
+        "level": 18
+      },
+      "energyPerLevel": 100,
       "damage": 22,
       "mana": 48,
       "distance": 6,
-      "energy": 100,
       "brand": 420,
       "classRequirements": {
         "fairyElf": 3
@@ -3979,11 +4209,13 @@
       "displayName": {
         "en": "Defense Increase Mastery"
       },
-      "level": 13,
+      "requirements": {
+        "level": 13
+      },
+      "energyPerLevel": 100,
       "damage": 22,
       "mana": 36,
       "distance": 6,
-      "energy": 100,
       "brand": 417,
       "classRequirements": {
         "fairyElf": 3
@@ -4036,11 +4268,13 @@
       "displayName": {
         "en": "Party Healing"
       },
+      "requirements": {
+        "energy": 100
+      },
       "mana": 66,
       "abilityGauge": 12,
       "distance": 6,
       "delay": 10000,
-      "energy": 100,
       "classRequirements": {
         "fairyElf": 3
       },
@@ -4074,7 +4308,9 @@
       "displayName": {
         "en": "Summoned Monster Strengthener (3)"
       },
-      "level": 41,
+      "requirements": {
+        "level": 41
+      },
       "damage": 16,
       "classRequirements": {
         "fairyElf": 3
@@ -4088,12 +4324,14 @@
       "displayName": {
         "en": "Party Healing Strengthener"
       },
+      "requirements": {
+        "energy": 100
+      },
       "damage": 22,
       "mana": 72,
       "abilityGauge": 13,
       "distance": 6,
       "delay": 10000,
-      "energy": 100,
       "brand": 426,
       "classRequirements": {
         "fairyElf": 3
@@ -4109,11 +4347,13 @@
       "displayName": {
         "en": "Bless"
       },
+      "requirements": {
+        "energy": 100
+      },
       "mana": 108,
       "abilityGauge": 18,
       "distance": 6,
       "delay": 3000,
-      "energy": 100,
       "classRequirements": {
         "fairyElf": 3
       },
@@ -4131,7 +4371,9 @@
         "es": "Maestría de Disparo Múltiple",
         "pt": "Maestria de Multidisparo"
       },
-      "level": 100,
+      "requirements": {
+        "level": 100
+      },
       "damage": 1,
       "mana": 12,
       "abilityGauge": 8,
@@ -4149,9 +4391,11 @@
       "displayName": {
         "en": "Summon Satyros"
       },
+      "requirements": {
+        "energy": 280
+      },
       "mana": 525,
       "abilityGauge": 52,
-      "energy": 280,
       "classRequirements": {
         "fairyElf": 3
       },
@@ -4164,12 +4408,14 @@
       "displayName": {
         "en": "Bless Strengthener"
       },
+      "requirements": {
+        "energy": 100
+      },
       "damage": 10,
       "mana": 118,
       "abilityGauge": 20,
       "distance": 6,
       "delay": 3000,
-      "energy": 100,
       "brand": 430,
       "classRequirements": {
         "fairyElf": 3
@@ -4288,7 +4534,9 @@
       "displayName": {
         "en": "Infinity Arrow Strengthener"
       },
-      "level": 220,
+      "requirements": {
+        "level": 220
+      },
       "damage": 1,
       "mana": 55,
       "abilityGauge": 11,
@@ -4469,12 +4717,14 @@
       "displayName": {
         "en": "Sleep Strengthener"
       },
-      "level": 40,
+      "requirements": {
+        "level": 40
+      },
+      "energyPerLevel": 100,
       "damage": 1,
       "mana": 30,
       "abilityGauge": 7,
       "distance": 6,
-      "energy": 100,
       "brand": 219,
       "classRequirements": {
         "summoner": 3
@@ -4489,11 +4739,13 @@
       "displayName": {
         "en": "Chain Lightning Strengthener"
       },
-      "level": 75,
+      "requirements": {
+        "level": 75
+      },
+      "energyPerLevel": 75,
       "damage": 22,
       "mana": 103,
       "distance": 6,
-      "energy": 75,
       "brand": 215,
       "classRequirements": {
         "summoner": 3
@@ -4509,12 +4761,14 @@
       "displayName": {
         "en": "Lightning Shock Strengthener"
       },
-      "level": 93,
+      "requirements": {
+        "level": 93
+      },
+      "energyPerLevel": 216,
       "damage": 22,
       "mana": 125,
       "abilityGauge": 10,
       "distance": 6,
-      "energy": 216,
       "brand": 230,
       "classRequirements": {
         "summoner": 3
@@ -4543,11 +4797,13 @@
       "displayName": {
         "en": "Drain Life Strengthener"
       },
-      "level": 35,
+      "requirements": {
+        "level": 35
+      },
+      "energyPerLevel": 93,
       "damage": 22,
       "mana": 57,
       "distance": 6,
-      "energy": 93,
       "brand": 214,
       "classRequirements": {
         "summoner": 3
@@ -4561,13 +4817,15 @@
       "displayName": {
         "en": "Weakness Strengthener"
       },
-      "level": 93,
+      "requirements": {
+        "level": 93
+      },
+      "energyPerLevel": 173,
       "damage": 3,
       "mana": 55,
       "abilityGauge": 17,
       "distance": 6,
       "delay": 4000,
-      "energy": 173,
       "brand": 221,
       "classRequirements": {
         "summoner": 3
@@ -4582,13 +4840,15 @@
       "displayName": {
         "en": "Innovation Strengthener"
       },
-      "level": 111,
+      "requirements": {
+        "level": 111
+      },
+      "energyPerLevel": 201,
       "damage": 3,
       "mana": 77,
       "abilityGauge": 17,
       "distance": 6,
       "delay": 4000,
-      "energy": 201,
       "brand": 222,
       "classRequirements": {
         "summoner": 3
@@ -4603,11 +4863,13 @@
       "displayName": {
         "en": "Blind"
       },
+      "requirements": {
+        "energy": 201
+      },
       "mana": 115,
       "abilityGauge": 25,
       "distance": 3,
       "delay": 10000,
-      "energy": 201,
       "classRequirements": {
         "summoner": 3
       },
@@ -4621,11 +4883,13 @@
       "displayName": {
         "en": "Drain Life Mastery"
       },
-      "level": 35,
+      "requirements": {
+        "level": 35
+      },
+      "energyPerLevel": 93,
       "damage": 17,
       "mana": 62,
       "distance": 6,
-      "energy": 93,
       "brand": 458,
       "classRequirements": {
         "summoner": 3
@@ -4642,12 +4906,14 @@
         "es": "Reforzador de Cegar",
         "pt": "Reforço de Cegueira"
       },
+      "requirements": {
+        "energy": 201
+      },
       "damage": 1,
       "mana": 126,
       "abilityGauge": 27,
       "distance": 3,
       "delay": 10000,
-      "energy": 201,
       "brand": 461,
       "classRequirements": {
         "summoner": 3
@@ -4716,13 +4982,15 @@
       "displayName": {
         "en": "Berserker Strengthener"
       },
-      "level": 83,
+      "requirements": {
+        "level": 83
+      },
+      "energyPerLevel": 181,
       "damage": 7,
       "mana": 150,
       "abilityGauge": 75,
       "distance": 5,
       "delay": 5000,
-      "energy": 181,
       "brand": 218,
       "classRequirements": {
         "summoner": 3
@@ -4738,13 +5006,15 @@
       "displayName": {
         "en": "Berserker Proficiency"
       },
-      "level": 83,
+      "requirements": {
+        "level": 83
+      },
+      "energyPerLevel": 181,
       "damage": 7,
       "mana": 165,
       "abilityGauge": 82,
       "distance": 5,
       "delay": 5000,
-      "energy": 181,
       "brand": 469,
       "classRequirements": {
         "summoner": 3
@@ -4773,13 +5043,15 @@
       "displayName": {
         "en": "Berserker Mastery"
       },
-      "level": 83,
+      "requirements": {
+        "level": 83
+      },
+      "energyPerLevel": 181,
       "damage": 10,
       "mana": 181,
       "abilityGauge": 90,
       "distance": 5,
       "delay": 5000,
-      "energy": 181,
       "brand": 470,
       "classRequirements": {
         "summoner": 3
@@ -4871,11 +5143,13 @@
       "displayName": {
         "en": "Lightning Strengthener"
       },
-      "level": 13,
+      "requirements": {
+        "level": 13
+      },
+      "energyPerLevel": 100,
       "damage": 3,
       "mana": 20,
       "distance": 6,
-      "energy": 100,
       "brand": 3,
       "classRequirements": {
         "magicGladiator": 3
@@ -4909,10 +5183,12 @@
       "displayName": {
         "en": "Power Slash Strengthener"
       },
+      "requirements": {
+        "energy": 100
+      },
       "damage": 3,
       "mana": 15,
       "distance": 5,
-      "energy": 100,
       "brand": 56,
       "classRequirements": {
         "magicGladiator": 3
@@ -4928,11 +5204,13 @@
       "displayName": {
         "en": "Flame Strengthener"
       },
-      "level": 35,
+      "requirements": {
+        "level": 35
+      },
+      "energyPerLevel": 100,
       "damage": 3,
       "mana": 55,
       "distance": 6,
-      "energy": 100,
       "brand": 5,
       "classRequirements": {
         "magicGladiator": 3
@@ -4948,11 +5226,13 @@
       "displayName": {
         "en": "Blast Strengthener"
       },
-      "level": 80,
+      "requirements": {
+        "level": 80
+      },
+      "energyPerLevel": 150,
       "damage": 3,
       "mana": 165,
       "distance": 3,
-      "energy": 150,
       "brand": 13,
       "classRequirements": {
         "magicGladiator": 3
@@ -4982,10 +5262,12 @@
       "displayName": {
         "en": "Inferno Strengthener"
       },
-      "level": 88,
+      "requirements": {
+        "level": 88
+      },
+      "energyPerLevel": 200,
       "damage": 22,
       "mana": 220,
-      "energy": 200,
       "brand": 14,
       "classRequirements": {
         "magicGladiator": 3
@@ -5001,11 +5283,13 @@
       "displayName": {
         "en": "Evil Spirit Strengthener"
       },
-      "level": 50,
+      "requirements": {
+        "level": 50
+      },
+      "energyPerLevel": 100,
       "damage": 3,
       "mana": 108,
       "distance": 6,
-      "energy": 100,
       "brand": 9,
       "classRequirements": {
         "magicGladiator": 3
@@ -5034,11 +5318,13 @@
       "displayName": {
         "en": "Ice Strengthener"
       },
-      "level": 25,
+      "requirements": {
+        "level": 25
+      },
+      "energyPerLevel": 100,
       "damage": 3,
       "mana": 42,
       "distance": 6,
-      "energy": 100,
       "brand": 7,
       "classRequirements": {
         "magicGladiator": 3
@@ -5076,11 +5362,13 @@
         "es": "Maestría de Hielo",
         "pt": "Maestria de gelo"
       },
-      "level": 25,
+      "requirements": {
+        "level": 25
+      },
+      "energyPerLevel": 100,
       "damage": 1,
       "mana": 46,
       "distance": 6,
-      "energy": 100,
       "brand": 489,
       "classRequirements": {
         "magicGladiator": 3
@@ -5153,11 +5441,13 @@
         "es": "Prisión de Tierra",
         "pt": "Prisão da Terra"
       },
+      "requirements": {
+        "energy": 127
+      },
       "damage": 26,
       "mana": 180,
       "abilityGauge": 15,
       "delay": 10000,
-      "energy": 127,
       "classRequirements": {
         "darkWizard": 3,
         "magicGladiator": 3
@@ -5175,12 +5465,14 @@
         "es": "Reforzador de Tormenta Colosal",
         "pt": "Reforço de Tempestade gigante"
       },
-      "level": 220,
+      "requirements": {
+        "level": 220
+      },
+      "energyPerLevel": 118,
       "damage": 22,
       "mana": 132,
       "abilityGauge": 11,
       "distance": 6,
-      "energy": 118,
       "brand": 237,
       "classRequirements": {
         "magicGladiator": 3
@@ -5198,11 +5490,13 @@
         "es": "Reforzador de Prisión de Tierra",
         "pt": "Reforço de Prisão da Terra"
       },
+      "requirements": {
+        "energy": 127
+      },
       "damage": 22,
       "mana": 198,
       "abilityGauge": 17,
       "delay": 10000,
-      "energy": 127,
       "brand": 495,
       "classRequirements": {
         "darkWizard": 3,
@@ -5277,11 +5571,13 @@
       "displayName": {
         "en": "Fire Burst Strengthener"
       },
-      "level": 74,
+      "requirements": {
+        "level": 74
+      },
+      "energyPerLevel": 20,
       "damage": 3,
       "mana": 25,
       "distance": 6,
-      "energy": 20,
       "brand": 61,
       "classRequirements": {
         "darkLord": 3
@@ -5326,12 +5622,14 @@
       "displayName": {
         "en": "Critical DMG Increase PowUp"
       },
-      "level": 82,
+      "requirements": {
+        "level": 82,
+        "leadership": 300
+      },
+      "energyPerLevel": 25,
       "damage": 3,
       "mana": 75,
       "abilityGauge": 75,
-      "energy": 25,
-      "charisma": 300,
       "brand": 64,
       "classRequirements": {
         "darkLord": 3
@@ -5380,11 +5678,13 @@
       "displayName": {
         "en": "Fire Burst Mastery"
       },
-      "level": 74,
+      "requirements": {
+        "level": 74
+      },
+      "energyPerLevel": 20,
       "damage": 1,
       "mana": 27,
       "distance": 6,
-      "energy": 20,
       "brand": 508,
       "classRequirements": {
         "darkLord": 3
@@ -5398,12 +5698,14 @@
       "displayName": {
         "en": "Critical DMG Increase PowUp (2)"
       },
-      "level": 82,
+      "requirements": {
+        "level": 82,
+        "leadership": 300
+      },
+      "energyPerLevel": 25,
       "damage": 10,
       "mana": 82,
       "abilityGauge": 82,
-      "energy": 25,
-      "charisma": 300,
       "brand": 511,
       "classRequirements": {
         "darkLord": 3
@@ -5437,12 +5739,14 @@
       "displayName": {
         "en": "Critical DMG Increase PowUp (3)"
       },
-      "level": 82,
+      "requirements": {
+        "level": 82,
+        "leadership": 300
+      },
+      "energyPerLevel": 25,
       "damage": 7,
       "mana": 100,
       "abilityGauge": 100,
-      "energy": 25,
-      "charisma": 300,
       "brand": 515,
       "classRequirements": {
         "darkLord": 3
@@ -5458,13 +5762,15 @@
       "displayName": {
         "en": "Fire Scream Strengthener"
       },
-      "level": 102,
+      "requirements": {
+        "level": 102,
+        "leadership": 70
+      },
+      "energyPerLevel": 32,
       "damage": 22,
       "mana": 45,
       "abilityGauge": 11,
       "distance": 6,
-      "energy": 32,
-      "charisma": 70,
       "brand": 78,
       "classRequirements": {
         "darkLord": 3
@@ -5479,13 +5785,15 @@
       "displayName": {
         "en": "Electric Spark Strengthener"
       },
-      "level": 92,
+      "requirements": {
+        "level": 92,
+        "leadership": 340
+      },
+      "energyPerLevel": 29,
       "damage": 3,
       "abilityGauge": 150,
       "distance": 10,
       "delay": 5000,
-      "energy": 29,
-      "charisma": 340,
       "brand": 65,
       "classRequirements": {
         "darkLord": 3
@@ -5500,13 +5808,15 @@
       "displayName": {
         "en": "Fire Scream Mastery"
       },
-      "level": 102,
+      "requirements": {
+        "level": 102,
+        "leadership": 70
+      },
+      "energyPerLevel": 32,
       "damage": 5,
       "mana": 49,
       "abilityGauge": 12,
       "distance": 6,
-      "energy": 32,
-      "charisma": 70,
       "brand": 518,
       "classRequirements": {
         "darkLord": 3
@@ -5539,11 +5849,13 @@
       "displayName": {
         "en": "Critical Damage Increase Mastery"
       },
+      "requirements": {
+        "leadership": 300,
+        "energy": 25
+      },
       "damage": 1,
       "mana": 110,
       "abilityGauge": 110,
-      "energy": 25,
-      "charisma": 300,
       "brand": 517,
       "classRequirements": {
         "darkLord": 3
@@ -5559,12 +5871,14 @@
       "displayName": {
         "en": "Chaotic Diseier Strengthener"
       },
-      "level": 100,
+      "requirements": {
+        "level": 100
+      },
+      "energyPerLevel": 16,
       "damage": 22,
       "mana": 75,
       "abilityGauge": 22,
       "distance": 6,
-      "energy": 16,
       "brand": 238,
       "classRequirements": {
         "darkLord": 3
@@ -5914,7 +6228,9 @@
       "displayName": {
         "en": "Chain Drive Strengthener"
       },
-      "level": 150,
+      "requirements": {
+        "level": 150
+      },
       "damage": 22,
       "mana": 22,
       "abilityGauge": 22,
@@ -5935,7 +6251,9 @@
       "displayName": {
         "en": "Dark Side Strengthener"
       },
-      "level": 180,
+      "requirements": {
+        "level": 180
+      },
       "damage": 22,
       "mana": 84,
       "distance": 4,
@@ -5954,7 +6272,9 @@
       "displayName": {
         "en": "Dragon Roar Strengthener"
       },
-      "level": 150,
+      "requirements": {
+        "level": 150
+      },
       "damage": 22,
       "mana": 60,
       "abilityGauge": 33,
@@ -5975,7 +6295,9 @@
       "displayName": {
         "en": "Dragon Roar Mastery"
       },
-      "level": 150,
+      "requirements": {
+        "level": 150
+      },
       "damage": 1,
       "mana": 66,
       "abilityGauge": 36,
@@ -5997,7 +6319,9 @@
       "displayName": {
         "en": "Chain Drive Mastery"
       },
-      "level": 150,
+      "requirements": {
+        "level": 150
+      },
       "damage": 1,
       "mana": 24,
       "abilityGauge": 22,
@@ -6019,7 +6343,9 @@
       "displayName": {
         "en": "Dark Side Mastery"
       },
-      "level": 180,
+      "requirements": {
+        "level": 180
+      },
       "mana": 92,
       "distance": 6,
       "brand": 559,
@@ -6037,7 +6363,9 @@
       "displayName": {
         "en": "Dragon Slasher Strengthener"
       },
-      "level": 200,
+      "requirements": {
+        "level": 200
+      },
       "damage": 1,
       "mana": 110,
       "abilityGauge": 110,
@@ -6073,7 +6401,9 @@
       "displayName": {
         "en": "Dragon Slasher Mastery"
       },
-      "level": 200,
+      "requirements": {
+        "level": 200
+      },
       "damage": 38,
       "mana": 121,
       "abilityGauge": 121,
@@ -6125,12 +6455,14 @@
       "displayName": {
         "en": "Def SuccessRate Increase PowUp"
       },
-      "level": 50,
+      "requirements": {
+        "level": 50
+      },
+      "energyPerLevel": 30,
       "damage": 22,
       "mana": 55,
       "abilityGauge": 11,
       "distance": 7,
-      "energy": 30,
       "brand": 268,
       "classRequirements": {
         "rageFighter": 3
@@ -6159,12 +6491,14 @@
       "displayName": {
         "en": "DefSuccessRate Increase Mastery"
       },
-      "level": 50,
+      "requirements": {
+        "level": 50
+      },
+      "energyPerLevel": 30,
       "damage": 22,
       "mana": 60,
       "abilityGauge": 12,
       "distance": 7,
-      "energy": 30,
       "brand": 569,
       "classRequirements": {
         "rageFighter": 3
@@ -6180,12 +6514,14 @@
       "displayName": {
         "en": "Stamina Increase Strengthener"
       },
-      "level": 80,
+      "requirements": {
+        "level": 80
+      },
+      "energyPerLevel": 35,
       "damage": 5,
       "mana": 55,
       "abilityGauge": 11,
       "distance": 7,
-      "energy": 35,
       "brand": 267,
       "classRequirements": {
         "rageFighter": 3

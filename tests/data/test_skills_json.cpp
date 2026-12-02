@@ -125,7 +125,17 @@ TEST_CASE("Skills.json: a number used twice or an unknown class stops the game, 
     CHECK(longName.issues.front().field == "skills[0].displayName.pt");
     CHECK(Read(R"({"number": 1, "displayName": {"en": ")" + std::string(49, 'a') + R"("}})").issues.empty());
     CHECK(FatalField(Read(R"({"number": 1, "displayName": {"pt": "Veneno"}})")) == "skills[0].displayName");
-    CHECK(FatalField(Read(R"({"number": 1, "displayName": "Poison", "level": 70000})")) == "skills[0].level");
+    CHECK(FatalField(Read(R"({"number": 1, "displayName": "Poison", "requirements": {"level": 70000}})")) ==
+          "skills[0].requirements.level");
+    // The energy is a requirement of a skill without a level and a factor of one with a level, never both.
+    CHECK(FatalField(Read(R"({"number": 1, "displayName": "A", "requirements": {"level": 10, "energy": 5}})")) ==
+          "skills[0].requirements.energy");
+    CHECK(FatalField(Read(R"({"number": 1, "displayName": "A", "energyPerLevel": 5})")) == "skills[0].energyPerLevel");
+    const ReadResult factor = Read(
+        R"({"number": 1, "displayName": "A", "requirements": {"level": 10, "leadership": 3}, "energyPerLevel": 5})");
+    REQUIRE(factor.skills.size() == 1);
+    CHECK(factor.skills.front().attribute.Energy == 5);
+    CHECK(factor.skills.front().attribute.Charisma == 3);
     CHECK(FatalField(Read(R"({"number": 65536, "displayName": "Poison"})")) == "skills[0].number");
 }
 

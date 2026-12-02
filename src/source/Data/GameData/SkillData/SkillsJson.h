@@ -13,7 +13,7 @@
 //   { "formatVersion": 1,
 //     "skills": [
 //       { "number": 1, "displayName": {"en": "Poison", "es": "Veneno", "pt": "Veneno"},
-//         "level": 30, "damage": 12, "mana": 42, "distance": 6, "energy": 100,
+//         "requirements": {"level": 30}, "energyPerLevel": 100, "damage": 12, "mana": 42, "distance": 6,
 //         "classRequirements": {"darkWizard": 1, "magicGladiator": 1}, "isDamage": 2, "type": "debuff",
 //         "masteryType": "poison" } ] }
 //

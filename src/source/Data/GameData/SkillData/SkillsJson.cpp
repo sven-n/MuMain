@@ -28,6 +28,10 @@ constexpr const char* Number = "number";
 constexpr const char* DisplayName = "displayName";
 constexpr const char* DutyClassRequirements = "dutyClassRequirements";
 constexpr const char* ClassRequirements = "classRequirements";
+constexpr const char* Requirements = "requirements";
+constexpr const char* Energy = "energy";
+constexpr const char* EnergyPerLevel = "energyPerLevel";
+constexpr const char* Level = "level";
 constexpr const char* Icon = "icon";
 constexpr const char* Atlas = "atlas";
 constexpr const char* Column = "column";
@@ -74,18 +78,25 @@ template <typename TAttribute, typename TVisit> void VisitNamedFields(TAttribute
     visit(NamedField{"masteryType", MasteryTypeNames, NoMasteryType}, skill.MasteryType);
 }
 
+// The requirements of a row as the items name them, in the file's order; the energy is the one of a skill without a
+// level (EnergyOf).
+template <typename TAttribute, typename TVisit> void VisitRequirements(TAttribute& skill, TVisit&& visit)
+{
+    visit("level", skill.Level);
+    visit("strength", skill.Strength);
+    visit("dexterity", skill.Dexterity);
+    visit("leadership", skill.Charisma);
+}
+
 // The fields of a row before its class requirements, in the file's order. TAttribute is SKILL_ATTRIBUTE or const
 // SKILL_ATTRIBUTE.
 template <typename TAttribute, typename TVisit> void VisitFieldsBeforeClasses(TAttribute& skill, TVisit&& visit)
 {
-    visit("level", skill.Level);
     visit("damage", skill.Damage);
     visit("mana", skill.Mana);
     visit("abilityGauge", skill.AbilityGuage);
     visit("distance", skill.Distance);
     visit("delay", skill.Delay);
-    visit("energy", skill.Energy);
-    visit("charisma", skill.Charisma);
     visit("brand", skill.SkillBrand);
     visit("killCount", skill.KillCount);
 }
@@ -95,8 +106,6 @@ template <typename TAttribute, typename TVisit> void VisitFieldsAfterClasses(TAt
 {
     visit("rank", skill.SkillRank);
     visit("magicIcon", skill.Magic_Icon);
-    visit("strength", skill.Strength);
-    visit("dexterity", skill.Dexterity);
     visit("itemSkill", skill.ItemSkill);
     visit("isDamage", skill.IsDamage);
     visit("effect", skill.Effect);
@@ -104,7 +113,12 @@ template <typename TAttribute, typename TVisit> void VisitFieldsAfterClasses(TAt
 
 Items::Json::KeySet MakeEntryKeys()
 {
-    Items::Json::KeySet keys{Keys::Number, Keys::DisplayName, Keys::DutyClassRequirements, Keys::ClassRequirements,
+    Items::Json::KeySet keys{Keys::Number,
+                             Keys::DisplayName,
+                             Keys::Requirements,
+                             Keys::EnergyPerLevel,
+                             Keys::DutyClassRequirements,
+                             Keys::ClassRequirements,
                              Keys::Icon};
     const SKILL_ATTRIBUTE skill{};
     const auto add = [&](const char* key, const auto&) { keys.insert(key); };
@@ -121,6 +135,20 @@ const Items::Json::KeySet& EntryKeys()
 }
 
 const Items::Json::KeySet IconKeys{Keys::Atlas, Keys::Column, Keys::Row};
+
+Items::Json::KeySet MakeRequirementKeys()
+{
+    Items::Json::KeySet keys{Keys::Energy};
+    const SKILL_ATTRIBUTE skill{};
+    VisitRequirements(skill, [&](const char* key, const auto&) { keys.insert(key); });
+    return keys;
+}
+
+const Items::Json::KeySet& RequirementKeys()
+{
+    static const Items::Json::KeySet keys = MakeRequirementKeys();
+    return keys;
+}
 
 void AddIssue(std::vector<ItemDataIssue>& issues, ItemDataIssueSeverity severity, const std::string& source,
               const std::string& field, const std::string& message)
@@ -167,6 +195,7 @@ public:
                 value = static_cast<Value>(number);
             }
         };
+        valid = valid && ReadRequirements(json, attribute);
         VisitFieldsBeforeClasses(attribute, readField);
         valid = valid && ReadDutyClasses(json, attribute) && ReadClasses(json, attribute);
         VisitFieldsAfterClasses(attribute, readField);
@@ -193,6 +222,62 @@ private:
             found == json.end() ? Missing : *found, field, low, high, value,
             [this](const std::string& name, const std::string& message)
             { AddIssue(m_issues, ItemDataIssueSeverity::Fatal, m_source, name, message); });
+    }
+
+    // "requirements" and "energyPerLevel": the energy is a requirement of a skill without a level, and for a skill with
+    // one the factor its needed energy grows with (CSkillManager::GetSkillInformation_Energy); both are
+    // SKILL_ATTRIBUTE::Energy.
+    bool ReadRequirements(const OrderedJson& json, SKILL_ATTRIBUTE& skill)
+    {
+        if (const auto found = json.find(Keys::Requirements); found != json.end())
+        {
+            if (!found->is_object())
+            {
+                return Fail(Keys::Requirements, R"(must be an object: {"level": 30, "strength": 100, ...})");
+            }
+            bool valid = true;
+            VisitRequirements(skill,
+                              [&](const char* key, auto& value)
+                              {
+                                  using Value = std::remove_reference_t<decltype(value)>;
+                                  int number = 0;
+                                  if (valid && found->contains(key))
+                                  {
+                                      valid =
+                                          ReadWhole(*found, Keys::Requirements, key, 0, HighestValue<Value>(), number);
+                                      value = static_cast<Value>(number);
+                                  }
+                              });
+            if (valid && found->contains(Keys::Energy))
+            {
+                if (skill.Level != 0)
+                {
+                    return Fail(std::string(Keys::Requirements) + "." + Keys::Energy,
+                                "is energyPerLevel for a skill with a level");
+                }
+                int energy = 0;
+                valid = ReadWhole(*found, Keys::Requirements, Keys::Energy, 0, HighestValue<int>(), energy);
+                skill.Energy = energy;
+            }
+            if (!valid || !WarnUnknown(*found, RequirementKeys(), std::string(Keys::Requirements) + "."))
+            {
+                return false;
+            }
+        }
+        if (json.contains(Keys::EnergyPerLevel))
+        {
+            if (skill.Level == 0)
+            {
+                return Fail(Keys::EnergyPerLevel, "needs a level in requirements; a skill without one needs energy");
+            }
+            int factor = 0;
+            if (!ReadWhole(json, "", Keys::EnergyPerLevel, 0, HighestValue<int>(), factor))
+            {
+                return false;
+            }
+            skill.Energy = factor;
+        }
+        return true;
     }
 
     // A named field: one of its names, or its missing value when left out.
@@ -375,6 +460,27 @@ OrderedJson WriteEntry(const SkillDefinition& definition)
             json[key] = value;
         }
     };
+    OrderedJson requirements = OrderedJson::object();
+    VisitRequirements(skill,
+                      [&](const char* key, const auto& value)
+                      {
+                          if (value != 0)
+                          {
+                              requirements[key] = value;
+                          }
+                      });
+    if (skill.Level == 0 && skill.Energy != 0)
+    {
+        requirements[Keys::Energy] = skill.Energy;
+    }
+    if (!requirements.empty())
+    {
+        json[Keys::Requirements] = std::move(requirements);
+    }
+    if (skill.Level != 0 && skill.Energy != 0)
+    {
+        json[Keys::EnergyPerLevel] = skill.Energy;
+    }
     VisitFieldsBeforeClasses(skill, writeField);
     if (std::any_of(std::begin(skill.RequireDutyClass), std::end(skill.RequireDutyClass),
                     [](BYTE duty) { return duty != 0; }))

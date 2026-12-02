@@ -14,11 +14,11 @@ message that names the entry and the field. The file replaces
     {
       "number": 1,
       "displayName": {"en": "Poison", "es": "Veneno", "pt": "Veneno"},
-      "level": 30,
+      "requirements": {"level": 30},
+      "energyPerLevel": 100,
       "damage": 12,
       "mana": 42,
       "distance": 6,
-      "energy": 100,
       "classRequirements": {"darkWizard": 1, "magicGladiator": 1},
       "isDamage": 2,
       "type": "debuff",
@@ -34,7 +34,8 @@ The entries are sorted by number. A field whose value is 0 is left out.
 |---|---|
 | `number` | The skill number the server sends (1 to 65535). The table has a row for every number up to the highest one in the file; a number without an entry reads as an empty row and is no skill. |
 | `displayName` | The name, in every language the game has; a language without one shows the English. A name longer than 49 letters is cut. |
-| `level`, `strength`, `dexterity`, `energy`, `charisma` | What the hero needs to use the skill. For a skill with a `level`, `energy` is a factor the needed energy grows with (SkillManager). |
+| `requirements` | What the hero needs to use the skill, named as the items name them: `level`, `strength`, `dexterity`, `leadership` and, for a skill without a `level`, `energy`. |
+| `energyPerLevel` | For a skill with a `level`: the factor the energy it needs grows with: 20 + factor × level × 4 / 100 (10 + ... for a Dark Knight, × 3 / 100 for Summon Explosion and Requiem). Only with a `level`. |
 | `damage` | The skill's damage; for a brand skill, how many seconds the skill it gives can be used. |
 | `mana`, `abilityGauge` | What a cast costs: mana and AG. |
 | `distance` | The range, in tiles. |
