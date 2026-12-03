@@ -2522,6 +2522,14 @@ public:
 
         // Between frames: no draw has recorded a pipeline of the old sample count yet.
         ApplyPendingSampleCount();
+        // Likewise when the frame extensions name another shader variant, or none: its shaders are loaded and the
+        // pipelines built again (a hitch, as for an anti-aliasing change).
+        if (const std::string_view named = mu::NamedShaderVariant(mu::FrameExtensions());
+            named != s_loadedShaderVariant)
+        {
+            s_loadedShaderVariant = named;
+            RebuildForSampleCount(s_sampleCount);
+        }
 
         ResolveDeferredFrameReadback();
 
@@ -8402,6 +8410,8 @@ private:
             mu::log::Get("render")->error("SDL_gpu -- shader loading failed; anti-aliasing stays at {}x",
                                           s_sampleCount);
             ReleaseShaders();
+            // The pipelines kept were built for the variant named before; LoadShaders already recorded the new name.
+            s_shaderVariantReady = false;
             return;
         }
 
