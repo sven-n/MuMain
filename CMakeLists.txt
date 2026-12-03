@@ -35,6 +35,9 @@ include(FetchContent)
 set(MU_SHADER_OUTPUT_DIR "${CMAKE_BINARY_DIR}/shaders")
 set(MU_SHADER_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/shaders")
 set(MU_SHADER_COMPILED_DIR "${MU_SHADER_SOURCE_DIR}/compiled")
+# The shaders' replaceable roles (colour roles, surface shading, ground light, tone map, grading): found through the
+# include path, so a variant's folder placed before it replaces them.
+set(MU_SHADER_ROLES_DIR "${MU_SHADER_SOURCE_DIR}/roles")
 set(MU_SHADER_VALIDATION_SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/cmake/ValidateShaderBlobs.cmake")
 set(MU_SHADER_COMPILATION_STAMP "${CMAKE_BINARY_DIR}/shader-compilation.config")
 add_compile_definitions(MU_SHADER_DIR="${MU_SHADER_OUTPUT_DIR}/")
@@ -100,7 +103,7 @@ if(MU_ENABLE_SHADER_COMPILATION)
         NEWLINE_STYLE UNIX)
 
     # Shared code the shaders #include; a change rebuilds every shader.
-    file(GLOB MU_SHADER_INCLUDES CONFIGURE_DEPENDS "${MU_SHADER_SOURCE_DIR}/*.hlsli")
+    file(GLOB MU_SHADER_INCLUDES CONFIGURE_DEPENDS "${MU_SHADER_SOURCE_DIR}/*.hlsli" "${MU_SHADER_ROLES_DIR}/*.hlsli")
 
     # A list, not a generator expression: an empty one adds no argument to DXC's command line, where an empty
     # generator expression would pass "".
@@ -130,7 +133,11 @@ if(MU_ENABLE_SHADER_COMPILATION)
         string(REGEX MATCHALL "#include \"[^\"]+\"" shader_includes "${shader_source}")
         foreach(shader_include IN LISTS shader_includes)
             string(REGEX REPLACE "#include \"([^\"]+)\"" "\\1" shader_include "${shader_include}")
-            file(READ "${MU_SHADER_SOURCE_DIR}/${shader_include}" include_source)
+            set(include_path "${MU_SHADER_SOURCE_DIR}/${shader_include}")
+            if(NOT EXISTS "${include_path}")
+                set(include_path "${MU_SHADER_ROLES_DIR}/${shader_include}")
+            endif()
+            file(READ "${include_path}" include_source)
             string(APPEND shader_source "${include_source}")
         endforeach()
         set(msl_flags)
@@ -140,7 +147,7 @@ if(MU_ENABLE_SHADER_COMPILATION)
 
         add_custom_command(
             OUTPUT "${spv}"
-            COMMAND "${GLSLANG_EXE}" -V -D -S "${stage}" -e main -o "${spv}" "${src}"
+            COMMAND "${GLSLANG_EXE}" -V -D -S "${stage}" -e main "-I${MU_SHADER_ROLES_DIR}" -o "${spv}" "${src}"
             DEPENDS "${src}" ${MU_SHADER_INCLUDES} "${MU_SHADER_COMPILATION_STAMP}" "${GLSLANG_EXE}"
             COMMENT "HLSL to SPIR-V: ${shader_name}.${stage}.hlsl"
             VERBATIM
@@ -154,7 +161,7 @@ if(MU_ENABLE_SHADER_COMPILATION)
         )
         add_custom_command(
             OUTPUT "${dxil}"
-            COMMAND "${DXC_EXE}" -T "${dxil_profile}" -E main ${MU_DXC_WARNING_FLAGS}
+            COMMAND "${DXC_EXE}" -T "${dxil_profile}" -E main ${MU_DXC_WARNING_FLAGS} -I "${MU_SHADER_ROLES_DIR}"
                 -D MU_D3D12_RAW_STORAGE_BUFFER=1 -Fo "${dxil}" "${src}"
             DEPENDS "${src}" ${MU_SHADER_INCLUDES} "${MU_SHADER_COMPILATION_STAMP}" "${DXC_EXE}"
             COMMENT "HLSL to DXIL: ${shader_name}.${stage}.hlsl"
@@ -163,7 +170,7 @@ if(MU_ENABLE_SHADER_COMPILATION)
         set(MU_SHADER_BLOBS "${MU_SHADER_BLOBS}" "${spv}" "${msl}" "${dxil}" PARENT_SCOPE)
     endfunction()
 
-    file(GLOB MU_SHADER_INCLUDES CONFIGURE_DEPENDS "${MU_SHADER_SOURCE_DIR}/*.hlsli")
+    file(GLOB MU_SHADER_INCLUDES CONFIGURE_DEPENDS "${MU_SHADER_SOURCE_DIR}/*.hlsli" "${MU_SHADER_ROLES_DIR}/*.hlsli")
     set(MU_SHADER_BLOBS)
     foreach(shader_stage IN LISTS MU_SHADER_STAGE_NAMES)
         string(REGEX REPLACE "\\.[^.]+$" "" shader_name "${shader_stage}")

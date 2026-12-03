@@ -21,6 +21,7 @@ SamplerState terrainSunSampler : register(s3, space2);
 #include "scene_lighting.hlsli"
 #include "dynamic_lighting.hlsli"
 #include "clouds.hlsli"
+#include "ground_light.hlsli"
 struct FSInput
 {
     float4 pos : SV_Position;
@@ -68,19 +69,7 @@ float4 main(FSInput input) : SV_Target
         cloud = CloudLight(input.worldPosition.xy, cloudParameters, cloudOffset.xy);
     }
     shadow.x *= 1.0 - sunShadowParameters.x * (1.0 - sunVisible);
-    const float3 painted = PaintedColor(input.color.rgb);
-    float3 ground = painted * shadow.x;
-    if (cloud < 1.0 && lightingParameters.y > 0.0)
-    {
-        // Cell centres: the terrain's 256 cells of 100 world units (TERRAIN_SIZE, TERRAIN_SCALE).
-        const float2 cellUv = (input.worldPosition.xy / 100.0 + 0.5) / 256.0;
-        // A branch that isn't uniform: Sample's implicit derivatives are undefined here, and WGSL rejects them.
-        const float3 direct = terrainSunLight.SampleLevel(terrainSunSampler, cellUv, 0).rgb;
-        // The parts add up as stored, so the covered sun is taken out there; PaintedColor of that is what it took
-        // away, whatever colour space PaintedColor decodes to.
-        const float3 covered = painted - PaintedColor(max(input.color.rgb - direct * sunVisible * (1.0 - cloud), 0.0));
-        ground = max(ground - covered, 0.0);
-    }
+    const float3 ground = GroundLight(input.color.rgb, shadow.x, sunVisible, cloud, input.worldPosition.xy);
     // Shade, from shadows and clouds, turns towards the sky's blue.
     const float3 skyShade = lerp(float3(1.0, 1.0, 1.0), skyFill.rgb, skyFill.w * (1.0 - sunVisible * cloud));
     // Darkening that outweighed the ground's own light takes from the point lights it was added after.
