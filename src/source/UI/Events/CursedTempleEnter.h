@@ -45,6 +45,8 @@ public:
     bool UpdateMouseEvent() override;
     bool UpdateKeyEvent() override;
     bool Update() override;
+    // Tells the server the NPC's dialog is closed (Hide()).
+    void ClosingProcess();
 
 public:
     bool CheckEnterLevel(int& enterlevel);

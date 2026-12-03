@@ -206,6 +206,13 @@ bool mu::ui::window::CCursedTempleEnter::Update()
     return true;
 }
 
+void mu::ui::window::CCursedTempleEnter::ClosingProcess()
+{
+    // The NPC opened a dialog on the server; until it hears the dialog closed, it refuses the use of every item
+    // (potions included) and other NPCs.
+    SocketClient->ToGameServer()->SendCloseNpcRequest();
+}
+
 bool mu::ui::window::CCursedTempleEnter::Render()
 {
     // Nothing native left: the frame, the texts and the buttons are RmlUi. Kept because CObject
