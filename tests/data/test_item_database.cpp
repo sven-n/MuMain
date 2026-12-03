@@ -152,6 +152,7 @@ TEST_CASE("Converting from the item attribute keeps the client-only fields [data
     olive.maxLevel = 4;
     source.nameLines = {olive};
     source.statProfile = "weapon";
+    source.maximumSockets = MAX_SOCKETS;
 
     // As the bmd import makes it: the attribute's fields, nothing of the tooltip.
     ItemDefinition target = MakeItem(SwordGroup, 0, "Kris of the bmd");
@@ -162,6 +163,7 @@ TEST_CASE("Converting from the item attribute keeps the client-only fields [data
     CHECK(target.levelValues == source.levelValues);
     CHECK(target.nameLines == source.nameLines);
     CHECK(target.statProfile == "weapon");
+    CHECK(target.maximumSockets == MAX_SOCKETS);
     // The attribute's own fields stay the imported ones.
     CHECK(target.names.GetNeutral() == "Kris of the bmd");
     CHECK(target.damageMin == 99);
