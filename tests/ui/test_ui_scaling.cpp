@@ -883,13 +883,15 @@ TEST_CASE("each Enhanced feature switch loads and saves through its own config.i
         // Without its key: the graphics switches are on, Enhanced Movement is off (the player turns it on).
         bool byDefault;
     };
-    const std::array<Switch, 6> switches{{
+    const std::array<Switch, 8> switches{{
         {"EnhancedLighting", &GameConfig::GetEnhancedLighting, &GameConfig::SetEnhancedLighting, true},
         {"DynamicLights", &GameConfig::GetDynamicLights, &GameConfig::SetDynamicLights, true},
         {"LightMood", &GameConfig::GetLightMood, &GameConfig::SetLightMood, true},
         {"PostProcessing", &GameConfig::GetPostProcessing, &GameConfig::SetPostProcessing, true},
         {"EnhancedMovement", &GameConfig::GetEnhancedMovement, &GameConfig::SetEnhancedMovement, false},
         {"Sunlight", &GameConfig::GetSunlight, &GameConfig::SetSunlight, true},
+        {"Bloom", &GameConfig::GetBloom, &GameConfig::SetBloom, true},
+        {"AmbientOcclusion", &GameConfig::GetAmbientOcclusion, &GameConfig::SetAmbientOcclusion, true},
     }};
     const UserConfigFile file;
     GameConfig& config = GameConfig::GetInstance();

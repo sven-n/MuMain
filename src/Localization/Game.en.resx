@@ -1432,6 +1432,39 @@ Fullscreen changes the monitor to the chosen resolution.</value>
   <data name="Edge Smoothing Tooltip" xml:space="preserve">
     <value>Also smooths what anti-aliasing misses: shimmer on highlights, rim light and fine texture. Enhanced look only; costs a little sharpness</value>
   </data>
+  <data name="Graphics Quality" xml:space="preserve">
+    <value>Graphics quality</value>
+  </data>
+  <data name="Graphics Quality Tooltip" xml:space="preserve">
+    <value>Sets anti-aliasing, sunlight, ambient occlusion and bloom together for your graphics card. Enhanced look only; changing one of them shows Custom</value>
+  </data>
+  <data name="Graphics Quality Low" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="Graphics Quality Medium" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Graphics Quality High" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="Graphics Quality Ultra" xml:space="preserve">
+    <value>Ultra</value>
+  </data>
+  <data name="Graphics Quality Custom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="Bloom" xml:space="preserve">
+    <value>Bloom</value>
+  </data>
+  <data name="Bloom Tooltip" xml:space="preserve">
+    <value>The glow around bright light and effects. Enhanced look only</value>
+  </data>
+  <data name="Ambient Occlusion" xml:space="preserve">
+    <value>Ambient occlusion</value>
+  </data>
+  <data name="Ambient Occlusion Tooltip" xml:space="preserve">
+    <value>Soft shadows where surfaces meet. Enhanced look only; one of the costlier settings</value>
+  </data>
   <data name="Render Scale" xml:space="preserve">
     <value>Render scale</value>
   </data>

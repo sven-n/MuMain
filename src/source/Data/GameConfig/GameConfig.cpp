@@ -211,6 +211,8 @@ void GameConfig::LoadRenderSettings()
     m_sunlight = ReadBool(CfgSectionRender, CfgKeySunlight, CfgDefaultSunlight);
     m_lightMood = ReadBool(CfgSectionRender, CfgKeyLightMood, CfgDefaultLightMood);
     m_postProcessing = ReadBool(CfgSectionRender, CfgKeyPostProcessing, CfgDefaultPostProcessing);
+    m_bloom = ReadBool(CfgSectionRender, CfgKeyBloom, CfgDefaultBloom);
+    m_ambientOcclusion = ReadBool(CfgSectionRender, CfgKeyAmbientOcclusion, CfgDefaultAmbientOcclusion);
     m_enhancedMovement = ReadBool(CfgSectionRender, CfgKeyEnhancedMovement, CfgDefaultEnhancedMovement);
 
     m_renderBackend = GameConfigValidation::ValidateRenderBackend(
@@ -244,6 +246,8 @@ void GameConfig::SaveRenderSettings()
     WriteBool(CfgSectionRender, CfgKeySunlight, m_sunlight);
     WriteBool(CfgSectionRender, CfgKeyLightMood, m_lightMood);
     WriteBool(CfgSectionRender, CfgKeyPostProcessing, m_postProcessing);
+    WriteBool(CfgSectionRender, CfgKeyBloom, m_bloom);
+    WriteBool(CfgSectionRender, CfgKeyAmbientOcclusion, m_ambientOcclusion);
     WriteBool(CfgSectionRender, CfgKeyEnhancedMovement, m_enhancedMovement);
     WriteBool(CfgSectionRender, CfgKeyDisableEffects, m_disableEffects);
     WriteBool(CfgSectionRender, CfgKeyDisableParticles, m_disableParticles);

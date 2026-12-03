@@ -180,6 +180,22 @@ public:
     void SetLightMood(bool enabled) { m_lightMood = enabled; }
     bool GetPostProcessing() const { return m_postProcessing; }
     void SetPostProcessing(bool enabled) { m_postProcessing = enabled; }
+    bool GetBloom() const
+    {
+        return m_bloom;
+    }
+    void SetBloom(bool enabled)
+    {
+        m_bloom = enabled;
+    }
+    bool GetAmbientOcclusion() const
+    {
+        return m_ambientOcclusion;
+    }
+    void SetAmbientOcclusion(bool enabled)
+    {
+        m_ambientOcclusion = enabled;
+    }
     bool GetEnhancedMovement() const
     {
         return m_enhancedMovement;
@@ -295,6 +311,8 @@ private:
     bool m_sunlight;
     bool m_lightMood;
     bool m_postProcessing;
+    bool m_bloom;
+    bool m_ambientOcclusion;
     bool m_enhancedMovement;
     std::wstring m_renderBackend;
     bool m_disableEffects;

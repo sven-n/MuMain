@@ -82,6 +82,9 @@ namespace CfgKeys
     inline constexpr wchar_t CfgKeySunlight[] = L"Sunlight";
     inline constexpr wchar_t CfgKeyLightMood[] = L"LightMood";
     inline constexpr wchar_t CfgKeyPostProcessing[] = L"PostProcessing";
+    // Quality switches inside post-processing: off removes the pass whatever the look's strength.
+    inline constexpr wchar_t CfgKeyBloom[] = L"Bloom";
+    inline constexpr wchar_t CfgKeyAmbientOcclusion[] = L"AmbientOcclusion";
     // The character realism features (smooth turning, look-at, flight feel, mount lean, foot
     // placement and the like); off moves and draws characters as before them. Both looks.
     inline constexpr wchar_t CfgKeyEnhancedMovement[] = L"EnhancedMovement";
@@ -175,6 +178,8 @@ namespace CfgDefaults
     inline constexpr bool CfgDefaultSunlight = true;
     inline constexpr bool CfgDefaultLightMood = true;
     inline constexpr bool CfgDefaultPostProcessing = true;
+    inline constexpr bool CfgDefaultBloom = true;
+    inline constexpr bool CfgDefaultAmbientOcclusion = true;
     inline constexpr bool CfgDefaultEnhancedMovement = false;
 
     inline constexpr bool CfgDefaultDisableEffects = false;
