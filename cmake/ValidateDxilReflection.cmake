@@ -43,6 +43,32 @@ set(shader_specs
     "ui_model_coverage.frag|-"
 )
 
+# Each shader variant (ShaderVariants.cmake) keeps its shader's interface: its shader's spec under its own name, then
+# the shader it is compiled from and its variant folder.
+include("${CMAKE_CURRENT_LIST_DIR}/ShaderVariants.cmake")
+block(SCOPE_FOR VARIABLES PROPAGATE shader_specs)
+    set(stage_names)
+    foreach(shader_spec IN LISTS shader_specs)
+        string(REGEX MATCH "^[^|]+" stage_name "${shader_spec}")
+        list(APPEND stage_names "${stage_name}")
+    endforeach()
+    mu_shader_variants(shader_variants "${CMAKE_CURRENT_LIST_DIR}/../src/shaders" ${stage_names})
+    foreach(shader_variant IN LISTS shader_variants)
+        string(REPLACE "|" ";" variant_fields "${shader_variant}")
+        list(GET variant_fields 0 variant_stage)
+        list(GET variant_fields 1 source_stage)
+        list(GET variant_fields 2 variant_dir)
+        foreach(shader_spec IN LISTS shader_specs)
+            string(FIND "${shader_spec}" "${source_stage}|" spec_position)
+            if(spec_position EQUAL 0)
+                string(REGEX REPLACE "^[^|]+" "${variant_stage}" variant_spec "${shader_spec}")
+                list(APPEND shader_specs "${variant_spec}|${source_stage}|${variant_dir}")
+                break()
+            endif()
+        endforeach()
+    endforeach()
+endblock()
+
 foreach(shader_spec IN LISTS shader_specs)
     string(REPLACE "|" ";" shader_fields "${shader_spec}")
     list(GET shader_fields 0 shader_name)

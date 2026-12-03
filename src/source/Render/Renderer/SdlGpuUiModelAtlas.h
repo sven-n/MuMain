@@ -83,9 +83,11 @@ private:
 class SdlGpuUiModelAtlas
 {
 public:
-    // Built with the frame's sample count: the views are drawn with the scene's pipelines.
+    // Built with the frame's sample count: the views are drawn with the scene's pipelines. `resolveVariant` is the
+    // shader variant's tone map, or null.
     [[nodiscard]] bool CreatePipeline(SDL_GPUDevice* device, SDL_GPUShader* fullscreenVertex, SDL_GPUShader* resolve,
-                                      SDL_GPUShader* coverage, SDL_GPUSampleCount samples);
+                                      SDL_GPUShader* resolveVariant, SDL_GPUShader* coverage,
+                                      SDL_GPUSampleCount samples);
     void DestroyPipeline();
     [[nodiscard]] bool IsAvailable() const;
 
@@ -96,9 +98,10 @@ public:
     // In `view`'s open draw pass, after the models: alpha 1 wherever one wrote depth. Draws with blending off
     // leave their texture's alpha, which is not coverage.
     void MarkCoverage(SDL_GPURenderPass* pass, const SdlGpuUiModelView& view) const;
-    // Tone maps what was drawn into `view` into its display copy. False when the pass could not run.
+    // Tone maps what was drawn into `view` into its display copy, with the shader variant's tone map when `variant`
+    // and there is one. False when the pass could not run.
     [[nodiscard]] bool ToneMap(SDL_GPUCommandBuffer* commandBuffer, const SdlGpuUiModelView& view,
-                               const SdlGpuUiModelResolveUniform& uniform) const;
+                               const SdlGpuUiModelResolveUniform& uniform, bool variant) const;
 
     // The atlas of `size` a side drawn with `samples` per pixel.
     [[nodiscard]] bool Prepare(Uint32 size, SDL_GPUSampleCount samples);
@@ -119,6 +122,7 @@ public:
 private:
     SDL_GPUDevice* m_device = nullptr;
     SDL_GPUGraphicsPipeline* m_resolvePipeline = nullptr;
+    SDL_GPUGraphicsPipeline* m_resolveVariantPipeline = nullptr;
     SDL_GPUGraphicsPipeline* m_coveragePipeline = nullptr;
     SDL_GPUSampleCount m_pipelineSamples = SDL_GPU_SAMPLECOUNT_1;
     SDL_GPUSampler* m_pointSampler = nullptr;

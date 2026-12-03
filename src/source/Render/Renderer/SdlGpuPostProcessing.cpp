@@ -141,6 +141,14 @@ bool SdlGpuPostProcessing::CreatePipelines(SDL_GPUDevice* device, const SdlGpuPo
         BuildPipeline(device, shaders.fullscreenVertex, {shaders.composite, frameFormat, sampleCount, false, true});
     // Optional: without it there is no edge smoothing, the rest of post-processing stays.
     m_compositeImagePipeline = BuildPipeline(device, shaders.fullscreenVertex, {shaders.composite, frameFormat});
+    if (shaders.compositeVariant)
+    {
+        // Optional: without them the variant's frames keep the base composite.
+        m_compositeVariantPipeline = BuildPipeline(device, shaders.fullscreenVertex,
+                                                   {shaders.compositeVariant, frameFormat, sampleCount, false, true});
+        m_compositeImageVariantPipeline =
+            BuildPipeline(device, shaders.fullscreenVertex, {shaders.compositeVariant, frameFormat});
+    }
     if (!m_bloomDownPipeline || !m_bloomUpPipeline || !m_compositePipeline || !CreateSamplers() ||
         !CreateGradingTexture())
     {
@@ -157,6 +165,8 @@ void SdlGpuPostProcessing::DestroyPipelines()
     ReleasePipeline(m_device, m_bloomUpPipeline);
     ReleasePipeline(m_device, m_compositePipeline);
     ReleasePipeline(m_device, m_compositeImagePipeline);
+    ReleasePipeline(m_device, m_compositeVariantPipeline);
+    ReleasePipeline(m_device, m_compositeImageVariantPipeline);
 }
 
 bool SdlGpuPostProcessing::IsAvailable() const
@@ -390,8 +400,11 @@ void SdlGpuPostProcessing::DrawComposite(SDL_GPUCommandBuffer* commandBuffer, SD
                                          SdlGpuCompositeTarget target)
 {
     const PostProcessingView view = frame.view;
-    SDL_GPUGraphicsPipeline* const pipeline =
-        target == SdlGpuCompositeTarget::Image ? m_compositeImagePipeline : m_compositePipeline;
+    const bool image = target == SdlGpuCompositeTarget::Image;
+    SDL_GPUGraphicsPipeline* const variant = image ? m_compositeImageVariantPipeline : m_compositeVariantPipeline;
+    SDL_GPUGraphicsPipeline* const pipeline = frame.shaderVariant && variant ? variant
+                                              : image                        ? m_compositeImagePipeline
+                                                                             : m_compositePipeline;
     if (!IsAvailable() || !pipeline || !m_sceneTexture || size.width == 0u || size.height == 0u)
     {
         return;

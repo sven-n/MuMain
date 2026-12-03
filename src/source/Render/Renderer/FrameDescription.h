@@ -44,6 +44,8 @@ struct FrameRequest
     PostProcessingLook look;
     // The sun shadow map's size the last scene lighting asked for; 0 for none.
     std::uint32_t sunShadowResolution = 0u;
+    // The frame extensions' shader variant is in use (mu::UsesNamedShaderVariant).
+    bool shaderVariant = false;
 
     friend bool operator==(const FrameRequest&, const FrameRequest&) = default;
 };
@@ -63,7 +65,8 @@ struct FrameCapabilities
     bool bloom = false;
     bool ambientOcclusion = false;
     bool sunShadows = false;
-    bool uiModelAtlas = false; // the atlas and its tone-map pass
+    bool uiModelAtlas = false;  // the atlas and its tone-map pass
+    bool shaderVariant = false; // the shader variant's HDR scene pipelines, or a variant without scene shaders
 };
 
 struct FrameDescription
@@ -95,6 +98,8 @@ struct FrameDescription
     // Models drawn for the UI (inventory items) are drawn into the HDR atlas and tone mapped like the
     // scene, instead of straight into the UI where their light clips.
     bool uiModelAtlas = false;
+    // The HDR scene, the composite and the UI models' tone map draw with the frame extensions' shader variant.
+    bool shaderVariant = false;
     // Bumped whenever any value above changes: the key for anything cached from the description.
     std::uint32_t revision = 0u;
 

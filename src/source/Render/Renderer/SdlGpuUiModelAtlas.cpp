@@ -74,7 +74,8 @@ void ReleaseTexture(SDL_GPUDevice* device, SDL_GPUTexture*& texture)
 } // namespace
 
 bool SdlGpuUiModelAtlas::CreatePipeline(SDL_GPUDevice* device, SDL_GPUShader* fullscreenVertex, SDL_GPUShader* resolve,
-                                        SDL_GPUShader* coverage, SDL_GPUSampleCount samples)
+                                        SDL_GPUShader* resolveVariant, SDL_GPUShader* coverage,
+                                        SDL_GPUSampleCount samples)
 {
     if (m_device && m_device != device)
     {
@@ -101,6 +102,12 @@ bool SdlGpuUiModelAtlas::CreatePipeline(SDL_GPUDevice* device, SDL_GPUShader* fu
     info.target_info.color_target_descriptions = &colorTarget;
     info.target_info.num_color_targets = 1;
     m_resolvePipeline = SDL_CreateGPUGraphicsPipeline(device, &info);
+    if (resolveVariant)
+    {
+        // Optional: without it the UI models keep the base tone map.
+        info.fragment_shader = resolveVariant;
+        m_resolveVariantPipeline = SDL_CreateGPUGraphicsPipeline(device, &info);
+    }
     m_coveragePipeline = BuildCoveragePipeline(device, fullscreenVertex, coverage, samples);
     m_pipelineSamples = samples;
     if (!m_pointSampler)
@@ -126,6 +133,7 @@ bool SdlGpuUiModelAtlas::CreatePipeline(SDL_GPUDevice* device, SDL_GPUShader* fu
 void SdlGpuUiModelAtlas::DestroyPipeline()
 {
     ReleasePipeline(m_device, m_resolvePipeline);
+    ReleasePipeline(m_device, m_resolveVariantPipeline);
     ReleasePipeline(m_device, m_coveragePipeline);
 }
 
@@ -251,9 +259,11 @@ void SdlGpuUiModelAtlas::MarkCoverage(SDL_GPURenderPass* pass, const SdlGpuUiMod
 }
 
 bool SdlGpuUiModelAtlas::ToneMap(SDL_GPUCommandBuffer* commandBuffer, const SdlGpuUiModelView& view,
-                                 const SdlGpuUiModelResolveUniform& uniform) const
+                                 const SdlGpuUiModelResolveUniform& uniform, bool variant) const
 {
-    if (!view.Display() || !m_resolvePipeline)
+    SDL_GPUGraphicsPipeline* const resolve =
+        variant && m_resolveVariantPipeline ? m_resolveVariantPipeline : m_resolvePipeline;
+    if (!view.Display() || !resolve)
     {
         return false;
     }
@@ -272,7 +282,7 @@ bool SdlGpuUiModelAtlas::ToneMap(SDL_GPUCommandBuffer* commandBuffer, const SdlG
     const SDL_Rect scissor{0, 0, static_cast<int>(view.Width()), static_cast<int>(view.Height())};
     SDL_SetGPUViewport(pass, &viewport);
     SDL_SetGPUScissor(pass, &scissor);
-    SDL_BindGPUGraphicsPipeline(pass, m_resolvePipeline);
+    SDL_BindGPUGraphicsPipeline(pass, resolve);
     const SDL_GPUTextureSamplerBinding drawn{view.Drawn(), m_pointSampler};
     SDL_BindGPUFragmentSamplers(pass, 0, &drawn, 1);
     SDL_PushGPUFragmentUniformData(commandBuffer, 0, &uniform, sizeof(uniform));
