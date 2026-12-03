@@ -31,7 +31,7 @@ struct FinalSceneLighting
                                                        const mu::FrameDescription& frame,
                                                        std::span<mu::FrameExtension* const> extensions);
 
-// The frame's point lights after `extensions`, in order.
+// The frame's point lights after `extensions`, in order, with their grid filled (mu::FillDynamicLightGrid).
 [[nodiscard]] mu::DynamicLightsUniform FinalizeDynamicLights(mu::DynamicLightsUniform lights,
                                                              const mu::FrameDescription& frame,
                                                              std::span<mu::FrameExtension* const> extensions);

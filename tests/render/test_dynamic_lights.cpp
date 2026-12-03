@@ -6,12 +6,14 @@
 #include "Render/Lighting/DynamicLightSelection.h"
 #include "Render/Lighting/LightShadowCasters.h"
 #include "Render/Lighting/WorldDynamicLights.h"
+#include "Render/Renderer/SceneLighting.h"
 #include "Render/Terrain/TerrainLightGrid.h"
 
 #include <array>
 #include <chrono>
 #include <cmath>
 #include <cstddef>
+#include <limits>
 #include <vector>
 
 namespace LightGrid = Render::Terrain::LightGrid;
@@ -482,4 +484,85 @@ TEST_CASE("the dropped-light report runs at most once per minute [render][dynami
     CHECK(limiter.ShouldReport(start + seconds(60)));
     CHECK_FALSE(limiter.ShouldReport(start + seconds(90)));
     CHECK(limiter.ShouldReport(start + seconds(125)));
+}
+
+TEST_CASE("the point lights' grid lets every light reach where it reaches [render][dynamic-lights]")
+{
+    mu::DynamicLightsUniform lights{};
+    const float placed[][4] = {{1000.0f, 2000.0f, 0.0f, 300.0f},
+                               {1250.0f, 2100.0f, 50.0f, 150.0f},
+                               {4000.0f, 900.0f, 0.0f, 600.0f},
+                               {1300.0f, 2600.0f, 0.0f, 0.0f},
+                               {2500.0f, 2500.0f, 0.0f, 40.0f}};
+    lights.lightCount = static_cast<std::uint32_t>(std::size(placed));
+    for (std::size_t i = 0; i < std::size(placed); ++i)
+    {
+        std::copy(std::begin(placed[i]), std::end(placed[i]), lights.positionAndRadius[i]);
+    }
+    mu::FillDynamicLightGrid(lights);
+
+    for (float y = 0.0f; y <= 3500.0f; y += 17.0f)
+    {
+        for (float x = 0.0f; x <= 5000.0f; x += 23.0f)
+        {
+            const std::uint32_t mask = mu::DynamicLightsAt(lights, x, y);
+            for (std::size_t i = 0; i < std::size(placed); ++i)
+            {
+                const float dx = x - placed[i][0];
+                const float dy = y - placed[i][1];
+                // The shaders' falloff: the light reaches where the horizontal distance is below its radius.
+                if (std::sqrt(dx * dx + dy * dy) < placed[i][3])
+                {
+                    CAPTURE(x);
+                    CAPTURE(y);
+                    CAPTURE(i);
+                    CHECK((mask & (1u << i)) != 0u);
+                }
+            }
+        }
+    }
+    // A light without a radius reaches nothing; far from every light, no light is looped over.
+    CHECK((mu::DynamicLightsAt(lights, 1300.0f, 2600.0f) & (1u << 3)) == 0u);
+    CHECK(mu::DynamicLightsAt(lights, 3000.0f, 3400.0f) == 0u);
+    CHECK(mu::DynamicLightsAt(lights, -100.0f, -100.0f) == 0u);
+
+    mu::DynamicLightsUniform none{};
+    mu::FillDynamicLightGrid(none);
+    CHECK(mu::DynamicLightsAt(none, 0.0f, 0.0f) == 0u);
+}
+
+TEST_CASE("the point lights' grid holds one light, the 32nd light, and skips lights that are not finite "
+          "[render][dynamic-lights]")
+{
+    const auto place = [](mu::DynamicLightsUniform& lights, std::size_t index, float x, float y, float radius)
+    {
+        lights.positionAndRadius[index][0] = x;
+        lights.positionAndRadius[index][1] = y;
+        lights.positionAndRadius[index][3] = radius;
+    };
+
+    mu::DynamicLightsUniform one{};
+    one.lightCount = 1;
+    place(one, 0, 500.0f, 500.0f, 100.0f);
+    mu::FillDynamicLightGrid(one);
+    CHECK(mu::DynamicLightsAt(one, 500.0f, 500.0f) == 1u);
+    CHECK(mu::DynamicLightsAt(one, 590.0f, 500.0f) == 1u);
+    CHECK(mu::DynamicLightsAt(one, 800.0f, 500.0f) == 0u);
+
+    mu::DynamicLightsUniform full{};
+    full.lightCount = static_cast<std::uint32_t>(mu::kMaxDynamicLights);
+    place(full, 0, 100.0f, 100.0f, 50.0f);
+    place(full, mu::kMaxDynamicLights - 1, 2000.0f, 2000.0f, 50.0f);
+    mu::FillDynamicLightGrid(full);
+    CHECK(mu::DynamicLightsAt(full, 2000.0f, 2000.0f) == (1u << 31));
+    CHECK(mu::DynamicLightsAt(full, 100.0f, 100.0f) == 1u);
+
+    mu::DynamicLightsUniform spoiled{};
+    spoiled.lightCount = 3;
+    place(spoiled, 0, 500.0f, 500.0f, 100.0f);
+    place(spoiled, 1, std::numeric_limits<float>::quiet_NaN(), 500.0f, 100.0f);
+    place(spoiled, 2, 700.0f, 500.0f, std::numeric_limits<float>::infinity());
+    mu::FillDynamicLightGrid(spoiled);
+    CHECK(mu::DynamicLightsAt(spoiled, 500.0f, 500.0f) == 1u);
+    CHECK(mu::DynamicLightsAt(spoiled, 700.0f, 500.0f) == 0u);
 }

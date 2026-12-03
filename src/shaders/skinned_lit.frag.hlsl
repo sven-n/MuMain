@@ -76,10 +76,12 @@ float3 SafeNormalize(float3 value)
 float3 DynamicLighting(float3 worldPosition, float3 worldNormal)
 {
     float3 light = float3(0.0, 0.0, 0.0);
-    const uint count = min(dynamicLightCount, MaxDynamicLights);
+    uint lights = DynamicLightsAt(worldPosition) & FirstLights(dynamicLightCount);
     [loop]
-    for (uint i = 0; i < count; ++i)
+    while (lights != 0u)
     {
+        const uint i = firstbitlow(lights);
+        lights &= lights - 1u;
         const float4 positionAndRadius = dynamicLightPositionAndRadius[i];
         const float3 toLight = positionAndRadius.xyz - worldPosition;
         const float falloff = PointLightFalloff(toLight, positionAndRadius.w);

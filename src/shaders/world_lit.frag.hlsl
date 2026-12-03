@@ -37,10 +37,12 @@ struct FSInput
 float3 WorldDynamicLighting(float3 worldPosition)
 {
     float3 light = float3(0.0, 0.0, 0.0);
-    const uint count = min(min(dynamicWorldLightCount, dynamicLightCount), MaxDynamicLights);
+    uint lights = DynamicLightsAt(worldPosition) & FirstLights(min(dynamicWorldLightCount, dynamicLightCount));
     [loop]
-    for (uint i = 0; i < count; ++i)
+    while (lights != 0u)
     {
+        const uint i = firstbitlow(lights);
+        lights &= lights - 1u;
         const float4 positionAndRadius = dynamicLightPositionAndRadius[i];
         light += dynamicLightColor[i].rgb * PointLightFalloff(positionAndRadius.xyz - worldPosition, positionAndRadius.w);
     }
