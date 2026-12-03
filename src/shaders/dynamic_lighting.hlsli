@@ -4,6 +4,7 @@
 #ifndef MU_DYNAMIC_LIGHTING_HLSLI
 #define MU_DYNAMIC_LIGHTING_HLSLI
 static const uint MaxDynamicLights = 32; // mu::kMaxDynamicLights
+static const uint DynamicLightGridSize = 16; // mu::kDynamicLightGridSize
 cbuffer DynamicLights : register(b2, space3)
 {
     uint dynamicLightCount;      // lights used
@@ -12,7 +13,25 @@ cbuffer DynamicLights : register(b2, space3)
     float groundShadowOpacity;  // how much a shadow darkens the vertex colour
     float4 dynamicLightPositionAndRadius[MaxDynamicLights];
     float4 dynamicLightColor[MaxDynamicLights];
+    float4 dynamicLightGrid; // xy the grid's corner, zw cells per world unit (mu::FillDynamicLightGrid)
+    uint4 dynamicLightGridCells[DynamicLightGridSize * DynamicLightGridSize / 4]; // a light mask per cell
 };
+
+// The first `count` lights as a mask.
+uint FirstLights(uint count)
+{
+    return count >= 32u ? 0xffffffffu : (1u << count) - 1u;
+}
+
+// The lights that may reach `worldPosition`: bit i for light i. Outside the grid none reach.
+uint DynamicLightsAt(float3 worldPosition)
+{
+    const float2 cell = floor((worldPosition.xy - dynamicLightGrid.xy) * dynamicLightGrid.zw);
+    if (any(cell < 0.0) || any(cell >= float(DynamicLightGridSize)))
+        return 0u;
+    const uint index = uint(cell.y) * DynamicLightGridSize + uint(cell.x);
+    return dynamicLightGridCells[index >> 2u][index & 3u];
+}
 
 // Twelve points spread evenly over the unit disc (a Poisson disc).
 static const float2 SunShadowDisc[12] = {

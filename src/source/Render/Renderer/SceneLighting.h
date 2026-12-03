@@ -129,6 +129,8 @@ inline constexpr float kClassicGroundShadowAngle = 180.0f;
 
 // Most point lights an Enhanced-lit draw applies per frame.
 inline constexpr std::size_t kMaxDynamicLights = 32;
+// Cells per side of the point lights' grid (DynamicLightsUniform::gridCells).
+inline constexpr std::size_t kDynamicLightGridSize = 16;
 
 // HLSL cbuffer layout of the frame's point lights (cbuffer DynamicLights, register(b2, space3) in
 // skinned_lit.frag.hlsl). Each light adds colour * (radius - d) / radius * wrapped diffuse, d being
@@ -143,13 +145,27 @@ struct DynamicLightsUniform
     float groundShadowOpacity = 0.f;
     float positionAndRadius[kMaxDynamicLights][4]; // xyz world position, w radius in world units
     float color[kMaxDynamicLights][4];             // rgb, w 1 when it casts character shadows
+    // A grid over the ground the lights reach, so a pixel loops only over the lights that can reach it
+    // (FillDynamicLightGrid): xy its corner in world units, zw cells per world unit.
+    float grid[4];
+    // Per cell, bit i set when light i may reach it; cell y * kDynamicLightGridSize + x is at [index / 4][index % 4].
+    std::uint32_t gridCells[kDynamicLightGridSize * kDynamicLightGridSize / 4][4];
 };
 
 static_assert(offsetof(DynamicLightsUniform, lightCount) == 0);
 static_assert(offsetof(DynamicLightsUniform, wrap) == sizeof(std::uint32_t));
 static_assert(offsetof(DynamicLightsUniform, positionAndRadius) == 1 * kSceneLightingRegisterSize);
 static_assert(offsetof(DynamicLightsUniform, color) == (1 + kMaxDynamicLights) * kSceneLightingRegisterSize);
-static_assert(sizeof(DynamicLightsUniform) == (1 + 2 * kMaxDynamicLights) * kSceneLightingRegisterSize);
+static_assert(offsetof(DynamicLightsUniform, grid) == (1 + 2 * kMaxDynamicLights) * kSceneLightingRegisterSize);
+static_assert(sizeof(DynamicLightsUniform) ==
+              (2 + 2 * kMaxDynamicLights + kDynamicLightGridSize * kDynamicLightGridSize / 4) *
+                  kSceneLightingRegisterSize);
+
+// Fills `lights`' grid from its lights: over the box their reach covers, each cell gets the lights whose disc
+// (radius around the light, measured horizontally, as their falloff is) overlaps it. Outside the box none reach.
+void FillDynamicLightGrid(DynamicLightsUniform& lights);
+// CPU mirror of dynamic_lighting.hlsli's DynamicLightsAt(): the lights the grid lets reach (x, y).
+[[nodiscard]] std::uint32_t DynamicLightsAt(const DynamicLightsUniform& lights, float x, float y);
 
 // Enhanced fog: amount = 1 - exp(-(density * max(depth - start, 0))^2). The density makes the
 // amount reach kEnhancedFogCoverageAtEnd at the fog end, so Enhanced fog is clear before the
