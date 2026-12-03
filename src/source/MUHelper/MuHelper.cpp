@@ -574,6 +574,16 @@ namespace MUHelper
             return 1;
         };
 
+        // Expansion of Wizardry only ever lands on its caster: a party member never has it, and looking for it on one
+        // cast it again on every pass.
+        const bool bCasterOnly = iBuffSkill == AT_SKILL_EXPANSION_OF_WIZARDRY
+                                 || iBuffSkill == AT_SKILL_EXPANSION_OF_WIZARDRY_STR
+                                 || iBuffSkill == AT_SKILL_EXPANSION_OF_WIZARDRY_MASTERY;
+        if (bCasterOnly && pTargetChar != Hero)
+        {
+            return 1;
+        }
+
         switch (iBuffSkill)
         {
         case AT_SKILL_ATTACK:
