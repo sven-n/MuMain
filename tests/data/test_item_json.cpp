@@ -728,6 +728,26 @@ TEST_CASE("An item's excellent bonus is kept through write and read, and warns w
     CHECK_FALSE(HasIssue(issues, ItemDataIssueSeverity::Warning, "excellentBonus"));
 }
 
+TEST_CASE("An item's maximum sockets are kept through write and read, and more than an item holds is an error "
+          "[data][items]")
+{
+    ItemDefinition sword = MakeKris();
+    sword.maximumSockets = MAX_SOCKETS;
+    const ReadResult result = Read(WriteItemGroupJson(0, std::vector<ItemDefinition>{sword}));
+    REQUIRE(result.issues.empty());
+    REQUIRE(result.items.size() == 1);
+    CHECK(result.items.front().maximumSockets == MAX_SOCKETS);
+
+    std::vector<ItemDataIssue> issues;
+    ValidateItems(std::vector<ItemDefinition>{sword}, issues);
+    CHECK_FALSE(HasIssue(issues, ItemDataIssueSeverity::Error, "maximumSockets"));
+
+    sword.maximumSockets = MAX_SOCKETS + 1;
+    issues.clear();
+    ValidateItems(std::vector<ItemDefinition>{sword}, issues);
+    CHECK(HasIssue(issues, ItemDataIssueSeverity::Error, "maximumSockets"));
+}
+
 TEST_CASE("An item's excellentRaisesLevel is kept through write and read, and warns without a level requirement "
           "[data][items]")
 {

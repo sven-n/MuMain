@@ -756,6 +756,7 @@
       "weaponKind": "bow",
       "statProfile": "weapon",
       "twoHanded": true,
+      "maximumSockets": 5,
       "skill": 24,
       "level": 134,
       "durability": 80,
