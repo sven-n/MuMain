@@ -22,6 +22,10 @@ struct SdlGpuUiModelResolveUniform
 static_assert(offsetof(SdlGpuUiModelResolveUniform, toneMapParameters) == 16);
 static_assert(sizeof(SdlGpuUiModelResolveUniform) == 32);
 
+// The colour format models draw into for the UI: HDR with alpha, which carries their coverage. The renderer builds
+// its scene pipelines' twins for it when the scene's own HDR format differs.
+inline constexpr SDL_GPUTextureFormat SdlGpuUiModelAtlasFormat = SDL_GPU_TEXTUREFORMAT_R16G16B16A16_FLOAT;
+
 // The textures models draw into for the UI while the scene is HDR: an HDR colour target multisampled like the
 // frame, with its own depth, and its tone-mapped copy in display colour (premultiplied by coverage). The atlas
 // has one; each RmlUi render target has its own, its size.

@@ -8,8 +8,6 @@ namespace
 {
 // Three vertices cover the target with one triangle (post_fullscreen.vert.hlsl).
 constexpr Uint32 FullscreenVertexCount = 3u;
-// The scene's HDR format: the models draw with the scene pipelines' HDR twins.
-constexpr SDL_GPUTextureFormat AtlasFormat = SDL_GPU_TEXTUREFORMAT_R16G16B16A16_FLOAT;
 constexpr SDL_GPUTextureFormat DisplayFormat = SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM;
 
 SDL_GPUTexture* CreateTexture(SDL_GPUDevice* device, SDL_GPUTextureFormat format, Uint32 width, Uint32 height,
@@ -33,7 +31,7 @@ SDL_GPUGraphicsPipeline* BuildCoveragePipeline(SDL_GPUDevice* device, SDL_GPUSha
                                                SDL_GPUShader* coverage, SDL_GPUSampleCount samples)
 {
     SDL_GPUColorTargetDescription colorTarget{};
-    colorTarget.format = AtlasFormat;
+    colorTarget.format = SdlGpuUiModelAtlasFormat;
     colorTarget.blend_state.enable_color_write_mask = true;
     colorTarget.blend_state.color_write_mask = SDL_GPU_COLORCOMPONENT_A;
     SDL_GPUGraphicsPipelineCreateInfo info{};
@@ -160,12 +158,12 @@ bool SdlGpuUiModelView::Prepare(SDL_GPUDevice* device, Uint32 width, Uint32 heig
     }
     m_device = device;
     const bool multisampled = samples != SDL_GPU_SAMPLECOUNT_1;
-    m_color = CreateTexture(device, AtlasFormat, width, height, samples,
+    m_color = CreateTexture(device, SdlGpuUiModelAtlasFormat, width, height, samples,
                             multisampled ? SDL_GPU_TEXTUREUSAGE_COLOR_TARGET
                                          : SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER);
     if (multisampled)
     {
-        m_resolved = CreateTexture(device, AtlasFormat, width, height, SDL_GPU_SAMPLECOUNT_1,
+        m_resolved = CreateTexture(device, SdlGpuUiModelAtlasFormat, width, height, SDL_GPU_SAMPLECOUNT_1,
                                    SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER);
     }
     m_depth =
