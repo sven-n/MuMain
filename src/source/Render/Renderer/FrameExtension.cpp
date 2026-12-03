@@ -65,6 +65,28 @@ bool AnyNeedsHdrScene(std::span<FrameExtension* const> extensions)
     return std::ranges::any_of(extensions, [](const FrameExtension* e) { return e->NeedsHdrScene(); });
 }
 
+namespace
+{
+const FrameExtension* ShaderVariantOwner(std::span<FrameExtension* const> extensions)
+{
+    const auto owner =
+        std::ranges::find_if(extensions, [](const FrameExtension* e) { return !e->ShaderVariant().empty(); });
+    return owner != extensions.end() ? *owner : nullptr;
+}
+} // namespace
+
+std::string_view NamedShaderVariant(std::span<FrameExtension* const> extensions)
+{
+    const FrameExtension* const owner = ShaderVariantOwner(extensions);
+    return owner ? owner->ShaderVariant() : std::string_view{};
+}
+
+bool UsesNamedShaderVariant(std::span<FrameExtension* const> extensions)
+{
+    const FrameExtension* const owner = ShaderVariantOwner(extensions);
+    return owner && owner->UsesShaderVariant();
+}
+
 DrawParameters DrawParametersFor(const FrameDescription& frame, bool blendEnabled, BlendMode mode,
                                  std::span<FrameExtension* const> extensions)
 {

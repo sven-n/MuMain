@@ -115,6 +115,10 @@ add_test(
         -P "${MU_TESTS}/platform/test_ac_std3_no_raw_imm.cmake"
 )
 add_test(
+    NAME shader_variants
+    COMMAND "${CMAKE_COMMAND}" -P "${MU_TESTS}/test_shader_variants.cmake"
+)
+add_test(
     NAME copy_runtime_assets
     COMMAND "${CMAKE_COMMAND}" -P "${MU_TESTS}/test_copy_runtime_assets.cmake"
 )

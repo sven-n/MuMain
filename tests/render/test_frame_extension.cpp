@@ -21,6 +21,24 @@ private:
     bool m_hdr;
 };
 
+class VariantExtension final : public mu::FrameExtension
+{
+public:
+    VariantExtension(std::string_view variant, bool uses) : m_variant(variant), m_uses(uses) {}
+    [[nodiscard]] std::string_view ShaderVariant() const override
+    {
+        return m_variant;
+    }
+    [[nodiscard]] bool UsesShaderVariant() const override
+    {
+        return m_uses;
+    }
+
+private:
+    std::string_view m_variant;
+    bool m_uses;
+};
+
 // Writes its lane, after doubling what an earlier extension left there.
 class LaneExtension final : public mu::FrameExtension
 {
@@ -88,6 +106,25 @@ TEST_CASE("any frame extension can ask for the HDR scene [render][frame_extensio
     mu::UnregisterFrameExtension(&hdr);
     CHECK(mu::FrameExtensions().size() == 1);
     CHECK_FALSE(mu::AnyNeedsHdrScene(mu::FrameExtensions()));
+}
+
+TEST_CASE("the first frame extension that names a shader variant owns it [render][frame_extension]")
+{
+    VariantExtension none({}, true);
+    VariantExtension warm("warm", false);
+    VariantExtension cool("cool", true);
+    Unregister unregister{{&none, &warm, &cool}};
+    CHECK(mu::NamedShaderVariant(mu::FrameExtensions()).empty());
+    CHECK_FALSE(mu::UsesNamedShaderVariant(mu::FrameExtensions()));
+    mu::RegisterFrameExtension(&none);
+    mu::RegisterFrameExtension(&cool, 1);
+    mu::RegisterFrameExtension(&warm);
+    // warm runs before cool: its variant is the frame's, and it doesn't use it now.
+    CHECK(mu::NamedShaderVariant(mu::FrameExtensions()) == "warm");
+    CHECK_FALSE(mu::UsesNamedShaderVariant(mu::FrameExtensions()));
+    mu::UnregisterFrameExtension(&warm);
+    CHECK(mu::NamedShaderVariant(mu::FrameExtensions()) == "cool");
+    CHECK(mu::UsesNamedShaderVariant(mu::FrameExtensions()));
 }
 
 TEST_CASE("frame extensions run by order, then registration, once each [render][frame_extension]")
@@ -250,6 +287,8 @@ TEST_CASE("a frame extension's defaults leave the frame as it is [render][frame_
     mu::DrawParameters parameters{};
     defaults.AdjustDrawParameters(kFrame, true, kAnyMode, parameters);
     CHECK_FALSE(defaults.NeedsHdrScene());
+    CHECK(defaults.ShaderVariant().empty());
+    CHECK_FALSE(defaults.UsesShaderVariant());
     CHECK(parameters == mu::DrawParameters{});
     mu::ToneMapParameters toneMap{};
     defaults.AdjustToneMapParameters(kHdrFrame, toneMap);

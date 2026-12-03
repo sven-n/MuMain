@@ -10,7 +10,8 @@
 // A graphics feature kept out of the renderer's own code: the renderer asks every registered
 // extension, in order, at fixed points of the frame. With none registered (the default) every frame is
 // drawn as before. An extension registers itself once at startup, from its own source file (a static
-// registrar; MuClient links as a whole archive, so the file is kept). Every hook but NeedsHdrScene gets the
+// registrar; MuClient links as a whole archive, so the file is kept). Every hook but NeedsHdrScene, ShaderVariant and
+// UsesShaderVariant gets the
 // frame's mu::FrameDescription, so an extension never assumes an HDR scene or a feature the frame lacks.
 namespace mu
 {
@@ -41,6 +42,19 @@ public:
 
     // The scene goes through the HDR scene texture and the composite even with post-processing off.
     [[nodiscard]] virtual bool NeedsHdrScene() const
+    {
+        return false;
+    }
+    // The shader variant the extension draws with (src/shaders/variants/<name>/), or empty for none. Asked whenever the
+    // renderer loads its shaders (at start-up and when anti-aliasing changes): it builds the HDR scene's pipelines
+    // again with the variant's fragment shaders, and the composite's and UI models' tone map with theirs, wherever the
+    // variant has one. Frames draw with it only while it is still the one named.
+    [[nodiscard]] virtual std::string_view ShaderVariant() const
+    {
+        return {};
+    }
+    // Whether the next frames draw with the variant. Only an HDR scene does (FrameDescription::shaderVariant).
+    [[nodiscard]] virtual bool UsesShaderVariant() const
     {
         return false;
     }
@@ -91,6 +105,11 @@ void UnregisterFrameExtension(FrameExtension* extension);
 
 // Whether any extension asks for the HDR scene (FrameRequest::extensionNeedsHdrScene).
 [[nodiscard]] bool AnyNeedsHdrScene(std::span<FrameExtension* const> extensions);
+// The shader variant of the first extension that names one, in order; empty for none. One variant at a time: the
+// others' are left out.
+[[nodiscard]] std::string_view NamedShaderVariant(std::span<FrameExtension* const> extensions);
+// Whether the extension NamedShaderVariant takes the variant from uses it (FrameRequest::shaderVariant).
+[[nodiscard]] bool UsesNamedShaderVariant(std::span<FrameExtension* const> extensions);
 // A draw's parameters: zeros, then each extension's adjustment in order.
 [[nodiscard]] DrawParameters DrawParametersFor(const FrameDescription& frame, bool blendEnabled, BlendMode mode,
                                                std::span<FrameExtension* const> extensions);

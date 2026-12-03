@@ -25,6 +25,7 @@ mu::FrameCapabilities Everything()
     capabilities.ambientOcclusion = true;
     capabilities.sunShadows = true;
     capabilities.uiModelAtlas = true;
+    capabilities.shaderVariant = true;
     return capabilities;
 }
 } // namespace
@@ -272,4 +273,25 @@ TEST_CASE("models drawn for the UI go through the atlas whenever the scene is HD
     noAtlas.uiModelAtlas = false;
     CHECK_FALSE(mu::ResolveFrame(request, noAtlas).uiModelAtlas);
     CHECK(mu::ResolveFrame(request, noAtlas).hdrScene);
+}
+
+TEST_CASE("the shader variant draws only an HDR scene, when asked for and built [render][frame_description]")
+{
+    mu::FrameRequest request;
+    request.extensionNeedsHdrScene = true;
+    request.shaderVariant = true;
+    CHECK(mu::ResolveFrame(request, Everything()).shaderVariant);
+
+    mu::FrameRequest notUsed = request;
+    notUsed.shaderVariant = false;
+    CHECK_FALSE(mu::ResolveFrame(notUsed, Everything()).shaderVariant);
+
+    mu::FrameRequest noHdrScene;
+    noHdrScene.shaderVariant = true;
+    CHECK_FALSE(mu::ResolveFrame(noHdrScene, Everything()).shaderVariant);
+
+    mu::FrameCapabilities noVariant = Everything();
+    noVariant.shaderVariant = false;
+    CHECK_FALSE(mu::ResolveFrame(request, noVariant).shaderVariant);
+    CHECK(mu::ResolveFrame(request, noVariant).hdrScene);
 }

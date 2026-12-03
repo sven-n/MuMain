@@ -1,10 +1,13 @@
 cmake_minimum_required(VERSION 3.25)
 
+# Checks the blobs in MU_SHADER_BLOB_DIR. Included by the build without one, it only lists them (MU_SHADER_STAGE_NAMES,
+# MU_SHADER_VARIANTS, MU_SHADER_BLOB_NAMES).
 if(NOT DEFINED MU_SHADER_BLOB_DIR OR MU_SHADER_BLOB_DIR STREQUAL "")
-    message(FATAL_ERROR "MU_SHADER_BLOB_DIR is required")
-endif()
-
-if(NOT IS_DIRECTORY "${MU_SHADER_BLOB_DIR}")
+    if(CMAKE_SCRIPT_MODE_FILE)
+        message(FATAL_ERROR "MU_SHADER_BLOB_DIR is required")
+    endif()
+    set(mu_shader_blobs_list_only TRUE)
+elseif(NOT IS_DIRECTORY "${MU_SHADER_BLOB_DIR}")
     message(FATAL_ERROR "Shader blob directory does not exist: ${MU_SHADER_BLOB_DIR}")
 endif()
 
@@ -36,16 +39,29 @@ set(MU_SHADER_STAGE_NAMES
     ui_model_resolve.frag
     ui_model_coverage.frag
 )
+# Each "<variant>|<shader>|<variant folder>" (ShaderVariants.cmake).
+include("${CMAKE_CURRENT_LIST_DIR}/ShaderVariants.cmake")
+mu_shader_variants(MU_SHADER_VARIANTS "${CMAKE_CURRENT_LIST_DIR}/../src/shaders" ${MU_SHADER_STAGE_NAMES})
 set(MU_SHADER_BLOB_FORMATS spv msl dxil)
 set(MU_SHADER_BLOB_NAMES)
 block(SCOPE_FOR VARIABLES)
-    foreach(shader_stage IN LISTS MU_SHADER_STAGE_NAMES)
+    set(variant_stage_names)
+    foreach(shader_variant IN LISTS MU_SHADER_VARIANTS)
+        string(REPLACE "|" ";" variant_fields "${shader_variant}")
+        list(GET variant_fields 0 variant_stage)
+        list(APPEND variant_stage_names "${variant_stage}")
+    endforeach()
+    foreach(shader_stage IN LISTS MU_SHADER_STAGE_NAMES variant_stage_names)
         foreach(format IN LISTS MU_SHADER_BLOB_FORMATS)
             list(APPEND MU_SHADER_BLOB_NAMES "${shader_stage}.${format}")
         endforeach()
     endforeach()
     set(MU_SHADER_BLOB_NAMES "${MU_SHADER_BLOB_NAMES}" PARENT_SCOPE)
 endblock()
+if(mu_shader_blobs_list_only)
+    unset(mu_shader_blobs_list_only)
+    return()
+endif()
 
 block(SCOPE_FOR VARIABLES)
     set(shader_blob_errors)

@@ -33,6 +33,7 @@ FrameDescription ResolveFrame(const FrameRequest& request, const FrameCapabiliti
     const bool wantsHdrScene = request.postProcessing || request.extensionNeedsHdrScene;
     frame.postProcessed = UsesPostProcessedFrame(wantsHdrScene, frame.finalPasses.Any()) && capabilities.postProcessing;
     frame.hdrScene = frame.postProcessed && wantsHdrScene && capabilities.hdrScenePipelines;
+    frame.shaderVariant = frame.hdrScene && request.shaderVariant && capabilities.shaderVariant;
 
     const bool look = frame.postProcessed && frame.compositeLook;
     frame.bloom = look && request.look.bloomStrength > 0.0f && capabilities.bloom;
