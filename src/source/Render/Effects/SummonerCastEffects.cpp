@@ -124,13 +124,17 @@ void CreateCloud(ActionSkillType skill, CastStyle style, vec3_t position, OBJECT
 }
 } // namespace
 
-ActionSkillType CastSkillOf(CHARACTER& character)
+void LatchCastSkill(CHARACTER& character)
 {
     if (IsCurseCastSkill(character.Skill))
     {
         character.CastEffectSkill = character.Skill;
     }
+}
 
+ActionSkillType CastSkillOf(CHARACTER& character)
+{
+    LatchCastSkill(character);
     return static_cast<ActionSkillType>(character.CastEffectSkill);
 }
 

@@ -28,8 +28,12 @@ namespace Render::Effects::SummonerCastEffects
     }
 }
 
-// The skill `character`'s cast draws. The skill packets store it in `Skill`, but combat clears that field before
-// the cast animation ends, so the last curse skill seen there is kept in `CastEffectSkill` for the rest of it.
+// Keeps the curse skill in `Skill` in `CastEffectSkill`. The skill packets store a cast's skill in `Skill`, but
+// combat clears that field before the cast animation ends, so MoveCharacter calls this every frame for every
+// character, also one culled off screen, and the lights still know the skill when the caster comes into view.
+void LatchCastSkill(CHARACTER& character);
+
+// The skill `character`'s cast draws: the last curse skill latched for it.
 ActionSkillType CastSkillOf(CHARACTER& character);
 
 // Creates this frame's cast lights at `character`'s left hand; `model` is its body model.

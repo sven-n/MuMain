@@ -4063,6 +4063,8 @@ void PlayUntargetedAttackHitSound(CHARACTER* attacker, OBJECT* object)
 
 void MoveCharacter(CHARACTER* c, OBJECT* o)
 {
+    // Before combat below clears Skill, and whether or not the character is drawn this frame.
+    Render::Effects::SummonerCastEffects::LatchCastSkill(*c);
     std::optional<Audio::ScopedSoundPlace> place;
     Audio::PlaceCharacter(place, *c);
     if (o->Type == MODEL_WARCRAFT)

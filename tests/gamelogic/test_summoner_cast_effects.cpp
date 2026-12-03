@@ -9,6 +9,7 @@
 
 using Render::Effects::SummonerCastEffects::CastSkillOf;
 using Render::Effects::SummonerCastEffects::IsCurseCastSkill;
+using Render::Effects::SummonerCastEffects::LatchCastSkill;
 
 TEST_CASE("Summoner cast lights: the curse skills are the ones the cast action plays")
 {
@@ -55,4 +56,18 @@ TEST_CASE("Summoner cast lights: the next curse cast replaces the kept skill")
 
     caster.Skill = AT_SKILL_ALICE_DRAINLIFE;
     CHECK(CastSkillOf(caster) == AT_SKILL_ALICE_ENERVATION);
+}
+
+TEST_CASE("Summoner cast lights: a cast started off screen keeps its skill when the caster comes into view")
+{
+    CHARACTER caster{};
+    caster.Skill = AT_SKILL_ALICE_BERSERKER;
+    CHECK(CastSkillOf(caster) == AT_SKILL_ALICE_BERSERKER);
+
+    // Off screen nothing is drawn, but every frame's move latches the new cast before combat clears Skill.
+    caster.Skill = AT_SKILL_ALICE_SLEEP;
+    LatchCastSkill(caster);
+    caster.Skill = 0;
+
+    CHECK(CastSkillOf(caster) == AT_SKILL_ALICE_SLEEP);
 }
