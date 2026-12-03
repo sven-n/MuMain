@@ -46,7 +46,7 @@ public:
     }
     // After the frame's scene lighting (sun shadow included) and point lights are fully packed, just
     // before the shaders get them: may change the values they carry
-    // and set the lanes the shaders leave unused (SceneLightingUniform::lightingParameters x).
+    // and set the lanes the shaders leave unused (SceneLightingUniform::lightingParameters x, z and w).
     virtual void AdjustSceneLighting(const FrameDescription& /*frame*/, SceneLightingUniform& /*lighting*/) const {}
     virtual void AdjustDynamicLights(const FrameDescription& /*frame*/, DynamicLightsUniform& /*lights*/) const {}
     // Sets the lanes of a draw's parameters it owns, from the draw's blend state. They start at 0.

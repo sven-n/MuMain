@@ -24,6 +24,13 @@ struct Surface
     float4 material;       // mu::SurfaceMaterial: x the specular strength; y to w lanes frame extensions own
 };
 
+// Whether ShadeSurface reads Surface::diffuse. A surface that lights per light itself returns false, and
+// skinned_lit.frag then skips summing the point lights into it.
+bool SurfaceReadsDiffuse()
+{
+    return true;
+}
+
 float3 ShadeSurface(Surface surface)
 {
     const float specularStrength = surface.material.x * specularParameters.x;

@@ -90,11 +90,11 @@ struct SceneLightingUniform
     float cameraPosition[4];     // xyz world space, w unused
     float sunViewProjection[16]; // column-major, world to the sun shadow map's clip space
     float sunShadowParameters[4]; // darkness (0: no shadow map), softness in texels, 1 / map size, texel size
-    float lightingParameters[4];  // unused, terrain sunlight grid bound, unused, unused
+    float lightingParameters[4];  // terrain sunlight grid bound in y; x, z, w are frame extensions' lanes
     float cloudParameters[4];     // strength (0: no clouds), 1 / pattern size, sky cover, unused
     float cloudOffset[4];         // xy: drift plus the sun's slant through the clouds, zw unused
     float skyFill[4];             // rgb: the sky's tint of the shade, w: how far shade takes it
-    float sunTowards[4];          // xyz: towards the sun, w: how far the rim follows it
+    float sunTowards[4];          // xyz: towards the sun, unit length; w: how far the rim follows it
     float sunColor[4];            // rgb: the sun's colour, w unused
 };
 

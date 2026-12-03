@@ -20,6 +20,12 @@ static const float2 SunShadowDisc[12] = {
     float2(0.962, -0.195), float2(0.473, -0.480), float2(0.519, 0.767), float2(0.185, -0.893),
     float2(0.507, 0.064), float2(0.896, 0.412), float2(-0.322, -0.933), float2(-0.792, -0.598),
 };
+// Each point's weight, exp(-2 |p|^2) over their sum: nearer samples weigh more (Gaussian). Turning the disc keeps
+// every point's distance, so the weights are the same at every pixel.
+static const float SunShadowWeight[12] = {
+    0.1692835, 0.0702210, 0.0727675, 0.1239773, 0.0423878, 0.1173946,
+    0.0523786, 0.0551717, 0.1726919, 0.0416241, 0.0414900, 0.0406120,
+};
 
 // How much sun reaches `worldPosition` (Enhanced sun shadows): 1 lit, 0 in the shadow of what stands
 // between it and the sun, softened over sunShadowParameters.y texels. 1 without a shadow map or
@@ -29,7 +35,7 @@ float SunVisibility(float3 worldPosition, float3 worldNormal)
 {
     if (sunShadowParameters.x <= 0.0)
         return 1.0;
-    const float slope = 1.0 - saturate(dot(worldNormal, normalize(sunTowards.xyz)));
+    const float slope = 1.0 - saturate(dot(worldNormal, sunTowards.xyz));
     const float3 lifted = worldPosition + worldNormal * ((1.5 + 2.0 * slope) * sunShadowParameters.w);
     const float4 clip = mul(sunViewProjection, float4(lifted, 1.0));
     const float3 ndc = clip.xyz / clip.w;
@@ -37,21 +43,18 @@ float SunVisibility(float3 worldPosition, float3 worldNormal)
     if (any(uv < 0.0) || any(uv > 1.0) || ndc.z >= 1.0)
         return 1.0;
     // The disc turned by a per-place angle, so the samples' pattern becomes fine noise instead of
-    // bands; nearer samples weigh more (Gaussian).
+    // bands.
     const float turn = 6.2831853 * frac(52.9829189 * frac(dot(worldPosition.xy, float2(0.06711056, 0.00583715))));
     const float2x2 rotation = float2x2(cos(turn), -sin(turn), sin(turn), cos(turn));
     const float radius = sunShadowParameters.z * max(sunShadowParameters.y, 0.25) * 1.5;
     float visible = 0.0;
-    float total = 0.0;
     [unroll]
     for (int i = 0; i < 12; ++i)
     {
         const float2 offset = mul(rotation, SunShadowDisc[i]);
-        const float weight = exp(-2.0 * dot(offset, offset));
-        visible += weight * sunShadowMap.SampleCmpLevelZero(sunShadowSampler, uv + offset * radius, ndc.z);
-        total += weight;
+        visible += SunShadowWeight[i] * sunShadowMap.SampleCmpLevelZero(sunShadowSampler, uv + offset * radius, ndc.z);
     }
-    return visible / total;
+    return visible;
 }
 
 // How much of a point light reaches a point `toLight` away from it: the terrain light's linear fade
