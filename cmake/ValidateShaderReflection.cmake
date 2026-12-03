@@ -276,6 +276,9 @@ if(NOT blob_mode)
 endif()
 set_property(GLOBAL PROPERTY MU_SHADER_VALIDATION_ERRORS "")
 
+# The roles the shaders include by name (CMakeLists.txt MU_SHADER_ROLES_DIR).
+set(MU_SHADER_ROLES_DIR "${MU_SHADER_SOURCE_DIR}/roles")
+
 # shader|stage|vertex locations|samplers|storage buffers|uniform buffers
 set(shader_specs
     "basic_textured.vert|vert|0,1,2|0|0|1"
@@ -328,7 +331,11 @@ foreach(shader_spec IN LISTS shader_specs)
         string(REGEX MATCHALL "#include \"[^\"]+\"" shader_includes "${hlsl}")
         foreach(shader_include IN LISTS shader_includes)
             string(REGEX REPLACE "#include \"([^\"]+)\"" "\\1" shader_include "${shader_include}")
-            file(READ "${MU_SHADER_SOURCE_DIR}/${shader_include}" include_source)
+            set(include_path "${MU_SHADER_SOURCE_DIR}/${shader_include}")
+            if(NOT EXISTS "${include_path}")
+                set(include_path "${MU_SHADER_ROLES_DIR}/${shader_include}")
+            endif()
+            file(READ "${include_path}" include_source)
             string(APPEND hlsl "${include_source}")
         endforeach()
         set(msl_flags)
@@ -337,7 +344,8 @@ foreach(shader_spec IN LISTS shader_specs)
         endif()
 
         execute_process(
-            COMMAND "${GLSLANG_EXE}" -V -D -S "${stage}" -e main -o "${spv_path}" "${source_path}"
+            COMMAND "${GLSLANG_EXE}" -V -D -S "${stage}" -e main "-I${MU_SHADER_ROLES_DIR}" -o "${spv_path}"
+                    "${source_path}"
             RESULT_VARIABLE compile_result
             OUTPUT_VARIABLE compile_output
             ERROR_VARIABLE compile_error
