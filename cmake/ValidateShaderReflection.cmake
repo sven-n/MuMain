@@ -179,6 +179,14 @@ function(mu_expect_renderer_metadata shader_name expected_samplers expected_stor
         mu_add_shader_validation_error(
             "${shader_name}: LoadShaders() metadata ${CMAKE_MATCH_1}/${CMAKE_MATCH_2}/${CMAKE_MATCH_3}, expected ${expected_samplers}/${expected_storage}/${expected_uniforms}")
     endif()
+
+    # A fragment shader's variant is created with the samplers and uniform buffers s_shaderVariantSlots copies.
+    string(REGEX MATCH "\\{&s_[A-Za-z]+, \"${source_name}\", ([0-9]+), ([0-9]+)," slot_match "${renderer_source}")
+    if(stage STREQUAL "frag" AND NOT slot_match STREQUAL ""
+            AND (NOT CMAKE_MATCH_1 EQUAL expected_samplers OR NOT CMAKE_MATCH_2 EQUAL expected_uniforms))
+        mu_add_shader_validation_error(
+            "${shader_name}: s_shaderVariantSlots metadata ${CMAKE_MATCH_1}/${CMAKE_MATCH_2}, expected ${expected_samplers}/${expected_uniforms}")
+    endif()
 endfunction()
 
 function(mu_expect_msl_indices shader_name msl resource_kind expected_count)
@@ -318,7 +326,12 @@ block(SCOPE_FOR VARIABLES PROPAGATE shader_specs)
         string(REGEX MATCH "^[^|]+" stage_name "${shader_spec}")
         list(APPEND stage_names "${stage_name}")
     endforeach()
-    mu_shader_variants(shader_variants "${CMAKE_CURRENT_LIST_DIR}/../src/shaders" ${stage_names})
+    # The shaders checked: the source folder given, else the repository's.
+    set(variant_source_dir "${CMAKE_CURRENT_LIST_DIR}/../src/shaders")
+    if(DEFINED MU_SHADER_SOURCE_DIR AND NOT MU_SHADER_SOURCE_DIR STREQUAL "")
+        set(variant_source_dir "${MU_SHADER_SOURCE_DIR}")
+    endif()
+    mu_shader_variants(shader_variants "${variant_source_dir}" ${stage_names})
     foreach(shader_variant IN LISTS shader_variants)
         string(REPLACE "|" ";" variant_fields "${shader_variant}")
         list(GET variant_fields 0 variant_stage)

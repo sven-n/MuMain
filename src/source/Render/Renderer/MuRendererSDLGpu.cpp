@@ -1479,6 +1479,8 @@ static std::array<ShaderVariantSlot, 5> s_shaderVariantSlots{{
 // Whether a frame can draw with the shader variant: its scene pipelines are built, or it replaces no scene shader. Set
 // with the pipelines, as the shaders are released once those are built.
 static bool s_shaderVariantReady = false;
+// The variant whose shaders were loaded: a frame draws with it only while its extension still names it.
+static std::string s_loadedShaderVariant;
 // The scene's ambient occlusion (one sample only), and the scene's projection it reconstructs from.
 static mu::SdlGpuAmbientOcclusion s_ambientOcclusion;
 // The models drawn for the UI while the scene is HDR (FrameDescription::uiModelAtlas): each draws its
@@ -2709,7 +2711,8 @@ public:
         request.enhancedLighting = s_enhancedLightingEnabled;
         request.look = s_frameLook;
         request.sunShadowResolution = s_sunShadowMap.Requested() ? s_sunShadowMap.Resolution() : 0u;
-        request.shaderVariant = mu::UsesNamedShaderVariant(mu::FrameExtensions());
+        request.shaderVariant = mu::UsesNamedShaderVariant(mu::FrameExtensions()) &&
+                                mu::NamedShaderVariant(mu::FrameExtensions()) == s_loadedShaderVariant;
 
         const PreparedFrame preparing{mu::ResolveFrame(request, CurrentCapabilities({})), s_sampleCount};
         if (!(preparing == s_preparedFor))
@@ -6739,6 +6742,7 @@ private:
     static void LoadShaderVariant(const auto& createShader, const Render::ShaderFormat& shaderFormat)
     {
         const std::string_view variant = mu::NamedShaderVariant(mu::FrameExtensions());
+        s_loadedShaderVariant = variant;
         if (variant.empty())
         {
             return;

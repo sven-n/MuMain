@@ -107,8 +107,18 @@ if(MU_ENABLE_SHADER_COMPILATION)
         NEWLINE_STYLE UNIX)
 
     # Shared code the shaders #include; a change rebuilds every shader.
-    file(GLOB MU_SHADER_INCLUDES CONFIGURE_DEPENDS "${MU_SHADER_SOURCE_DIR}/*.hlsli" "${MU_SHADER_ROLES_DIR}/*.hlsli"
-        "${MU_SHADER_SOURCE_DIR}/variants/*/*.hlsli")
+    file(GLOB MU_SHADER_INCLUDES CONFIGURE_DEPENDS "${MU_SHADER_SOURCE_DIR}/*.hlsli" "${MU_SHADER_ROLES_DIR}/*.hlsli")
+    # Only so that a variant file added or removed configures again; each variant depends on its own files.
+    file(GLOB MU_SHADER_VARIANT_FILES CONFIGURE_DEPENDS "${MU_SHADER_SOURCE_DIR}/variants/*/*.hlsli")
+    # Blobs of a variant or shader that is gone would fail ValidateStagedShaderBlobs and be copied to the game.
+    file(GLOB staged_shader_blobs "${MU_SHADER_OUTPUT_DIR}/*.spv" "${MU_SHADER_OUTPUT_DIR}/*.msl"
+        "${MU_SHADER_OUTPUT_DIR}/*.dxil")
+    foreach(staged_shader_blob IN LISTS staged_shader_blobs)
+        get_filename_component(staged_shader_blob_name "${staged_shader_blob}" NAME)
+        if(NOT staged_shader_blob_name IN_LIST MU_SHADER_BLOB_NAMES)
+            file(REMOVE "${staged_shader_blob}")
+        endif()
+    endforeach()
 
     # A list, not a generator expression: an empty one adds no argument to DXC's command line, where an empty
     # generator expression would pass "".
@@ -181,8 +191,7 @@ if(MU_ENABLE_SHADER_COMPILATION)
         set(MU_SHADER_BLOBS "${MU_SHADER_BLOBS}" "${spv}" "${msl}" "${dxil}" PARENT_SCOPE)
     endfunction()
 
-    file(GLOB MU_SHADER_INCLUDES CONFIGURE_DEPENDS "${MU_SHADER_SOURCE_DIR}/*.hlsli" "${MU_SHADER_ROLES_DIR}/*.hlsli"
-        "${MU_SHADER_SOURCE_DIR}/variants/*/*.hlsli")
+    file(GLOB MU_SHADER_INCLUDES CONFIGURE_DEPENDS "${MU_SHADER_SOURCE_DIR}/*.hlsli" "${MU_SHADER_ROLES_DIR}/*.hlsli")
     set(MU_SHADER_BLOBS)
     foreach(shader_stage IN LISTS MU_SHADER_STAGE_NAMES)
         mu_add_shader("${shader_stage}" "${shader_stage}" "")

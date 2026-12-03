@@ -2,26 +2,35 @@
 # src/shaders/roles/ that it replaces. Its folder comes before roles/ on the include path, so it replaces the roles it
 # has and the others stay the defaults. Every shader that then includes one of its files, directly or not, gets a
 # variant <shader>_<name>.<stage> compiled from the same source. A role file includes no other role: an include is
-# searched beside the including file first, which for a file in roles/ would find the default.
+# searched beside the including file first, which for a file in roles/ would find the default. A shader's include
+# lines are read when the build is configured: configure again after adding an include of a role.
 include_guard(GLOBAL)
 
 # The files `source` includes, directly or not, each resolved as glslang and DXC resolve a quoted include: beside the
-# including file first, then along the remaining arguments' folders in order, then beside `source`.
+# including file, then beside each file that included it in turn (the shader's own folder last), then along the
+# remaining arguments' folders in order.
 function(mu_shader_include_files output_variable source)
-    # The compiled shader's own folder is searched last.
-    get_filename_component(source_dir "${source}" DIRECTORY)
-    set(include_dirs ${ARGN} "${source_dir}")
-    set(pending "${source}")
+    set(include_dirs ${ARGN})
+    # Each pending file with the folders of the files that included it, innermost first, joined by "*".
+    set(pending_files "${source}")
+    set(pending_chains "-")
     set(found)
-    while(pending)
-        list(POP_FRONT pending file_path)
+    while(pending_files)
+        list(POP_FRONT pending_files file_path)
+        list(POP_FRONT pending_chains chain)
         file(READ "${file_path}" file_source)
         string(REGEX MATCHALL "#include \"[^\"]+\"" includes "${file_source}")
         get_filename_component(file_dir "${file_path}" DIRECTORY)
+        set(includer_dirs "${file_dir}")
+        if(NOT chain STREQUAL "-")
+            string(REPLACE "*" ";" chain_dirs "${chain}")
+            list(APPEND includer_dirs ${chain_dirs})
+        endif()
+        list(JOIN includer_dirs "*" child_chain)
         foreach(include IN LISTS includes)
             string(REGEX REPLACE "#include \"([^\"]+)\"" "\\1" include "${include}")
             set(resolved)
-            foreach(dir IN ITEMS "${file_dir}" ${include_dirs})
+            foreach(dir IN LISTS includer_dirs include_dirs)
                 if(EXISTS "${dir}/${include}")
                     get_filename_component(resolved "${dir}/${include}" ABSOLUTE)
                     break()
@@ -32,7 +41,8 @@ function(mu_shader_include_files output_variable source)
             endif()
             if(NOT resolved IN_LIST found)
                 list(APPEND found "${resolved}")
-                list(APPEND pending "${resolved}")
+                list(APPEND pending_files "${resolved}")
+                list(APPEND pending_chains "${child_chain}")
             endif()
         endforeach()
     endwhile()
@@ -61,6 +71,9 @@ function(mu_shader_variants output_variable source_dir)
                 string(FIND "${file_path}" "${variant_dir}/" in_variant)
                 if(in_variant EQUAL 0)
                     string(REGEX REPLACE "\\.([^.]+)$" "_${variant}.\\1" variant_stage "${shader_stage}")
+                    if(variant_stage IN_LIST stage_names)
+                        message(FATAL_ERROR "Shader variant ${variant_stage} has a shader's name: rename ${variant_dir}")
+                    endif()
                     list(APPEND variants "${variant_stage}|${shader_stage}|${variant_dir}")
                     break()
                 endif()

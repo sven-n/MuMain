@@ -45,9 +45,10 @@ public:
     {
         return false;
     }
-    // The shader variant the extension draws with (src/shaders/variants/<name>/), or empty for none. Asked once, when
-    // the renderer loads its shaders: it builds the HDR scene's pipelines again with the variant's fragment shaders,
-    // and the composite's and UI models' tone map with theirs, wherever the variant has one.
+    // The shader variant the extension draws with (src/shaders/variants/<name>/), or empty for none. Asked whenever the
+    // renderer loads its shaders (at start-up and when anti-aliasing changes): it builds the HDR scene's pipelines
+    // again with the variant's fragment shaders, and the composite's and UI models' tone map with theirs, wherever the
+    // variant has one. Frames draw with it only while it is still the one named.
     [[nodiscard]] virtual std::string_view ShaderVariant() const
     {
         return {};
