@@ -16,13 +16,22 @@ struct FSInput
 };
 static const float kCentreWeight = 4.0;
 static const float kTotalWeight = 8.0;
+
+// NaN and infinity (a broken draw) would spread through every level: zero instead. A bit test on each texel
+// read, as fast-math backends (Metal) fold isnan away and may assume arithmetic results finite.
+float3 Finite(float3 value)
+{
+    const uint3 keep = (uint3)((asuint(value) & 0x7fffffffu) < 0x7f800000u) * 0xffffffffu;
+    return asfloat(asuint(value) & keep);
+}
+
 float4 main(FSInput input) : SV_Target
 {
     const float2 halfTexel = sourceTexelSize * 0.5;
-    float3 sum = source.Sample(linearSampler, input.uv).rgb * kCentreWeight;
-    sum += source.Sample(linearSampler, input.uv - halfTexel).rgb;
-    sum += source.Sample(linearSampler, input.uv + halfTexel).rgb;
-    sum += source.Sample(linearSampler, input.uv + float2(halfTexel.x, -halfTexel.y)).rgb;
-    sum += source.Sample(linearSampler, input.uv - float2(halfTexel.x, -halfTexel.y)).rgb;
+    float3 sum = Finite(source.Sample(linearSampler, input.uv).rgb) * kCentreWeight;
+    sum += Finite(source.Sample(linearSampler, input.uv - halfTexel).rgb);
+    sum += Finite(source.Sample(linearSampler, input.uv + halfTexel).rgb);
+    sum += Finite(source.Sample(linearSampler, input.uv + float2(halfTexel.x, -halfTexel.y)).rgb);
+    sum += Finite(source.Sample(linearSampler, input.uv - float2(halfTexel.x, -halfTexel.y)).rgb);
     return float4(sum / kTotalWeight, 1.0);
 }

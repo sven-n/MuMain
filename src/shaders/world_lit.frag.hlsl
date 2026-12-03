@@ -58,19 +58,28 @@ float4 main(FSInput input) : SV_Target
         groundShadowMask.Sample(groundShadowSampler, input.pos.xy / float2(maskWidth, maskHeight)).rg;
     // The sun's shadows dim the ground's own light, the point lights' shadows the point lights.
     float2 shadow = 1.0 - groundShadowOpacity * (1.0 - visibility);
-    const bool sunShadows = sunShadowParameters.x > 0.0;
-    const float sunVisible = sunShadows ? SunVisibility(input.worldPosition, float3(0.0, 0.0, 1.0)) : 1.0;
+    // Branches, not selects: SPIR-V's select would run the shadow lookup and the clouds without shadows too.
+    float sunVisible = 1.0;
+    float cloud = 1.0;
+    if (sunShadowParameters.x > 0.0)
+    {
+        sunVisible = SunVisibility(input.worldPosition, float3(0.0, 0.0, 1.0));
+        // A cloud takes away direct sunlight only, where the sun reaches.
+        cloud = CloudLight(input.worldPosition.xy, cloudParameters, cloudOffset.xy);
+    }
     shadow.x *= 1.0 - sunShadowParameters.x * (1.0 - sunVisible);
-    // A cloud takes away direct sunlight only, where the sun reaches.
-    const float cloud = sunShadows ? CloudLight(input.worldPosition.xy, cloudParameters, cloudOffset.xy) : 1.0;
-    float3 ground = PaintedColor(input.color.rgb) * shadow.x;
+    const float3 painted = PaintedColor(input.color.rgb);
+    float3 ground = painted * shadow.x;
     if (cloud < 1.0 && lightingParameters.y > 0.0)
     {
         // Cell centres: the terrain's 256 cells of 100 world units (TERRAIN_SIZE, TERRAIN_SCALE).
         const float2 cellUv = (input.worldPosition.xy / 100.0 + 0.5) / 256.0;
         // A branch that isn't uniform: Sample's implicit derivatives are undefined here, and WGSL rejects them.
-        const float3 direct = PaintedColor(terrainSunLight.SampleLevel(terrainSunSampler, cellUv, 0).rgb);
-        ground = max(ground - direct * sunVisible * (1.0 - cloud), 0.0);
+        const float3 direct = terrainSunLight.SampleLevel(terrainSunSampler, cellUv, 0).rgb;
+        // The parts add up as stored, so the covered sun is taken out there; PaintedColor of that is what it took
+        // away, whatever colour space PaintedColor decodes to.
+        const float3 covered = painted - PaintedColor(max(input.color.rgb - direct * sunVisible * (1.0 - cloud), 0.0));
+        ground = max(ground - covered, 0.0);
     }
     // Shade, from shadows and clouds, turns towards the sky's blue.
     const float3 skyShade = lerp(float3(1.0, 1.0, 1.0), skyFill.rgb, skyFill.w * (1.0 - sunVisible * cloud));
@@ -89,6 +98,6 @@ float4 main(FSInput input) : SV_Target
     }
     else if (alphaDiscardEnabled && color.a <= alphaThreshold) discard;
     if (fogEnabled && sceneFogColor.w > 0.0)
-        color.rgb = lerp(color.rgb, sceneFogColor.rgb, EnhancedFogAmount(input.eyeDepth));
+        color.rgb = lerp(color.rgb, DrawFogColor(), EnhancedFogAmount(input.eyeDepth));
     return color;
 }

@@ -28,4 +28,10 @@ float3 DrawColor(float3 color)
 {
     return color;
 }
+
+// What the Enhanced fog fades a draw towards: the fog's colour.
+float3 DrawFogColor()
+{
+    return sceneFogColor.rgb;
+}
 #endif
