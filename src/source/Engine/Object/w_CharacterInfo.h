@@ -176,6 +176,8 @@ public:
     BYTE        TargetAngle;
     float        Dead; // Number of reference frames after death
     WORD		Skill;
+    // The last Summoner curse skill this character cast; its cast lights keep drawing it after `Skill` is cleared.
+    WORD CastEffectSkill;
     BYTE        SwordCount;
     // The attacks a monster's rotation (its attacks' `otherwise`, Q-MN69)
     // played since the monster was created.

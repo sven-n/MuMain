@@ -3,6 +3,7 @@
 #include "GameLogic/Combat/ClassAttack.h"
 #include "GameLogic/Combat/CombatTarget.h"
 #include "GameLogic/Combat/SkillCast.h"
+#include "GameLogic/Combat/SummonerCastAction.h"
 #include "Character/CharacterManager.h" // gCharacterManager
 #include "GameLogic/Buffs/w_Buff.h"     // UnRegisterBuff
 
@@ -1632,23 +1633,7 @@ void AttackWizard(CHARACTER* c, int Skill, float Distance)
             if (SelectedCharacter == -1 || CharactersClient[SelectedCharacter].Object.Kind != KIND_PLAYER)
             {
                 LetHeroStop();
-                c->Skill = static_cast<WORD>(Skill);
-
-                switch (c->Helper.Type)
-                {
-                case MODEL_HORN_OF_UNIRIA:
-                    SetAction(o, PLAYER_SKILL_SLEEP_UNI);
-                    break;
-                case MODEL_HORN_OF_DINORANT:
-                    SetAction(o, PLAYER_SKILL_SLEEP_DINO);
-                    break;
-                case MODEL_HORN_OF_FENRIR:
-                    SetAction(o, PLAYER_SKILL_SLEEP_FENRIR);
-                    break;
-                default:
-                    SetAction(o, PLAYER_SKILL_SLEEP);
-                    break;
-                }
+                GameLogic::Combat::PlaySummonerCastAction(c, Skill);
                 SendRequestMagic(Skill, HeroKey);
             }
 

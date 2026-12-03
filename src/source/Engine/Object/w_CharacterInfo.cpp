@@ -71,6 +71,7 @@ void CHARACTER::Initialize()
     Dead = 0;
     Run = 0;
     Skill = 0;
+    CastEffectSkill = 0;
     SwordCount = 0;
     AttackRotation = 0;
     byExtensionSkill = 0;

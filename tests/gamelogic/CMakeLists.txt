@@ -149,6 +149,15 @@ mu_add_test(
     LINK_LIBS MuClient
 )
 
+# Which skill a Summoner curse cast draws its hand lights for (#1099).
+mu_add_test(
+    NAME test_summoner_cast_effects
+    SOURCES
+        test_summoner_cast_effects.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
+    LINK_LIBS MuClient
+)
+
 mu_add_test(
     NAME test_expired_rental_equipment
     SOURCES
