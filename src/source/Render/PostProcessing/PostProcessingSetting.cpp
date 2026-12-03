@@ -5,6 +5,7 @@
 #include "Core/Utilities/Log/MuLogger.h"
 #include "Data/GameConfig/GameConfig.h"
 #include "Render/Look/LookProfileSetting.h"
+#include "Render/PostProcessing/PlayerStyle.h"
 #include "Render/Renderer/MuRenderer.h"
 
 namespace Render::PostProcessing
@@ -69,7 +70,7 @@ void SubmitPostProcessingLook()
         {config.GetBloom() ? Render::Look::Value(LookValue::BloomStrength) : 0.0f,
          Render::Look::Value(LookValue::BloomLevelFalloff), Render::Look::Value(LookValue::GradingStrength),
          config.GetAmbientOcclusion() ? Render::Look::Value(LookValue::AmbientOcclusionStrength) : 0.0f,
-         Render::Look::Value(LookValue::AmbientOcclusionRadius)});
+         Render::Look::Value(LookValue::AmbientOcclusionRadius), StyleParameters(config.GetStyle())});
 }
 
 } // namespace Render::PostProcessing

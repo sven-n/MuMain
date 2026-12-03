@@ -5,6 +5,7 @@
 #include <vector>
 #include "Core/Platform/WinCompat.h"
 #include "Data/GameConfig/GameConfigValidation.h"
+#include "Render/PostProcessing/PlayerStyle.h"
 
 class GameConfig
 {
@@ -196,6 +197,12 @@ public:
     {
         m_ambientOcclusion = enabled;
     }
+    // The player's style choices, each clamped to Render::PostProcessing's style steps.
+    Render::PostProcessing::PlayerStyle GetStyle() const
+    {
+        return m_style;
+    }
+    void SetStyle(const Render::PostProcessing::PlayerStyle& style);
     bool GetEnhancedMovement() const
     {
         return m_enhancedMovement;
@@ -313,6 +320,7 @@ private:
     bool m_postProcessing;
     bool m_bloom;
     bool m_ambientOcclusion;
+    Render::PostProcessing::PlayerStyle m_style;
     bool m_enhancedMovement;
     std::wstring m_renderBackend;
     bool m_disableEffects;

@@ -349,6 +349,7 @@ mu_add_test(
         test_tuning_session.cpp
         test_look_layers.cpp
         test_graphics_quality.cpp
+        test_player_style.cpp
     LINK_LIBS
         MuClient
 )

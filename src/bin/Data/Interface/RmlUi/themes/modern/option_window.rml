@@ -357,6 +357,48 @@
 						<div class="opt-control"><div class="opt-toggle" data-class-checked="enhanced_movement"><div class="opt-toggle-knob"></div></div></div>
 					</div>
 					<div class="opt-row opt-row-tipped">
+						<span class="opt-label">{{style_brightness_row_label}}</span>
+						<div class="opt-control">
+							<div class="option-dropdown">
+								<div class="option-dropdown-value" data-class-open="open_dropdown == 13" data-event-click="option_toggle_dropdown(13)">{{style_brightness_value_label}}<div class="opt-caret"></div></div>
+								<div class="option-dropdown-list" data-class-hidden="open_dropdown != 13">
+									<div class="option-dropdown-option" data-for="label : style_labels"
+									     data-class-selected="it_index == style_brightness_index"
+									     data-event-click="option_dropdown_option_click(13, it_index)">{{label}}</div>
+								</div>
+							</div>
+						</div>
+						<span class="opt-row-tip">{{style_brightness_tooltip}}</span>
+					</div>
+					<div class="opt-row opt-row-tipped">
+						<span class="opt-label">{{style_warmth_row_label}}</span>
+						<div class="opt-control">
+							<div class="option-dropdown">
+								<div class="option-dropdown-value" data-class-open="open_dropdown == 14" data-event-click="option_toggle_dropdown(14)">{{style_warmth_value_label}}<div class="opt-caret"></div></div>
+								<div class="option-dropdown-list" data-class-hidden="open_dropdown != 14">
+									<div class="option-dropdown-option" data-for="label : style_labels"
+									     data-class-selected="it_index == style_warmth_index"
+									     data-event-click="option_dropdown_option_click(14, it_index)">{{label}}</div>
+								</div>
+							</div>
+						</div>
+						<span class="opt-row-tip">{{style_warmth_tooltip}}</span>
+					</div>
+					<div class="opt-row opt-row-tipped">
+						<span class="opt-label">{{style_contrast_row_label}}</span>
+						<div class="opt-control">
+							<div class="option-dropdown">
+								<div class="option-dropdown-value" data-class-open="open_dropdown == 15" data-event-click="option_toggle_dropdown(15)">{{style_contrast_value_label}}<div class="opt-caret"></div></div>
+								<div class="option-dropdown-list" data-class-hidden="open_dropdown != 15">
+									<div class="option-dropdown-option" data-for="label : style_labels"
+									     data-class-selected="it_index == style_contrast_index"
+									     data-event-click="option_dropdown_option_click(15, it_index)">{{label}}</div>
+								</div>
+							</div>
+						</div>
+						<span class="opt-row-tip">{{style_contrast_tooltip}}</span>
+					</div>
+					<div class="opt-row opt-row-tipped">
 						<span class="opt-label">{{graphics_quality_row_label}}</span>
 						<div class="opt-control">
 							<div class="option-dropdown">

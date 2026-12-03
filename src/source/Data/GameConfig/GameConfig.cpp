@@ -213,6 +213,9 @@ void GameConfig::LoadRenderSettings()
     m_postProcessing = ReadBool(CfgSectionRender, CfgKeyPostProcessing, CfgDefaultPostProcessing);
     m_bloom = ReadBool(CfgSectionRender, CfgKeyBloom, CfgDefaultBloom);
     m_ambientOcclusion = ReadBool(CfgSectionRender, CfgKeyAmbientOcclusion, CfgDefaultAmbientOcclusion);
+    SetStyle({ReadInt(CfgSectionRender, CfgKeyStyleBrightness, CfgDefaultStyleStep),
+              ReadInt(CfgSectionRender, CfgKeyStyleWarmth, CfgDefaultStyleStep),
+              ReadInt(CfgSectionRender, CfgKeyStyleContrast, CfgDefaultStyleStep)});
     m_enhancedMovement = ReadBool(CfgSectionRender, CfgKeyEnhancedMovement, CfgDefaultEnhancedMovement);
 
     m_renderBackend = GameConfigValidation::ValidateRenderBackend(
@@ -248,6 +251,9 @@ void GameConfig::SaveRenderSettings()
     WriteBool(CfgSectionRender, CfgKeyPostProcessing, m_postProcessing);
     WriteBool(CfgSectionRender, CfgKeyBloom, m_bloom);
     WriteBool(CfgSectionRender, CfgKeyAmbientOcclusion, m_ambientOcclusion);
+    WriteInt(CfgSectionRender, CfgKeyStyleBrightness, m_style.brightness);
+    WriteInt(CfgSectionRender, CfgKeyStyleWarmth, m_style.warmth);
+    WriteInt(CfgSectionRender, CfgKeyStyleContrast, m_style.contrast);
     WriteBool(CfgSectionRender, CfgKeyEnhancedMovement, m_enhancedMovement);
     WriteBool(CfgSectionRender, CfgKeyDisableEffects, m_disableEffects);
     WriteBool(CfgSectionRender, CfgKeyDisableParticles, m_disableParticles);
@@ -363,6 +369,13 @@ void GameConfig::SetAntialiasing(int samples)
 void GameConfig::SetRenderScale(int percent)
 {
     m_renderScale = GameConfigValidation::ValidateRenderScale(percent);
+}
+
+void GameConfig::SetStyle(const Render::PostProcessing::PlayerStyle& style)
+{
+    m_style = {Render::PostProcessing::ClampStyleStep(style.brightness),
+               Render::PostProcessing::ClampStyleStep(style.warmth),
+               Render::PostProcessing::ClampStyleStep(style.contrast)};
 }
 
 void GameConfig::SetSharpness(int percent)

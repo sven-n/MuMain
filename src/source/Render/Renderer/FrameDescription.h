@@ -2,6 +2,7 @@
 
 #include "Render/PostProcessing/RenderScale.h"
 
+#include <array>
 #include <cstdint>
 
 // How one frame is drawn, decided once at the start of the frame (BeginFrame) from the settings
@@ -24,6 +25,8 @@ struct PostProcessingLook
     // Ambient occlusion: how much it darkens (0: none) and how far it looks, in world units.
     float ambientOcclusionStrength = 0.0f;
     float ambientOcclusionRadius = 60.0f;
+    // The player's style (Render::PostProcessing::StyleParameters); the default changes nothing.
+    std::array<float, 4> style{1.0f, 0.0f, 1.0f, 0.0f};
 
     friend bool operator==(const PostProcessingLook&, const PostProcessingLook&) = default;
 };

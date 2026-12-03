@@ -234,7 +234,8 @@ TEST_CASE(
     CHECK(offsetof(mu::SdlGpuCompositeUniform, bloomScale) == 8);
     CHECK(offsetof(mu::SdlGpuCompositeUniform, gradingStrength) == 12);
     CHECK(offsetof(mu::SdlGpuCompositeUniform, toneMapParameters) == 32);
-    CHECK(sizeof(mu::SdlGpuCompositeUniform) == 48);
+    CHECK(offsetof(mu::SdlGpuCompositeUniform, styleParameters) == 48);
+    CHECK(sizeof(mu::SdlGpuCompositeUniform) == 64);
 }
 
 TEST_CASE("the developer tuning commands name their look values [render][look]")
