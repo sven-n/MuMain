@@ -2,6 +2,7 @@
 
 #include <glm/glm.hpp>
 
+#include <cstddef>
 #include <optional>
 
 namespace Render::Lighting
@@ -39,7 +40,18 @@ struct FrameSunDirections
 };
 [[nodiscard]] std::optional<FrameSunDirections> FrameSun();
 
-// Takes this frame's sun; called first thing each frame (InitTerrainLight).
+// The look values the shadows of a frame's draws read, taken once per frame (UpdateFrameSun) so every draw of the
+// frame sees the same ones.
+struct FrameShadowLook
+{
+    float shadowAngle = 180.0f;     // dynamic.shadowAngle: where shadows fall, in degrees
+    float flatSunShadow = 1.0f;     // dynamic.flatSunShadow
+    float sunShadowStrength = 0.0f; // sun.shadow
+    std::size_t shadowLights = 0;   // dynamic.shadowLights: point lights that cast a shadow of their own
+};
+[[nodiscard]] const FrameShadowLook& FrameShadowValues();
+
+// Takes this frame's sun and shadow look values; called first thing each frame (InitTerrainLight).
 void UpdateFrameSun();
 
 // `baked` (a world-space light vector of the baked light) following this frame's sun (FollowSun);

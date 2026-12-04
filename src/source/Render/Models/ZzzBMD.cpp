@@ -61,7 +61,6 @@
 #include "Render/Lighting/SunShadow.h"
 #include "Render/Lighting/LightShadowCasters.h"
 #include "Render/Lighting/WorldDynamicLights.h"
-#include "Render/Look/LookProfileSetting.h"
 
 using mu::PackABGR;
 
@@ -2775,7 +2774,7 @@ float BodyShadowAxisAngle()
         return 0.f;
     }
     constexpr float RadiansPerDegree = 3.14159265358979f / 180.f;
-    return (Render::Look::Value(Data::Maps::LookValue::GroundShadowAngle) + 180.f) * RadiansPerDegree;
+    return (Render::Lighting::FrameShadowValues().shadowAngle + 180.f) * RadiansPerDegree;
 }
 
 // The frame's light on a shadow: its fall under the sun, how dark the flat shadow is, what the point lights cast.
@@ -2793,15 +2792,14 @@ void TakeShadowLight(Render::ModelDrawing::ShadowDraw& draw)
         draw.axisAngle = cast.axisAngle;
         draw.shearX = draw.shearHeight * cast.fallPerHeight;
     }
-    const float flatSunShadow = sun ? Render::Look::Value(Data::Maps::LookValue::FlatSunShadow) : 1.f;
+    const float flatSunShadow = sun ? Render::Lighting::FrameShadowValues().flatSunShadow : 1.f;
     draw.flatStrength = Render::Lighting::FlatShadowStrength(flatSunShadow, Render::Lighting::SunShadowShare());
     // The ground's strongest point lights cast one more shadow each, away from the light.
     const Render::Lighting::WorldDynamicLights& worldLights = Render::Lighting::FrameWorldDynamicLights();
     if (Render::Lighting::DynamicLightsActive() && worldLights.IsPinned())
     {
         static_assert(std::extent_v<decltype(draw.lightCasts)> == Render::Lighting::kMaxLightShadowCasters);
-        const auto maxCasters =
-            static_cast<std::size_t>(Render::Look::Value(Data::Maps::LookValue::GroundShadowLights));
+        const std::size_t maxCasters = Render::Lighting::FrameShadowValues().shadowLights;
         const Render::Lighting::LightShadowCasters casters = Render::Lighting::SelectLightShadowCasters(
             worldLights.Selection().uniform, {draw.bodyOrigin[0], draw.bodyOrigin[1], draw.bodyOrigin[2]}, maxCasters);
         constexpr float HalfTurn = 3.14159265358979f;
