@@ -59,6 +59,19 @@ TEST_CASE("Master skill levels: a skill above 650 keeps its level, a skill past 
     CHECK(g_MasterSkillLevels.Get(700).GetSkillLevel() == 0);
 }
 
+TEST_CASE("Master skill levels: a skill unlocks the next rank by its level, not its value")
+{
+    SkillTableScope table(703);
+    HeroScope hero;
+
+    g_MasterSkillLevels.Set(700, CSkillTreeInfo(MASTER_SKILL_LEVEL_REQ_FOR_NEXT_RANK, 1.81f, 1.9f));
+    g_MasterSkillLevels.Set(701, CSkillTreeInfo(MASTER_SKILL_LEVEL_REQ_FOR_NEXT_RANK - 1, 25.f, 27.f));
+
+    CHECK(g_MasterSkillLevels.UnlocksNextRank(700));
+    CHECK_FALSE(g_MasterSkillLevels.UnlocksNextRank(701));
+    CHECK_FALSE(g_MasterSkillLevels.UnlocksNextRank(702));
+}
+
 TEST_CASE("Skill requirements: a skill past the table is never usable")
 {
     SkillTableScope table(10);
