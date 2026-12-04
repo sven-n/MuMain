@@ -99,6 +99,7 @@ private:
     void UpdateCustomCameraDistance();
     void UpdateCameraDistance();
     void SetCameraFOV();
+    void ApplyFollowCameraLayers();  // A layer may take the view (FollowCameraLayers.h)
     void UpdateFrustum();  // Phase 1: Rebuild frustum from current state
     bool NeedsFrustumUpdate() const;  // Phase 5: Check if frustum needs rebuild
 
@@ -108,6 +109,10 @@ private:
     void InitCharacterScene();
     void InitMainScene();
     void InitLoginScene();
+
+    // The scene config before a layer took the view, put back when it lets go.
+    bool m_LayerOwnsView = false;
+    CameraConfig m_ConfigBeforeLayer;
 
     // Mount height offset — smooth lerp when mounting/dismounting
     float GetTargetMountOffset() const;

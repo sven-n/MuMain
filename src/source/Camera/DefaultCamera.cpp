@@ -10,6 +10,7 @@
 #define M_PI 3.14159265358979323846
 #endif
 #include "DefaultCamera.h"
+#include "Camera/FollowCameraLayers.h"
 #include "CameraManager.h"
 #include "CameraProjection.h"
 #include "Data/GameData/CameraData/PlayerZoom.h"
@@ -354,6 +355,7 @@ bool DefaultCamera::Update()
             CalculateCameraPosition();
             SetCameraAngle();
             UpdateCustomCameraDistance();
+            ApplyFollowCameraLayers();
         }
     }
     else
@@ -716,6 +718,43 @@ void DefaultCamera::UpdateCustomCameraDistance()
             m_State.CustomDistance -= 10.f * FPS_ANIMATION_FACTOR;
         }
     }
+}
+
+void DefaultCamera::ApplyFollowCameraLayers()
+{
+    Camera::FollowCameraView view{};
+    VectorCopy(m_State.Position, view.Position);
+    VectorCopy(m_State.Angle, view.Angle);
+    view.FarPlane = m_LayerOwnsView ? m_ConfigBeforeLayer.farPlane : m_Config.farPlane;
+
+    if (SceneFlag != MAIN_SCENE || !Camera::ApplyFollowCameraLayers(view))
+    {
+        if (m_LayerOwnsView)
+        {
+            m_Config = m_ConfigBeforeLayer;
+            m_State.ViewFar = m_Config.farPlane;
+            m_LayerOwnsView = false;
+        }
+        return;
+    }
+
+    if (!m_LayerOwnsView)
+    {
+        m_ConfigBeforeLayer = m_Config;
+        m_LayerOwnsView = true;
+    }
+    VectorCopy(view.Position, m_State.Position);
+    VectorCopy(view.Angle, m_State.Angle);
+
+    // A farther plane moves the culling and the fog out with it, as the zoom ladder does.
+    const CameraConfig& before = m_ConfigBeforeLayer;
+    const float scale = before.farPlane > 0.f && view.FarPlane > before.farPlane ? view.FarPlane / before.farPlane : 1.f;
+    m_Config.farPlane = before.farPlane * scale;
+    m_Config.objectCullRange = before.objectCullRange * scale;
+    m_Config.terrainCullRange = before.terrainCullRange * scale;
+    m_Config.fogStart = before.fogStart * scale;
+    m_Config.fogEnd = before.fogEnd * scale;
+    m_State.ViewFar = m_Config.farPlane;
 }
 
 void DefaultCamera::ResetView()
