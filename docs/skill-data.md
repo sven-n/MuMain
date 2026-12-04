@@ -84,9 +84,58 @@ The entries are sorted by skill. A field whose value is 0 is left out.
 | `magicIcon` | The icon in the master skill atlas (25 per row), which the HUD also takes for a master skill that is cast. |
 | `raises`, `how`, `extendsDuration` | What the skill adds to the buff its skill casts ([buff-data.md](buff-data.md#master-skills)). |
 
-The tree layout and its texts are still `MasterSkillTreeData.bmd` and
-`MasterSkillTooltip_<lang>.bmd`. No editor tool writes `MasterSkills.json`
-yet; the Skill Editor edits `Skills.json` only.
+No editor tool writes `MasterSkills.json` yet; the Skill Editor edits
+`Skills.json` only.
+
+## Master skill tree
+
+`Data/Skills/MasterSkillTree.json` lays out each class's master skill tree,
+one entry per node, sorted by class and index:
+
+```json
+{
+  "formatVersion": 1,
+  "nodes": [
+    {"classes": ["darkKnight"], "index": 1, "skill": 300, "requiredPoints": 1, "maxLevel": 20, "arrow": 4,
+     "defaultValue": 12.04}
+  ]
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `classes` | The classes whose tree has the node: `darkWizard`, `darkKnight`, `fairyElf`, `magicGladiator`, `darkLord`, `summoner`, `rageFighter`. |
+| `index` | The node's place in the tree (1 to 255), unique per class. The server names a learned node by it. |
+| `column` | The column, 0 to 2 from the left; left out for 0. |
+| `skill` | The master skill of the node, a skill of `Skills.json`. Its rank comes from `MasterSkills.json`. |
+| `requiredPoints` | The master level points one level costs. |
+| `maxLevel` | The highest level. |
+| `arrow` | The arrow the tree draws from the node; left out for none. |
+| `requiredSkills` | Up to two skills that need level 10 before this node can be learned; left out for none. |
+| `defaultValue` | The value the tooltip shows before the skill is learned; -1 for a tooltip without a value. |
+
+`Data/Skills/MasterSkillTooltips.json` holds the tooltip texts of the nodes,
+one entry per skill and its `classes`, sorted by skill. The texts are printf
+formats in every language, shown in the player's language and in English
+where it has none:
+
+| Field | Meaning |
+|---|---|
+| `levelLine` | The rank, level and highest level, e.g. `Rank %d, Skill Level: %d/20`. |
+| `effect` | What the skill does, with its value (`%0.2f`); `#` starts a new line. |
+| `pointsLine` | The points one level costs. |
+| `brandRequirement`, `rankRequirement`, `firstSkillRequirement`, `secondSkillRequirement` | The requirement lines, without values. |
+
+A text has at most 63 characters and three numbers (`levelLine`) or 255
+characters and two numbers (the others); a number is `%d`, `%f` or another
+whole number or float conversion, without a width and with at most one digit
+of precision (`%0.2f`). An English text outside these limits stops the game,
+a translation outside them is left out with a warning. A node or tooltip
+twice for one class, an unknown class and a value out of its range stop the
+game too. No editor tool writes these files yet.
+
+`tools/convert_master_skill_tree.py` converts a Season 6 `MasterSkillTreeData.bmd`
+and `MasterSkillTooltip_<lang>.bmd` into these files.
 
 Checks across the files: an entry for a number without a skill in
 `Skills.json`, an attribute that is no power-up of the buff the skill casts
@@ -113,3 +162,10 @@ area **Buffs**).
   the classes.
 - The records' duty classes, item skill flag and damage kind
   (RequireDutyClass, ItemSkill, IsDamage) are gone: the client never read them.
+- The master skill tree came from `MasterSkillTreeData.bmd`, a fixed table of
+  512 nodes, and its tooltips from `MasterSkillTooltip_<lang>.bmd`, of which
+  the client read only the English one. The JSON has no fixed size, and the
+  tooltips show in the player's language.
+- Some Rage Fighter tooltips wrote `%0.2` without its conversion letter, so the
+  client printed garbage instead of the value; the JSON has `%0.2f`. The
+  Portuguese texts that wrote `%0,2f` are left out.

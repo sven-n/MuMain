@@ -1,0 +1,6875 @@
+{
+  "formatVersion": 1,
+  "tooltips": [
+    {
+      "skill": 300,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Durability reduction speed#of the weapons and armor equipped#decreases by %0.2f%%.#(excluding Cash items)"
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      }
+    },
+    {
+      "skill": 301,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "PvP defense rate increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      }
+    },
+    {
+      "skill": 302,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Max SD increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 303,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Automatic Mana regeneration increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 304,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Poison resistance increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 305,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Durability reduction speed#of the equipped accessories (necklace & rings)#decreases by %0.2f%%.#(excluding Cash items)"
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 1 'Durability Reduction (1)' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 306,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Automatic SD recovery increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Maximum SD Increase' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 307,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Automatic HP recovery increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Automatic Mana Recovery Increase' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "higher"
+      }
+    },
+    {
+      "skill": 308,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Lightning resistance increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Poison Resistance Increase' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 309,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Defense increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 310,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Automatic AG recovery increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 3 'Automatic HP Recovery Increase' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "gher"
+      }
+    },
+    {
+      "skill": 311,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Ice resistance increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 3 'Lightning Resistance Increase' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "her"
+      }
+    },
+    {
+      "skill": 312,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Durability reduction speed#of the consumable items#(Satan, Guardian Angel, Dinorant & Penril)#decreases by %0.2f%%. #(excluding Cash items)"
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 3 'Durability Reduction (2)' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 313,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Defense success rate increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 4 'Defense Increase' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 314,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Protection shield activates which absorbs#all incoming damage#with %0.2f%% chance when hit.#Duration: 5 seconds"
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'Defense Success Rate Increase' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "her"
+      }
+    },
+    {
+      "skill": 315,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Defense increases by %0.2f when a full armor set#(helmet, armor, pants, gloves and boots)#is equipped."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 316,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Returns 1 incoming damage to the dealer#with %0.2f%% chance#when hit."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 6 'Set Defense Increase' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 317,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Energy increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 318,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Stamina increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 319,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Agility increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 320,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Strength increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 321,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Damage absorption increases by %0.2f%%#while equipping the Wing of Storm."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 322,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Defense increases by %0.2f#while equipping the Wing of Storm."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 324,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Attack power increases by %0.2f#while equipping the Wing of Storm."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 8 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 8 'Wing of Storm Defense Strengthener' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "r higher"
+      }
+    },
+    {
+      "skill": 325,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Attack success rate increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      }
+    },
+    {
+      "skill": 326,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Cyclone skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Cyclone' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 327,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Slash skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Slash' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 328,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Falling Slash skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Falling Slash' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 329,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Lunge skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Lunge' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 330,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Twisting Slash skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Twisting Slash' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 331,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Rageful Blow skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Rageful Blow' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 332,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "The victim of Twisting Slash will be pushed 2 tiles backward with %0.2f%% chance. "
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 3 'Twisting Slash Strengthener' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "r"
+      }
+    },
+    {
+      "skill": 333,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "%0.2f%% chance to decrease the durability of one of the target's armor parts by 10%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 3 'Rageful Blow Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 334,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Max HP increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 335,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Physical attack power increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 336,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Death Stab skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Death Stab' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 337,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Strike of Destruction skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Strike of Destruction' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 338,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Max Mana increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 4 'Maximum Life Increase' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 339,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "%0.2f%% chance of damaging your target with 10%% of your strength stat each second for 10 seconds."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'Death Stab Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 340,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "%0.2f%% chance to make the victim of Strike of Destruction immobile for 3 seconds."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'Strike of Destruction Strengthener' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "r higher"
+      }
+    },
+    {
+      "skill": 341,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Max AG increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'Maximum Mana Increase' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 342,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "%0.2f%% chance to stun the victim of Death Stab for 2 seconds."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 6 'Death Stab Proficiency' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 343,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "%0.2f%% chance to slow down the movement speed of the victim of Strike of Destruction by 50%%. Duration: 5 seconds"
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 6 'Strike of Destruction Proficiency' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": " higher"
+      }
+    },
+    {
+      "skill": 344,
+      "classes": [
+        "darkKnight",
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/10"
+      },
+      "effect": {
+        "en": "Learn 'blood storm'.#Damages targets within 3 tiles. Cool Time-10 sec#(Can use it with combo, Must equip a sword)."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 345,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Combo skill damage increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 346,
+      "classes": [
+        "darkKnight",
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Blood Storm damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 8 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 8 'Blood Storm' skill learned"
+      }
+    },
+    {
+      "skill": 347,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "PvP attack success rate increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      }
+    },
+    {
+      "skill": 348,
+      "classes": [
+        "darkKnight",
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Physical attack power increases by %0.2f while equipping Two-handed Sword."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 349,
+      "classes": [
+        "darkKnight",
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Physical attack power increases by %0.2f while equipping One-handed Sword.#(When equipping 2 swords, 50%% increment will be applied to each one.)"
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 350,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Physical attack power increases by %0.2f while equipping Mace.#(When equipping 2 Maces, 50%% increment will be applied to each one.)"
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 351,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Physical attack power increases by %0.2f while equipping Spear."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 352,
+      "classes": [
+        "darkKnight",
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "%0.2f PvP attack power bonus will be added while equipping Two-handed Sword."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Two-handed Sword Strengthener' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "her"
+      }
+    },
+    {
+      "skill": 353,
+      "classes": [
+        "darkKnight",
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/10"
+      },
+      "effect": {
+        "en": "Attack speed increases by %0.2f while equipping One-handed Sword."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'One-handed Sword Strengthener' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "her"
+      }
+    },
+    {
+      "skill": 354,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "%0.2f%% chance to stun the target for 2 seconds while equipping Mace."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Mace Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 355,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Double Damage rate increases by %0.2f%% while equipping Spear."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Spear Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 356,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Stamina buff effect increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Swell Life' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 357,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Mana cost decreases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 358,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Recovers SD by max SD/%0.2f when killing a monster."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 359,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Restores HP by max HP/%0.2f when killing a monster."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 360,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Swell Life skill increases Max Mana by additional %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 4 'Swell Life Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 361,
+      "classes": [
+        "darkKnight",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Min. attack power increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 362,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Recovers Mana by max mana/%0.2f when killing a monster."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 4 'Monster Attack Life Increment' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "her"
+      }
+    },
+    {
+      "skill": 363,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Swell Life additionally increases max. AG by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'Swell Life Proficiency' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 364,
+      "classes": [
+        "darkKnight",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Max. attack power increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'Minimum Attack Power Increase' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "her"
+      }
+    },
+    {
+      "skill": 365,
+      "classes": [
+        "darkKnight"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Gets additional 1 Physical attack power per %0.2f Defense."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 366,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Critical damage rate increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 367,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "You have a %0.2f%% chance to fully recover your mana any time you take damage."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 368,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "You have a %0.2f%% chance to fully recover your HP any time you take damage."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 369,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Excellent damage rate increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 6 'Critical Damage Rate Increase' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "her"
+      }
+    },
+    {
+      "skill": 370,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Double damage rate increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 371,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Chance to inflict damage ignoring enemy's defense increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 8 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 8 'Double Damage Rate Increase' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "r"
+      }
+    },
+    {
+      "skill": 372,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "%0.2f%% chance to fully recover SD when attacking a target."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 7 'Full HP Recovery' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 373,
+      "classes": [
+        "darkKnight",
+        "darkWizard",
+        "fairyElf",
+        "summoner",
+        "magicGladiator",
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Triple damage rate increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 8 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 8 'Ignore Enemy Defense Rate Increase' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "r higher"
+      }
+    },
+    {
+      "skill": 374,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Damage absorption increases by %0.2f%% while equipping the Wing of Eternal."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 375,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Defense increase by %0.2f while equipping the Wing of Eternal."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 376,
+      "classes": [
+        "darkWizard",
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/10"
+      },
+      "effect": {
+        "en": "Learns 'Illusion'.#Creates a reflection to absorb damage dealt to the caster. Cooldown: 1 minute"
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 377,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Equipping the eternal wings increases your wizardry by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 8 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 8 'Eternal Wings Defense Strengthener' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "r higher"
+      }
+    },
+    {
+      "skill": 378,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Flame skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Flame' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 379,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Lightning skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Lightening' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 380,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Expansion of Wizardry increases max. Wizardry by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Expansion of Wizardry' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 381,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Inferno skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Inferno' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Flame Strengthener' of Lv. of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 382,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Cometfall skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Cometfall' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Blast Strengthener' of Lv. of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 383,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Expansion of Wizardry skill increases critical damage rate by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Expansion of Wizardry Strengthener' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "r higher"
+      }
+    },
+    {
+      "skill": 384,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Poison skill increases poison damage over time by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Poison' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 385,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Evil Spirit skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Evil Spirit' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 386,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Wizardry increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 4 'Evil Spirit Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 387,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Decay skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Decay' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 3 'Poison Strengthener' of Lv. of Lv. 10 or higher."
+      },
+      "secondSkillRequirement": {
+        "en": "."
+      }
+    },
+    {
+      "skill": 388,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Hellfire skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Hellfire' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 389,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Ice skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Ice' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 390,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Meteor skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Meteor' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 391,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Ice Storm skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Ice Storm' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'Ice Strengthener' of Lv. of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 392,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Nova skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Nova' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'Hellfire Strengthener' of Lv. of Lv. 10 or higher."
+      },
+      "secondSkillRequirement": {
+        "en": "er."
+      }
+    },
+    {
+      "skill": 393,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "The victim becomes immobile for 3 seconds with %0.2f%% chance."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 6 'Ice Storm Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 394,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "The meteor skill has a %0.2f%% chance of stunning your target for 2 seconds."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 6 'meteor strengthener' skill requires level 10"
+      }
+    },
+    {
+      "skill": 395,
+      "classes": [
+        "darkWizard",
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/10"
+      },
+      "effect": {
+        "en": "Learns 'Aqua Blast'.#Inflicts damage on enemy target with a chance to make the victim immobile for 3 seconds. Cooldown: 5 seconds"
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 6 'Aqua Beam Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 396,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Fire Storm skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Fire Storm' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 8 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 8 'Fire Storm' skill."
+      }
+    },
+    {
+      "skill": 397,
+      "classes": [
+        "darkWizard",
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Wizardry increases by %0.2f while equipping One-handed Staff."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 398,
+      "classes": [
+        "darkWizard",
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Wizardry increases by %0.2f while equipping Two-handed Staff."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 399,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Defense increases by %0.2f while equipping Shield."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 400,
+      "classes": [
+        "darkWizard",
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/10"
+      },
+      "effect": {
+        "en": "Attack speed increases by %0.2f while equipping One-handed Staff."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'One-handed Staff Strengthener' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "her"
+      }
+    },
+    {
+      "skill": 401,
+      "classes": [
+        "darkWizard",
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "PvP attack power increases by additional %0.2f while equipping Two-handed Staff."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Two-handed Staff Strengthener' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "her"
+      }
+    },
+    {
+      "skill": 402,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Defense increases by %0.2f while equipping a Shield."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Shied Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 403,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Damage Reduction increases by additional %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Soul Barrier' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 404,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Skill duration increases by %0.2f second(s)."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 4 'Soul Barrier Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 405,
+      "classes": [
+        "darkWizard",
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Min. Wizardry increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 406,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Soul Barrier skill increases max. Mana by additional %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'Soul Barrier Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 407,
+      "classes": [
+        "darkWizard",
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Max. Wizardry increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'Minimum Wizardry Increase' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 408,
+      "classes": [
+        "darkWizard"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Gets additional 1 Wizardry per %0.2f Defense."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 409,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Damage absorption increases by %0.2f%% while equipping the Wing of Illusion."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 410,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Defense increases by %0.2f while equipping the Wing of Illusion."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 411,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Increases your multishot skill damage by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires the 'multishot' skill"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 412,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Attack power increases by %0.2f while equipping the Wing of Illusion."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 8 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 8 'Wing of Illusion Defense Strengthener' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "0 or higher"
+      }
+    },
+    {
+      "skill": 413,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Healing increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Heal' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 414,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Triple Shot skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Triple Shot' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 415,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Summoned monster's HP increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 416,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Penetration skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Penetration' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 417,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Defense buff effect increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Defense Increase' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 418,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/10"
+      },
+      "effect": {
+        "en": "One more arrow will be fired with Triple Shot skill.#(Consumed at once by 10 points, you will learn this skill.)"
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Triple Shot Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 419,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Summoned monster's Defense increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Summoned Monster Strengthener (1)' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": " higher"
+      }
+    },
+    {
+      "skill": 420,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Damage buff effect increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Damage Increase' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 421,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Physical attack power increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 422,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Attack Increase skill effect increases by %0.2f%%, and skill duration increases per skill level."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 4 'Attack Power Increase Strengthener' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "r higher"
+      }
+    },
+    {
+      "skill": 423,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Defense Increase skill effect increases by %0.2f%%, and skill duration increases per skill level."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 3 'Defense Increase Strengthener' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "her"
+      }
+    },
+    {
+      "skill": 424,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Ice Arrow skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Ice Arrow' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 425,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/10"
+      },
+      "effect": {
+        "en": "Learns 'Cure'.#Removes target's debuff. Cooldown: 20 seconds"
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'Defense Increase Mastery' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 426,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/10"
+      },
+      "effect": {
+        "en": "Learns 'Party Healing'.#Additional 3 party members around the target gets healed. The amount healed decreases by 20%% every time the target changes. Cooldown: 10 seconds"
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 427,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/10"
+      },
+      "effect": {
+        "en": "Learns 'Poison Arrow'.#Inflicts damage and poisons the target. Poison effect lasts for 10 seconds."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 428,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Summoned monster's attack power increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 429,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Party Heal amount increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Party Healing' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 7 'Party Heal' skill."
+      }
+    },
+    {
+      "skill": 430,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/10"
+      },
+      "effect": {
+        "en": "Learn the 'bless' skill. #This skill increases all of your target's stats.(By 1 for every 100 your energy)"
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 7 'Party Heal' skill."
+      }
+    },
+    {
+      "skill": 431,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "The multishot skill has a %0.2f%% chance of stunning your target for 2 seconds."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 6 'Multi-Shot Strengthener' skill."
+      }
+    },
+    {
+      "skill": 432,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/10"
+      },
+      "effect": {
+        "en": "Learns 'Summon Satyros'.#Summons a Satyros to fight for the summoner."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 7 'Summoned Monster Strengthener (3)' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": " higher"
+      }
+    },
+    {
+      "skill": 433,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Bless skill increases stats by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Bless' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 8 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 8 'Bless' skill."
+      }
+    },
+    {
+      "skill": 434,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Poison Arrow skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Poison Arrow' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 8 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 8 'Poison Arrow' skill."
+      }
+    },
+    {
+      "skill": 435,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Damage increases by %0.2f while equipping Bow."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 436,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Damage increases by %0.2f while equipping Crossbow."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 437,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Defense increases by %0.2f while equipping Shield."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 438,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/10"
+      },
+      "effect": {
+        "en": "Attack speed increases by %0.2f while equipping Bow."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Bow Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 439,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "PvP attack power increases by additional %0.2f while equipping Crossbow."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Crossbow Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 440,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Defense increases by %0.2f while equipping Shield."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Shield Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 441,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Infinity Arrow damage increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Infinity Arrow' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 442,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Min. Physical attack power increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 443,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Max. Physical attack power increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'Minimum Attack Power Increase' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "her"
+      }
+    },
+    {
+      "skill": 444,
+      "classes": [
+        "fairyElf"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Gets additional 1 Physical attack power per %0.2f Defense."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 445,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Damage Absorption increases by %0.2f%% while equipping the Wing of Dimension."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 446,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Defense increases by %0.2f while equipping the Wing of Dimension."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 447,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Wizardry and Curse increases by %0.2f while equipping the Wing of Dimension."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 8 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 8 'Wing of Dimension Defense Strengthener' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "10 or higher"
+      }
+    },
+    {
+      "skill": 448,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Fire Tome skill increase damage by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 449,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Wind Tome skill increases damage by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 450,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Lightning Tome skill increases damage by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 451,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Fire Tome skill increases damage over time by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Fire Tome Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 452,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Wind Tome skill stuns the victim for 2 seconds with %0.2f%% chance."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Wind Tome Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 453,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Lightning Tome skill pushes the victim 2 tiles backward with %0.2f%% chance."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Lightning Tome Strengthener' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "r"
+      }
+    },
+    {
+      "skill": 454,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Sleep skill damage increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Sleep' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 455,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Chain Lightning skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Chain Lightening' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 456,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Lightning Shock skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Lightening Shock' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 457,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Wizardry and Curse increase by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 458,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Drain Life skill damage and the amount of health absorbed increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Drain Life' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 459,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "The innovation skill reduces your target's defense rate by %0.2f. The duration of skill increases per level."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Weakeness' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 460,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Innovation skill's defense reduction increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Innovation' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 461,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/1"
+      },
+      "effect": {
+        "en": "Learn 'blind'.#Blinds targets and reduces the success rate of target's attack. Cool Time-10 sec."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 6 'Weakness Strengthener' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "Requires Rank 6 'Innovation Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 462,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "The drain life skill has a 30%% chance of absorbing your target's HP by %0.2f for 5 seconds."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'Drain Life Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 463,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "The blind skill has a %0.2f%% chance of stunning your targets for 2 seconds."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires the 'blind' skill"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 8 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'blind' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 465,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Wizardry increases by %0.2f while equipping Stick."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 466,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Curse increase by %0.2f while equipping the Other World Tome."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 467,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "PvP attack power increases by additional %0.2f while equipping Stick."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Stick Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 468,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/10"
+      },
+      "effect": {
+        "en": "Attack speed increases by %0.2f while equipping the Other World Tome."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Other World Tome Strengthener' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "her"
+      }
+    },
+    {
+      "skill": 469,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Berserker skill increases Curse by additional %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Berserker' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 470,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Berserker skill increases Attack speed and Wizardry by additional %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 4 'Berserker Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 471,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Minimum Wizardry and Curse increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 472,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Berserker skill increases Cures, Wizardry and Attack power by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'Berserker Proficiency' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 473,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Maximum Wizardry and Curser increase by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'Minimum Wizardry/Curse Increase' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "igher"
+      }
+    },
+    {
+      "skill": 474,
+      "classes": [
+        "summoner"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Gets additional 1 Wizardry and Curse per %0.2f Defense."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 475,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Damage absorption increases by %0.2f%% while equipping the Wing of Ruin."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 476,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Defense increases by %0.2f while equipping the Wing of Ruin."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 477,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/10"
+      },
+      "effect": {
+        "en": "Learns 'Anger Explosion'.#Greatly increase Attack power and Wizardry with the bursting power of anger. Duration: 10 seconds. Cooldown: 1 minute"
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 478,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Attack power increase by %0.2f while equipping the Wing of Ruin."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 8 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 8 'Wing of Ruin Defense Strengthener' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": " higher"
+      }
+    },
+    {
+      "skill": 479,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Cyclone skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Cyclone' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 480,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Lightning skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Lightening' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 481,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Twisting Slash skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Twisting Slash' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 482,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Power Slash skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Power Slash' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 483,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Flame skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Flame' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 484,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Cometfall skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Cometfall' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Lightning Strengthener' of Lv. of Lv. 10 or higher."
+      },
+      "secondSkillRequirement": {
+        "en": "her."
+      }
+    },
+    {
+      "skill": 485,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Attack power increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Twisting Slash Strengthener' of Lv. 10 or higheRequires Rank 2 'Power Slash Strengthener' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "Requires Rank 2 'Power Slash Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 486,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Inferno skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Inferno' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 3 'Flame Strengthener' of Lv. of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 487,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Evil Spirit skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Evil Spirit' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 488,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Wizardry increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 4 'Evil Spirit Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 489,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Ice skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Ice' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 490,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Fire Slash skill damage increases by %0.2f. & Skill"
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Fire Slash' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 491,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "The ice skill has a %0.2f%% chance of immobilzing your target for 3 seconds."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'Ice Strengthener' of Lv. of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 492,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Flame Strike skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Flame Strike' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 493,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Fire Slash skill's defense reduction increases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'Fire Slash Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 494,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "%0.2f%% chance to push back the target."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 6 'Flame Strike Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 495,
+      "classes": [
+        "darkWizard",
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/10"
+      },
+      "effect": {
+        "en": "Learn 'earth prison'.#Damages & stuns targets for 5 sec. Cool Time-10 sec.#Must equip a staff."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 496,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Gigantic Storm skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Gigantic Storm' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 7 'Twister Strengthener' skill of Lv. of Lv. 10 or higher."
+      },
+      "secondSkillRequirement": {
+        "en": " higher."
+      }
+    },
+    {
+      "skill": 497,
+      "classes": [
+        "darkWizard",
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Freeze Earth skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Freeze Earth' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 8 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 8 'Freeze Earth' skill."
+      }
+    },
+    {
+      "skill": 498,
+      "classes": [
+        "magicGladiator"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/10"
+      },
+      "effect": {
+        "en": "Learns 'Death Blow'.#Forcefully pierces the target to inflict double damage by consuming 30%% of max HP."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 504,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Damage absorption increases by %0.2f%% while equipping the Cape of Emperor."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 505,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Defense increases by %0.2f while equipping the Cape of Emperor."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 8 'Cape of the Emperor Strengthener (1)' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": " or higher"
+      }
+    },
+    {
+      "skill": 506,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Command stat increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 507,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Attack power increases by %0.2f while equipping the Cape of Emperor."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 8 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 8 'Cape of the Emperor Strengthener (2)' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": " or higher"
+      }
+    },
+    {
+      "skill": 508,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Fire Burst skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Fire Burst' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 509,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Force Wave skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Force Wave' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 510,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Defense increases by %0.2f while equipping Dark Horse."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 511,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Critical Damage Increase skill increases critical damage by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Critical Damage Increase' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 512,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Earthshake skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Earthshake' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 513,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Attack power increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 514,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "%0.2f%% chance to stun the target for 2 seconds."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Fire Burst Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 515,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Effect duration increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 3 'Critical Damage Increase Strengthener' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "0 or higher"
+      }
+    },
+    {
+      "skill": 516,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Earthshake victim gets stunned for 2 seconds with %0.2f%% chance."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 3 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 3 'Dark Horse Strengthener (2)' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "r"
+      }
+    },
+    {
+      "skill": 517,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Critical Damage Increase skill increases Critical damage rate by additional %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 4 'Critical Damage Increase Strengthener (2)' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "v. 10 or higher"
+      }
+    },
+    {
+      "skill": 518,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Fire Scream skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Fire Scream' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 519,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Electric Spark skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Electric Spark' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 520,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "The explosive damage of Fire Scream skill increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'Fire Scream Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 521,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/10"
+      },
+      "effect": {
+        "en": "Learns 'Iron Defense'.#Increases Defense and HP by 800 (max)#for 10 seconds. Cooldown: 1 minute"
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 7 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 522,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Critical Damage Increase skill increases Excellent damage rate by additional %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'Critical Damage Increase Strengthener (3)' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "v. 10 or higher"
+      }
+    },
+    {
+      "skill": 523,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Chaotic Diseier skill damage increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires 'Chaotic Diseier' skill."
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 524,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Use of iron defense skill increases your defense rate and HP by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "brandRequirement": {
+        "en": "Requires the 'iron defense' skill"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 8 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 8 'iron defense' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 526,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Dark Spirit's attack power increases by %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 527,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Attack power increases by %0.2f while equipping Scepter."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 528,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Defense increases by %0.2f while equipping Shield."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 529,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Dark Spirit's attack power increases by %0.2f while equipping Scepter."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 1 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 530,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Dark Spirit's critical damage rate increases by additional %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Dark Spirit Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 531,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "PvP attack power increases by additional %0.2f while equipping Scepter."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Scepter Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 532,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Defense increases by %0.2f while equipping Shield."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Shield Strengthener' of Lv. 10 or higher"
+      }
+    },
+    {
+      "skill": 533,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Gets additional 1 Defense per %0.2f Command stat while equipping Scepter."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 2 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 2 'Scepter Strengthener : Pet Strengthener' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": " 10 or higher"
+      }
+    },
+    {
+      "skill": 534,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Dark Spirit's excellent damage rate increases by additional %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 3 'Dark Spirit Strengthener (2)' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "er"
+      }
+    },
+    {
+      "skill": 535,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Pet's life reduction speed decreases by %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 536,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Dark Spirit's attack speed increases by additional %0.2f."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 4 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 5 'Dark Spirit Strengthener (3)' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "er"
+      }
+    },
+    {
+      "skill": 537,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Gets additional 1 attack power per %0.2f Defense."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 5 skill of Lv. 10 or higher."
+      }
+    },
+    {
+      "skill": 538,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Dark Spirit's double damage rate increases by additional %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 6 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 6 'Dark Spirit Strengthener (4)' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "er"
+      }
+    },
+    {
+      "skill": 539,
+      "classes": [
+        "darkLord"
+      ],
+      "levelLine": {
+        "en": "Rank %d, Skill Level: %d/20"
+      },
+      "effect": {
+        "en": "Dark Spirit's chance to inflict damage ignoring enemy's defense increases by additional %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Required Point: %d point"
+      },
+      "rankRequirement": {
+        "en": "Requires Rank 8 skill of Lv. 10 or higher."
+      },
+      "firstSkillRequirement": {
+        "en": "Requires Rank 7 'Dark Spirit Strengthener (5)' of Lv. 10 or higher"
+      },
+      "secondSkillRequirement": {
+        "en": "er"
+      }
+    },
+    {
+      "skill": 548,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Equipping the reigning cloak increases your damage absorption rate by %0.2f%%.",
+        "es": "Si posees el camuflaje reinante aumenta tu índice de absorción de daño en un %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 7 skill",
+        "es": "Requiere una habilidad de puesto 7 y nivel 10",
+        "pt": "Requer uma habilidade de nível 10 e posição 7"
+      }
+    },
+    {
+      "skill": 549,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Equipping the reigning cloak increases your defense by %0.2f.",
+        "es": "Si posees el camuflaje reinante aumenta tu defensa en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 7 skill",
+        "es": "Requiere una habilidad de puesto 7 y nivel 10",
+        "pt": "Requer uma habilidade de nível 10 e posição 7"
+      }
+    },
+    {
+      "skill": 550,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Equipping the reigning cloak increases your attack power by %0.2f.",
+        "es": "Si posees el camuflaje reinante aumenta tu poder de ataque en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 8 skill",
+        "es": "Requiere una habilidad de puesto 8 y nivel 10",
+        "pt": "Requer uma habilidade de nível 10 e posição 8"
+      },
+      "firstSkillRequirement": {
+        "en": "The rank 8 reigning cloak defense strengthener requires level 10",
+        "es": "Reforzador def. del camuflaje reinante Rango 8 exige nivel 10",
+        "pt": "O reforço de defesa do Manto Reinante de pos. 8 requer nív. 10"
+      }
+    },
+    {
+      "skill": 551,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases killing blow attack power by %0.2f.",
+        "es": "Incrementa el poder de ataque del golpe asesino en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "brandRequirement": {
+        "en": "Requires the 'killing blow' skill"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 1 skill",
+        "es": "Se requiere un nivel 10, rango 1 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 1"
+      }
+    },
+    {
+      "skill": 552,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases beast uppercut attack power by %0.2f.",
+        "es": "Incrementa el poder de ataque del gancho de la bestia en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "brandRequirement": {
+        "en": "Requires the 'beast uppercut' skill"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 1 skill",
+        "es": "Se requiere un nivel 10, rango 1 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 1"
+      }
+    },
+    {
+      "skill": 554,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "The killing blow skill has a chance of reducing your target's attack rate by %0.2f.",
+        "es": "El golpe asesino podría disminuir el índice de ataque de la unidad objetivo en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 2 skill",
+        "es": "Se requiere un nivel 10, rango 2 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 2"
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 2 'killing blow strengthener' requires level 10",
+        "es": "Reforzador de golpe asesino Rango 2 exige nivel 10",
+        "pt": "O 'reforço de golpe fatal' de posição 2 requer nível 10"
+      }
+    },
+    {
+      "skill": 555,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "The beast uppercut skill has a chance of reducing the target's defense rate by %0.2f.",
+        "es": "El gancho de la bestia podría disminuir el índice de defensa de la unidad objetivo en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 2 skill",
+        "es": "Se requiere un nivel 10, rango 2 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 2"
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 2 'beast uppercut strengthener' skill requires level 10",
+        "es": "Reforzador de gancho de la bestia Rango 2 exigel nivel 10",
+        "pt": "O 'reforço do golpe da besta' de posição 2 requer nível 10"
+      }
+    },
+    {
+      "skill": 556,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases defense success rate by %0.2f.",
+        "es": "Aumenta el índice de éxito de la defensa en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 3 skill",
+        "es": "Se requiere un nivel 10, rango 3 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 3"
+      }
+    },
+    {
+      "skill": 557,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases attack power by %0.2f.",
+        "es": "Incrementa el poder de ataque en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 3 skill",
+        "es": "Se requiere un nivel 10, rango 3 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 3"
+      }
+    },
+    {
+      "skill": 558,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases chain drive attack power by %0.2f.",
+        "es": "Incrementa el poder de ataque del impulso en cadena en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "brandRequirement": {
+        "en": "Requires the 'chain drive' skill"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 4 skill",
+        "es": "Se requiere un nivel 10, rango 4 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 4"
+      }
+    },
+    {
+      "skill": 559,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases dark side attack power by %0.2f.",
+        "es": "Incrementa el poder de ataque del lado oscuro en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "brandRequirement": {
+        "en": "Requires the 'dark side' skill"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 4 skill",
+        "es": "Se requiere un nivel 10, rango 4 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 4"
+      }
+    },
+    {
+      "skill": 560,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases dragon roar attack power by %0.2f.",
+        "es": "Incrementa el poder de ataque de rugido del dragón en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "brandRequirement": {
+        "en": "Requires the 'dragon roar' skill"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 4 skill",
+        "es": "Se requiere un nivel 10, rango 4 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 4"
+      }
+    },
+    {
+      "skill": 561,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "The dragon roar has a %0.2f%% chance to of doing 100 fire damage per second for 10 seconds.",
+        "es": "Las probabilidades del rugido del dragón de provocar 500 de daño de fuego por segundo durante 10 segundos son del %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 5 skill",
+        "es": "Se requiere un nivel 10, rango 5 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 5"
+      },
+      "firstSkillRequirement": {
+        "en": "The rank 5 'dragon roar strengthener' requires level 10",
+        "es": "Reforzador de rugido del dragón Rango 5 exige nivel 10",
+        "pt": "O 'reforço de rugido de dragão' de posição 5 requer nível 10"
+      }
+    },
+    {
+      "skill": 562,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "The chain drive has a %0.2f%% chance of doing 100 frost damage per second for 10 seconds.",
+        "es": "Las probabilidades del impulso en cadena de provocar 500 de daño de congelamiento por segundo durante 10 segundos son del %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 6 skill",
+        "es": "Requiere una habilidad de puesto 6 y nivel 10",
+        "pt": "Requer uma habilidade de nível 10 e posição 6"
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 5 'chain drive strengthener' requires level 10",
+        "es": "Reforzador de impulso en cadena Rango 5 exige nivel 10",
+        "pt": "O 'reforço em cadeia' de posição 5 requer nível 10"
+      }
+    },
+    {
+      "skill": 563,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/10",
+        "es": "Rango %d, nivel de habilidades %d/10",
+        "pt": "Posição %d, nível de habilidade %d/10"
+      },
+      "effect": {
+        "en": "Increases dark side skill damage area by 2. requires 10 points.",
+        "es": "Incrementa la zona de daño de la habilidad del lado oscuro en un 2. Se requieren 10 puntos.",
+        "pt": "Aumenta o dano da habilidade lado obscuro em 2. Requer 10 pontos."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 6 skill",
+        "es": "Requiere una habilidad de puesto 6 y nivel 10",
+        "pt": "Requer uma habilidade de nível 10 e posição 6"
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 5 'dark side strengthener' requires level 10",
+        "es": "El Reforzador de lado oscuro de Rango 5 requiere un nivel 10",
+        "pt": "O 'reforço de lado obscuro' de posição 5 requer nível 10"
+      }
+    },
+    {
+      "skill": 564,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases Dragon Slasher attack power by %0.2f.",
+        "es": "Aumenta el poder del asesino de dragones en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required : %d ",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "brandRequirement": {
+        "en": "Requires the 'Dragon Slasher' skill",
+        "es": "Requiere la habilidad 'Asesino de dragones' ",
+        "pt": "Requer a habilidade 'retalhar dragão'"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 6 skill",
+        "es": "Requiere una habilidad de rango 6 y nivel 10",
+        "pt": "Requer uma habilidade de nível 10 e posição 6"
+      }
+    },
+    {
+      "skill": 565,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/10",
+        "es": "Rango %d, nivel de habilidades %d/10",
+        "pt": "Posição %d, nível de habilidade %d/10"
+      },
+      "effect": {
+        "en": "Learn 'blood howling'.#Gives a 10%% chance to bleed targets for 10 sec. Cool Time-2 mins.",
+        "es": "Aprender 'Rugido de sangre'. #Posibilidad del 10%% de sangrar al objetivo por 10 seg. Disponible c/ 2 min.",
+        "pt": "Uivo de sangue. #Se ativado dá 10%% de chance de sangrar o alvo por 10 segundos. Usado a cada 2 min. "
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 7 skill",
+        "es": "Requiere una habilidad de rango 7 y nivel 10",
+        "pt": "Requer uma habilidade de nível 10 e posição 7"
+      }
+    },
+    {
+      "skill": 566,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "The dragon slasher skill has a %0.2f%% chance of stunning your target for 2 seconds.",
+        "es": "'Asesino de dragones' tiene una posibilidad del %0.2f%% de aturdir al objetivo durante 2 segundos."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 7 skill",
+        "es": "Requiere una habilidad de rango 7 y nivel 10",
+        "pt": "Requer uma habilidade de nível 10 e posição 7"
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 7 'dragon slasher strengthener' skill requires level 10",
+        "es": "‘Fortalecimiento de asesino de dragones Rango 7 exige nivel 10'",
+        "pt": "A habilid. 'reforço de retalhar dragão' pos. 7 requer nív. 10  "
+      }
+    },
+    {
+      "skill": 567,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases the blood howling skill's bleeding effect and chance rate by %0.2f%%.",
+        "es": "Mejora el efecto de sangrado de 'Rugido de sangre' y aumenta su posibilidad en un %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "brandRequirement": {
+        "en": "Requires the 'blood howling' skill",
+        "es": "Requiere la habilidad 'Rugido de sangre'",
+        "pt": "Requer a habilidade 'uivo de sangue'"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 8 skill",
+        "es": "Requiere una habilidad de rango 8 y nivel 10",
+        "pt": "Requer uma habilidade de nível 10 e posição 8"
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 8 'blood howling' skill required",
+        "es": "Requiere la habilidad 'Rugido de sangre' rango 8",
+        "pt": "Requer a habilidade 'uivo de sangue' de posição 6"
+      }
+    },
+    {
+      "skill": 568,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Equipping the fist weapon increases attack power by %0.2f.",
+        "es": "Si posees el arma de puño, aumentará el poder de ataque en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 1 skill",
+        "es": "Se requiere un nivel 10, rango 1 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 1"
+      }
+    },
+    {
+      "skill": 569,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases defense success rate by %0.2f%%.",
+        "es": "Incrementa el índice de éxito de la defensa en un %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "brandRequirement": {
+        "en": "Requires the 'increase defense success rate' skill"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 1 skill",
+        "es": "Se requiere un nivel 10, rango 1 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 1"
+      }
+    },
+    {
+      "skill": 571,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/10",
+        "es": "Rango %d, nivel de habilidades %d/10",
+        "pt": "Posição %d, nível de habilidade %d/10"
+      },
+      "effect": {
+        "en": "Equipping the fist weapon increases the chance of dealing double damage by %0.2f.",
+        "es": "Si posees el arma de puño aumenta la probabilidad de causar doble daño en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 2 skill",
+        "es": "Se requiere un nivel 10, rango 2 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 2"
+      },
+      "firstSkillRequirement": {
+        "en": "The rank 2 fist weapon strengthener requires level 10",
+        "es": "El Reforzador de arma de puño de Rango 2 requiere un nivel 10",
+        "pt": "O 'reforço de arma de punhos' de posição 2 requer nível 10"
+      }
+    },
+    {
+      "skill": 572,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "The increase defense success rate skill increases your defense rate by %0.2f.",
+        "es": "El incremento del índice de éxito de defensa aumentará tu índice de defensa en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 2 skill",
+        "es": "Se requiere un nivel 10, rango 2 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 2"
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 2 'Increase defense success rate strengthener' requires level 10",
+        "es": "Reforzador de inc. de índ. de éxito def. Rango 2 exige nv. 10",
+        "pt": "O 'reforço de taxa de sucesso de defesa' pos. 2 exige nív. 10"
+      },
+      "secondSkillRequirement": {
+        "en": "el 10"
+      }
+    },
+    {
+      "skill": 573,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "The increase HP skill increases 'STA' by %0.2f.",
+        "es": "La habilidad de incremento de HP aumenta HP en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "brandRequirement": {
+        "en": "Requires the 'increase HP' skill"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 2 skill",
+        "es": "Se requiere un nivel 10, rango 2 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 2"
+      }
+    },
+    {
+      "skill": 574,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "%0.2f HP increases your defense rate by 1.",
+        "es": "%0.2f HP incrementa tu índice de defensa en 1."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 3 skill",
+        "es": "Se requiere un nivel 10, rango 3 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 3"
+      }
+    },
+    {
+      "skill": 575,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Ignore enemy's defense has a chance to decrease the enemy's defense success rate by %0.2f%%.",
+        "es": "Ignorar la defensa enemiga puede reducir el índice de éxito de la defensa enemiga en un %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "brandRequirement": {
+        "en": "Requires the 'ignore enemy's defense' skill",
+        "pt": "Requires the 'ignore enemys defense' skill"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 4 skill",
+        "es": "Se requiere un nivel 10, rango 4 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 4"
+      }
+    },
+    {
+      "skill": 577,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Ignore enemy's defense has a chance to increase your defense success rate by %0.2f%%.",
+        "es": "Ignorar la defensa enemiga puede reducir el índice de éxito de tu defensa en un %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 5 skill",
+        "es": "Se requiere un nivel 10, rango 5 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 5"
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 5 'Ignore additional enemy armor' requires level 10",
+        "es": "Ignorar armadura enemiga adicional Rango 5 exige nivel 10",
+        "pt": "Ignorar 'armadura de inimigo adicional' requer nível 10"
+      }
+    },
+    {
+      "skill": 578,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Reduces the speed of durability loss for weapons and armor by %0.2f%%.# (excludes cash items)",
+        "es": "Reduce la velocidad de pérdida de durabilidad de las armas y armaduras en un %0.2f%%.# (no incluye ítems en efectivo)"
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      }
+    },
+    {
+      "skill": 579,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases pvp defense rate by %0.2f.",
+        "es": "Aumenta el índice de defensa de PVP en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      }
+    },
+    {
+      "skill": 580,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases maximum SD by %0.2f.",
+        "es": "Aumenta SD máximo en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 1 skill",
+        "es": "Se requiere un nivel 10, rango 1 de la habilidad"
+      }
+    },
+    {
+      "skill": 581,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases automatic mana recovery by %0.2f%%.",
+        "es": "Aumenta la recuperación automática de Mana en un %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 1 skill",
+        "es": "Se requiere un nivel 10, rango 1 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 1"
+      }
+    },
+    {
+      "skill": 582,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases poison resistance by %0.2f%%.",
+        "es": "Aumenta la resistencia al veneno en un %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 1 skill",
+        "es": "Se requiere un nivel 10, rango 1 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 1"
+      }
+    },
+    {
+      "skill": 583,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Reduces the speed of durability loss for accessories (necklaces, rings) by %0.2f%%.# (excludes cash items)",
+        "es": "Reduce la velocidad de pérdida de durabilidad de los accesorios (collares, anillos) en un %0.2f%%.# (excepto ítems en efectivo)"
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 2 skill",
+        "es": "Se requiere un nivel 10, rango 2 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 2"
+      },
+      "firstSkillRequirement": {
+        "en": "The rank 1 Reduce durability loss (1) skill requires level 10",
+        "es": "Reducir pérdida de durabilidad (1) Rango 1 exige nivel 10",
+        "pt": "A habil. Red. perda de durabilid. (1) de pos. 1 exige nív. 10"
+      }
+    },
+    {
+      "skill": 584,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases SD recovery rate by %0.2f%%.",
+        "es": "Aumenta el índice de éxito de recuperación de SD en un %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 2 skill",
+        "es": "Se requiere un nivel 10, rango 2 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 2"
+      },
+      "firstSkillRequirement": {
+        "en": "The rank 2 'Increase maximum SD' skill requires level 10",
+        "es": "Aumentar Máx. SD Rango 2 exige nivel 10",
+        "pt": "A habilid. 'aumentar SD máx.' de pos. 2 requer nív. 10"
+      }
+    },
+    {
+      "skill": 585,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases HP recovery rate by %0.2f%%.",
+        "es": "Aumenta el índice de recuperación de HP en un %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 2 skill",
+        "es": "Se requiere un nivel 10, rango 2 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 2"
+      },
+      "firstSkillRequirement": {
+        "en": "The rank 2 'Increase maximum mana recovery' skill requires level 10",
+        "es": "Aumentar recuperación de Mana Máximo Rango 2 exige nivel 10",
+        "pt": "A habilid. 'aum. recuperação de mana' de pos. 2 requer nív. 10"
+      },
+      "secondSkillRequirement": {
+        "en": " 10"
+      }
+    },
+    {
+      "skill": 586,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases lightning resistance by %0.2f%%.",
+        "es": "Aumenta la resistencia del relámpago en un %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 2 skill",
+        "es": "Se requiere un nivel 10, rango 2 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 2"
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 2 'Increases poison resistance' skill requires level 10",
+        "es": "Aumenta resistencia del veneno Rango 2 exige nivel 10",
+        "pt": "A habilid. 'aumentar resist. a veneno' de pos. 2 exige nív. 10"
+      }
+    },
+    {
+      "skill": 587,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases defense rate by %0.2f.",
+        "es": "Aumenta el índice de defensa en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 3 skill",
+        "es": "Se requiere un nivel 10, rango 3 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 3"
+      }
+    },
+    {
+      "skill": 588,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases AG recovery rate by %0.2f%%.",
+        "es": "Aumenta el índice de recuperación de AG en un %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 3 skill",
+        "es": "Se requiere un nivel 10, rango 3 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 3"
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 3 'Increase HP recovery rate' skill requires level 10",
+        "es": "Aumentar índice de recuperación de HP Rango 3 nivel 10",
+        "pt": "A habilid. 'aum. taxa de recuper. PV' de pos. 3 exige nív. 10"
+      }
+    },
+    {
+      "skill": 589,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases ice resistance by %0.2f%%.",
+        "es": "Aumenta la resistencia del hielo en un %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 3 skill",
+        "es": "Se requiere un nivel 10, rango 3 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 3"
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 3 'Increase lightning resistance' skill requires level 10",
+        "es": "Aumentar resistencia del relámpago Rango 3 exige nivel 10",
+        "pt": "A habilid. 'aum. resist. a relâmpago' de pos. 3 exige nív. 10"
+      }
+    },
+    {
+      "skill": 590,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Reducing the speed of durability loss for equipped consumable items #(satan, guardian angel, horn of uniria, horn of dinorant, fenrir's horn) by %0.2f%%. #(excludes cash items)",
+        "es": "Reducir la velocidad de pérdida de velocidad para ítems consumibles incluidos #(Satán, Ángel guardián, Cuerno de Uniria, Cuerno de Dinorant, Cuerno de Fenrir) en un %0.2f%%. #(excepto ítems en efectivo)"
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 4 skill",
+        "es": "Se requiere un nivel 10, rango 4 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 4"
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 3 'Reduce durability loss (2)' skill requires level 10",
+        "es": "Reducir pérdida de durabilidad (2) Rango 3 exige nivel 10",
+        "pt": "A habilid. Red. perda de durabilid. (3) de pos.2 exige nív. 10"
+      }
+    },
+    {
+      "skill": 591,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases defense success rate by %0.2f%%.",
+        "es": "Incrementa el índice de éxito de la defensa en un %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 4 skill",
+        "es": "Se requiere un nivel 10, rango 4 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 4"
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 4 'Increases defense rate' skill requires level 10",
+        "es": "Aumentar índice de la defensa Rango 4 exige nivel 10",
+        "pt": "A habilid. 'aum. taxa de defesa' de pos. 4 requer nív. 10"
+      }
+    },
+    {
+      "skill": 592,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "%0.2f%% chance to produce an invulnerable shield wall when hit. #lasts for 5 seconds.",
+        "es": "Probabilidad del %0.2f%% de crear una pared protectora no vulnerable a golpes. #dura 5 segundos."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 5 skill",
+        "es": "Se requiere un nivel 10, rango 5 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 5"
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 5 'Increases defense success rate' skill requires level 10",
+        "es": "Aumentar índice de éxito de la defensa Rango 5 exige nivel 10",
+        "pt": "A habilid. 'aum. taxa sucesso de defesa' pos. 5 exige nív. 10"
+      }
+    },
+    {
+      "skill": 593,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Set (helm, vest, pants, gloves, and boots) bonus: increases defense by %0.2f.",
+        "es": "Bonificación completa (yelmo, chaleco, pantalones, guantes y botas): aumenta la defensa en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 5 skill",
+        "es": "Se requiere un nivel 10, rango 5 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 5"
+      }
+    },
+    {
+      "skill": 594,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "%0.2f%% chance to counter with the same amount of damage when hit.",
+        "es": "Probabilidad del %0.2f%% de sufrir el mismo daño al ser golpeado."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 5 skill",
+        "es": "Se requiere un nivel 10, rango 5 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 5"
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 6 'Increases set defense rate' skill requires level 10",
+        "es": "Aumenta índice de la defensa completa Rango 6 exige nivel 10",
+        "pt": "A habilid. 'aum. taxa defesa de conjunto' pos. 6 exige nív. 10"
+      }
+    },
+    {
+      "skill": 595,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases energy stat by %0.2f.",
+        "es": "Incrementa puntos de energía en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 6 skill",
+        "es": "Se requiere un nivel 10, rango 6 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 6"
+      }
+    },
+    {
+      "skill": 596,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases HP stat by %0.2f.",
+        "es": "Incrementa puntos de HP en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 6 skill",
+        "es": "Se requiere un nivel 10, rango 6 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 6"
+      }
+    },
+    {
+      "skill": 597,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases agility stat by %0.2f.",
+        "es": "Incrementa puntos de agilidad en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 6 skill",
+        "es": "Se requiere un nivel 10, rango 6 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 6"
+      }
+    },
+    {
+      "skill": 598,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidad %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases strength stat by %0.2f.",
+        "es": "Incrementa puntos de fuerza en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 6 skill",
+        "es": "Se requiere un nivel 10, rango 6 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 6"
+      }
+    },
+    {
+      "skill": 599,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidad %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases attack success rate by %0.2f.",
+        "es": "Aumenta el índice de éxito del ataque en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      }
+    },
+    {
+      "skill": 600,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases maximum HP by %0.2f.",
+        "es": "Aumenta máximo HP en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 3 skill",
+        "es": "Se requiere un nivel 10, rango 3 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 3"
+      }
+    },
+    {
+      "skill": 601,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases maximum mana by %0.2f.",
+        "es": "Aumenta el Mana máximo en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 4 skill",
+        "es": "Se requiere un nivel 10, rango 4 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 4"
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 4 'Increase maximum HP' skill requires level 10",
+        "es": "Aumentar Máx. HP Rango 4 exige nivel 10",
+        "pt": "A habilid. 'aum. PV máx.' de pos. 4 requer nív. 10"
+      }
+    },
+    {
+      "skill": 602,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases maximum AG by %0.2f.",
+        "es": "Aumenta AG máximo en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 5 skill",
+        "es": "Se requiere un nivel 10, rango 5 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 5"
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 5 'Increase maximum mana' skill requires level 10",
+        "es": "Aumentar Mana Máx. Rango 4 exige nivel 10",
+        "pt": "A habilid. 'aum. mana máxima' de pos. 5 requer nív. 10"
+      }
+    },
+    {
+      "skill": 603,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases pvp attack success rate by %0.2f.",
+        "es": "Aumenta el índice de éxito del ataque en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      }
+    },
+    {
+      "skill": 604,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Reduces mana cost for skills by %0.2f%%.",
+        "es": "Reduce el costo de Mana por habilidades en un %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 3 skill",
+        "es": "Se requiere un nivel 10, rango 3 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 3"
+      }
+    },
+    {
+      "skill": 605,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "When you kill a monster you recover %0.2f of your maximum SD.",
+        "es": "Cuando asesinas a un monstruo recuperas un %0.2f de tu SD máx."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 3 skill",
+        "es": "Se requiere un nivel 10, rango 3 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 3"
+      }
+    },
+    {
+      "skill": 606,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "When you kill a monster you recover %0.2f of your maximum HP.",
+        "es": "Cuando asesinas a un monstruo recuperas un %0.2f de tu HP máx."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 3 skill",
+        "es": "Se requiere un nivel 10, rango 3 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 3"
+      }
+    },
+    {
+      "skill": 607,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases attack power by %0.2f.",
+        "es": "Incrementa el poder de ataque en un %0.2f."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 4 skill",
+        "es": "Se requiere un nivel 10, rango 4 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 4"
+      }
+    },
+    {
+      "skill": 608,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "When you kill a monster you recover %0.2f of your maximum mana.",
+        "es": "Cuando asesinas a un monstruo recuperas un %0.2f de tu Mana Máximo."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 4 skill",
+        "es": "Se requiere un nivel 10, rango 4 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 4"
+      },
+      "firstSkillRequirement": {
+        "en": "The rank 4 recover HP from monster kills skill requires level 10",
+        "es": "Recuperar HP al asesinar monstruos Rango 4 exige nivel 10",
+        "pt": "A habilid. Recup. PV de morte monstros de pos. 4 exige nív. 10"
+      }
+    },
+    {
+      "skill": 609,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidad %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases maximum attack by %0.2f",
+        "es": "Incrementa el ataque máximo en un %0.2f"
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 5 skill",
+        "es": "Se requiere un nivel 10, rango 5 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 5"
+      },
+      "firstSkillRequirement": {
+        "en": "'Increase minimum attack power' rank 5 requires level 10 or higher",
+        "es": "Incrementar poder de ataque mínimo Rango 5 exige nivel 10 o +",
+        "pt": "Aum. poder de ataque mín.' de pos. 5 requer nív. 10 ou superior"
+      },
+      "secondSkillRequirement": {
+        "en": "er"
+      }
+    },
+    {
+      "skill": 610,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases critical damage chance by %0.2f%%.",
+        "es": "Aumenta la probabilidad de daño crítico en un %0.2f%%."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 5 skill",
+        "es": "Se requiere un nivel 10, rango 5 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 5"
+      }
+    },
+    {
+      "skill": 611,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "%0.2f%% chance to fully recover your mana.",
+        "es": "Probabilidad del %0.2f%% de recuperar totalmente tu Mana"
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 6 skill",
+        "es": "Se requiere un nivel 10, rango 6 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 6"
+      }
+    },
+    {
+      "skill": 612,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "%0.2f%% chance to fully recover your HP.",
+        "es": "Probabilidad del %0.2f%% de recuperar totalmente tu HP."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 6 skill",
+        "es": "Se requiere un nivel 10, rango 6 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 6"
+      }
+    },
+    {
+      "skill": 613,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "Increases the chance of doing excellent damage by %0.2f%%",
+        "es": "Incrementa la probabilidad de causar Daño superior en un 0.2%%"
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 6 skill",
+        "es": "Se requiere un nivel 10, rango 6 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 6"
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 6 'Increase critical damage chance' skill requires level 10",
+        "es": "Incrementar prob. de daño crítico Rango 6 exige nivel 10",
+        "pt": "A habilid. 'aum. chance de dano crítico' pos. 6 exige nív. 10"
+      }
+    },
+    {
+      "skill": 614,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "%0.2f%% chance of doing double damage.",
+        "es": "Probabilidad del %0.2f%% de causar doble daño."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 7 skill",
+        "es": "Se requiere un nivel 10, rango 7 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 7"
+      }
+    },
+    {
+      "skill": 615,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "%0.2f%% chance ignoring enemy armor",
+        "es": "Probabilidad del %0.2f%% de ignorar la armadura enemiga"
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 8 skill",
+        "es": "Se requiere un nivel 10, rango 8 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 8"
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 8 'Increase double damage chance' skill requires level 10",
+        "es": "Incrementar prob. de causar doble daño Rango 8 exige nivel 10",
+        "pt": "A habilid. 'aum. chance de dobro do dano' pos. 8 exige nív. 10"
+      }
+    },
+    {
+      "skill": 616,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "%0.2f%% chance of fully recovering SD.",
+        "es": "Probabilidad del %0.2f%% de recuperar totalmente SD."
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 7 skill",
+        "es": "Se requiere un nivel 10, rango 7 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 7"
+      },
+      "firstSkillRequirement": {
+        "en": "'Recover HP fully' rank 7 requires level 10 or higher",
+        "es": "Recuperar HP completamente Rango 7 exige nivel 10 o superior",
+        "pt": "Recup. PV completam.' de pos. 7 exige nív. 10 ou superior"
+      }
+    },
+    {
+      "skill": 617,
+      "classes": [
+        "rageFighter"
+      ],
+      "levelLine": {
+        "en": "%d Rank, skill level %d/20",
+        "es": "Rango %d, nivel de habilidades %d/20",
+        "pt": "Posição %d, nível de habilidade %d/20"
+      },
+      "effect": {
+        "en": "%0.2f%% chance to deal triple damage.",
+        "es": "Probabilidad del %0.2f%% de causar triple daño"
+      },
+      "pointsLine": {
+        "en": "Points required: %d",
+        "es": "Puntos necesarios: %d",
+        "pt": "Pontos necessários: %d"
+      },
+      "rankRequirement": {
+        "en": "Requires a level 10, rank 8 skill",
+        "es": "Se requiere un nivel 10, rango 8 de la habilidad",
+        "pt": "Requer uma habilidade de nível 10 e posição 8"
+      },
+      "firstSkillRequirement": {
+        "en": "Rank 8 'Increase chance of ignoring enemy's cefense' skill requires level 10",
+        "es": "Incrementar prob. de ignorar def. enem. Rango 8 exige nv. 10",
+        "pt": "A habil. 'aum. chance de ign. def. inim.' pos. 8 exige nív. 10"
+      },
+      "secondSkillRequirement": {
+        "en": "res level 10"
+      }
+    }
+  ]
+}
