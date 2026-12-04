@@ -1204,7 +1204,7 @@ Pełny ekran przełącza monitor na wybraną rozdzielczość.</value>
     <value>Jaka część korekcji kolorów mapy jest stosowana. 0 % wyłącza ją, a poświata pozostaje włączona.</value>
   </data>
   <data name="Tuning More Settings" xml:space="preserve">
-    <value>Więcej ustawień</value>
+    <value>Zaawansowane</value>
   </data>
   <data name="Tuning Reset" xml:space="preserve">
     <value>Resetuj</value>

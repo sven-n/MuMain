@@ -1295,7 +1295,7 @@ Fullscreen changes the monitor to the chosen resolution.</value>
     <value>How much of the map's colour grading applies. 0 % applies none, while bloom stays on.</value>
   </data>
   <data name="Tuning More Settings" xml:space="preserve">
-    <value>More settings</value>
+    <value>Advanced</value>
   </data>
   <data name="Tuning Reset" xml:space="preserve">
     <value>Reset</value>

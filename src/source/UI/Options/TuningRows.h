@@ -84,7 +84,7 @@ struct TuningRow
 [[nodiscard]] TuningRowState TuningStateOf(const Render::Look::TuningSession& session,
                                            Render::Look::TuningControlId control);
 
-// The label of each group's "More settings", reset and "Reset all tuning" actions.
+// The label of each group's "Advanced", reset and "Reset all tuning" actions.
 [[nodiscard]] std::string TuningMoreSettingsLabel();
 [[nodiscard]] std::string TuningResetLabel();
 [[nodiscard]] std::string TuningResetGroupLabel();
