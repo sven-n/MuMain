@@ -380,6 +380,17 @@
 				<div class="checkbox-tick"></div>
 			</div>
 		</div>
+		<div class="option-row option-select-row option-row-tipped" data-attr-data-hint="graphics_quality_tooltip">
+			<span class="option-row-label">{{graphics_quality_row_label}}</span>
+			<div class="option-dropdown">
+				<div class="option-dropdown-value" data-event-click="option_toggle_dropdown(12)">{{graphics_quality_value_label}}</div>
+				<div class="option-dropdown-list" data-class-hidden="open_dropdown != 12">
+					<div class="option-dropdown-option" data-for="label : graphics_quality_labels"
+					     data-class-selected="it_index == graphics_quality_index"
+					     data-event-click="option_dropdown_option_click(12, it_index)">{{label}}</div>
+				</div>
+			</div>
+		</div>
 		<div class="option-row option-select-row option-row-tipped" data-attr-data-hint="antialiasing_tooltip">
 			<span class="option-row-label">{{antialiasing_row_label}}</span>
 			<div class="option-dropdown">
@@ -394,6 +405,18 @@
 		<div class="option-row option-checkbox-row option-row-tipped" data-attr-data-hint="edge_smoothing_tooltip" data-event-click="option_toggle_edge_smoothing">
 			<span class="option-row-label">{{edge_smoothing_label}}</span>
 			<div class="checkbox-box" data-class-checked="edge_smoothing">
+				<div class="checkbox-tick"></div>
+			</div>
+		</div>
+		<div class="option-row option-checkbox-row option-row-tipped" data-attr-data-hint="bloom_tooltip" data-event-click="option_toggle_bloom">
+			<span class="option-row-label">{{bloom_label}}</span>
+			<div class="checkbox-box" data-class-checked="bloom">
+				<div class="checkbox-tick"></div>
+			</div>
+		</div>
+		<div class="option-row option-checkbox-row option-row-tipped" data-attr-data-hint="ambient_occlusion_tooltip" data-event-click="option_toggle_ambient_occlusion">
+			<span class="option-row-label">{{ambient_occlusion_label}}</span>
+			<div class="checkbox-box" data-class-checked="ambient_occlusion">
 				<div class="checkbox-tick"></div>
 			</div>
 		</div>

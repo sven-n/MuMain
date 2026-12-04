@@ -9,6 +9,7 @@
 #include "Data/DataHandler/ItemData/ItemDataHandler.h"
 #include "Data/GameConfig/GameConfig.h"
 #include "Data/GameConfig/GameConfigConstants.h"
+#include "Render/Look/GraphicsQuality.h"
 #include "Render/Look/LookPresetSetting.h"
 #include "Render/Look/LookProfileSetting.h"
 #include "Render/Look/TuningSetting.h"
@@ -421,6 +422,22 @@ void mu::ui::window::COptionWindow::BindRenderOptionModel(Rml::DataModelConstruc
     c.Bind("sharpness_tooltip", &model.sharpnessTooltip);
     c.BindEventCallback("option_toggle_edge_smoothing", [this](Rml::DataModelHandle, Rml::Event&,
                                                                const Rml::VariantList&) { RmlToggleEdgeSmoothing(); });
+    c.Bind("graphics_quality_labels", &model.graphicsQualityLabels);
+    c.Bind("graphics_quality_index", &model.graphicsQualityIndex);
+    c.Bind("graphics_quality_row_label", &model.graphicsQualityRowLabel);
+    c.Bind("graphics_quality_value_label", &model.graphicsQualityValueLabel);
+    c.Bind("graphics_quality_tooltip", &model.graphicsQualityTooltip);
+    c.Bind("bloom", &model.bloom);
+    c.Bind("bloom_label", &model.bloomLabel);
+    c.Bind("bloom_tooltip", &model.bloomTooltip);
+    c.Bind("ambient_occlusion", &model.ambientOcclusion);
+    c.Bind("ambient_occlusion_label", &model.ambientOcclusionLabel);
+    c.Bind("ambient_occlusion_tooltip", &model.ambientOcclusionTooltip);
+    c.BindEventCallback("option_toggle_bloom",
+                        [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&) { RmlToggleBloom(); });
+    c.BindEventCallback("option_toggle_ambient_occlusion",
+                        [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&)
+                        { RmlToggleAmbientOcclusion(); });
 }
 
 void mu::ui::window::COptionWindow::BindRmlModel(Rml::DataModelConstructor& c, OptionRmlModel& model)
@@ -973,6 +990,9 @@ void mu::ui::window::COptionWindow::RmlDropdownOptionClick(int dropdownId, int o
     case DropdownWindowMode:
         RmlWindowModeChanged(optionIndex);
         break;
+    case DropdownGraphicsQuality:
+        RmlGraphicsQualityChanged(optionIndex);
+        break;
     default:
         break;
     }
@@ -1248,6 +1268,41 @@ void mu::ui::window::COptionWindow::RmlToggleEnhancedMovement()
 void mu::ui::window::COptionWindow::RmlToggleEdgeSmoothing()
 {
     MuSetEdgeSmoothingPreference(!GameConfig::GetInstance().GetEdgeSmoothing());
+}
+
+void mu::ui::window::COptionWindow::RmlToggleBloom()
+{
+    GameConfig& config = GameConfig::GetInstance();
+    config.SetBloom(!config.GetBloom());
+    config.Save();
+}
+
+void mu::ui::window::COptionWindow::RmlToggleAmbientOcclusion()
+{
+    GameConfig& config = GameConfig::GetInstance();
+    config.SetAmbientOcclusion(!config.GetAmbientOcclusion());
+    config.Save();
+}
+
+void mu::ui::window::COptionWindow::RmlGraphicsQualityChanged(int index)
+{
+    // See RmlResolutionChanged's own comment -- same settle-frame guard applies here.
+    if (m_rmlSyncCount < kRmlSelectSettleFrames)
+        return;
+    if (index < 0 || index >= static_cast<int>(Render::Look::GraphicsQualities.size()))
+        return;
+    const Render::Look::GraphicsQualitySettings settings =
+        Render::Look::QualitySettings(Render::Look::GraphicsQualities[index]);
+    GameConfig& config = GameConfig::GetInstance();
+    config.SetBloom(settings.bloom);
+    config.SetAmbientOcclusion(settings.ambientOcclusion);
+    // Both save the config, the switches above with them. Sunlight stays as it is while its row is locked.
+    if (Render::Look::EnhancedFeatureChosen(Render::Look::EnhancedFeature::Lighting) &&
+        Render::Look::EnhancedFeatureChosen(Render::Look::EnhancedFeature::DynamicLights))
+    {
+        Render::Look::ChooseEnhancedFeature(Render::Look::EnhancedFeature::Sun, settings.sunlight);
+    }
+    MuSetAntialiasingPreference(settings.antialiasing);
 }
 
 void mu::ui::window::COptionWindow::RmlToggleTuningGroup(int group)
@@ -1898,6 +1953,11 @@ void mu::ui::window::COptionWindow::SyncRenderOptionLabels(OptionRmlModel& model
     }
     model.renderOptionsOffText = off;
     model.antialiasingLabels = MultiplierLabels(s_AntialiasingValues);
+    model.graphicsQualityLabels = {StringUtils::WideToNarrow(I18N::Game::GraphicsQualityLow),
+                                   StringUtils::WideToNarrow(I18N::Game::GraphicsQualityMedium),
+                                   StringUtils::WideToNarrow(I18N::Game::GraphicsQualityHigh),
+                                   StringUtils::WideToNarrow(I18N::Game::GraphicsQualityUltra)};
+    m_RmlView.MarkDirty("graphics_quality_labels");
     model.anisotropyLabels = MultiplierLabels(s_AnisotropyValues);
     model.sharpnessLabels = PercentLabels(s_SharpnessValues, true);
     m_RmlView.MarkDirty("antialiasing_labels");
@@ -1934,6 +1994,21 @@ void mu::ui::window::COptionWindow::SyncRenderOptionModel(OptionRmlModel& model)
     syncMultiplierRow(model.sharpnessLabels, model.sharpnessIndex, "sharpness_index", model.sharpnessValueLabel,
                       "sharpness_value_label",
                       FindValueIndex(s_SharpnessValues, GameConfig::GetInstance().GetSharpness()));
+    const std::optional<Render::Look::GraphicsQuality> quality =
+        Render::Look::MatchingQuality(Render::Look::SavedQualitySettings());
+    const int qualityIndex = quality ? static_cast<int>(*quality) : -1;
+    if (model.graphicsQualityIndex != qualityIndex)
+    {
+        model.graphicsQualityIndex = qualityIndex;
+        m_RmlView.MarkDirty("graphics_quality_index");
+    }
+    const Rml::String qualityLabel = quality ? model.graphicsQualityLabels[qualityIndex]
+                                             : StringUtils::WideToNarrow(I18N::Game::GraphicsQualityCustom);
+    if (model.graphicsQualityValueLabel != qualityLabel)
+    {
+        model.graphicsQualityValueLabel = qualityLabel;
+        m_RmlView.MarkDirty("graphics_quality_value_label");
+    }
 }
 
 void mu::ui::window::COptionWindow::SyncRmlModel()
@@ -2011,6 +2086,12 @@ void mu::ui::window::COptionWindow::SyncRmlModel()
     SyncLabel(model.enhancedMovementLabel, "enhanced_movement_label", I18N::Game::EnhancedMovement);
     SyncLabel(model.edgeSmoothingLabel, "edge_smoothing_label", I18N::Game::EdgeSmoothing);
     SyncLabel(model.edgeSmoothingTooltip, "edge_smoothing_tooltip", I18N::Game::EdgeSmoothingTooltip);
+    SyncLabel(model.bloomLabel, "bloom_label", I18N::Game::Bloom);
+    SyncLabel(model.bloomTooltip, "bloom_tooltip", I18N::Game::BloomTooltip);
+    SyncLabel(model.ambientOcclusionLabel, "ambient_occlusion_label", I18N::Game::AmbientOcclusion);
+    SyncLabel(model.ambientOcclusionTooltip, "ambient_occlusion_tooltip", I18N::Game::AmbientOcclusionTooltip);
+    SyncLabel(model.graphicsQualityRowLabel, "graphics_quality_row_label", I18N::Game::GraphicsQuality);
+    SyncLabel(model.graphicsQualityTooltip, "graphics_quality_tooltip", I18N::Game::GraphicsQualityTooltip);
     SyncLabel(model.antialiasingRowLabel, "antialiasing_row_label", I18N::Game::AntiAliasing);
     SyncLabel(model.antialiasingTooltip, "antialiasing_tooltip", I18N::Game::AntiAliasingTooltip);
     SyncLabel(model.anisotropyRowLabel, "anisotropy_row_label", I18N::Game::AnisotropicFiltering);
@@ -2150,6 +2231,8 @@ void mu::ui::window::COptionWindow::SyncRmlModel()
         syncFlag(model.lookDynamicLightsLocked, "look_dynamic_lights_locked", !enhancedGraphics || !lighting);
         syncFlag(model.enhancedMovement, "enhanced_movement", Engine::Characters::EnhancedMovementEnabled());
         syncFlag(model.edgeSmoothing, "edge_smoothing", GameConfig::GetInstance().GetEdgeSmoothing());
+        syncFlag(model.bloom, "bloom", GameConfig::GetInstance().GetBloom());
+        syncFlag(model.ambientOcclusion, "ambient_occlusion", GameConfig::GetInstance().GetAmbientOcclusion());
         syncFlag(model.lookSunlightLocked, "look_sunlight_locked", !enhancedGraphics || !dynamicLights);
     }
     SyncTuningModel(model);
