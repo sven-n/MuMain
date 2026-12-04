@@ -57,3 +57,15 @@ mu_add_test(
         MuClient
         mu_test_effect_data
 )
+
+# Chain Drive's and Killing Blow's move handlers (Render/Effects/Behaviors/MoveHandlers.cpp) with a target in view
+# and without one: the blows, the sounds and the sparks.
+mu_add_test(
+    NAME test_rage_skill_targets
+    SOURCES
+        test_rage_skill_targets.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
+    LINK_LIBS
+        MuClient
+        mu_test_effect_data
+)
