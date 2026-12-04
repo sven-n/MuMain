@@ -11,6 +11,11 @@ namespace Render
 class SdlGpuReplayState final
 {
 public:
+    // The largest uniforms a draw's push can skip when unchanged; a larger push is made every time. The renderer
+    // checks its payloads against them.
+    static constexpr std::size_t kVertexUniformCapacity = 512;
+    static constexpr std::size_t kFragmentUniformCapacity = 48;
+
     bool SelectPipeline(SDL_GPUGraphicsPipeline* pipeline);
     bool SelectFragmentSampler(SDL_GPUTexture* texture, SDL_GPUSampler* sampler);
     // The second fragment texture slot (skinned_lit.frag's normal map, world_lit.frag's ground shadow mask).
@@ -33,8 +38,6 @@ public:
 
 private:
     static constexpr std::size_t kVertexUniformSlots = 2;
-    static constexpr std::size_t kVertexUniformCapacity = 192;
-    static constexpr std::size_t kFragmentUniformCapacity = 48;
     static constexpr std::size_t kVertexStorageBufferCapacity = 2;
 
     std::array<std::array<std::byte, kVertexUniformCapacity>, kVertexUniformSlots> m_vertexUniforms{};

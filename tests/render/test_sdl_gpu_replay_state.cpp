@@ -36,6 +36,26 @@ TEST_CASE("identical replay state is skipped [render][sdl_gpu_replay_state]")
     CHECK_FALSE(state.SelectIndexBuffer(Pointer<SDL_GPUBuffer>(5), 16, SDL_GPU_INDEXELEMENTSIZE_16BIT));
 }
 
+TEST_CASE("uniforms as large as a skinned draw's are skipped when unchanged [render][sdl_gpu_replay_state]")
+{
+    // A skinned draw's uniforms (about 300 bytes) once went past the cache and were pushed for every mesh of a model.
+    std::array<std::byte, 304> skinning{};
+    for (std::size_t i = 0; i < skinning.size(); ++i)
+    {
+        skinning[i] = static_cast<std::byte>(i);
+    }
+    Render::SdlGpuReplayState state;
+    CHECK(state.SelectVertexUniforms(0, skinning));
+    CHECK_FALSE(state.SelectVertexUniforms(0, skinning));
+    skinning.back() = std::byte{0xFF};
+    CHECK(state.SelectVertexUniforms(0, skinning));
+
+    // Past the cache: pushed every time.
+    const std::array<std::byte, Render::SdlGpuReplayState::kVertexUniformCapacity + 16> oversized{};
+    CHECK(state.SelectVertexUniforms(0, oversized));
+    CHECK(state.SelectVertexUniforms(0, oversized));
+}
+
 TEST_CASE("pipeline changes invalidate descriptor-backed state [render][sdl_gpu_replay_state]")
 {
     Render::SdlGpuReplayState state;
