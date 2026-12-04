@@ -28,13 +28,36 @@ void CHARACTER::ResetMovement()
     Motion.Reset();
 }
 
+void CHARACTER::ResetCombatState()
+{
+    SkillSuccess = false;
+    BackupCurrentSkill = 0;
+    AttackFlag = 0;
+    ReceivedAttackTargetUnknown = false;
+    AttackTime = 0;
+    LastAttackEffectTime = -1;
+    Skill = 0;
+    CastEffectSkill = 0;
+    SwordCount = 0;
+    AttackRotation = 0;
+    byExtensionSkill = 0;
+    StormTime = 0;
+    SkillX = 0;
+    SkillY = 0;
+    CurrentSkill = 0;
+    CastRenderTime = 0;
+    MonsterSkill = 0;
+    Damage = 0;
+    Hit = 0;
+}
+
 void CHARACTER::Initialize()
 {
     Object.Initialize();
+    ResetCombatState();
 
     Blood = false;
     Ride = false;
-    SkillSuccess = false;
     NotRotateOnMagicHit = false;
     Foot[0] = false;
     Foot[1] = false;
@@ -59,33 +82,18 @@ void CHARACTER::Initialize()
     GuildRelationShip = 0;
     GuildSkill = 0;
     GuildMasterKillCount = 0;
-    BackupCurrentSkill = 0;
     GuildTeam = 0;
     m_byGensInfluence = 0;
     PK = 0;
-    AttackFlag = 0;
-    ReceivedAttackTargetUnknown = false;
-    AttackTime = 0;
-    LastAttackEffectTime = -1;
     TargetAngle = 0;
     Dead = 0;
     Run = 0;
-    Skill = 0;
-    SwordCount = 0;
-    AttackRotation = 0;
-    byExtensionSkill = 0;
     m_byDieType = 0;
-    StormTime = 0;
     JumpTime = 0;
     TargetX = 0;
     TargetY = 0;
-    SkillX = 0;
-    SkillY = 0;
     Appear = 0;
-    CurrentSkill = 0;
-    CastRenderTime = 0;
     m_byFriend = 0;
-    MonsterSkill = 0;
 
     ClearDisplayName();
 
@@ -99,8 +107,6 @@ void CHARACTER::Initialize()
 
     Level = 0;
     MonsterIndex = MONSTER_BULL_FIGHTER;
-    Damage = 0;
-    Hit = 0;
     MoveSpeed = 0;
 
     Action = 0;
