@@ -71,6 +71,7 @@
 #include "GameLogic/Pets/w_PetProcess.h"
 #include "Network/Server/CSMapServer.h"
 #include "Network/Server/IllusionTempleResult.h"
+#include "Network/Server/MasterSkillList.h"
 #include "Network/Server/TransformViewportEntry.h"
 #include "GameLogic/NPCs/npcGateSwitch.h"
 #include "GameLogic/Items/CComGem.h"
@@ -1728,18 +1729,26 @@ void ReceiveMagicList(const BYTE* ReceiveBuffer)
     g_ConsoleDebug->Write(MCD_RECEIVE, L"0x11 [ReceiveMagicList]");
 }
 
-void Receive_Master_SetSkillList(const PMSG_MASTER_SKILL_LIST_SEND* lpMsg)
+static_assert(sizeof(PMSG_MASTER_SKILL_LIST_SEND) == Network::Packets::MasterSkillListHeaderSize);
+static_assert(sizeof(PMSG_MASTER_SKILL_LIST) == Network::Packets::MasterSkillListRow::Size);
+
+void Receive_Master_SetSkillList(std::span<const BYTE> ReceiveBuffer)
 {
+    const auto rows = Network::Packets::ParseMasterSkillList(ReceiveBuffer);
+    if (!rows)
+    {
+        LogSafeCastSizeMismatch("PMSG_MASTER_SKILL_LIST_SEND", ReceiveBuffer.size(),
+                                Network::Packets::MasterSkillListHeaderSize);
+        return;
+    }
+
     g_MasterSkillLevels.Clear();
 
     std::vector<UI::Hud::MasterSkill> skills;
-    skills.reserve(lpMsg->count);
-    for (DWORD n = 0; n < lpMsg->count; n++)
+    skills.reserve(rows->size());
+    for (const auto& row : *rows)
     {
-        const auto* lpInfo = reinterpret_cast<const PMSG_MASTER_SKILL_LIST*>(reinterpret_cast<const BYTE*>(lpMsg) +
-                                                                             sizeof(PMSG_MASTER_SKILL_LIST_SEND) +
-                                                                             (sizeof(PMSG_MASTER_SKILL_LIST) * n));
-        skills.push_back({ lpInfo->SkillIndex, lpInfo->SkillLevel, lpInfo->MainValue, lpInfo->NextValue });
+        skills.push_back({row.index, row.level, row.value, row.nextValue});
     }
     UI::Hud::ReplaceMasterSkills(Hero->Class, skills);
 
@@ -13741,7 +13750,7 @@ static void ProcessPacket(const BYTE* ReceiveBuffer, int32_t Size)
             Receive_Master_LevelGetSkill(ReceiveBuffer);
             break;
         case 0x53:
-            Receive_Master_SetSkillList(reinterpret_cast<const PMSG_MASTER_SKILL_LIST_SEND*>(ReceiveBuffer));
+            Receive_Master_SetSkillList(std::span<const BYTE>(ReceiveBuffer, static_cast<std::size_t>(Size)));
             break;
         }
         break;

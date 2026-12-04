@@ -63,6 +63,13 @@ mu_add_test(
 )
 
 mu_add_test(
+    NAME test_master_skill_list
+    SOURCES
+        test_master_skill_list.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/Network/Server/MasterSkillList.cpp
+)
+
+mu_add_test(
     NAME test_pickup_reply
     SOURCES
         test_pickup_reply.cpp
