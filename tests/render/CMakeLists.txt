@@ -518,3 +518,11 @@ mu_add_test(
     LINK_LIBS
         MuClient
 )
+
+mu_add_test(
+    NAME test_follow_camera_layers
+    SOURCES
+        test_follow_camera_layers.cpp
+    LINK_LIBS
+        MuClient
+)
