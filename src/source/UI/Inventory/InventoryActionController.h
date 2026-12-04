@@ -31,8 +31,8 @@ public:
     void SetContext(SEASON3B::IInventoryActionContext* pContext);
     bool HandleInventoryActions(CInventoryCtrl* targetControl) const;
     // What releasing the held item on targetControl would do, decided without sending anything. The drop acts on it,
-    // and the inventory routes a release over an equipment slot by it, so the two agree.
-    DropOutcome DropOutcomeOn(CInventoryCtrl* targetControl) const;
+    // the grid's drop preview shows it, and the inventory routes a release over an equipment slot by it, so they agree.
+    static DropOutcome DropOutcomeOn(CInventoryCtrl* targetControl);
 
 private:
     bool HandlePickedItemPlacement(CInventoryCtrl* targetControl) const;
