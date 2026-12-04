@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "GameLogic/Buffs/PartyBuffs.h"
 #include "GameLogic/Automation/Attack.h"
 #include "GameLogic/Automation/HelperPickupFilter.h"
 #include "GameLogic/Automation/Movement.h"
@@ -635,12 +636,12 @@ namespace MUHelper
 
         case AT_SKILL_HP_UP_OURFORCES:
         case AT_SKILL_HP_UP_OURFORCES_STR:
-            return CastIfMissing(g_isCharacterBuff(obj, eBuff_Hp_up_Ourforces), true, false);
+            return CastIfMissing(GameLogic::Buffs::HasIncreaseHealth(obj), true, false);
 
         case AT_SKILL_DEF_UP_OURFORCES:
         case AT_SKILL_DEF_UP_OURFORCES_STR:
         case AT_SKILL_DEF_UP_OURFORCES_MASTERY:
-            return CastIfMissing(g_isCharacterBuff(obj, eBuff_Def_up_Ourforces), true, false);
+            return CastIfMissing(GameLogic::Buffs::HasIncreaseBlock(obj), true, false);
 
         default:
             return 1;

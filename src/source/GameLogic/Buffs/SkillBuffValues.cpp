@@ -116,6 +116,20 @@ void ComputeBase(const Data::Buffs::BuffValue& data, const BuffCasterStats& stat
     value.base = value.stoppedAtMaximum ? *data.maximum : value.reached;
 }
 
+// A master skill's percent of the hero attribute OpenMU's class rules multiply the attribute's AddRaw part by
+// (BuffAttribute::rawPartTimes): Increase Block's 569 adds 44 % of the defense rate, 264 at 600. In float, as OpenMU's
+// attributes compute. Else the master skill as it is.
+LearnedMaster OfHeroAttribute(const LearnedMaster& master, int attribute, const BuffCasterStats& stats)
+{
+    const Data::Buffs::BuffTermAttribute times = Data::Buffs::BuffAttributes[attribute].rawPartTimes;
+    if (master.definition->how != MasterSkillHow::Add || times == Data::Buffs::BuffTermAttribute::Unread)
+    {
+        return master;
+    }
+    const float fraction = static_cast<float>(master.value / PercentPerFraction);
+    return {master.definition, fraction * static_cast<float>(stats[static_cast<size_t>(times)])};
+}
+
 void AddMasterPart(SkillBuffValue& value, const LearnedMaster& master, MasterSkillHow how)
 {
     if (value.masterCount < value.masters.size())
@@ -178,7 +192,7 @@ bool ComputeSkillBuff(int skill, const MasterSkillLevels& masters, const BuffCas
             const int raises = learned[master].definition->raisesIndex;
             if (raises != Data::Buffs::NoBuffAttribute && raises == powerUp.attributeIndex)
             {
-                AddMasterPart(value, learned[master], learned[master].definition->how);
+                AddMasterPart(value, OfHeroAttribute(learned[master], raises, stats), learned[master].definition->how);
             }
         }
     }

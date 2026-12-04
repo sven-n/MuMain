@@ -9266,4 +9266,13 @@ Vollbild stellt den Monitor auf die gewählte Auflösung um.</value>
   <data name="Warp resets %d" xml:space="preserve">
     <value>R %d</value>
   </data>
+  <data name="Buff countdown" xml:space="preserve">
+    <value>Buff-Countdown</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="Tuning Seconds Unit" xml:space="preserve">
+    <value>s</value>
+  </data>
 </root>

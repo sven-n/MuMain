@@ -253,20 +253,6 @@
       "zh-CN": "无视防御几率 {value} %",
       "zh-TW": "無視防禦機率 {value} %"
     },
-    "defenseRatePvmIncrease": {
-      "en": "Defense rate +{value} %",
-      "de": "Verteidigungsrate +{value} %",
-      "es": "Índice de defensa +{value} %",
-      "id": "Tingkat pertahanan +{value} %",
-      "ja": "防御率 +{value} %",
-      "pl": "Współczynnik obrony +{value} %",
-      "pt": "Taxa de defesa +{value} %",
-      "ru": "Рейтинг защиты +{value} %",
-      "tl": "Rate ng depensa +{value} %",
-      "uk": "Рейтинг захисту +{value} %",
-      "zh-CN": "防御率 +{value} %",
-      "zh-TW": "防禦率 +{value} %"
-    },
     "dependsOnCaster": {
       "en": "The value depends on its caster",
       "de": "Der Wert hängt vom Zaubernden ab",
@@ -574,6 +560,20 @@
       "uk": "Макс. мана +{value} %",
       "zh-CN": "最大魔法值 +{value} %",
       "zh-TW": "最大法力 +{value} %"
+    },
+    "termDefenseRatePvm": {
+      "en": "defense rate {value}",
+      "de": "Verteidigungsrate {value}",
+      "es": "índice de defensa {value}",
+      "id": "tingkat pertahanan {value}",
+      "ja": "防御率 {value}",
+      "pl": "współczynnik obrony {value}",
+      "pt": "taxa de defesa {value}",
+      "ru": "рейтинг защиты {value}",
+      "tl": "rate ng depensa {value}",
+      "uk": "рейтинг захисту {value}",
+      "zh-CN": "防御率 {value}",
+      "zh-TW": "防禦率 {value}"
     },
     "termLevel": {
       "en": "level {value}",

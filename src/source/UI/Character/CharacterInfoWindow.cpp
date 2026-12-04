@@ -19,6 +19,7 @@
 #include "GameLogic/Items/ItemCategories.h"
 #include "GameLogic/Buffs/BuffServerValues.h"
 #include "GameLogic/Buffs/BuffValues.h"
+#include "GameLogic/Buffs/PartyBuffs.h"
 #include "Core/Utilities/StringUtils.h"
 #include "UI/Scaling/UITransform.h"
 #include "Render/RmlUi/RmlUiRuntime.h"
@@ -68,16 +69,6 @@ namespace
     int GetMasterSkillValueAsInt(ActionSkillType firstSkill, ActionSkillType secondSkill)
     {
         return static_cast<int>(GetMasterSkillValue(firstSkill, secondSkill));
-    }
-
-    float ClampDefenseSuccessRateMultiplier(float multiplier)
-    {
-        if (multiplier < 1.0f)
-        {
-            return 1.0f;
-        }
-
-        return multiplier;
     }
 
     // Which of the three states RenderAttribute() coloured an attribute's value for. The states
@@ -708,7 +699,6 @@ void mu::ui::window::CCharacterInfoWindow::BuildAttributeLines()
 
     int add_attack_success_rate_pvm = 0;
     int add_attack_success_rate_pvp = 0;
-    float add_defense_success_rate_pvm = 0.0f;
     int add_defense_success_rate_pvp = 0;
     int add_attack_dmg_max = 0;
     int add_attack_dmg_min = 0;
@@ -718,7 +708,6 @@ void mu::ui::window::CCharacterInfoWindow::BuildAttributeLines()
 
     add_attack_success_rate_pvm = GetMasterSkillValueAsInt(AT_SKILL_AttackSuccRateInc, AT_SKILL_IncreaseAttackSuccessRate);
     add_attack_success_rate_pvp = GetMasterSkillValueAsInt(AT_SKILL_PvPAttackRate, AT_SKILL_IncreasePvPAttackRate);
-    add_defense_success_rate_pvm = GetMasterSkillValue(AT_SKILL_DefenseSuccessRateInc, AT_SKILL_IncreaseDefenseSuccessRate);
     add_defense_success_rate_pvp = GetMasterSkillValueAsInt(AT_SKILL_PvPDefenceRateInc, AT_SKILL_IncreasePvPDefenseRate);
     add_defense = GetMasterSkillValueAsInt(AT_SKILL_DefenseIncrease, AT_SKILL_IncreasesDefense);
     add_magic_damage_min = GetMasterSkillValueAsInt(AT_SKILL_MinimumWizardryInc);
@@ -1168,18 +1157,18 @@ void mu::ui::window::CCharacterInfoWindow::BuildAttributeLines()
 
     wchar_t strBlocking[256];
 
-    const float defenseSuccessRateMultiplier = ClampDefenseSuccessRateMultiplier(add_defense_success_rate_pvm);
-    const int defenseSuccessRate = static_cast<int>(CharacterAttribute->SuccessfulBlocking * defenseSuccessRateMultiplier);
+    const int defenseSuccessRate = GameLogic::Buffs::GetHeroDefenseRatePvm();
 
     int nAdd_FulBlocking = 0;
     // The server's value, which knows the caster, of every buff that raises it (Increase Block and its master skills'
-    // buffs, buffs design B24) is OpenMU's flat defense rate (it adds it to DefenseRatePvm); without it, the hero's own
-    // formula for the base buff raises the defense rate by a percent.
+    // buffs, buffs design B24) is OpenMU's flat defense rate (it adds it to DefenseRatePvm); a master skill's part of
+    // it is a fraction of the defense rate (BuffAttributes.h rawPartTimes). Without it, the hero's own formula for the
+    // base buff raises the defense rate by a percent.
     if (const std::optional<double> sent = GameLogic::Buffs::GetHeroSentTotal("increaseBlockBonus"); sent.has_value())
     {
         nAdd_FulBlocking += GameLogic::Buffs::CutToWhole(*sent);
     }
-    else if (g_isCharacterBuff((&Hero->Object), eBuff_Def_up_Ourforces))
+    else if (GameLogic::Buffs::HasIncreaseBlock(&Hero->Object))
     {
         int _AddStat = static_cast<int>(10 + (float)(CharacterAttribute->Energy - 80) / 10);
         if (_AddStat > 100)
@@ -1240,7 +1229,7 @@ void mu::ui::window::CCharacterInfoWindow::BuildAttributeLines()
     {
         defenseSource = "buffed";
     }
-    if (g_isCharacterBuff((&Hero->Object), eBuff_Def_up_Ourforces))
+    if (GameLogic::Buffs::HasIncreaseBlock(&Hero->Object))
     {
         defenseSource = "boosted";
     }
@@ -1296,7 +1285,7 @@ void mu::ui::window::CCharacterInfoWindow::BuildAttributeLines()
     {
         vitalitySource = "potion";
     }
-    else if (g_isCharacterBuff((&Hero->Object), eBuff_Hp_up_Ourforces))
+    else if (GameLogic::Buffs::HasIncreaseHealth(&Hero->Object))
     {
         CharacterMachine->CalculateAll();
         wVitality = CharacterAttribute->Vitality + CharacterAttribute->AddVitality;

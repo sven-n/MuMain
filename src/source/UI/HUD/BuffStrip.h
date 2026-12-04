@@ -55,6 +55,15 @@ namespace mu::ui::window
             // before ClosePositionedElements() places such children) -- don't retry a clipped-atlas
             // approach; named @spritesheet rects are the working mechanism.
             Rml::String decorator;
+            // The time bar under the icon (buffs design B4): shown only for a buff with a known time (B5), its
+            // width in whole percent of the icon's, red for a debuff.
+            bool hasBar = false;
+            Rml::String barWidth;
+            bool debuff = false;
+            // The whole seconds left on the icon in the last seconds (B6), empty above the player's limit (B14).
+            Rml::String countdown;
+
+            bool operator==(const BuffEntry&) const = default;
         };
         struct BuffStripRmlModel
         {
@@ -69,6 +78,8 @@ namespace mu::ui::window
 
         // The buffs shown, in slot order, for mapping a slot's event back to its buff.
         std::vector<int> m_ShownBuffs;
+        // The slots being built, kept for its memory: the strip is rebuilt every frame and swapped in when it changed.
+        std::vector<BuffEntry> m_BuildingEntries;
         // The hovered slot's buff, in the shared tooltip.
         UI::RmlBridge::ElementTooltip m_Tooltip;
         void SyncTooltip();

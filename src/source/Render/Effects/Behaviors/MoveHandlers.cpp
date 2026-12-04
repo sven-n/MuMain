@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "GameLogic/Buffs/PartyBuffs.h"
 #include "Core/Utilities/Random.h"
 #include "Render/Textures/ZzzOpenglUtil.h"
 #include "Render/Models/ZzzBMD.h"
@@ -9666,10 +9667,9 @@ namespace Render::Effects::Behaviors
         }
         else if (o->SubType == 1)		//지속적인거
         {
-            if (o->Owner != NULL && o->Owner->Live == true
-                && (g_isCharacterBuff(o->Owner, eBuff_Att_up_Ourforces)
-                    || g_isCharacterBuff(o->Owner, eBuff_Hp_up_Ourforces)
-                    || g_isCharacterBuff(o->Owner, eBuff_Def_up_Ourforces)))
+            if (o->Owner != NULL && o->Owner->Live == true &&
+                (g_isCharacterBuff(o->Owner, eBuff_Att_up_Ourforces) || GameLogic::Buffs::HasIncreaseHealth(o->Owner) ||
+                 GameLogic::Buffs::HasIncreaseBlock(o->Owner)))
             {
                 o->LifeTime = 10;
             }
@@ -9728,14 +9728,13 @@ namespace Render::Effects::Behaviors
         vec3_t Angle;
         vec3_t Position;
     {
-        if (o->Owner != NULL && o->Owner->Live == true
-            && (g_isCharacterBuff(o->Owner, eBuff_Hp_up_Ourforces)
-                || g_isCharacterBuff(o->Owner, eBuff_Att_up_Ourforces)
-                || g_isCharacterBuff(o->Owner, eBuff_Def_up_Ourforces)))
+        if (o->Owner != NULL && o->Owner->Live == true &&
+            (GameLogic::Buffs::HasIncreaseHealth(o->Owner) || g_isCharacterBuff(o->Owner, eBuff_Att_up_Ourforces) ||
+             GameLogic::Buffs::HasIncreaseBlock(o->Owner)))
         {
             o->LifeTime = 10;
 
-            if (g_isCharacterBuff(o->Owner, eBuff_Def_up_Ourforces))
+            if (GameLogic::Buffs::HasIncreaseBlock(o->Owner))
             {
                 if (Random::Rand() % 70 == 7)
                 {
@@ -9794,8 +9793,7 @@ namespace Render::Effects::Behaviors
     bool Move_MODEL_WINDFOCE_MIRROR(OBJECT* o, int index, float Luminosity)
     {
     {
-        if (o->Owner == NULL || o->Owner->Live == false
-            || !g_isCharacterBuff(o->Owner, eBuff_Def_up_Ourforces))
+        if (o->Owner == NULL || o->Owner->Live == false || !GameLogic::Buffs::HasIncreaseBlock(o->Owner))
         {
             o->Live = false;
             return true;

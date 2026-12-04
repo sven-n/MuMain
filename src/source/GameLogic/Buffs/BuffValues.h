@@ -19,6 +19,12 @@ using BuffCasterStats = std::array<double, Data::Buffs::BuffTermAttributeCount>;
 // The hero's: total stats, levels, maximum mana and the party members the client sees (buffs design B19).
 BuffCasterStats GetHeroCasterStats();
 
+// The defense rate the character window shows before buffs: the hero's, times the factor of the higher learned of its
+// two master skills, at least 1; 0 without a hero. Without two things OpenMU's DefenseRatePvm has: the debuffs
+// (DecreaseBlockEffectInitializer.cs), with which Increase Block's master part shows a little higher than the server's,
+// and the shield mastery master skills (BonusDefenseRateWithShield), with which it shows a little lower.
+int GetHeroDefenseRatePvm();
+
 // What one term adds: the attribute times `times`, or divided by `divisor`.
 double ComputeTerm(const Data::Buffs::BuffTerm& term, const BuffCasterStats& stats);
 

@@ -53,6 +53,8 @@ namespace CfgKeys
     // Animates characters on worker threads when many are in view. Off unless set here or
     // started with --enable-taskpool; manual config.ini edit only.
     inline constexpr wchar_t CfgKeyEnableAnimationTaskPool[] = L"EnableAnimationTaskPool";
+    // Under how many seconds left a buff icon shows its seconds (buffs design B6, B14); 0 shows none.
+    inline constexpr wchar_t CfgKeyBuffCountdownSeconds[] = L"BuffCountdownSeconds";
 
     // Camera
     inline constexpr wchar_t CfgKeyZoom[] = L"Zoom";
@@ -159,6 +161,11 @@ namespace CfgDefaults
     inline constexpr int CfgMaxUIScalePercent = 150;
 
     inline constexpr bool CfgDefaultEnableAnimationTaskPool = false;
+
+    // The buff countdown (B14): 10 s by default, 0 (off) to 30 s, clamped on load and on set.
+    inline constexpr int CfgDefaultBuffCountdownSeconds = 10;
+    inline constexpr int CfgMinBuffCountdownSeconds = 0;
+    inline constexpr int CfgMaxBuffCountdownSeconds = 30;
 
     // Opt-in until real effects have been visually checked on target hardware.
     inline constexpr bool CfgDefaultSortParticleDraws = false;

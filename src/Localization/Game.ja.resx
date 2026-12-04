@@ -7768,4 +7768,13 @@
   <data name="Socket items hint" xml:space="preserve">
     <value>このソケット数以上のアイテムを拾います (1-5)。</value>
   </data>
+  <data name="Buff countdown" xml:space="preserve">
+    <value>バフのカウントダウン</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="Tuning Seconds Unit" xml:space="preserve">
+    <value>秒</value>
+  </data>
 </root>

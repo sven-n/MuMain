@@ -233,3 +233,43 @@
 	pointer-events: auto;
 	/* decorator set per-instance via data-style-decorator (buff_strip.rml). */
 }
+
+/* The time bar (buffs design B4): as wide as the icon, 2dp tall, 1dp under it, inside the 5dp row
+   gap, so the rows keep their places. It empties from right to left. */
+.buff-bar {
+	position: absolute;
+	left: 0dp;
+	top: 29dp;
+	width: 20dp;
+	height: 2dp;
+	background-color: token(buff-bar-empty);
+	pointer-events: none;
+}
+
+.buff-bar-fill {
+	position: absolute;
+	left: 0dp;
+	top: 0dp;
+	height: 2dp;
+	background-color: token(buff-bar);
+}
+
+.buff-bar-fill.debuff {
+	background-color: token(debuff-bar);
+}
+
+/* The last seconds (B6): the icon darkens a little and shows the whole seconds left. No blinking. */
+.buff-countdown {
+	position: absolute;
+	left: 0dp;
+	top: 0dp;
+	width: 20dp;
+	height: 28dp;
+	line-height: 28dp;
+	text-align: center;
+	font-weight: bold;
+	color: token(text-primary);
+	background-color: token(buff-countdown-shade);
+	font-effect: outline(1dp #000000);
+	pointer-events: none;
+}

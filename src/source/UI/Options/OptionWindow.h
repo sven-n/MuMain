@@ -105,6 +105,7 @@ namespace mu::ui::window
             DropdownStyleBrightness = 13,
             DropdownStyleWarmth = 14,
             DropdownStyleContrast = 15,
+            DropdownBuffCountdown = 16,
             DropdownCount
         };
 
@@ -126,6 +127,11 @@ namespace mu::ui::window
         // Video tab's FPS Limit row -- indexes the fixed s_FpsCapValues table (.cpp), no combo-init
         // needed since the list never changes at runtime (unlike resolutions).
         int FindCurrentFpsCapIndex();
+
+        // Interface tab's Buff countdown row (buffs design B14) -- indexes GameLogic::Buffs::BuffCountdownChoices;
+        // FindBuffCountdownChoice says which choice a hand-edited config value shows.
+        int FindCurrentBuffCountdownIndex();
+        void RmlBuffCountdownChanged(int index);
 
         void RefreshThemeChoices();
         int FindCurrentThemeIndex();
@@ -356,6 +362,12 @@ namespace mu::ui::window
             Rml::String fpsCapRowLabel;
             Rml::String fpsCapValueLabel;
 
+            // Interface tab -- under how many seconds left a buff icon shows its seconds.
+            std::vector<Rml::String> buffCountdownLabels;
+            int buffCountdownIndex = 0;
+            Rml::String buffCountdownRowLabel;
+            Rml::String buffCountdownValueLabel;
+
             // Graphics tab -- DXP-23's per-system effect-cost toggles, promoted to a real setting.
             bool disableEffects = false;
             Rml::String disableEffectsLabel;
@@ -551,6 +563,7 @@ namespace mu::ui::window
         // s_FpsCapValues (kFpsCapValues in the .cpp), seeded by matching GameConfig::GetFpsCap().
         bool m_bVsyncEnabled;
         int m_iFpsCapIndex;
+        int m_iBuffCountdownIndex = 0;
 
         // Graphics tab -- DXP-23's per-system effect-cost toggles, seeded from their matching new
         // GameConfig getters; each one calls both the live MainScene.h setter and its GameConfig

@@ -250,3 +250,11 @@ mu_add_test(
     LINK_LIBS
         MuClient
 )
+
+mu_add_test(
+    NAME test_buff_strip_time
+    SOURCES
+        test_buff_strip_time.cpp
+    LINK_LIBS
+        MuClient
+)
