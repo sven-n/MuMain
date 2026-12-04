@@ -6,6 +6,10 @@
 
 #include <bitset>
 
+extern bool MouseLButton;
+extern bool MouseRButton;
+extern bool MouseMButton;
+
 namespace Core::Input
 {
 namespace
@@ -98,6 +102,23 @@ void RecordPressEdge(const SDL_Event& event)
         break;
     default:
         break;
+    }
+}
+
+bool IsReleaseOfHeldButton(const SDL_Event& event)
+{
+    if (event.type != SDL_EVENT_MOUSE_BUTTON_UP)
+        return false;
+    switch (event.button.button)
+    {
+    case SDL_BUTTON_LEFT:
+        return MouseLButton;
+    case SDL_BUTTON_RIGHT:
+        return MouseRButton;
+    case SDL_BUTTON_MIDDLE:
+        return MouseMButton;
+    default:
+        return false;
     }
 }
 

@@ -14,6 +14,11 @@ void RecordPressEdge(const SDL_Event& event);
 void RecordButtonPressEdge(int virtualKey);
 void ClearButtonPressEdge(int virtualKey);
 void ClearPressEdges();
+// Whether a mouse-button release is one of a button the game holds down (MouseLButton,
+// MouseRButton or MouseMButton). Such a release must reach the game even when the UI under the
+// cursor consumed it; otherwise the button stays held and, for the left one, the hero keeps
+// walking after the cursor until the next click.
+bool IsReleaseOfHeldButton(const SDL_Event& event);
 
 // Portable replacement for the Win32 "is this key currently down" check
 // (HIBYTE(GetAsyncKeyState(vk)) == 128 / & 0x8000), backed by SDL keyboard

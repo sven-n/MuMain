@@ -29,6 +29,8 @@ extern float g_fWindowMouseY;
 extern bool MouseLButton;
 extern bool MouseLButtonPush;
 extern bool MouseLButtonPop;
+extern bool MouseRButton;
+extern bool MouseMButton;
 extern unsigned int WindowWidth;
 extern unsigned int WindowHeight;
 
@@ -833,4 +835,31 @@ TEST_CASE("A mouse button clicked between two frames is down for one frame [core
     CHECK_FALSE(Core::Input::IsKeyDown(VK_MBUTTON));
     Core::Input::ClearPressEdges();
     CHECK_FALSE(Core::Input::IsKeyDown(VK_RBUTTON));
+}
+
+TEST_CASE("A release the UI took still reaches the game while the game holds that button [core][input]")
+{
+    const bool savedLeft = MouseLButton, savedRight = MouseRButton, savedMiddle = MouseMButton;
+
+    MouseLButton = true;
+    MouseRButton = false;
+    MouseMButton = false;
+    CHECK(Core::Input::IsReleaseOfHeldButton(ButtonEvent(SDL_EVENT_MOUSE_BUTTON_UP, SDL_BUTTON_LEFT)));
+    CHECK_FALSE(Core::Input::IsReleaseOfHeldButton(ButtonEvent(SDL_EVENT_MOUSE_BUTTON_UP, SDL_BUTTON_RIGHT)));
+    CHECK_FALSE(Core::Input::IsReleaseOfHeldButton(ButtonEvent(SDL_EVENT_MOUSE_BUTTON_UP, SDL_BUTTON_MIDDLE)));
+    // A press is never a release, held or not.
+    CHECK_FALSE(Core::Input::IsReleaseOfHeldButton(ButtonEvent(SDL_EVENT_MOUSE_BUTTON_DOWN, SDL_BUTTON_LEFT)));
+
+    // A press the UI took never set the game's button, so its release stays with the UI.
+    MouseLButton = false;
+    CHECK_FALSE(Core::Input::IsReleaseOfHeldButton(ButtonEvent(SDL_EVENT_MOUSE_BUTTON_UP, SDL_BUTTON_LEFT)));
+
+    MouseRButton = true;
+    MouseMButton = true;
+    CHECK(Core::Input::IsReleaseOfHeldButton(ButtonEvent(SDL_EVENT_MOUSE_BUTTON_UP, SDL_BUTTON_RIGHT)));
+    CHECK(Core::Input::IsReleaseOfHeldButton(ButtonEvent(SDL_EVENT_MOUSE_BUTTON_UP, SDL_BUTTON_MIDDLE)));
+
+    MouseLButton = savedLeft;
+    MouseRButton = savedRight;
+    MouseMButton = savedMiddle;
 }
