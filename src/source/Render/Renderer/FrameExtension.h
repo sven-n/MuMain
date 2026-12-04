@@ -10,7 +10,8 @@
 // A graphics feature kept out of the renderer's own code: the renderer asks every registered
 // extension, in order, at fixed points of the frame. With none registered (the default) every frame is
 // drawn as before. An extension registers itself once at startup, from its own source file (a static
-// registrar; MuClient links as a whole archive, so the file is kept). Every hook but NeedsHdrScene gets the
+// registrar; MuClient links as a whole archive, so the file is kept). Every hook but NeedsHdrScene, ShaderVariant and
+// UsesShaderVariant gets the
 // frame's mu::FrameDescription, so an extension never assumes an HDR scene or a feature the frame lacks.
 namespace mu
 {
@@ -44,9 +45,23 @@ public:
     {
         return false;
     }
+    // The shader variant the extension draws with (src/shaders/variants/<name>/), or empty for none: name one only
+    // while it may be used, as its pipelines cost start-up time and memory. Asked every frame; the renderer loads the
+    // named variant's shaders (at start-up, and between frames when the name changes) and builds the HDR scene's
+    // pipelines again with its fragment shaders, and the composite's and UI models' tone map with theirs, wherever the
+    // variant has one. Frames draw with it only while it is still the one named.
+    [[nodiscard]] virtual std::string_view ShaderVariant() const
+    {
+        return {};
+    }
+    // Whether the next frames draw with the variant. Only an HDR scene does (FrameDescription::shaderVariant).
+    [[nodiscard]] virtual bool UsesShaderVariant() const
+    {
+        return false;
+    }
     // After the frame's scene lighting (sun shadow included) and point lights are fully packed, just
     // before the shaders get them: may change the values they carry
-    // and set the lanes the shaders leave unused (SceneLightingUniform::lightingParameters x).
+    // and set the lanes the shaders leave unused (SceneLightingUniform::lightingParameters x, z and w).
     virtual void AdjustSceneLighting(const FrameDescription& /*frame*/, SceneLightingUniform& /*lighting*/) const {}
     virtual void AdjustDynamicLights(const FrameDescription& /*frame*/, DynamicLightsUniform& /*lights*/) const {}
     // Sets the lanes of a draw's parameters it owns, from the draw's blend state. They start at 0.
@@ -91,6 +106,11 @@ void UnregisterFrameExtension(FrameExtension* extension);
 
 // Whether any extension asks for the HDR scene (FrameRequest::extensionNeedsHdrScene).
 [[nodiscard]] bool AnyNeedsHdrScene(std::span<FrameExtension* const> extensions);
+// The shader variant of the first extension that names one, in order; empty for none. One variant at a time: the
+// others' are left out.
+[[nodiscard]] std::string_view NamedShaderVariant(std::span<FrameExtension* const> extensions);
+// Whether the extension NamedShaderVariant takes the variant from uses it (FrameRequest::shaderVariant).
+[[nodiscard]] bool UsesNamedShaderVariant(std::span<FrameExtension* const> extensions);
 // A draw's parameters: zeros, then each extension's adjustment in order.
 [[nodiscard]] DrawParameters DrawParametersFor(const FrameDescription& frame, bool blendEnabled, BlendMode mode,
                                                std::span<FrameExtension* const> extensions);

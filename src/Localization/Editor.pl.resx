@@ -1183,6 +1183,9 @@
   <data name="Potion priority" xml:space="preserve">
     <value>Priorytet mikstury</value>
   </data>
+  <data name="Maximum sockets" xml:space="preserve">
+    <value>Maksymalna liczba gniazd</value>
+  </data>
   <data name="Stats" xml:space="preserve">
     <value>Statystyki</value>
   </data>

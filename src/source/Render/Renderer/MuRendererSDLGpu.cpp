@@ -1232,12 +1232,25 @@ static void BindReplayVertexStorageBuffers(bool shadow, Render::SdlGpuReplayStat
 static std::unordered_map<SDL_GPUGraphicsPipeline*, SDL_GPUGraphicsPipeline*> s_singleSamplePipelines;
 static bool s_singleSamplePass = false;
 // The HDR scene: with post-processing, the scene and bloom-source passes draw into float textures
-// (kHdrSceneFormat), so additive light stacks above 1 and the composite rolls it off. Each pipeline
+// (s_hdrSceneFormat), so additive light stacks above 1 and the composite rolls it off. Each pipeline
 // those passes use maps to its twin built for that format; s_hdrScenePass makes ReplayDrawCommand
-// use them. Empty when the device cannot render the format at the frame's sample count.
-static constexpr SDL_GPUTextureFormat kHdrSceneFormat = SDL_GPU_TEXTUREFORMAT_R16G16B16A16_FLOAT;
+// use them. Empty when the device cannot render any of kHdrSceneFormats at the frame's sample count.
+// The packed float comes first: half the bytes per sample, and blending effects into a multisampled
+// half-float target is what made heavy spell overdraw slow on older GPUs. Nothing reads the scene's alpha;
+// the models drawn for the UI need it, so they keep their atlas's format with twins of their own.
+static constexpr SDL_GPUTextureFormat kHdrSceneFormats[] = {SDL_GPU_TEXTUREFORMAT_R11G11B10_UFLOAT,
+                                                            SDL_GPU_TEXTUREFORMAT_R16G16B16A16_FLOAT};
+static SDL_GPUTextureFormat s_hdrSceneFormat = kHdrSceneFormats[0];
 static std::unordered_map<SDL_GPUGraphicsPipeline*, SDL_GPUGraphicsPipeline*> s_hdrScenePipelines;
 static bool s_hdrScenePass = false;
+// The HDR scene's twins again, built with the frame extensions' shader variant (s_shaderVariantSlots): used in place of
+// s_hdrScenePipelines while s_frame.shaderVariant. Empty without a variant scene shader, or when they failed.
+static std::unordered_map<SDL_GPUGraphicsPipeline*, SDL_GPUGraphicsPipeline*> s_variantScenePipelines;
+// The same two sets built for mu::SdlGpuUiModelAtlasFormat, used in place of the scene's while s_uiModelPass. Empty
+// when the scene's format is the atlas's: the UI models then use the scene's sets.
+static std::unordered_map<SDL_GPUGraphicsPipeline*, SDL_GPUGraphicsPipeline*> s_uiModelPipelines;
+static std::unordered_map<SDL_GPUGraphicsPipeline*, SDL_GPUGraphicsPipeline*> s_uiModelVariantPipelines;
+static bool s_uiModelPass = false;
 // The colour format CreatePipelines builds for instead of the swapchain's (INVALID: the swapchain's).
 static SDL_GPUTextureFormat s_pipelineFormatOverride = SDL_GPU_TEXTUREFORMAT_INVALID;
 // Whether the built pipelines are multisampled; set by CreatePipelinesForSampleCount.
@@ -1304,8 +1317,12 @@ static void ReplayDrawCommand(const RenderCmd& command, SDL_GPUGraphicsPipeline*
     }
     else if (s_hdrScenePass)
     {
-        const auto twin = s_hdrScenePipelines.find(pipeline);
-        pipeline = twin != s_hdrScenePipelines.end() ? twin->second : nullptr;
+        const bool variant = s_frame.shaderVariant && !s_variantScenePipelines.empty();
+        const bool uiModels = s_uiModelPass && !s_uiModelPipelines.empty();
+        const auto& twins = uiModels ? (variant ? s_uiModelVariantPipelines : s_uiModelPipelines)
+                                     : (variant ? s_variantScenePipelines : s_hdrScenePipelines);
+        const auto twin = twins.find(pipeline);
+        pipeline = twin != twins.end() ? twin->second : nullptr;
     }
     const bool skinned = command.type == RenderCmdType::DrawSkinnedTriangles;
     const bool shadow = skinned && command.shadowIndex != ~0u;
@@ -1444,6 +1461,38 @@ static SDL_GPUShader* s_fragShaderFsrEasu = nullptr;              // post_fsr_ea
 static SDL_GPUShader* s_fragShaderFsrRcas = nullptr;              // post_fsr_rcas.frag
 static SDL_GPUShader* s_fragShaderUiModelResolve = nullptr;       // ui_model_resolve.frag
 static SDL_GPUShader* s_fragShaderUiModelCoverage = nullptr;      // ui_model_coverage.frag
+// The fragment shaders a shader variant (mu::NamedShaderVariant) can replace, with their base shader's resources. Each
+// holds the variant's shader (<name>_<variant>) when it has a blob for it: the HDR scene's variant pipelines (`scene`)
+// or the composite's and UI models' tone map are built with it in place of `base`.
+struct ShaderVariantSlot
+{
+    SDL_GPUShader** base;
+    const char* name;
+    Uint32 samplers;
+    Uint32 uniformBuffers;
+    bool scene;
+    SDL_GPUShader* variant = nullptr;
+};
+static std::array<ShaderVariantSlot, 5> s_shaderVariantSlots{{
+    {&s_fragShaderTexFog, "basic_textured_fog", 1, 2, true},
+    {&s_fragShaderLit, "skinned_lit", 3, 3, true},
+    {&s_fragShaderWorldLit, "world_lit", 4, 3, true},
+    {&s_fragShaderComposite, "post_composite", 5, 1, false},
+    {&s_fragShaderUiModelResolve, "ui_model_resolve", 1, 1, false},
+}};
+
+// The variant's shader in place of `*base`, or null when it has none.
+[[nodiscard]] static SDL_GPUShader* ShaderVariantOf(SDL_GPUShader* const* base)
+{
+    const auto slot = std::ranges::find(s_shaderVariantSlots, base, &ShaderVariantSlot::base);
+    return slot != s_shaderVariantSlots.end() ? slot->variant : nullptr;
+}
+
+// Whether a frame can draw with the shader variant: its scene pipelines are built, or it replaces no scene shader. Set
+// with the pipelines, as the shaders are released once those are built.
+static bool s_shaderVariantReady = false;
+// The variant whose shaders were loaded: a frame draws with it only while its extension still names it.
+static std::string s_loadedShaderVariant;
 // The scene's ambient occlusion (one sample only), and the scene's projection it reconstructs from.
 static mu::SdlGpuAmbientOcclusion s_ambientOcclusion;
 // The models drawn for the UI while the scene is HDR (FrameDescription::uiModelAtlas): each draws its
@@ -1500,7 +1549,7 @@ static Render::Antialiasing::SupportedSampleCounts s_supportedSampleCounts{};
 static SDL_GPUTexture* s_multisampleColorTexture = nullptr;
 static SDL_GPUTextureCreateInfo s_multisampleColorInfo{};
 // The scene's own multisampled colour target while anti-aliasing is on and the scene is not drawn
-// like the frame: HDR (kHdrSceneFormat), or at the render size.
+// like the frame: HDR (s_hdrSceneFormat), or at the render size.
 static SDL_GPUTexture* s_sceneMultisampleColorTexture = nullptr;
 static SDL_GPUTextureCreateInfo s_sceneMultisampleColorInfo{};
 // A depth target of its own size and sample count, created when either changes.
@@ -2473,6 +2522,14 @@ public:
 
         // Between frames: no draw has recorded a pipeline of the old sample count yet.
         ApplyPendingSampleCount();
+        // Likewise when the frame extensions name another shader variant, or none: its shaders are loaded and the
+        // pipelines built again (a hitch, as for an anti-aliasing change).
+        if (const std::string_view named = mu::NamedShaderVariant(mu::FrameExtensions());
+            named != s_loadedShaderVariant)
+        {
+            s_loadedShaderVariant = named;
+            RebuildForSampleCount(s_sampleCount);
+        }
 
         ResolveDeferredFrameReadback();
 
@@ -2674,6 +2731,8 @@ public:
         request.enhancedLighting = s_enhancedLightingEnabled;
         request.look = s_frameLook;
         request.sunShadowResolution = s_sunShadowMap.Requested() ? s_sunShadowMap.Resolution() : 0u;
+        request.shaderVariant = mu::UsesNamedShaderVariant(mu::FrameExtensions()) &&
+                                mu::NamedShaderVariant(mu::FrameExtensions()) == s_loadedShaderVariant;
 
         const PreparedFrame preparing{mu::ResolveFrame(request, CurrentCapabilities({})), s_sampleCount};
         if (!(preparing == s_preparedFor))
@@ -2710,6 +2769,7 @@ public:
         capabilities.sunShadows =
             s_sunShadowMap.IsAvailable() && s_sunShadowPipelines[0] && s_sunShadowPipelines[1] && !failed.sunShadows;
         capabilities.uiModelAtlas = s_uiModelAtlas.IsAvailable() && !failed.uiModelAtlas;
+        capabilities.shaderVariant = s_shaderVariantReady;
         return capabilities;
     }
 
@@ -2733,7 +2793,7 @@ public:
             return true;
         }
         const bool scaled = frame.sceneSize != frame.windowSize;
-        const SDL_GPUTextureFormat sceneFormat = frame.hdrScene ? kHdrSceneFormat : SDL_GPU_TEXTUREFORMAT_INVALID;
+        const SDL_GPUTextureFormat sceneFormat = frame.hdrScene ? s_hdrSceneFormat : SDL_GPU_TEXTUREFORMAT_INVALID;
         if (!s_postProcessing.EnsureTargets(TargetSize(frame.sceneSize), sceneFormat) || !PrepareSceneTargets(frame))
         {
             return frame.hdrScene ? unallocatable(failed.hdrScenePipelines, "the HDR scene")
@@ -2771,7 +2831,7 @@ public:
         if (IsMultisampled() && (frame.hdrScene || scaled))
         {
             const SDL_GPUTextureFormat format =
-                frame.hdrScene ? kHdrSceneFormat : SDL_GetGPUSwapchainTextureFormat(s_device, s_window);
+                frame.hdrScene ? s_hdrSceneFormat : SDL_GetGPUSwapchainTextureFormat(s_device, s_window);
             if (!EnsureSceneMultisampleColorTexture(format, frame.sceneSize))
             {
                 return false;
@@ -3334,7 +3394,7 @@ public:
             return s_multisampleColorTexture;
         }
         const SDL_GPUTextureFormat format =
-            s_hdrScenePass ? kHdrSceneFormat : SDL_GetGPUSwapchainTextureFormat(s_device, s_window);
+            s_hdrScenePass ? s_hdrSceneFormat : SDL_GetGPUSwapchainTextureFormat(s_device, s_window);
         return EnsureSceneMultisampleColorTexture(format, s_frame.sceneSize) ? s_sceneMultisampleColorTexture : nullptr;
     }
 
@@ -6697,6 +6757,32 @@ private:
             createShader("ui_model_coverage", "frag", SDL_GPU_SHADERSTAGE_FRAGMENT, 0, 0, 0, /*fatal=*/false);
     }
 
+    // The shader variant's fragment shaders (s_shaderVariantSlots): those it has blobs for, as a variant replaces only
+    // the shaders that include its roles.
+    static void LoadShaderVariant(const auto& createShader, const Render::ShaderFormat& shaderFormat)
+    {
+        const std::string_view variant = mu::NamedShaderVariant(mu::FrameExtensions());
+        s_loadedShaderVariant = variant;
+        if (variant.empty())
+        {
+            return;
+        }
+        std::size_t loaded = 0;
+        for (ShaderVariantSlot& slot : s_shaderVariantSlots)
+        {
+            const std::string name = std::string(slot.name) + "_" + std::string(variant);
+            // shortcut: the blob is read twice at start-up, here and by createShader; fine for five files.
+            if (!Content::ReadFile(GetShaderBlobPath(shaderFormat.extension, "frag", name.c_str())))
+            {
+                continue;
+            }
+            slot.variant = createShader(name.c_str(), "frag", SDL_GPU_SHADERSTAGE_FRAGMENT, slot.samplers, 0,
+                                        slot.uniformBuffers, /*fatal=*/false);
+            loaded += slot.variant ? 1u : 0u;
+        }
+        mu::log::Get("render")->info("SDL_gpu -- shader variant {}: {} shaders", variant, loaded);
+    }
+
     [[nodiscard]] static bool LoadShaders()
     {
         const Render::ShaderFormat& shaderFormat = *s_shaderFormat;
@@ -6832,6 +6918,7 @@ private:
             createShader("sun_depth", "frag", SDL_GPU_SHADERSTAGE_FRAGMENT, 1, 0, 1, /*fatal=*/false);
 
         LoadPostProcessingShaders(createShader);
+        LoadShaderVariant(createShader, shaderFormat);
 
         mu::log::Get("render")->info("SDL_gpu -- shaders loaded, format: {}", shaderFormat.extension);
         return true;
@@ -6908,6 +6995,14 @@ private:
             {
                 SDL_ReleaseGPUShader(s_device, *shader);
                 *shader = nullptr;
+            }
+        }
+        for (ShaderVariantSlot& slot : s_shaderVariantSlots)
+        {
+            if (slot.variant)
+            {
+                SDL_ReleaseGPUShader(s_device, slot.variant);
+                slot.variant = nullptr;
             }
         }
     }
@@ -7727,21 +7822,98 @@ private:
         return true;
     }
 
-    // The HDR scene's twins of every pipeline the scene and bloom-source passes replay, built for
-    // kHdrSceneFormat at s_sampleCount (an alpha-to-coverage variant maps to the variant built for its
-    // twin). Optional: without a complete set the scene stays in the swapchain's format.
+    // The HDR scene's twins of every pipeline the scene and bloom-source passes replay, and the UI models' (an
+    // alpha-to-coverage variant maps to the variant built for its twin), for the first of kHdrSceneFormats whose sets
+    // all build at s_sampleCount. Optional: without them the scene stays in the swapchain's format.
     static void CreateHdrScenePipelines()
     {
         DestroyHdrScenePipelines();
         const SDL_GPUTextureUsageFlags usage = SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER;
         const SDL_GPUSampleCount sampleCount = mu::GetSdlGpuSampleCount(s_sampleCount).value_or(SDL_GPU_SAMPLECOUNT_1);
-        if (!SDL_GPUTextureSupportsFormat(s_device, kHdrSceneFormat, SDL_GPU_TEXTURETYPE_2D, usage) ||
-            !SDL_GPUTextureSupportsSampleCount(s_device, kHdrSceneFormat, sampleCount))
+        const auto supported = [&](SDL_GPUTextureFormat format)
+        {
+            return SDL_GPUTextureSupportsFormat(s_device, format, SDL_GPU_TEXTURETYPE_2D, usage) &&
+                   SDL_GPUTextureSupportsSampleCount(s_device, format, sampleCount);
+        };
+        if (!supported(mu::SdlGpuUiModelAtlasFormat))
         {
             mu::log::Get("render")->info("SDL_gpu -- HDR scene unavailable at {}x: format unsupported", s_sampleCount);
             return;
         }
+        for (const SDL_GPUTextureFormat format : kHdrSceneFormats)
+        {
+            if (!supported(format))
+            {
+                continue;
+            }
+            s_hdrSceneFormat = format;
+            if (BuildHdrScenePipelineSets(s_hdrScenePipelines, s_uiModelPipelines))
+            {
+                mu::log::Get("render")->info("SDL_gpu -- {} HDR scene pipelines at {}x, {}", s_hdrScenePipelines.size(),
+                                             s_sampleCount, format == kHdrSceneFormats[0] ? "R11G11B10" : "RGBA16F");
+                CreateVariantScenePipelines();
+                return;
+            }
+            DestroyHdrScenePipelines();
+            mu::log::Get("render")->warn("SDL_gpu -- HDR scene pipelines incomplete at {}x in format {}", s_sampleCount,
+                                         static_cast<int>(format));
+        }
+        mu::log::Get("render")->warn("SDL_gpu -- HDR scene off at {}x", s_sampleCount);
+    }
 
+    // The scene's twins in s_hdrSceneFormat into `scene` and, when the atlas's format differs, the UI models' in it
+    // into `uiModels`, built with the shaders loaded now. False when either set is incomplete.
+    [[nodiscard]] static bool
+    BuildHdrScenePipelineSets(std::unordered_map<SDL_GPUGraphicsPipeline*, SDL_GPUGraphicsPipeline*>& scene,
+                              std::unordered_map<SDL_GPUGraphicsPipeline*, SDL_GPUGraphicsPipeline*>& uiModels)
+    {
+        return BuildHdrSceneTwins(scene, s_hdrSceneFormat) &&
+               (s_hdrSceneFormat == mu::SdlGpuUiModelAtlasFormat ||
+                BuildHdrSceneTwins(uiModels, mu::SdlGpuUiModelAtlasFormat));
+    }
+
+    // s_variantScenePipelines and s_uiModelVariantPipelines: the HDR twins built again with the variant's scene
+    // shaders in place of their base shaders. shortcut: the whole sets are built, also the pipelines whose shaders the
+    // variant keeps; share those with the base sets if the start-up time or memory shows.
+    static void CreateVariantScenePipelines()
+    {
+        const auto swapShaders = []
+        {
+            for (ShaderVariantSlot& slot : s_shaderVariantSlots)
+            {
+                if (slot.scene && slot.variant)
+                {
+                    std::swap(*slot.base, slot.variant);
+                }
+            }
+        };
+        if (std::ranges::none_of(s_shaderVariantSlots, [](const auto& s) { return s.scene && s.variant; }))
+        {
+            s_shaderVariantReady = std::ranges::any_of(s_shaderVariantSlots, [](const auto& s) { return s.variant; });
+            return;
+        }
+        swapShaders();
+        const bool built = BuildHdrScenePipelineSets(s_variantScenePipelines, s_uiModelVariantPipelines);
+        swapShaders();
+        if (!built)
+        {
+            mu::log::Get("render")->warn("SDL_gpu -- shader variant pipelines incomplete at {}x; variant off",
+                                         s_sampleCount);
+            ReleaseTwins(s_uiModelVariantPipelines);
+            ReleaseTwins(s_variantScenePipelines);
+            return;
+        }
+        s_shaderVariantReady = true;
+        mu::log::Get("render")->info("SDL_gpu -- {} shader variant pipelines at {}x", s_variantScenePipelines.size(),
+                                     s_sampleCount);
+    }
+
+    // Fills `twins` with the twin in `format` of every pipeline the scene and bloom-source passes replay, built with
+    // the shaders loaded now. False when the set is incomplete.
+    [[nodiscard]] static bool
+    BuildHdrSceneTwins(std::unordered_map<SDL_GPUGraphicsPipeline*, SDL_GPUGraphicsPipeline*>& twins,
+                       SDL_GPUTextureFormat format)
+    {
         const std::vector<SDL_GPUGraphicsPipeline**> slots = ReplayPipelineSlots();
         std::vector<SDL_GPUGraphicsPipeline*> frameFormat;
         frameFormat.reserve(slots.size());
@@ -7754,7 +7926,7 @@ private:
         std::vector<AlphaCoveragePipeline> frameFormatCoverage;
         frameFormatCoverage.swap(s_alphaCoveragePipelines);
 
-        s_pipelineFormatOverride = kHdrSceneFormat;
+        s_pipelineFormatOverride = format;
         const bool created = CreatePipelines();
         CreateAlphaCoveragePipelines();
         s_pipelineFormatOverride = SDL_GPU_TEXTUREFORMAT_INVALID;
@@ -7763,7 +7935,7 @@ private:
         {
             if (frameFormat[i] && *slots[i])
             {
-                s_hdrScenePipelines[frameFormat[i]] = *slots[i];
+                twins[frameFormat[i]] = *slots[i];
             }
             else if (*slots[i])
             {
@@ -7778,7 +7950,7 @@ private:
             const auto original = std::ranges::find(frameFormatCoverage, hdr.opaque, &AlphaCoveragePipeline::opaque);
             if (original != frameFormatCoverage.end())
             {
-                s_hdrScenePipelines[original->variant] = hdr.variant;
+                twins[original->variant] = hdr.variant;
             }
             else
             {
@@ -7791,28 +7963,29 @@ private:
             frameFormat.push_back(entry.variant);
         }
 
-        if (!created || !Render::SingleSampleTwinsComplete<SDL_GPUGraphicsPipeline>(frameFormat, s_hdrScenePipelines))
-        {
-            mu::log::Get("render")->warn("SDL_gpu -- HDR scene pipelines incomplete at {}x; HDR scene off",
-                                         s_sampleCount);
-            DestroyHdrScenePipelines();
-            return;
-        }
-        mu::log::Get("render")->info("SDL_gpu -- {} HDR scene pipelines at {}x", s_hdrScenePipelines.size(),
-                                     s_sampleCount);
+        return created && Render::SingleSampleTwinsComplete<SDL_GPUGraphicsPipeline>(frameFormat, twins);
     }
 
-    static void DestroyHdrScenePipelines()
+    static void ReleaseTwins(std::unordered_map<SDL_GPUGraphicsPipeline*, SDL_GPUGraphicsPipeline*>& twins)
     {
         std::unordered_set<SDL_GPUGraphicsPipeline*> released;
-        for (const auto& [frameFormat, twin] : s_hdrScenePipelines)
+        for (const auto& [frameFormat, twin] : twins)
         {
             if (twin && released.insert(twin).second)
             {
                 SDL_ReleaseGPUGraphicsPipeline(s_device, twin);
             }
         }
-        s_hdrScenePipelines.clear();
+        twins.clear();
+    }
+
+    static void DestroyHdrScenePipelines()
+    {
+        ReleaseTwins(s_uiModelVariantPipelines);
+        ReleaseTwins(s_uiModelPipelines);
+        ReleaseTwins(s_variantScenePipelines);
+        ReleaseTwins(s_hdrScenePipelines);
+        s_shaderVariantReady = false;
     }
 
     // The HDR scene this frame: its pipelines, and with anti-aliasing its multisampled target.
@@ -7821,7 +7994,7 @@ private:
     // edge smoothing takes the frame.
     [[nodiscard]] static SDL_GPUTextureFormat PostProcessedSceneFormat()
     {
-        return s_frame.hdrScene ? kHdrSceneFormat : SDL_GPU_TEXTUREFORMAT_INVALID;
+        return s_frame.hdrScene ? s_hdrSceneFormat : SDL_GPU_TEXTUREFORMAT_INVALID;
     }
 
     // The scene's own multisampled colour target in `format` at `size`, recreated when any of them or
@@ -7978,7 +8151,7 @@ private:
     static void CreatePostProcessingPipelines()
     {
         const mu::SdlGpuPostShaders shaders{s_vertShaderPostFullscreen, s_fragShaderBloomDown, s_fragShaderBloomUp,
-                                            s_fragShaderComposite};
+                                            s_fragShaderComposite, ShaderVariantOf(&s_fragShaderComposite)};
         const bool created =
             s_postProcessing.CreatePipelines(s_device, shaders, SDL_GetGPUSwapchainTextureFormat(s_device, s_window),
                                              mu::GetSdlGpuSampleCount(s_sampleCount).value_or(SDL_GPU_SAMPLECOUNT_1));
@@ -7987,7 +8160,7 @@ private:
         (void)s_ambientOcclusion.CreatePipelines(
             s_device, {s_vertShaderPostFullscreen, s_fragShaderAmbientOcclusion, s_fragShaderAmbientOcclusionBlur});
         (void)s_uiModelAtlas.CreatePipeline(s_device, s_vertShaderPostFullscreen, s_fragShaderUiModelResolve,
-                                            s_fragShaderUiModelCoverage,
+                                            ShaderVariantOf(&s_fragShaderUiModelResolve), s_fragShaderUiModelCoverage,
                                             mu::GetSdlGpuSampleCount(s_sampleCount).value_or(SDL_GPU_SAMPLECOUNT_1));
         s_finalPasses.CreatePipelines(
             s_device, {s_vertShaderPostFullscreen, s_fragShaderFxaa, s_fragShaderFsrEasu, s_fragShaderFsrRcas},
@@ -8237,6 +8410,8 @@ private:
             mu::log::Get("render")->error("SDL_gpu -- shader loading failed; anti-aliasing stays at {}x",
                                           s_sampleCount);
             ReleaseShaders();
+            // The pipelines kept were built for the variant named before; LoadShaders already recorded the new name.
+            s_shaderVariantReady = false;
             return;
         }
 
@@ -8381,6 +8556,7 @@ private:
         PushUiModelLightingUniforms();
         BindLitSamplers();
         s_hdrScenePass = true;
+        s_uiModelPass = true;
         Render::SdlGpuReplayState replayState;
         for (const UiModelCell& model : s_uiModelCells)
         {
@@ -8401,11 +8577,12 @@ private:
         }
         s_replayCellFromWindow.reset();
         s_hdrScenePass = false;
+        s_uiModelPass = false;
         s_uiModelAtlas.MarkCoverage(s_renderPass, s_uiModelAtlas.Atlas());
         SDL_EndGPURenderPass(s_renderPass);
         s_renderPass = nullptr;
 
-        if (!s_uiModelAtlas.ToneMap(s_cmdBuf, s_uiModelAtlas.Atlas(), UiModelResolveUniform()))
+        if (!s_uiModelAtlas.ToneMap(s_cmdBuf, s_uiModelAtlas.Atlas(), UiModelResolveUniform(), s_frame.shaderVariant))
         {
             mu::log::Get("render")->warn("SDL_gpu -- UI model tone map pass failed: {}", SDL_GetError());
         }
@@ -8444,6 +8621,7 @@ private:
         PushUiModelLightingUniforms();
         BindLitSamplers();
         s_hdrScenePass = true;
+        s_uiModelPass = true;
         Render::SdlGpuReplayState replayState;
         for (std::size_t i = capture.startCmd; i < capture.endCmd && i < s_renderCmds.size(); ++i)
         {
@@ -8454,10 +8632,11 @@ private:
             }
         }
         s_hdrScenePass = false;
+        s_uiModelPass = false;
         s_uiModelAtlas.MarkCoverage(s_renderPass, view);
         SDL_EndGPURenderPass(s_renderPass);
         s_renderPass = nullptr;
-        if (!s_uiModelAtlas.ToneMap(s_cmdBuf, view, UiModelResolveUniform()))
+        if (!s_uiModelAtlas.ToneMap(s_cmdBuf, view, UiModelResolveUniform(), s_frame.shaderVariant))
         {
             return false;
         }

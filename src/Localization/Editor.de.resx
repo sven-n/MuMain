@@ -1978,6 +1978,9 @@
   <data name="Potion priority" xml:space="preserve">
     <value>Trankreihenfolge</value>
   </data>
+  <data name="Maximum sockets" xml:space="preserve">
+    <value>Maximale Sockel</value>
+  </data>
   <data name="Stats" xml:space="preserve">
     <value>Werte</value>
   </data>

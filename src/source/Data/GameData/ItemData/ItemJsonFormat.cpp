@@ -78,6 +78,7 @@ template <typename TDefinition, typename TVisitor> void VisitStatFields(TDefinit
     visit("statProfile", definition.statProfile, std::string{});
     visit("potionPriority", definition.potionPriority, BYTE{0});
     visit("twoHanded", definition.twoHanded, false);
+    visit("maximumSockets", definition.maximumSockets, BYTE{0});
     visit("skill", definition.skill, WORD{0});
     visit("level", definition.level, WORD{0});
     visit("durability", definition.durability, BYTE{0});

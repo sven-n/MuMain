@@ -101,7 +101,9 @@ TEST_CASE("dynamic.wrap rides in the dynamic lights block after the light count 
     CHECK(offsetof(mu::DynamicLightsUniform, lightCount) == 0);
     CHECK(offsetof(mu::DynamicLightsUniform, wrap) == 4);
     CHECK(offsetof(mu::DynamicLightsUniform, positionAndRadius) == 16);
-    CHECK(sizeof(mu::DynamicLightsUniform) == 16 * (1 + 2 * mu::kMaxDynamicLights));
+    CHECK(offsetof(mu::DynamicLightsUniform, grid) == 16 * (1 + 2 * mu::kMaxDynamicLights));
+    CHECK(sizeof(mu::DynamicLightsUniform) ==
+          16 * (2 + 2 * mu::kMaxDynamicLights + mu::kDynamicLightGridSize * mu::kDynamicLightGridSize / 4));
 
     // A selection carries the built-in wrap until the scene sets the profile's value.
     const std::vector<Render::Lighting::DynamicLight> none;

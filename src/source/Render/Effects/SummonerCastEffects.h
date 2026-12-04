@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Core/Globals/_enum.h"
+#include "Core/Globals/_types.h"
 
 class BMD;
 class CHARACTER;
@@ -20,6 +21,7 @@ namespace Render::Effects::SummonerCastEffects
     case AT_SKILL_ALICE_THORNS:
     case AT_SKILL_ALICE_BERSERKER:
     case AT_SKILL_ALICE_BERSERKER_STR:
+    case AT_SKILL_BerserkerProficiency:
     case AT_SKILL_ALICE_WEAKNESS:
     case AT_SKILL_ALICE_ENERVATION:
         return true;
@@ -27,6 +29,17 @@ namespace Render::Effects::SummonerCastEffects
         return false;
     }
 }
+
+// The three light layers of a cast. Only Sleep colors them differently.
+enum class CastLayer
+{
+    Shiny,
+    PinLight,
+    Cloud,
+};
+
+// The color `skill`'s cast draws `layer` in; white for a skill without a color of its own (Blind).
+void SetCastColor(int skill, CastLayer layer, vec3_t light);
 
 // Keeps the curse skill in `Skill` in `CastEffectSkill`. The skill packets store a cast's skill in `Skill`, but
 // combat clears that field before the cast animation ends, so MoveCharacter calls this every frame for every

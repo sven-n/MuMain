@@ -318,6 +318,19 @@ TEST_CASE("Item categories come from the item data [data][items][rules]")
     CHECK(IsSocketSeedOrSphereType(ITEM_SEED_FIRE));
     CHECK_FALSE(IsSocketSeedOrSphereType(KrisType));
 
+    // The socket weapons, shields and armour of the item files, five sockets each, and nothing else of their groups.
+    int socketable = 0;
+    for (int type = 0; type < ITEM_WING; ++type)
+    {
+        socketable += IsSocketableType(type) ? 1 : 0;
+    }
+    CHECK(socketable == 50);
+    CHECK(IsSocketableType(ITEM_FLAMBERGE));
+    CHECK(g_ItemDatabase.GetMaximumSockets(ITEM_FLAMBERGE) == MAX_SOCKETS);
+    CHECK(IsSocketableType(ITEM_HADES_BOOTS));
+    CHECK_FALSE(IsSocketableType(KrisType));
+    CHECK_FALSE(IsSocketableType(ITEM_SEED_FIRE));
+
     // Model ids outside the item range are no items.
     CHECK_FALSE(IsRideableMountModel(-1));
     CHECK_FALSE(IsRideableMountModel(ToModelSlot(MAX_ITEM)));

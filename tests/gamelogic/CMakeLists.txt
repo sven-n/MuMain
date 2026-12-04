@@ -241,3 +241,12 @@ mu_add_test(
         test_key_configuration_gate.cpp
         ${CMAKE_SOURCE_DIR}/src/source/GameLogic/KeyConfiguration/KeyConfigurationGate.cpp
 )
+
+mu_add_test(
+    NAME test_master_skill_base
+    SOURCES
+        test_master_skill_base.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
+    LINK_LIBS
+        MuClient
+)

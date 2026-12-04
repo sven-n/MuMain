@@ -24,6 +24,8 @@ struct SdlGpuPostShaders
     SDL_GPUShader* bloomDown = nullptr;
     SDL_GPUShader* bloomUp = nullptr;
     SDL_GPUShader* composite = nullptr;
+    // The shader variant's composite, or null: drawn in its place while FrameDescription::shaderVariant.
+    SDL_GPUShader* compositeVariant = nullptr;
 };
 
 // Mirrors BloomUniforms in post_bloom_down.frag.hlsl and post_bloom_up.frag.hlsl.
@@ -163,6 +165,8 @@ private:
     SDL_GPUGraphicsPipeline* m_bloomDownPipeline = nullptr;
     SDL_GPUGraphicsPipeline* m_bloomUpPipeline = nullptr;
     SDL_GPUGraphicsPipeline* m_compositePipeline = nullptr;
+    SDL_GPUGraphicsPipeline* m_compositeVariantPipeline = nullptr;
+    SDL_GPUGraphicsPipeline* m_compositeImageVariantPipeline = nullptr;
     SDL_GPUGraphicsPipeline* m_compositeImagePipeline = nullptr;
     SDL_GPUSampler* m_pointSampler = nullptr;
     SDL_GPUSampler* m_linearSampler = nullptr;

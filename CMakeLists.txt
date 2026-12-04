@@ -35,12 +35,19 @@ include(FetchContent)
 set(MU_SHADER_OUTPUT_DIR "${CMAKE_BINARY_DIR}/shaders")
 set(MU_SHADER_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/shaders")
 set(MU_SHADER_COMPILED_DIR "${MU_SHADER_SOURCE_DIR}/compiled")
+# The shaders' replaceable roles (colour roles, surface shading, ground light, tone map, grading): found through the
+# include path, so a variant's folder placed before it replaces them.
+set(MU_SHADER_ROLES_DIR "${MU_SHADER_SOURCE_DIR}/roles")
 set(MU_SHADER_VALIDATION_SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/cmake/ValidateShaderBlobs.cmake")
 set(MU_SHADER_COMPILATION_STAMP "${CMAKE_BINARY_DIR}/shader-compilation.config")
 add_compile_definitions(MU_SHADER_DIR="${MU_SHADER_OUTPUT_DIR}/")
 file(MAKE_DIRECTORY "${MU_SHADER_OUTPUT_DIR}")
 
-set(MU_SHADER_BLOB_DIR "${MU_SHADER_COMPILED_DIR}")
+# The checked-in blobs are checked where the build copies them; a build that compiles them checks what it compiled
+# (ValidateStagedShaderBlobs), so a new shader or variant can be compiled before its blobs are checked in.
+if(NOT MU_ENABLE_SHADER_COMPILATION)
+    set(MU_SHADER_BLOB_DIR "${MU_SHADER_COMPILED_DIR}")
+endif()
 include("${MU_SHADER_VALIDATION_SCRIPT}")
 unset(MU_SHADER_BLOB_DIR)
 
@@ -100,7 +107,18 @@ if(MU_ENABLE_SHADER_COMPILATION)
         NEWLINE_STYLE UNIX)
 
     # Shared code the shaders #include; a change rebuilds every shader.
-    file(GLOB MU_SHADER_INCLUDES CONFIGURE_DEPENDS "${MU_SHADER_SOURCE_DIR}/*.hlsli")
+    file(GLOB MU_SHADER_INCLUDES CONFIGURE_DEPENDS "${MU_SHADER_SOURCE_DIR}/*.hlsli" "${MU_SHADER_ROLES_DIR}/*.hlsli")
+    # Only so that a variant file added or removed configures again; each variant depends on its own files.
+    file(GLOB MU_SHADER_VARIANT_FILES CONFIGURE_DEPENDS "${MU_SHADER_SOURCE_DIR}/variants/*/*.hlsli")
+    # Blobs of a variant or shader that is gone would fail ValidateStagedShaderBlobs and be copied to the game.
+    file(GLOB staged_shader_blobs "${MU_SHADER_OUTPUT_DIR}/*.spv" "${MU_SHADER_OUTPUT_DIR}/*.msl"
+        "${MU_SHADER_OUTPUT_DIR}/*.dxil")
+    foreach(staged_shader_blob IN LISTS staged_shader_blobs)
+        get_filename_component(staged_shader_blob_name "${staged_shader_blob}" NAME)
+        if(NOT staged_shader_blob_name IN_LIST MU_SHADER_BLOB_NAMES)
+            file(REMOVE "${staged_shader_blob}")
+        endif()
+    endforeach()
 
     # A list, not a generator expression: an empty one adds no argument to DXC's command line, where an empty
     # generator expression would pass "".
@@ -109,7 +127,10 @@ if(MU_ENABLE_SHADER_COMPILATION)
         set(MU_DXC_WARNING_FLAGS -WX)
     endif()
 
-    function(mu_add_shader shader_name stage)
+    # `output_stage` (shader.stage) compiled from `source_stage`'s source, with `variant_dir` (or none) before roles/ on
+    # the include path.
+    function(mu_add_shader output_stage source_stage variant_dir)
+        string(REGEX REPLACE "^.*\\." "" stage "${output_stage}")
         if(stage STREQUAL "vert")
             set(dxil_profile vs_6_0)
         elseif(stage STREQUAL "frag")
@@ -118,19 +139,26 @@ if(MU_ENABLE_SHADER_COMPILATION)
             message(FATAL_ERROR "Unsupported shader stage: ${stage}")
         endif()
 
-        set(src  "${MU_SHADER_SOURCE_DIR}/${shader_name}.${stage}.hlsl")
-        set(spv  "${MU_SHADER_OUTPUT_DIR}/${shader_name}.${stage}.spv")
-        set(msl  "${MU_SHADER_OUTPUT_DIR}/${shader_name}.${stage}.msl")
-        set(dxil "${MU_SHADER_OUTPUT_DIR}/${shader_name}.${stage}.dxil")
+        set(src  "${MU_SHADER_SOURCE_DIR}/${source_stage}.hlsl")
+        set(spv  "${MU_SHADER_OUTPUT_DIR}/${output_stage}.spv")
+        set(msl  "${MU_SHADER_OUTPUT_DIR}/${output_stage}.msl")
+        set(dxil "${MU_SHADER_OUTPUT_DIR}/${output_stage}.dxil")
+        set(include_dirs ${variant_dir} "${MU_SHADER_ROLES_DIR}")
+        set(glslang_includes)
+        set(dxc_includes)
+        foreach(include_dir IN LISTS include_dirs)
+            list(APPEND glslang_includes "-I${include_dir}")
+            list(APPEND dxc_includes -I "${include_dir}")
+        endforeach()
         # SDL binds uniform buffer, texture and sampler slot N to MSL index N: keep the declared
         # bindings (spirv-cross otherwise numbers them in order of use). Not with storage buffers,
         # which share the MSL buffer indices and follow the uniform buffers.
         file(READ "${src}" shader_source)
-        # Storage buffers may be declared in an included .hlsli.
-        string(REGEX MATCHALL "#include \"[^\"]+\"" shader_includes "${shader_source}")
-        foreach(shader_include IN LISTS shader_includes)
-            string(REGEX REPLACE "#include \"([^\"]+)\"" "\\1" shader_include "${shader_include}")
-            file(READ "${MU_SHADER_SOURCE_DIR}/${shader_include}" include_source)
+        # Storage buffers may be declared in an included file. The included files are also what the shader depends
+        # on, a variant's role files and any other shader's source it includes among them.
+        mu_shader_include_files(shader_files "${src}" ${include_dirs})
+        foreach(shader_file IN LISTS shader_files)
+            file(READ "${shader_file}" include_source)
             string(APPEND shader_source "${include_source}")
         endforeach()
         set(msl_flags)
@@ -140,35 +168,40 @@ if(MU_ENABLE_SHADER_COMPILATION)
 
         add_custom_command(
             OUTPUT "${spv}"
-            COMMAND "${GLSLANG_EXE}" -V -D -S "${stage}" -e main -o "${spv}" "${src}"
-            DEPENDS "${src}" ${MU_SHADER_INCLUDES} "${MU_SHADER_COMPILATION_STAMP}" "${GLSLANG_EXE}"
-            COMMENT "HLSL to SPIR-V: ${shader_name}.${stage}.hlsl"
+            COMMAND "${GLSLANG_EXE}" -V -D -S "${stage}" -e main ${glslang_includes} -o "${spv}" "${src}"
+            DEPENDS "${src}" ${MU_SHADER_INCLUDES} ${shader_files} "${MU_SHADER_COMPILATION_STAMP}" "${GLSLANG_EXE}"
+            COMMENT "HLSL to SPIR-V: ${output_stage}.hlsl"
             VERBATIM
         )
         add_custom_command(
             OUTPUT "${msl}"
             COMMAND "${SPIRV_CROSS_EXE}" --msl ${msl_flags} "${spv}" --output "${msl}"
             DEPENDS "${spv}" "${MU_SHADER_COMPILATION_STAMP}" "${SPIRV_CROSS_EXE}"
-            COMMENT "SPIR-V to MSL: ${shader_name}.${stage}.spv"
+            COMMENT "SPIR-V to MSL: ${output_stage}.spv"
             VERBATIM
         )
         add_custom_command(
             OUTPUT "${dxil}"
-            COMMAND "${DXC_EXE}" -T "${dxil_profile}" -E main ${MU_DXC_WARNING_FLAGS}
+            COMMAND "${DXC_EXE}" -T "${dxil_profile}" -E main ${MU_DXC_WARNING_FLAGS} ${dxc_includes}
                 -D MU_D3D12_RAW_STORAGE_BUFFER=1 -Fo "${dxil}" "${src}"
-            DEPENDS "${src}" ${MU_SHADER_INCLUDES} "${MU_SHADER_COMPILATION_STAMP}" "${DXC_EXE}"
-            COMMENT "HLSL to DXIL: ${shader_name}.${stage}.hlsl"
+            DEPENDS "${src}" ${MU_SHADER_INCLUDES} ${shader_files} "${MU_SHADER_COMPILATION_STAMP}" "${DXC_EXE}"
+            COMMENT "HLSL to DXIL: ${output_stage}.hlsl"
             VERBATIM
         )
         set(MU_SHADER_BLOBS "${MU_SHADER_BLOBS}" "${spv}" "${msl}" "${dxil}" PARENT_SCOPE)
     endfunction()
 
-    file(GLOB MU_SHADER_INCLUDES CONFIGURE_DEPENDS "${MU_SHADER_SOURCE_DIR}/*.hlsli")
+    file(GLOB MU_SHADER_INCLUDES CONFIGURE_DEPENDS "${MU_SHADER_SOURCE_DIR}/*.hlsli" "${MU_SHADER_ROLES_DIR}/*.hlsli")
     set(MU_SHADER_BLOBS)
     foreach(shader_stage IN LISTS MU_SHADER_STAGE_NAMES)
-        string(REGEX REPLACE "\\.[^.]+$" "" shader_name "${shader_stage}")
-        string(REGEX REPLACE "^.*\\." "" stage "${shader_stage}")
-        mu_add_shader("${shader_name}" "${stage}")
+        mu_add_shader("${shader_stage}" "${shader_stage}" "")
+    endforeach()
+    foreach(shader_variant IN LISTS MU_SHADER_VARIANTS)
+        string(REPLACE "|" ";" variant_fields "${shader_variant}")
+        list(GET variant_fields 0 variant_stage)
+        list(GET variant_fields 1 source_stage)
+        list(GET variant_fields 2 variant_dir)
+        mu_add_shader("${variant_stage}" "${source_stage}" "${variant_dir}")
     endforeach()
     add_custom_target(ShaderCompilation ALL DEPENDS ${MU_SHADER_BLOBS})
 else()

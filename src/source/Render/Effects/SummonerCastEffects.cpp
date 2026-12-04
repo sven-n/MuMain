@@ -24,14 +24,6 @@ enum class CastStyle
     Blind,
 };
 
-// The three light layers of a cast. Only Sleep colors them differently.
-enum class Layer
-{
-    Shiny,
-    PinLight,
-    Cloud,
-};
-
 CastStyle StyleOf(ActionSkillType skill)
 {
     if (skill == AT_SKILL_ALICE_BLIND)
@@ -42,45 +34,18 @@ CastStyle StyleOf(ActionSkillType skill)
     return IsCurseCastSkill(skill) ? CastStyle::Plain : CastStyle::None;
 }
 
-void SetSleepColor(Layer layer, vec3_t light)
+void SetSleepColor(CastLayer layer, vec3_t light)
 {
     switch (layer)
     {
-    case Layer::Shiny:
+    case CastLayer::Shiny:
         Vector(0.5f, 0.2f, 0.8f, light);
         break;
-    case Layer::PinLight:
+    case CastLayer::PinLight:
         Vector(0.7f, 0.0f, 0.8f, light);
         break;
-    case Layer::Cloud:
+    case CastLayer::Cloud:
         Vector(0.6f, 0.1f, 0.8f, light);
-        break;
-    }
-}
-
-void SetCastColor(ActionSkillType skill, Layer layer, vec3_t light)
-{
-    switch (skill)
-    {
-    case AT_SKILL_ALICE_SLEEP:
-    case AT_SKILL_ALICE_SLEEP_STR:
-        SetSleepColor(layer, light);
-        break;
-    case AT_SKILL_ALICE_THORNS:
-        Vector(0.8f, 0.5f, 0.2f, light);
-        break;
-    case AT_SKILL_ALICE_BERSERKER:
-    case AT_SKILL_ALICE_BERSERKER_STR:
-        Vector(1.0f, 0.1f, 0.2f, light);
-        break;
-    case AT_SKILL_ALICE_WEAKNESS:
-        Vector(0.8f, 0.1f, 0.1f, light);
-        break;
-    case AT_SKILL_ALICE_ENERVATION:
-        VectorCopy(StatDownDebuffLights::DefenseDownColor, light);
-        break;
-    default:
-        Vector(1.0f, 1.0f, 1.0f, light);
         break;
     }
 }
@@ -93,7 +58,7 @@ int SpriteSubTypeOf(CastStyle style)
 void CreateShiny(ActionSkillType skill, CastStyle style, vec3_t position, OBJECT* o)
 {
     vec3_t light;
-    SetCastColor(skill, Layer::Shiny, light);
+    SetCastColor(skill, CastLayer::Shiny, light);
     const float rotation = WorldTime * ShinyDegreesPerMillisecond;
     const int subType = SpriteSubTypeOf(style);
     CreateSprite(BITMAP_SHINY + 5, position, 1.0f, light, o, rotation, subType);
@@ -103,7 +68,7 @@ void CreateShiny(ActionSkillType skill, CastStyle style, vec3_t position, OBJECT
 void CreatePinLight(ActionSkillType skill, CastStyle style, vec3_t position, OBJECT* o)
 {
     vec3_t light;
-    SetCastColor(skill, Layer::PinLight, light);
+    SetCastColor(skill, CastLayer::PinLight, light);
     const int subType = SpriteSubTypeOf(style);
     CreateSprite(BITMAP_PIN_LIGHT, position, 1.7f, light, o, (float)(Random::Rand() % FullTurnDegrees), subType);
     CreateSprite(BITMAP_PIN_LIGHT, position, 1.5f, light, o, (float)(Random::Rand() % FullTurnDegrees), subType);
@@ -117,12 +82,40 @@ void CreateCloud(ActionSkillType skill, CastStyle style, vec3_t position, OBJECT
     }
 
     vec3_t light;
-    SetCastColor(skill, Layer::Cloud, light);
+    SetCastColor(skill, CastLayer::Cloud, light);
     const bool blind = style == CastStyle::Blind;
     CreateParticle(BITMAP_LIGHT + 2, position, o->Angle, light, blind ? 4 : 0, 1.0f);
     CreateParticle(BITMAP_CLUD64, position, o->Angle, light, blind ? 5 : 3, 0.5f);
 }
 } // namespace
+
+void SetCastColor(int skill, CastLayer layer, vec3_t light)
+{
+    switch (skill)
+    {
+    case AT_SKILL_ALICE_SLEEP:
+    case AT_SKILL_ALICE_SLEEP_STR:
+        SetSleepColor(layer, light);
+        break;
+    case AT_SKILL_ALICE_THORNS:
+        Vector(0.8f, 0.5f, 0.2f, light);
+        break;
+    case AT_SKILL_ALICE_BERSERKER:
+    case AT_SKILL_ALICE_BERSERKER_STR:
+    case AT_SKILL_BerserkerProficiency:
+        Vector(1.0f, 0.1f, 0.2f, light);
+        break;
+    case AT_SKILL_ALICE_WEAKNESS:
+        Vector(0.8f, 0.1f, 0.1f, light);
+        break;
+    case AT_SKILL_ALICE_ENERVATION:
+        VectorCopy(StatDownDebuffLights::DefenseDownColor, light);
+        break;
+    default:
+        Vector(1.0f, 1.0f, 1.0f, light);
+        break;
+    }
+}
 
 void LatchCastSkill(CHARACTER& character)
 {

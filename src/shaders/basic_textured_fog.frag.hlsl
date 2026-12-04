@@ -29,6 +29,6 @@ float4 main(FSInput input) : SV_Target
     }
     else if (alphaDiscardEnabled && color.a <= alphaThreshold) discard;
     if (fogEnabled && sceneFogColor.w > 0.0)
-        color.rgb = lerp(color.rgb, sceneFogColor.rgb, EnhancedFogAmount(input.eyeDepth));
+        color.rgb = lerp(color.rgb, DrawFogColor(), EnhancedFogAmount(input.eyeDepth));
     return color;
 }

@@ -714,6 +714,7 @@ void UseSkillSummon(CHARACTER* pCha, OBJECT* pObj)
     break;
     case AT_SKILL_ALICE_BERSERKER:
     case AT_SKILL_ALICE_BERSERKER_STR:
+    case AT_SKILL_BerserkerProficiency:
         LetHeroStop();
         GameLogic::Combat::PlaySummonerCastAction(pCha, iSkill);
         SendRequestMagic(iSkill, HeroKey);

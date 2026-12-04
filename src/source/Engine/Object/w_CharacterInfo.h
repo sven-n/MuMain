@@ -118,6 +118,8 @@ public:
     // A new character in this slot (Initialize, CreateCharacterPointer): none of the last one's movement state, its
     // turn or the lean, bank, bow and hover it added, so nothing of it stays as a tilt. Facing Object.Angle[2].
     void ResetMovement();
+    // No attack, skill or cast in progress: the combat state Initialize starts a character with.
+    void ResetCombatState();
     void            ClearDisplayName();
     void			Destroy();
     void			InitPetInfo(int iPetType);

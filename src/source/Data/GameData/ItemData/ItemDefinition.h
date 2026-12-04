@@ -368,6 +368,8 @@ struct ItemDefinition
     // see ItemDatabase::GetItemTypesWithTagInUseOrder.
     BYTE potionPriority = 0;
     bool twoHanded = false;
+    // How many socket slots for seed spheres the item can have (OpenMU's MaximumSockets); 0: no socket item.
+    BYTE maximumSockets = 0;
     WORD skill = 0;
     WORD level = 0;
 

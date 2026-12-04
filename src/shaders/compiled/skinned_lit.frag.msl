@@ -44,6 +44,13 @@ struct spvUnsafeArray
     }
 };
 
+// Implementation of the GLSL findLSB() function
+template<typename T>
+inline T spvFindLSB(T x)
+{
+    return select(ctz(x), T(-1), x == T(0));
+}
+
 struct Surface
 {
     float3 albedo;
@@ -106,6 +113,8 @@ struct DynamicLights
     float groundShadowOpacity;
     float4 dynamicLightPositionAndRadius[32];
     float4 dynamicLightColor[32];
+    float4 dynamicLightGrid;
+    uint4 dynamicLightGridCells[64];
 };
 
 struct FogUniforms
@@ -120,7 +129,8 @@ struct FogUniforms
     float4 fogColor;
 };
 
-constant spvUnsafeArray<float2, 12> _306 = spvUnsafeArray<float2, 12>({ float2(-0.3260000050067901611328125, -0.4059999883174896240234375), float2(-0.839999973773956298828125, -0.07400000095367431640625), float2(-0.69599997997283935546875, 0.4569999873638153076171875), float2(-0.20299999415874481201171875, 0.620999991893768310546875), float2(0.96200001239776611328125, -0.194999992847442626953125), float2(0.472999989986419677734375, -0.4799999892711639404296875), float2(0.518999993801116943359375, 0.767000019550323486328125), float2(0.185000002384185791015625, -0.89300000667572021484375), float2(0.507000029087066650390625, 0.064000003039836883544921875), float2(0.89600002765655517578125, 0.412000000476837158203125), float2(-0.3219999969005584716796875, -0.933000028133392333984375), float2(-0.791999995708465576171875, -0.597999989986419677734375) });
+constant spvUnsafeArray<float2, 12> _386 = spvUnsafeArray<float2, 12>({ float2(-0.3260000050067901611328125, -0.4059999883174896240234375), float2(-0.839999973773956298828125, -0.07400000095367431640625), float2(-0.69599997997283935546875, 0.4569999873638153076171875), float2(-0.20299999415874481201171875, 0.620999991893768310546875), float2(0.96200001239776611328125, -0.194999992847442626953125), float2(0.472999989986419677734375, -0.4799999892711639404296875), float2(0.518999993801116943359375, 0.767000019550323486328125), float2(0.185000002384185791015625, -0.89300000667572021484375), float2(0.507000029087066650390625, 0.064000003039836883544921875), float2(0.89600002765655517578125, 0.412000000476837158203125), float2(-0.3219999969005584716796875, -0.933000028133392333984375), float2(-0.791999995708465576171875, -0.597999989986419677734375) });
+constant spvUnsafeArray<float, 12> _407 = spvUnsafeArray<float, 12>({ 0.16928349435329437255859375, 0.070220999419689178466796875, 0.072767503559589385986328125, 0.12397730350494384765625, 0.04238779842853546142578125, 0.1173945963382720947265625, 0.0523785986006259918212890625, 0.0551716983318328857421875, 0.17269189655780792236328125, 0.0416240990161895751953125, 0.0414899997413158416748046875, 0.0406120009720325469970703125 });
 
 struct main0_out
 {
@@ -175,15 +185,15 @@ float3 PaintedColor(thread const float3& color)
 }
 
 static inline __attribute__((always_inline))
-float SunVisibility(thread const float3& worldPosition, thread const float3& worldNormal, constant SceneLighting& _101, depth2d<float> sunShadowMap, sampler sunShadowSampler)
+float SunVisibility(thread const float3& worldPosition, thread const float3& worldNormal, constant SceneLighting& _116, depth2d<float> sunShadowMap, sampler sunShadowSampler)
 {
-    if (_101.sunShadowParameters.x <= 0.0)
+    if (_116.sunShadowParameters.x <= 0.0)
     {
         return 1.0;
     }
-    float slope = 1.0 - fast::clamp(dot(worldNormal, fast::normalize(_101.sunTowards.xyz)), 0.0, 1.0);
-    float3 lifted = worldPosition + (worldNormal * ((1.5 + (2.0 * slope)) * _101.sunShadowParameters.w));
-    float4 clip = _101.sunViewProjection * float4(lifted, 1.0);
+    float slope = 1.0 - fast::clamp(dot(worldNormal, _116.sunTowards.xyz), 0.0, 1.0);
+    float3 lifted = worldPosition + (worldNormal * ((1.5 + (2.0 * slope)) * _116.sunShadowParameters.w));
+    float4 clip = _116.sunViewProjection * float4(lifted, 1.0);
     float3 ndc = clip.xyz / float3(clip.w);
     float2 uv = float2((ndc.x * 0.5) + 0.5, 0.5 - (ndc.y * 0.5));
     if ((any(uv < float2(0.0)) || any(uv > float2(1.0))) || (ndc.z >= 1.0))
@@ -192,18 +202,15 @@ float SunVisibility(thread const float3& worldPosition, thread const float3& wor
     }
     float turn = 6.283185482025146484375 * fract(52.98291778564453125 * fract(dot(worldPosition.xy, float2(0.067110560834407806396484375, 0.005837149918079376220703125))));
     float2x2 rotation = float2x2(float2(cos(turn), -sin(turn)), float2(sin(turn), cos(turn)));
-    float radius = (_101.sunShadowParameters.z * fast::max(_101.sunShadowParameters.y, 0.25)) * 1.5;
+    float radius = (_116.sunShadowParameters.z * fast::max(_116.sunShadowParameters.y, 0.25)) * 1.5;
     float visible = 0.0;
-    float total = 0.0;
     for (int i = 0; i < 12; i++)
     {
-        float2 offset = _306[i] * rotation;
-        float weight = exp((-2.0) * dot(offset, offset));
-        float3 _341 = float3(uv + (offset * radius), ndc.z);
-        visible += (weight * sunShadowMap.sample_compare(sunShadowSampler, _341.xy, _341.z, level(0.0)));
-        total += weight;
+        float2 offset = _386[i] * rotation;
+        float3 _432 = float3(uv + (offset * radius), ndc.z);
+        visible += (_407[i] * sunShadowMap.sample_compare(sunShadowSampler, _432.xy, _432.z, level(0.0)));
     }
-    return visible / total;
+    return visible;
 }
 
 static inline __attribute__((always_inline))
@@ -247,6 +254,30 @@ float CloudLight(thread const float2& xy, thread const float4& parameters, threa
 }
 
 static inline __attribute__((always_inline))
+bool SurfaceReadsDiffuse()
+{
+    return true;
+}
+
+static inline __attribute__((always_inline))
+uint DynamicLightsAt(thread const float3& worldPosition, constant DynamicLights& _180)
+{
+    float2 cell = floor((worldPosition.xy - _180.dynamicLightGrid.xy) * _180.dynamicLightGrid.zw);
+    if (any(cell < float2(0.0)) || any(cell >= float2(16.0)))
+    {
+        return 0u;
+    }
+    uint index = (uint(cell.y) * 16u) + uint(cell.x);
+    return _180.dynamicLightGridCells[index >> 2u][index & 3u];
+}
+
+static inline __attribute__((always_inline))
+uint FirstLights(thread const uint& count)
+{
+    return (count >= 32u) ? 4294967295u : ((1u << count) - 1u);
+}
+
+static inline __attribute__((always_inline))
 float PointLightFalloff(thread const float3& toLight, thread const float& radius)
 {
     float horizontal = length(toLight.xy);
@@ -254,24 +285,28 @@ float PointLightFalloff(thread const float3& toLight, thread const float& radius
 }
 
 static inline __attribute__((always_inline))
-float3 DynamicLighting(thread const float3& worldPosition, thread const float3& worldNormal, constant DynamicLights& _575)
+float3 DynamicLighting(thread const float3& worldPosition, thread const float3& worldNormal, constant DynamicLights& _180)
 {
     float3 light = float3(0.0);
-    uint count = min(_575.dynamicLightCount, 32u);
-    for (uint i = 0u; i < count; i++)
+    float3 param = worldPosition;
+    uint param_1 = _180.dynamicLightCount;
+    uint lights = DynamicLightsAt(param, _180) & FirstLights(param_1);
+    while (lights != 0u)
     {
-        float4 positionAndRadius = _575.dynamicLightPositionAndRadius[i];
+        uint i = spvFindLSB(lights);
+        lights &= (lights - 1u);
+        float4 positionAndRadius = _180.dynamicLightPositionAndRadius[i];
         float3 toLight = positionAndRadius.xyz - worldPosition;
-        float3 param = toLight;
-        float param_1 = positionAndRadius.w;
-        float falloff = PointLightFalloff(param, param_1);
+        float3 param_2 = toLight;
+        float param_3 = positionAndRadius.w;
+        float falloff = PointLightFalloff(param_2, param_3);
         if (falloff <= 0.0)
         {
             continue;
         }
-        float3 param_2 = toLight;
-        float wrapped = fast::clamp((dot(worldNormal, SafeNormalize(param_2)) * (1.0 - _575.dynamicLightWrap)) + _575.dynamicLightWrap, 0.0, 1.0);
-        light += (_575.dynamicLightColor[i].xyz * (falloff * wrapped));
+        float3 param_4 = toLight;
+        float wrapped = fast::clamp((dot(worldNormal, SafeNormalize(param_4)) * (1.0 - _180.dynamicLightWrap)) + _180.dynamicLightWrap, 0.0, 1.0);
+        light += (_180.dynamicLightColor[i].xyz * (falloff * wrapped));
     }
     return light;
 }
@@ -308,17 +343,17 @@ float3 RollOffHighlight(thread const float3& color, thread const float& knee)
 }
 
 static inline __attribute__((always_inline))
-float3 ShadeSurface(thread const Surface& surface, constant SceneLighting& _101)
+float3 ShadeSurface(thread const Surface& surface, constant SceneLighting& _116)
 {
-    float specularStrength = surface.material.x * _101.specularParameters.x;
+    float specularStrength = surface.material.x * _116.specularParameters.x;
     float3 specular = float3(0.0);
     if ((specularStrength > 0.0) && (surface.lightDot > 0.0))
     {
         float3 param = surface.light;
         float3 param_1 = SafeNormalize(param) + surface.view;
         float3 halfVector = SafeNormalize(param_1);
-        float highlight = powr(fast::clamp(dot(surface.normal, halfVector), 0.0, 1.0), _101.specularParameters.y);
-        specular = (_101.sceneLightColor.xyz * ((specularStrength * highlight) * surface.sunLight)) * surface.objectLight;
+        float highlight = powr(fast::clamp(dot(surface.normal, halfVector), 0.0, 1.0), _116.specularParameters.y);
+        specular = (_116.sceneLightColor.xyz * ((specularStrength * highlight) * surface.sunLight)) * surface.objectLight;
     }
     return ((surface.albedo * surface.diffuse) + surface.rim) + specular;
 }
@@ -330,14 +365,20 @@ float3 DrawColor(thread const float3& color)
 }
 
 static inline __attribute__((always_inline))
-float EnhancedFogAmount(thread const float& eyeDepth, constant SceneLighting& _101)
+float3 DrawFogColor(constant SceneLighting& _116)
 {
-    float scaledDistance = fast::max(eyeDepth - _101.sceneFogParameters.x, 0.0) * _101.sceneFogParameters.z;
+    return _116.sceneFogColor.xyz;
+}
+
+static inline __attribute__((always_inline))
+float EnhancedFogAmount(thread const float& eyeDepth, constant SceneLighting& _116)
+{
+    float scaledDistance = fast::max(eyeDepth - _116.sceneFogParameters.x, 0.0) * _116.sceneFogParameters.z;
     return fast::clamp(1.0 - exp((-scaledDistance) * scaledDistance), 0.0, 1.0);
 }
 
 static inline __attribute__((always_inline))
-float4 _main(thread const FSInput& _input, constant SceneLighting& _101, depth2d<float> sunShadowMap, sampler sunShadowSampler, constant DynamicLights& _575, texture2d<float> tex, sampler s, texture2d<float> normalMap, sampler normalSampler, constant FogUniforms& _1071)
+float4 _main(thread const FSInput& _input, constant SceneLighting& _116, constant DynamicLights& _180, depth2d<float> sunShadowMap, sampler sunShadowSampler, texture2d<float> tex, sampler s, texture2d<float> normalMap, sampler normalSampler, constant FogUniforms& _1160)
 {
     float4 texel = tex.sample(s, _input.uv);
     float2 uvDx = dfdx(_input.uv);
@@ -348,10 +389,10 @@ float4 _main(thread const FSInput& _input, constant SceneLighting& _101, depth2d
     if ((normalMapScale > 0.0) && (_input.tangent.w != 0.0))
     {
         float3 mapped = (normalMap.sample(normalSampler, _input.uv, gradient2d(uvDx, uvDy)).xyz * 2.0) - float3(1.0);
-        float3 _790 = mapped;
-        float2 _792 = _790.xy * normalMapScale;
-        mapped.x = _792.x;
-        mapped.y = _792.y;
+        float3 _877 = mapped;
+        float2 _879 = _877.xy * normalMapScale;
+        mapped.x = _879.x;
+        mapped.y = _879.y;
         float handedness = (_input.tangent.w > 0.0) ? 1.0 : (-1.0);
         float3 param = _input.normal;
         float3 param_1 = _input.tangent.xyz;
@@ -377,33 +418,41 @@ float4 _main(thread const FSInput& _input, constant SceneLighting& _101, depth2d
     bool inWorld = _input.worldPositionAndDynamicLights.w > 0.5;
     float3 param_12 = worldNormal;
     float3 litNormal = SafeNormalize(param_12);
-    float3 param_13 = _input.worldPositionAndDynamicLights.xyz;
-    float3 param_14 = litNormal;
-    float2 param_15 = _input.worldPositionAndDynamicLights.xy;
-    float4 param_16 = _101.cloudParameters;
-    float2 param_17 = _101.cloudOffset.xy;
-    float sunVisible = (inWorld && (_101.sunShadowParameters.x > 0.0)) ? (SunVisibility(param_13, param_14, _101, sunShadowMap, sunShadowSampler) * CloudLight(param_15, param_16, param_17)) : 1.0;
-    float sunLight = 1.0 - (_101.sunShadowParameters.x * (1.0 - sunVisible));
-    float3 skyShade = mix(float3(1.0), _101.skyFill.xyz, float3(_101.skyFill.w * (1.0 - sunVisible)));
-    float luminosity = fast::max(((lightDot * _101.diffuseCurve.x) * ((lightDot > 0.0) ? sunLight : 1.0)) + _101.diffuseCurve.y, _101.diffuseCurve.z);
-    float3 param_18 = _input.worldPositionAndDynamicLights.xyz;
-    float3 param_19 = litNormal;
-    float3 dynamicLight = select(float3(0.0), DynamicLighting(param_18, param_19, _575), bool3(inWorld));
+    float sunVisible = 1.0;
+    if (inWorld && (_116.sunShadowParameters.x > 0.0))
+    {
+        float3 param_13 = _input.worldPositionAndDynamicLights.xyz;
+        float3 param_14 = litNormal;
+        float2 param_15 = _input.worldPositionAndDynamicLights.xy;
+        float4 param_16 = _116.cloudParameters;
+        float2 param_17 = _116.cloudOffset.xy;
+        sunVisible = SunVisibility(param_13, param_14, _116, sunShadowMap, sunShadowSampler) * CloudLight(param_15, param_16, param_17);
+    }
+    float sunLight = 1.0 - (_116.sunShadowParameters.x * (1.0 - sunVisible));
+    float3 skyShade = mix(float3(1.0), _116.skyFill.xyz, float3(_116.skyFill.w * (1.0 - sunVisible)));
+    float luminosity = fast::max(((lightDot * _116.diffuseCurve.x) * ((lightDot > 0.0) ? sunLight : 1.0)) + _116.diffuseCurve.y, _116.diffuseCurve.z);
+    float3 dynamicLight = float3(0.0);
+    if (inWorld && SurfaceReadsDiffuse())
+    {
+        float3 param_18 = _input.worldPositionAndDynamicLights.xyz;
+        float3 param_19 = litNormal;
+        dynamicLight = DynamicLighting(param_18, param_19, _180);
+    }
     float3 lit = ((objectLight * skyShade) * luminosity) + dynamicLight;
     float3 diffuse = select(fast::clamp(lit, float3(0.0), float3(1.0)), lit, bool3(KeepsLightAboveOne()));
-    float param_20 = _101.diffuseCurve.w;
+    float param_20 = _116.diffuseCurve.w;
     if ((!KeepsLightAboveOne()) && RollsOffHighlight(param_20))
     {
         float3 param_21 = lit;
-        float param_22 = _101.diffuseCurve.w;
+        float param_22 = _116.diffuseCurve.w;
         diffuse = RollOffHighlight(param_21, param_22);
     }
     float facing = fast::clamp(abs(dot(normal, view)), 0.0, 1.0);
-    float3 rim = objectLight * (_101.rimParameters.x * powr(1.0 - facing, _101.rimParameters.y));
-    if (inWorld && (_101.sunTowards.w > 0.0))
+    float3 rim = objectLight * (_116.rimParameters.x * powr(1.0 - facing, _116.rimParameters.y));
+    if (inWorld && (_116.sunTowards.w > 0.0))
     {
-        float towardsSun = fast::clamp((dot(litNormal, fast::normalize(_101.sunTowards.xyz)) * 0.75) + 0.25, 0.0, 1.0) * sunVisible;
-        rim = mix(rim, (rim * _101.sunColor.xyz) * (2.0 * towardsSun), float3(_101.sunTowards.w));
+        float towardsSun = fast::clamp((dot(litNormal, _116.sunTowards.xyz) * 0.75) + 0.25, 0.0, 1.0) * sunVisible;
+        rim = mix(rim, (rim * _116.sunColor.xyz) * (2.0 * towardsSun), float3(_116.sunTowards.w));
     }
     Surface surface;
     surface.albedo = albedo;
@@ -420,11 +469,11 @@ float4 _main(thread const FSInput& _input, constant SceneLighting& _101, depth2d
     surface.inWorld = short(inWorld);
     surface.material = _input.surfaceMaterial;
     Surface param_23 = surface;
-    float3 param_24 = ShadeSurface(param_23, _101);
+    float3 param_24 = ShadeSurface(param_23, _116);
     float4 color = float4(DrawColor(param_24), texel.w * _input.color.w);
-    if (_1071.alphaToCoverage != 0u)
+    if (_1160.alphaToCoverage != 0u)
     {
-        float edge = fast::clamp(((color.w - _1071.alphaThreshold) / fast::max(fwidth(color.w), 9.9999997473787516355514526367188e-05)) + 0.5, 0.0, 1.0);
+        float edge = fast::clamp(((color.w - _1160.alphaThreshold) / fast::max(fwidth(color.w), 9.9999997473787516355514526367188e-05)) + 0.5, 0.0, 1.0);
         color.w *= edge;
         if (color.w <= 0.0)
         {
@@ -433,24 +482,24 @@ float4 _main(thread const FSInput& _input, constant SceneLighting& _101, depth2d
     }
     else
     {
-        if ((_1071.alphaDiscardEnabled != 0u) && (color.w <= _1071.alphaThreshold))
+        if ((_1160.alphaDiscardEnabled != 0u) && (color.w <= _1160.alphaThreshold))
         {
             discard_fragment();
         }
     }
-    if ((_1071.fogEnabled != 0u) && (_101.sceneFogColor.w > 0.0))
+    if ((_1160.fogEnabled != 0u) && (_116.sceneFogColor.w > 0.0))
     {
-        float4 _1124 = color;
+        float4 _1213 = color;
         float param_25 = _input.eyeDepth;
-        float3 _1134 = mix(_1124.xyz, _101.sceneFogColor.xyz, float3(EnhancedFogAmount(param_25, _101)));
-        color.x = _1134.x;
-        color.y = _1134.y;
-        color.z = _1134.z;
+        float3 _1221 = mix(_1213.xyz, DrawFogColor(_116), float3(EnhancedFogAmount(param_25, _116)));
+        color.x = _1221.x;
+        color.y = _1221.y;
+        color.z = _1221.z;
     }
     return color;
 }
 
-fragment main0_out main0(main0_in in [[stage_in]], constant FogUniforms& _1071 [[buffer(0)]], constant SceneLighting& _101 [[buffer(1)]], constant DynamicLights& _575 [[buffer(2)]], texture2d<float> tex [[texture(0)]], texture2d<float> normalMap [[texture(1)]], depth2d<float> sunShadowMap [[texture(2)]], sampler s [[sampler(0)]], sampler normalSampler [[sampler(1)]], sampler sunShadowSampler [[sampler(2)]], float4 gl_FragCoord [[position]])
+fragment main0_out main0(main0_in in [[stage_in]], constant FogUniforms& _1160 [[buffer(0)]], constant SceneLighting& _116 [[buffer(1)]], constant DynamicLights& _180 [[buffer(2)]], texture2d<float> tex [[texture(0)]], texture2d<float> normalMap [[texture(1)]], depth2d<float> sunShadowMap [[texture(2)]], sampler s [[sampler(0)]], sampler normalSampler [[sampler(1)]], sampler sunShadowSampler [[sampler(2)]], float4 gl_FragCoord [[position]])
 {
     main0_out out = {};
     FSInput _input;
@@ -468,8 +517,8 @@ fragment main0_out main0(main0_in in [[stage_in]], constant FogUniforms& _1071 [
     _input.worldTangentAndNormalMapScale = in.input_worldTangentAndNormalMapScale;
     _input.surfaceMaterial = in.input_surfaceMaterial;
     FSInput param = _input;
-    float4 _1192 = _main(param, _101, sunShadowMap, sunShadowSampler, _575, tex, s, normalMap, normalSampler, _1071);
-    out._entryPointOutput = _1192;
+    float4 _1279 = _main(param, _116, _180, sunShadowMap, sunShadowSampler, tex, s, normalMap, normalSampler, _1160);
+    out._entryPointOutput = _1279;
     return out;
 }
 

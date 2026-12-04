@@ -7,9 +7,11 @@
 #include "Engine/Object/ZzzCharacter.h"
 #include "Render/Effects/SummonerCastEffects.h"
 
+using Render::Effects::SummonerCastEffects::CastLayer;
 using Render::Effects::SummonerCastEffects::CastSkillOf;
 using Render::Effects::SummonerCastEffects::IsCurseCastSkill;
 using Render::Effects::SummonerCastEffects::LatchCastSkill;
+using Render::Effects::SummonerCastEffects::SetCastColor;
 
 TEST_CASE("Summoner cast lights: the curse skills are the ones the cast action plays")
 {
@@ -19,6 +21,7 @@ TEST_CASE("Summoner cast lights: the curse skills are the ones the cast action p
     CHECK(IsCurseCastSkill(AT_SKILL_ALICE_THORNS));
     CHECK(IsCurseCastSkill(AT_SKILL_ALICE_BERSERKER));
     CHECK(IsCurseCastSkill(AT_SKILL_ALICE_BERSERKER_STR));
+    CHECK(IsCurseCastSkill(AT_SKILL_BerserkerProficiency));
     CHECK(IsCurseCastSkill(AT_SKILL_ALICE_WEAKNESS));
     CHECK(IsCurseCastSkill(AT_SKILL_ALICE_ENERVATION));
 
@@ -70,4 +73,24 @@ TEST_CASE("Summoner cast lights: a cast started off screen keeps its skill when 
     caster.Skill = 0;
 
     CHECK(CastSkillOf(caster) == AT_SKILL_ALICE_SLEEP);
+}
+
+TEST_CASE("Summoner cast lights: Berserker Proficiency keeps its skill and draws the Berserker color")
+{
+    CHARACTER caster{};
+    caster.Skill = AT_SKILL_BerserkerProficiency;
+    LatchCastSkill(caster);
+    caster.Skill = 0;
+    CHECK(CastSkillOf(caster) == AT_SKILL_BerserkerProficiency);
+
+    for (const CastLayer layer : {CastLayer::Shiny, CastLayer::PinLight, CastLayer::Cloud})
+    {
+        vec3_t berserker;
+        vec3_t proficiency;
+        SetCastColor(AT_SKILL_ALICE_BERSERKER, layer, berserker);
+        SetCastColor(AT_SKILL_BerserkerProficiency, layer, proficiency);
+        CHECK(proficiency[0] == berserker[0]);
+        CHECK(proficiency[1] == berserker[1]);
+        CHECK(proficiency[2] == berserker[2]);
+    }
 }
