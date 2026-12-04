@@ -48,6 +48,7 @@ bool SunlightActive()
 namespace
 {
 std::optional<FrameSunDirections> s_frameSun;
+FrameShadowLook s_frameShadowLook;
 bool s_frameSunShadowsWanted = false;
 bool s_frameSunShadows = false;
 } // namespace
@@ -64,7 +65,12 @@ bool SunShadowsActive()
 
 float SunShadowShare()
 {
-    return s_frameSunShadows ? static_cast<float>(Render::Look::Value(Data::Maps::LookValue::SunShadowStrength)) : 0.f;
+    return s_frameSunShadows ? s_frameShadowLook.sunShadowStrength : 0.f;
+}
+
+const FrameShadowLook& FrameShadowValues()
+{
+    return s_frameShadowLook;
 }
 
 std::optional<FrameSunDirections> FrameSun()
@@ -74,6 +80,11 @@ std::optional<FrameSunDirections> FrameSun()
 
 void UpdateFrameSun()
 {
+    using Data::Maps::LookValue;
+    s_frameShadowLook = {static_cast<float>(Render::Look::Value(LookValue::GroundShadowAngle)),
+                         static_cast<float>(Render::Look::Value(LookValue::FlatSunShadow)),
+                         static_cast<float>(Render::Look::Value(LookValue::SunShadowStrength)),
+                         static_cast<std::size_t>(Render::Look::Value(LookValue::GroundShadowLights))};
     s_frameSun.reset();
     s_frameSunShadowsWanted = false;
     s_frameSunShadows = false;
@@ -82,10 +93,9 @@ void UpdateFrameSun()
         return;
     }
     const float fall = gMapManager.InBattleCastle() ? kSunShadowFallBattleCastle : kSunShadowFall;
-    s_frameSun = FrameSunDirections{SunDirection(Render::Look::Value(Data::Maps::LookValue::GroundShadowAngle), fall),
-                                    SunDirection(kBakedSunShadowAngle, fall)};
-    s_frameSunShadowsWanted = SceneFlag == MAIN_SCENE &&
-                              Render::Look::Value(Data::Maps::LookValue::SunShadowStrength) > 0.0 &&
+    s_frameSun =
+        FrameSunDirections{SunDirection(s_frameShadowLook.shadowAngle, fall), SunDirection(kBakedSunShadowAngle, fall)};
+    s_frameSunShadowsWanted = SceneFlag == MAIN_SCENE && s_frameShadowLook.sunShadowStrength > 0.0f &&
                               mu::GetRenderer().SunShadowsAvailable();
     // The map a frame draws was asked for by the frame before: until it is there, the flat shadows stay.
     s_frameSunShadows = s_frameSunShadowsWanted && mu::GetRenderer().Frame().sunShadowResolution > 0u;
