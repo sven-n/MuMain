@@ -264,3 +264,14 @@ math(EXPR skinned_length "${skinned_pipeline_end} - ${skinned_start}")
 string(SUBSTRING "${renderer_source}" ${skinned_start} ${skinned_length} skinned_source)
 require_source("${skinned_source}" "if[ \t\r\n]*\\(!pipeline\\)[ \t\r\n]*\\{[ \t\r\n]*return false;"
     "RenderSkinnedTriangles must reject missing required pipelines")
+# A frame whose vertices or strip indices could not reach the GPU draws nothing that would read them.
+require_source("${renderer_source}"
+    "if \\(!EnsureVertexBufferCapacity\\(s_vtxOffset\\)\\)[ \t\r\n]*\\{[ \t\r\n]*s_drawDataStaged = false;"
+    "a vertex buffer that cannot grow must stop the frame's draws")
+# Every pass draws through ReplayDrawCommand (the scene, the UI model atlas, offscreen captures, render targets).
+require_source("${renderer_source}"
+    "static void ReplayDrawCommand\\([^)]*\\)[ \t\r\n]*\\{[ \t\r\n]*if \\(!s_drawDataStaged\\)[ \t\r\n]*\\{[ \t\r\n]*return;"
+    "every draw must be skipped while the frame's vertices are not staged")
+require_source("${renderer_source}"
+    "s_stripIdxTransfer = nullptr;[ \t\r\n]*\\}[ \t\r\n]*s_stripIdxCapacity = 0u;"
+    "a strip index buffer that was released must not keep its old capacity")
