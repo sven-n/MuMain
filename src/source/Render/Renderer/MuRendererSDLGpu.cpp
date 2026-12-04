@@ -211,6 +211,11 @@ static_assert(offsetof(FogUniform, fogEnd) == 20, "FogUniform std140 layout");
 static_assert(offsetof(FogUniform, fogPadding) == 24, "FogUniform HLSL cbuffer layout");
 static_assert(offsetof(FogUniform, fogColor) == 32, "FogUniform HLSL float4 register alignment");
 static_assert(sizeof(FogUniform) == 48, "FogUniform must be 48 bytes (HLSL cbuffer)");
+// The replay skips a push of uniforms equal to the last only when they fit its cache.
+static_assert(sizeof(SkinningVertexUniforms) <= Render::SdlGpuReplayState::kVertexUniformCapacity);
+static_assert(sizeof(VertexUniforms) <= Render::SdlGpuReplayState::kVertexUniformCapacity);
+static_assert(sizeof(ShadowVertexUniforms) <= Render::SdlGpuReplayState::kVertexUniformCapacity);
+static_assert(sizeof(FogUniform) <= Render::SdlGpuReplayState::kFragmentUniformCapacity);
 
 // Whether SDL picked its Metal backend; `driver` is SDL_GetGPUDeviceDriver's name.
 [[nodiscard]] static bool IsMetalDriver(const char* driver)
