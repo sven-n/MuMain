@@ -283,6 +283,8 @@ bool CInGameShopSystem::SelectCategory(int iIndex)
         {
             m_bSelectEventCategory = true;
             m_plistSelectPackage = &m_listEventPackage;
+            // Until the event list arrives, the new category starts on its first page, not the last category's.
+            m_iSelectedPage = 1;
             SocketClient->ToGameServer()->SendCashShopEventItemListRequest(m_SelectedCategory.ProductDisplaySeq);
             m_bIsRequestEventPackage = true;
         }
@@ -362,6 +364,8 @@ void CInGameShopSystem::InitEventPackage(int iTotalEventPackage)
 
     if (m_iTotalEventPackage < 1)
     {
+        // No InsertEventPackage follows to begin the paging, so the empty list shows "1 / 1" now.
+        BeginPage();
         m_bIsRequestEventPackage = false;
     }
 }

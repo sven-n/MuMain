@@ -444,3 +444,12 @@ mu_add_test(
         ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
     LINK_LIBS MuClient
 )
+
+# An event category of the cash shop starts on its first page (#1089).
+mu_add_test(
+    NAME shop_event_category_page_tests
+    SOURCES
+        test_shop_event_category_page.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
+    LINK_LIBS MuClient
+)
