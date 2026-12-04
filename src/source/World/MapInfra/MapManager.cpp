@@ -2,6 +2,7 @@
 #include "stdafx.h"
 #include "Core/Platform/Quit.h"
 #include "World/MapInfra/MapManager.h"
+#include "World/MapInfra/MapNameLayers.h"
 #include "World/MapInfra/MapObjectSounds.h"
 #include "Audio/SoundLoads.h"
 #include "Camera/CameraMove.h"
@@ -1627,6 +1628,6 @@ const wchar_t* CMapManager::FindMapName(int iMap)
     case WD_81KARUTAN2:
         return I18N::Game::Karutan;
     default:
-        return nullptr;
+        return World::MapInfra::FindLayerMapName(iMap);
     }
 }

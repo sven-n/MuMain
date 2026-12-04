@@ -10,6 +10,7 @@
 #include "Network/Server/WSclient.h"
 #include "Data/GameData/MapData/LightMood.h"
 #include "World/MapInfra/MapManager.h"
+#include "World/MapInfra/MapNameLayers.h"
 
 #include <array>
 #include <cstring>
@@ -241,4 +242,25 @@ TEST_CASE("Maps: a map's files folder, one for all rounds of an event (D67) [map
         INFO("map " << expected.map);
         CHECK(gMapManager.GetFilesFolder(expected.map) == expected.folder);
     }
+}
+
+TEST_CASE("Map names: a layer names the maps the game does not know, until removed [maps]")
+{
+    constexpr int ServerMap = 100;
+    REQUIRE(gMapManager.FindMapName(ServerMap) == nullptr);
+
+    const int first = World::MapInfra::AddMapNameLayer(
+        [](int map) -> const wchar_t* { return map == ServerMap ? L"First" : nullptr; });
+    const int second = World::MapInfra::AddMapNameLayer(
+        [](int map) -> const wchar_t* { return map == ServerMap || map == WD_0LORENCIA ? L"Second" : nullptr; });
+
+    // The first layer wins, and the game's own names come before any layer.
+    CHECK(NameOf(ServerMap) == L"First");
+    CHECK(NameOf(WD_0LORENCIA) == I18N::Game::Lorencia);
+
+    World::MapInfra::RemoveMapNameLayer(first);
+    CHECK(NameOf(ServerMap) == L"Second");
+    World::MapInfra::RemoveMapNameLayer(second);
+    CHECK(gMapManager.FindMapName(ServerMap) == nullptr);
+    CHECK(NameOf(ServerMap) == I18N::Game::UnknownMap);
 }
