@@ -187,8 +187,16 @@ namespace mu::ui::window
 
         UI::Items::ItemGridCells m_Cells;
         void UpdateCells();
-        // Whether dropping `pPickItem` on `pTargetItem` acts on it: Render()'s green cell.
+        // Whether dropping `pPickItem` on `pTargetItem` acts on it: the green cell of a grid outside the inventory.
         bool DropActsOn(ITEM* pPickItem, ITEM* pTargetItem);
+        // Whether this grid is the inventory or one of its extensions, whose release CInventoryActionController
+        // decides.
+        bool IsInventorySystemGrid() const;
+        // The item releasing the held item here would be used on or stacked onto, decided as the release decides it
+        // (CInventoryActionController::DropOutcomeOn); nullptr when the release doesn't act on an item.
+        const ITEM* ItemTheReleaseActsOn();
+        // Whether the drop preview shows dropping the held item on `pTargetItem` as acting on it.
+        bool PreviewActsOn(ITEM* pPickItem, ITEM* pTargetItem, const ITEM* pActedOn);
 
         void Init();
 

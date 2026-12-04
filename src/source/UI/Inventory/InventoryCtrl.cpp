@@ -2,6 +2,8 @@
 #include "stdafx.h"
 #include "UI/Core/UIManager.h"
 #include "UI/Inventory/InventoryCtrl.h"
+#include "UI/Inventory/InventoryActionController.h"
+#include "UI/Inventory/JewelDropRules.h"
 #include "UI/RmlBridge/RmlElementBox.h"
 #include "UI/RmlBridge/RmlPanelGeometry.h"
 #include "UI/Inventory/ItemMng.h"
@@ -1117,6 +1119,27 @@ bool mu::ui::window::CInventoryCtrl::DropActsOn(ITEM* pPickItem, ITEM* pTargetIt
     return bSuccess;
 }
 
+bool mu::ui::window::CInventoryCtrl::IsInventorySystemGrid() const
+{
+    return m_pOwner != nullptr && (m_pOwner == g_pMyInventory || m_pOwner == g_pMyInventoryExt);
+}
+
+const ITEM* mu::ui::window::CInventoryCtrl::ItemTheReleaseActsOn()
+{
+    const DropOutcome outcome = CInventoryActionController::DropOutcomeOn(this);
+    if (outcome != DropOutcome::ApplyJewel && outcome != DropOutcome::Stack)
+        return nullptr;
+    return FindItem(ms_pPickedItem->GetTargetLinealPos(this));
+}
+
+bool mu::ui::window::CInventoryCtrl::PreviewActsOn(ITEM* pPickItem, ITEM* pTargetItem, const ITEM* pActedOn)
+{
+    if (pTargetItem == nullptr)
+        return false;
+    // The inventory shows what its release does; other windows keep their own rule.
+    return IsInventorySystemGrid() ? pTargetItem == pActedOn : DropActsOn(pPickItem, pTargetItem);
+}
+
 // Render()'s cell pass, as state: the tint under each item, the drop preview under the item on the
 // cursor, and each item's stack count.
 void mu::ui::window::CInventoryCtrl::UpdateCells()
@@ -1199,22 +1222,17 @@ void mu::ui::window::CInventoryCtrl::UpdateCells()
     // The window's "normal" colour turns red where it refuses the item (the mix and lucky item
     // windows set it), and a box hanging off the grid is all red.
     const bool blocked = m_afColorStateNormal[0] >= 0.9f && m_afColorStateNormal[1] <= 0.3f;
+    const ITEM* pActedOn = IsInventorySystemGrid() ? ItemTheReleaseActsOn() : nullptr;
     for (int y = 0; y < nItemRow; y++)
     {
         for (int x = 0; x < nItemColumn; x++)
         {
             const int iCurSquareIndex = (iRowY + y) * m_nColumn + (iColumnX + x);
-            const char* state = blocked ? "drop-blocked" : "drop-free";
-            if (bWarning)
-            {
-                state = "drop-invalid";
-            }
-            else if (m_pdwItemCheckBox[iCurSquareIndex] > 1)
-            {
-                ITEM* pTargetItem = FindItemByKey(m_pdwItemCheckBox[iCurSquareIndex]);
-                state = pTargetItem && DropActsOn(pPickItem, pTargetItem) ? "drop-valid" : "drop-invalid";
-            }
-            m_Cells[iCurSquareIndex].drop = state;
+            UI::Inventory::DropCell cell{bWarning, blocked, m_pdwItemCheckBox[iCurSquareIndex] > 1, false};
+            if (cell.occupied && !cell.boxOffGrid)
+                cell.dropActsOnIt =
+                    PreviewActsOn(pPickItem, FindItemByKey(m_pdwItemCheckBox[iCurSquareIndex]), pActedOn);
+            m_Cells[iCurSquareIndex].drop = UI::Inventory::DropPreviewClass(cell);
         }
     }
 }

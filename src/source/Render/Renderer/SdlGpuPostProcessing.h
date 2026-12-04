@@ -55,12 +55,15 @@ struct SdlGpuCompositeUniform
     float ambientOcclusionEffects;
     // mu::ToneMapParameters from the frame extensions, for tone_map.hlsli; zeros without one.
     float toneMapParameters[4];
+    // Render::PostProcessing::StyleParameters: the player's style, applied after grading.
+    float styleParameters[4];
 };
 static_assert(offsetof(SdlGpuCompositeUniform, bloomScale) == 8);
 static_assert(offsetof(SdlGpuCompositeUniform, gradingStrength) == 12);
 static_assert(offsetof(SdlGpuCompositeUniform, toneMapKnee) == 16);
 static_assert(offsetof(SdlGpuCompositeUniform, toneMapParameters) == 32);
-static_assert(sizeof(SdlGpuCompositeUniform) == 48);
+static_assert(offsetof(SdlGpuCompositeUniform, styleParameters) == 48);
+static_assert(sizeof(SdlGpuCompositeUniform) == 64);
 
 // Where the composite draws: inside the frame's UI pass (multisampled like it, with its depth), or
 // alone into a single-sample image of the frame's format that a later pass reads (edge smoothing).

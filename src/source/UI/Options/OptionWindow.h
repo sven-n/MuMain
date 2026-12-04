@@ -101,6 +101,10 @@ namespace mu::ui::window
             DropdownRenderScale = 9,
             DropdownSharpness = 10,
             DropdownWindowMode = 11,
+            DropdownGraphicsQuality = 12,
+            DropdownStyleBrightness = 13,
+            DropdownStyleWarmth = 14,
+            DropdownStyleContrast = 15,
             DropdownCount
         };
 
@@ -197,6 +201,13 @@ namespace mu::ui::window
         void RmlToggleEnhancedMovement();
         // Edge smoothing ([Render] EdgeSmoothing), applied while the Enhanced look is active.
         void RmlToggleEdgeSmoothing();
+        // Bloom and ambient occlusion ([Render] Bloom, AmbientOcclusion), read every frame.
+        void RmlToggleBloom();
+        void RmlToggleAmbientOcclusion();
+        // Graphics quality (Render/Look/GraphicsQuality.h): sets the tier's settings; Custom is only shown.
+        void RmlGraphicsQualityChanged(int index);
+        // The player's style ([Render] StyleBrightness, StyleWarmth, StyleContrast), one step per option.
+        void RmlStyleChanged(int dropdown, int index);
         // The player's tuning under each feature (Render/Look/TuningControls.h): a group's label
         // or chevron expands it (never its switch), "More settings" its specialist rows. A slider
         // previews while it is pressed, dragged or stepped by a key and is saved when the pointer
@@ -388,6 +399,32 @@ namespace mu::ui::window
             bool edgeSmoothing = false;
             Rml::String edgeSmoothingLabel;
             Rml::String edgeSmoothingTooltip;
+            bool bloom = false;
+            Rml::String bloomLabel;
+            Rml::String bloomTooltip;
+            bool ambientOcclusion = false;
+            Rml::String ambientOcclusionLabel;
+            Rml::String ambientOcclusionTooltip;
+            // Graphics quality: the tiers' labels, the matching tier's index (-1 for Custom) and its label.
+            std::vector<Rml::String> graphicsQualityLabels;
+            int graphicsQualityIndex = -1;
+            Rml::String graphicsQualityRowLabel;
+            Rml::String graphicsQualityValueLabel;
+            Rml::String graphicsQualityTooltip;
+            // The style rows share their step labels ("-5" to "+5", 0 as Default).
+            std::vector<Rml::String> styleLabels;
+            int styleBrightnessIndex = 0;
+            Rml::String styleBrightnessRowLabel;
+            Rml::String styleBrightnessValueLabel;
+            Rml::String styleBrightnessTooltip;
+            int styleWarmthIndex = 0;
+            Rml::String styleWarmthRowLabel;
+            Rml::String styleWarmthValueLabel;
+            Rml::String styleWarmthTooltip;
+            int styleContrastIndex = 0;
+            Rml::String styleContrastRowLabel;
+            Rml::String styleContrastValueLabel;
+            Rml::String styleContrastTooltip;
             // The player's tuning, per group (Render::Look::TuningGroup): its common and its "More
             // settings" rows, whether it is expanded, and why its sliders do not apply (empty when
             // they do).
