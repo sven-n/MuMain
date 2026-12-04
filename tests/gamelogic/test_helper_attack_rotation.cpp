@@ -34,6 +34,9 @@
 #include "Render/Textures/TextureFailure.h"
 #include "UI/Core/WindowSystem.h"
 #include "UI/Options/OptionWindow.h"
+#include "Core/Input/KeyState.h"
+#include "Engine/Object/Movement/WasdWalk.h"
+#include "Engine/Object/WasdMovement.h"
 #include "World/MapInfra/MapManager.h"
 #include <chrono>
 #include <filesystem>
@@ -584,6 +587,85 @@ TEST_CASE("Unsupported Knight dispatch cannot complete a cast [helper_execution]
 }
 
 #ifdef MU_TEST_COMBAT_AOT_TRANSPORT
+// Holds W through the key-press edges IsKeyDown reads and puts the globals of the walk back.
+struct HeldWasdForward
+{
+    bool wasd = Engine::Characters::WasdMovementEnabled();
+    bool input = InputEnable;
+    EGameScene scene = SceneFlag;
+
+    HeldWasdForward()
+    {
+        SDL_Event press{};
+        press.type = SDL_EVENT_KEY_DOWN;
+        press.key.scancode = SDL_SCANCODE_W;
+        Core::Input::RecordPressEdge(press);
+        Engine::Characters::SetWasdMovementEnabled(true);
+        InputEnable = false;
+        SceneFlag = MAIN_SCENE;
+    }
+
+    ~HeldWasdForward()
+    {
+        Core::Input::ClearPressEdges();
+        Engine::Characters::ResetWasdWalk();
+        Engine::Characters::SetWasdMovementEnabled(wasd);
+        InputEnable = input;
+        SceneFlag = scene;
+    }
+};
+
+// Stands for the Chaos Machine's window, which the headless UI doesn't create: open while it is registered.
+class OpenMixWindow final : public mu::ui::window::CObject
+{
+public:
+    OpenMixWindow()
+    {
+        g_pNewUIMng->AddUIObj(mu::ui::window::INTERFACE_MIXINVENTORY, this);
+    }
+    ~OpenMixWindow() override
+    {
+        g_pNewUIMng->RemoveUIObj(mu::ui::window::INTERFACE_MIXINVENTORY);
+    }
+    bool Render() override
+    {
+        return true;
+    }
+    bool UpdateMouseEvent() override
+    {
+        return true;
+    }
+    bool UpdateKeyEvent() override
+    {
+        return true;
+    }
+    float GetLayerDepth() override
+    {
+        return 1.0f;
+    }
+};
+
+TEST_CASE("A window that forbids moving ends the queued WASD route [wasd_movement]")
+{
+    AcceptedCastFixture fixture;
+    HeldWasdForward keys;
+    InitPath(); // the walk searches a path (PathFinding2)
+    Hero->Object.Live = true;
+    Hero->Object.Alpha = 1.f;
+
+    REQUIRE(Engine::Characters::UpdateWasdWalk(Hero, &Hero->Object));
+    REQUIRE(Hero->Movement);
+    REQUIRE_FALSE(fixture.peer.Collect().empty());
+
+    // The Chaos Machine reply opens its window while the hero is still walking.
+    const OpenMixWindow mixWindow;
+    REQUIRE(g_pNewUISystem->IsImpossibleSendMoveInterface());
+
+    CHECK_FALSE(Engine::Characters::UpdateWasdWalk(Hero, &Hero->Object));
+    CHECK_FALSE(Hero->Movement);
+    CHECK_FALSE(fixture.peer.Collect().empty()); // the stop reaches the server
+}
+
 TEST_CASE("MG Inferno completes ExecuteSkill and emits its area packet [helper_accepted_transport]")
 {
     AcceptedCastFixture fixture;

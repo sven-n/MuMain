@@ -1093,6 +1093,9 @@ Fullscreen changes the monitor to the chosen resolution.</value>
   <data name="Enhanced Movement" xml:space="preserve">
     <value>Enhanced movement</value>
   </data>
+  <data name="WASD Movement" xml:space="preserve">
+    <value>WASD movement</value>
+  </data>
   <data name="Bloom And Colour Grading" xml:space="preserve">
     <value>Bloom and colour grading</value>
   </data>

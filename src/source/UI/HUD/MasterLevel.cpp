@@ -11,6 +11,7 @@
 #include "I18N/All.h"
 
 #include "Audio/DSPlaySound.h"
+#include "Engine/Object/WasdMovement.h"
 #include "UI/Dialogs/CommonMessageBox.h"
 #include "GameLogic/Skills/SkillManager.h"
 #include "Engine/Object/ZzzInventory.h"
@@ -392,7 +393,9 @@ bool mu::ui::window::CMasterLevel::UpdateMouseEvent()
 
 bool mu::ui::window::CMasterLevel::UpdateKeyEvent()
 {
-    if (g_pNewUISystem->IsVisible(mu::ui::window::INTERFACE_MASTER_LEVEL) == false || mu::ui::window::IsPress(VK_ESCAPE) == false && mu::ui::window::IsPress('A') == false)
+    if (g_pNewUISystem->IsVisible(mu::ui::window::INTERFACE_MASTER_LEVEL) == false ||
+        mu::ui::window::IsPress(VK_ESCAPE) == false &&
+            (!Engine::Characters::WasdLetterHotkeyAllowedNow() || mu::ui::window::IsPress('A') == false))
     {
         return true;
     }

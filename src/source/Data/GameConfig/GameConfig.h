@@ -211,6 +211,14 @@ public:
     {
         m_enhancedMovement = enabled;
     }
+    bool GetWasdMovement() const
+    {
+        return m_wasdMovement;
+    }
+    void SetWasdMovement(bool enabled)
+    {
+        m_wasdMovement = enabled;
+    }
 
     // DXP-23's per-system effect-cost toggles, promoted from console-only ($effects ...)
     // diagnostics to persisted, in-game-options-exposed settings -- see MainScene.h's
@@ -322,6 +330,7 @@ private:
     bool m_ambientOcclusion;
     Render::PostProcessing::PlayerStyle m_style;
     bool m_enhancedMovement;
+    bool m_wasdMovement;
     std::wstring m_renderBackend;
     bool m_disableEffects;
     bool m_disableParticles;

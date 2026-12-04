@@ -9156,4 +9156,7 @@ Pantalla completa cambia el monitor a la resolución elegida.</value>
   <data name="Warp resets %d" xml:space="preserve">
     <value>R %d</value>
   </data>
+  <data name="WASD Movement" xml:space="preserve">
+    <value>Movimiento WASD</value>
+  </data>
 </root>

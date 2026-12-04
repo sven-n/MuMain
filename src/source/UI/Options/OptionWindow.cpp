@@ -16,6 +16,7 @@
 #include "Render/Lighting/DynamicLightsSetting.h"
 #include "Render/Lighting/EnhancedLightingSetting.h"
 #include "Engine/Object/EnhancedMovement.h"
+#include "Engine/Object/WasdMovement.h"
 #include "Engine/Object/ZzzOpenData.h"
 #include "Render/Lighting/LightMoodScales.h"
 #include "Render/PostProcessing/PlayerStyle.h"
@@ -558,6 +559,8 @@ void mu::ui::window::COptionWindow::BindRmlModel(Rml::DataModelConstructor& c, O
     c.Bind("enhanced_graphics_label", &model.enhancedGraphicsLabel);
     c.Bind("enhanced_movement", &model.enhancedMovement);
     c.Bind("enhanced_movement_label", &model.enhancedMovementLabel);
+    c.Bind("wasd_movement", &model.wasdMovement);
+    c.Bind("wasd_movement_label", &model.wasdMovementLabel);
     c.Bind("edge_smoothing", &model.edgeSmoothing);
     c.Bind("edge_smoothing_label", &model.edgeSmoothingLabel);
     c.Bind("edge_smoothing_tooltip", &model.edgeSmoothingTooltip);
@@ -683,6 +686,8 @@ void mu::ui::window::COptionWindow::BindRmlModel(Rml::DataModelConstructor& c, O
     c.BindEventCallback("option_toggle_enhanced_movement",
                         [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&)
                         { RmlToggleEnhancedMovement(); });
+    c.BindEventCallback("option_toggle_wasd_movement", [this](Rml::DataModelHandle, Rml::Event&,
+                                                              const Rml::VariantList&) { RmlToggleWasdMovement(); });
     c.BindEventCallback("option_toggle_enhanced_feature",
                         [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList& arguments)
                         {
@@ -1282,6 +1287,14 @@ void mu::ui::window::COptionWindow::RmlToggleEnhancedMovement()
     config.SetEnhancedMovement(!config.GetEnhancedMovement());
     config.Save();
     Engine::Characters::SetEnhancedMovementEnabled(config.GetEnhancedMovement());
+}
+
+void mu::ui::window::COptionWindow::RmlToggleWasdMovement()
+{
+    GameConfig& config = GameConfig::GetInstance();
+    config.SetWasdMovement(!config.GetWasdMovement());
+    config.Save();
+    Engine::Characters::SetWasdMovementEnabled(config.GetWasdMovement());
 }
 
 void mu::ui::window::COptionWindow::RmlToggleEdgeSmoothing()
@@ -2139,6 +2152,7 @@ void mu::ui::window::COptionWindow::SyncRmlModel()
     SyncLabel(model.lookLightMoodLabel, "look_light_mood_label", I18N::Game::LightMood);
     SyncLabel(model.lookPostProcessingLabel, "look_post_processing_label", I18N::Game::BloomAndColourGrading);
     SyncLabel(model.enhancedMovementLabel, "enhanced_movement_label", I18N::Game::EnhancedMovement);
+    SyncLabel(model.wasdMovementLabel, "wasd_movement_label", I18N::Game::WASDMovement);
     SyncLabel(model.edgeSmoothingLabel, "edge_smoothing_label", I18N::Game::EdgeSmoothing);
     SyncLabel(model.edgeSmoothingTooltip, "edge_smoothing_tooltip", I18N::Game::EdgeSmoothingTooltip);
     SyncLabel(model.bloomLabel, "bloom_label", I18N::Game::Bloom);
@@ -2291,6 +2305,7 @@ void mu::ui::window::COptionWindow::SyncRmlModel()
         syncFlag(model.lookFeaturesLocked, "look_features_locked", !enhancedGraphics);
         syncFlag(model.lookDynamicLightsLocked, "look_dynamic_lights_locked", !enhancedGraphics || !lighting);
         syncFlag(model.enhancedMovement, "enhanced_movement", Engine::Characters::EnhancedMovementEnabled());
+        syncFlag(model.wasdMovement, "wasd_movement", Engine::Characters::WasdMovementEnabled());
         syncFlag(model.edgeSmoothing, "edge_smoothing", GameConfig::GetInstance().GetEdgeSmoothing());
         syncFlag(model.bloom, "bloom", GameConfig::GetInstance().GetBloom());
         syncFlag(model.ambientOcclusion, "ambient_occlusion", GameConfig::GetInstance().GetAmbientOcclusion());

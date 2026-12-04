@@ -13,6 +13,7 @@
 #include "GameLogic/Events/CSChaosCastle.h"
 #include "GameLogic/Events/w_CursedTemple.h"
 #include "Engine/Object/ZzzInterface.h"
+#include "Engine/Object/WasdMovement.h"
 #include "Render/Terrain/ZzzLodTerrain.h"
 
 #include "Render/Effects/ZzzEffect.h"
@@ -234,7 +235,7 @@ bool mu::ui::window::CHotKey::UpdateKeyEvent()
         ToggleGuildWindow();
         return false;
     }
-    else if (mu::ui::window::IsPress('A'))
+    else if (Engine::Characters::WasdLetterHotkeyAllowedNow() && mu::ui::window::IsPress('A'))
     {
         // The Fist Master (CLASS_TEMPLENIGHT) has its master tree too (the window and its data cover it).
         if (gCharacterManager.IsMasterLevel(Hero->Class) == true)
@@ -252,7 +253,8 @@ bool mu::ui::window::CHotKey::UpdateKeyEvent()
         PlayBuffer(SOUND_CLICK01);
         return false;
     }
-    else if (gMapManager.InChaosCastle() == false && mu::ui::window::IsPress('D'))
+    else if (Engine::Characters::WasdLetterHotkeyAllowedNow() && gMapManager.InChaosCastle() == false &&
+             mu::ui::window::IsPress('D'))
     {
         ToggleCommandWindow();
         return false;

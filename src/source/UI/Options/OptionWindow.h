@@ -199,6 +199,8 @@ namespace mu::ui::window
         void RmlToggleEnhancedFeature(int feature);
         // Enhanced Movement ([Render] EnhancedMovement), in both looks; read live like the features.
         void RmlToggleEnhancedMovement();
+        // WASD keyboard movement ([Render] WasdMovement).
+        void RmlToggleWasdMovement();
         // Edge smoothing ([Render] EdgeSmoothing), applied while the Enhanced look is active.
         void RmlToggleEdgeSmoothing();
         // Bloom and ambient occlusion ([Render] Bloom, AmbientOcclusion), read every frame.
@@ -396,6 +398,8 @@ namespace mu::ui::window
             Rml::String lookPostProcessingLabel;
             bool enhancedMovement = false;
             Rml::String enhancedMovementLabel;
+            bool wasdMovement = false;
+            Rml::String wasdMovementLabel;
             bool edgeSmoothing = false;
             Rml::String edgeSmoothingLabel;
             Rml::String edgeSmoothingTooltip;

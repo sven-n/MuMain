@@ -596,6 +596,10 @@
 						<span class="opt-label">{{slide_help_label}}</span>
 						<div class="opt-control"><div class="opt-toggle" data-class-checked="slide_help"><div class="opt-toggle-knob"></div></div></div>
 					</div>
+					<div class="opt-row opt-toggle-row" data-event-click="option_toggle_wasd_movement">
+						<span class="opt-label">{{wasd_movement_label}}</span>
+						<div class="opt-control"><div class="opt-toggle" data-class-checked="wasd_movement"><div class="opt-toggle-knob"></div></div></div>
+					</div>
 				</div>
 
 				<div class="opt-page" data-class-hidden="active_tab != 4">

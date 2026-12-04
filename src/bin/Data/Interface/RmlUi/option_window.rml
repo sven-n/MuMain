@@ -603,6 +603,12 @@
 				<div class="checkbox-tick"></div>
 			</div>
 		</div>
+		<div class="option-row option-checkbox-row" data-event-click="option_toggle_wasd_movement">
+			<span class="option-row-label">{{wasd_movement_label}}</span>
+			<div class="checkbox-box" data-class-checked="wasd_movement">
+				<div class="checkbox-tick"></div>
+			</div>
+		</div>
 	</div>
 
 	<div class="option-tab-panel" data-class-hidden="active_tab != 4">

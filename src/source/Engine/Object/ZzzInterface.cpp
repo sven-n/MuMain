@@ -78,6 +78,7 @@
 #include "Scenes/SceneCommon.h"
 #include "Render/Text/CUIRenderText.h"
 #include "Engine/Object/EnhancedMovement.h"
+#include "Engine/Object/Movement/WasdWalk.h"
 #include "Engine/Object/Movement/FrameTime.h"
 #include "Engine/Object/Movement/FlightFeel.h"
 #include "Engine/Object/Movement/HeroLook.h"
@@ -3175,6 +3176,8 @@ void MoveHero()
 
     CheckGate();
 
+    const bool wasdSteering = Engine::Characters::UpdateWasdWalk(c, o);
+
     // Core::Input::IsMouseOverUI() added as a 4th gate here too -- same rationale as the duplicate
     // check in Attack() above and Input/Selection.cpp's SelectObjects(): MouseOnWindow/
     // CheckMouseUse() alone don't reliably know about RmlUi-rendered content (an RmlUi-migrated
@@ -3182,7 +3185,7 @@ void MoveHero()
     // click landing on one -- COptionWindow being the concrete case that surfaced this -- fell
     // through and moved the character instead of being consumed by the window. IsMouseOverUI()
     // queries RmlUi's own hover chain directly, sidestepping that per-window bookkeeping.
-    if (!MouseOnWindow && false == g_pNewUISystem->CheckMouseUse() && !Core::Input::IsMouseOverUI())
+    if (!wasdSteering && !MouseOnWindow && false == g_pNewUISystem->CheckMouseUse() && !Core::Input::IsMouseOverUI())
     {
         bool Success = false;
         if (MouseUpdateTime >= MouseUpdateTimeMax && !s_bIgnoreHeldClickAfterNpcTalk)

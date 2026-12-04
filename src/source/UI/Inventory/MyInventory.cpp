@@ -13,6 +13,7 @@ extern bool SelectFlag;
 #include "GameLogic/Pets/GIPetManager.h"
 #include "GameLogic/Pets/w_PetProcess.h"
 #include "Character/CSParts.h"
+#include "Engine/Object/WasdMovement.h"
 #include "UI/Inventory/UIJewelHarmony.h"
 #include "GameLogic/Events/Cinematic/CDirection.h"
 #include "Engine/Object/ZzzInventory.h"
@@ -771,7 +772,7 @@ bool CMyInventory::UpdateKeyEvent()
         }
     }
 
-    if (CanOpenMyShopInterface() == true && IsPress('S'))
+    if (Engine::Characters::WasdLetterHotkeyAllowedNow() && CanOpenMyShopInterface() == true && IsPress('S'))
     {
         if (m_bMyShopOpen)
         {
