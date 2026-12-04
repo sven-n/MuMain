@@ -53,6 +53,7 @@ MasterSkillTreeLoadResult LoadMasterSkillTreeFiles()
         ReadMasterSkillTooltipsJson(*text, GetMasterSkillTooltipsFile().generic_string(), result.tooltips,
                                     result.issues);
     }
+    CheckValuelessEffects(result.nodes, result.tooltips, GetMasterSkillTooltipsFile().generic_string(), result.issues);
     return result;
 }
 

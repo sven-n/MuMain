@@ -9,6 +9,10 @@ Data/Skills/MasterSkillTooltips.json, the files the client reads.
 The conversion is 1:1, with these exceptions:
 - "%0.2" without its conversion letter, as some texts have it, becomes "%0.2f",
   the value the text describes; the client printed garbage there before.
+- A percent sign before a space ("20% every") becomes "%%", a percent sign; the
+  client read it as a conversion and printed garbage there before.
+- A text describing a second value the client never passes describes only the
+  first one (REWORDED).
 - A text that fills its field has no terminator: the client showed it
   joined with the next field's text, and so does the JSON.
 - An empty translation and one equal to the English text are left out (the English one is
@@ -50,8 +54,9 @@ CLASS_BITS = [
 UNUSED_CLASS_BIT = 128
 
 # The texts in the order of the bmd record. The client formats the level line into a tooltip row of 100
-# characters, the others into a buffer of 512 (cutting what doesn't fit); the limits below keep the texts inside them, as
-# Data::Skills::ReadMasterSkillTooltipsJson checks it: the most characters and the most conversions a text has.
+# characters, the others into a buffer of 512 (cutting what doesn't fit), passing the rank, level and max level to the
+# level line, the skill's value to the effect and the points to the points line. TEXT_FORMATS keeps the texts inside
+# them, as Data::Skills::IsSafeTooltipText checks it: the most characters, the most conversions and their letter.
 TEXT_KEYS = [
     "levelLine",
     "effect",
@@ -61,10 +66,10 @@ TEXT_KEYS = [
     "firstSkillRequirement",
     "secondSkillRequirement",
 ]
-LEVEL_LINE_LIMITS = (63, 3)
-TEXT_LIMITS = (255, 2)
-FORMAT_FLAGS = "-+ #0"
-FORMAT_CONVERSIONS = "diuoxXcfFeEgGaA"
+TEXT_FORMATS = [(63, 3, "d"), (255, 1, "f"), (255, 1, "d")] + [(255, 0, "d")] * 4
+# A conversion as the texts write it, after "%%", a percent sign: %d, or %f with an optional 0 flag and one digit
+# precision, as in %0.2f.
+CONVERSIONS = {"d": re.compile(r"%%|%d"), "f": re.compile(r"%%|%0?(?:\.[0-9])?f")}
 LANGUAGES = [("en", "Eng/MasterSkillTooltip_eng.bmd"), ("es", "Spn/MasterSkillTooltip_spn.bmd"),
              ("pt", "Por/MasterSkillTooltip_por.bmd")]
 
@@ -144,37 +149,31 @@ def read_tooltip_texts(path):
     return records
 
 
-def fits(text, limits):
-    """Whether the client can format the text safely: short enough, and few enough whole number or float
-    conversions, without a width and with a precision of one digit at most (Data::Skills::IsSafeTooltipText)."""
-    length, most_conversions = limits
+def fits(text, text_format):
+    """Whether the client can format the text safely: short enough, and only the conversions of the values the
+    client passes to it (Data::Skills::IsSafeTooltipText). That a node without a value gets an effect without a
+    conversion is left to the client's load check (Data::Skills::CheckValuelessEffects)."""
+    length, most_conversions, conversion = text_format
     if len(text.encode("utf-16-le")) // 2 > length:
         return False
-    count = 0
-    at = text.find("%")
-    while at != -1:
-        at += 1
-        if text[at:at + 1] == "%":
-            at = text.find("%", at + 1)
-            continue
-        while text[at:at + 1] and text[at] in FORMAT_FLAGS:
-            at += 1
-        if text[at:at + 1] == ".":
-            at += 1
-            if text[at:at + 1] and text[at] in "0123456789":
-                at += 1
-        if not text[at:at + 1] or text[at] not in FORMAT_CONVERSIONS:
-            return False
-        count += 1
-        at = text.find("%", at + 1)
-    return count <= most_conversions
+    pattern = CONVERSIONS[conversion]
+    if "%" in pattern.sub("", text):
+        return False
+    return sum(token != "%%" for token in pattern.findall(text)) <= most_conversions
 
 
 MISSING_CONVERSION = re.compile(r"%0\.2(?![0-9A-Za-z])")
+STRAY_PERCENT = re.compile(r"%%|%(?= )")
+REWORDED = {
+    "Innovation skill's defense reduction increases by %0.2f and duration increases by %0.2f.":
+        "Innovation skill's defense reduction increases by %0.2f.",
+}
 
 
 def repaired(text, record):
     fixed = MISSING_CONVERSION.sub("%0.2f", text)
+    fixed = STRAY_PERCENT.sub("%%", fixed)
+    fixed = REWORDED.get(fixed, fixed)
     if fixed != text:
         print(f"{record}: {text!r} -> {fixed!r}", file=sys.stderr)
     return fixed
@@ -187,9 +186,9 @@ def read_tooltips(local):
     for position, (skill, mask, texts) in enumerate(english):
         tooltip = {"skill": skill, "classes": class_names(mask, f"tooltip {skill}")}
         for key_index, key in enumerate(TEXT_KEYS):
-            limits = LEVEL_LINE_LIMITS if key_index == 0 else TEXT_LIMITS
+            text_format = TEXT_FORMATS[key_index]
             text = {"en": texts[key_index]}
-            if not fits(texts[key_index], limits):
+            if not fits(texts[key_index], text_format):
                 sys.exit(f"en {key} of {skill} does not fit its values: {texts[key_index]!r}")
             for language, records in by_language.items():
                 if language == "en":
@@ -202,7 +201,7 @@ def read_tooltips(local):
                 translation = other_texts[key_index]
                 if not translation or translation == texts[key_index]:
                     continue
-                if not fits(translation, limits):
+                if not fits(translation, text_format):
                     print(f"skipped {language} {key} of {skill}: {translation!r}", file=sys.stderr)
                     continue
                 text[language] = translation

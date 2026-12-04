@@ -189,13 +189,25 @@ TEST_CASE("MasterSkillTooltips.json: an unsafe English text is fatal, an unsafe 
     CHECK(tooltips[0].Text(MasterTooltipText::Effect).Get("pt") == "by %0.2f%%");
 }
 
-TEST_CASE("IsSafeTooltipText: only number conversions the tooltip's buffers hold")
+TEST_CASE("IsSafeTooltipText: only the conversions of the values the tooltip passes, in its buffers")
 {
     using Data::Skills::IsSafeTooltipText;
     CHECK(IsSafeTooltipText(MasterTooltipText::LevelLine, "Rank %d, Skill Level: %d/%d"));
-    CHECK(IsSafeTooltipText(MasterTooltipText::Effect, "by %0.2f%% and %0.2f."));
+    CHECK(IsSafeTooltipText(MasterTooltipText::Effect, "by %0.2f%%."));
+    CHECK(IsSafeTooltipText(MasterTooltipText::Effect, "by %f."));
     CHECK(IsSafeTooltipText(MasterTooltipText::Effect, "100%%"));
+    CHECK(IsSafeTooltipText(MasterTooltipText::PointsLine, "Required Point: %d point"));
+    CHECK(IsSafeTooltipText(MasterTooltipText::BrandRequirement, "100%%"));
     CHECK_FALSE(IsSafeTooltipText(MasterTooltipText::LevelLine, "%d %d %d %d"));
+    CHECK_FALSE(IsSafeTooltipText(MasterTooltipText::LevelLine, "Rank %0.2f"));
+    CHECK_FALSE(IsSafeTooltipText(MasterTooltipText::Effect, "by %0.2f%% and %0.2f."));
+    CHECK_FALSE(IsSafeTooltipText(MasterTooltipText::Effect, "decreases by 20% every time"));
+    CHECK_FALSE(IsSafeTooltipText(MasterTooltipText::Effect, "by %d"));
+    CHECK_FALSE(IsSafeTooltipText(MasterTooltipText::Effect, "by %e"));
+    CHECK_FALSE(IsSafeTooltipText(MasterTooltipText::Effect, "by %-0.2f"));
+    CHECK_FALSE(IsSafeTooltipText(MasterTooltipText::PointsLine, "%d of %d"));
+    CHECK_FALSE(IsSafeTooltipText(MasterTooltipText::PointsLine, "%0.2f"));
+    CHECK_FALSE(IsSafeTooltipText(MasterTooltipText::BrandRequirement, "%d"));
     CHECK_FALSE(IsSafeTooltipText(MasterTooltipText::Effect, "%f %f %f"));
     CHECK_FALSE(IsSafeTooltipText(MasterTooltipText::Effect, "%s"));
     CHECK_FALSE(IsSafeTooltipText(MasterTooltipText::Effect, "%n"));
@@ -206,4 +218,31 @@ TEST_CASE("IsSafeTooltipText: only number conversions the tooltip's buffers hold
     CHECK_FALSE(IsSafeTooltipText(MasterTooltipText::Effect, "50%"));
     CHECK_FALSE(IsSafeTooltipText(MasterTooltipText::LevelLine, std::string(64, 'a')));
     CHECK(IsSafeTooltipText(MasterTooltipText::Effect, std::string(255, 'a')));
+}
+
+TEST_CASE("CheckValuelessEffects: a node without a value gets an effect without a conversion")
+{
+    std::vector<MasterTreeNode> nodes;
+    REQUIRE(ReadNodes(R"({"classes": ["fairyElf"], "index": 47, "skill": 418, "defaultValue": -1},
+                         {"classes": ["darkKnight"], "index": 1, "skill": 300, "defaultValue": 12.04})",
+                      nodes)
+                .empty());
+    std::vector<MasterSkillTooltip> tooltips;
+    REQUIRE(ReadTooltips(R"({"skill": 418, "classes": ["fairyElf"], "effect": {"en": "Learns it.", "es": "por %0.2f"}},
+                            {"skill": 300, "classes": ["darkKnight"], "effect": "by %0.2f"})",
+                         tooltips)
+                .empty());
+
+    std::vector<ItemDataIssue> issues;
+    Data::Skills::CheckValuelessEffects(nodes, tooltips, "MasterSkillTooltips.json", issues);
+    CHECK(FirstField(issues, ItemDataIssueSeverity::Fatal).empty());
+    CHECK(FirstField(issues, ItemDataIssueSeverity::Warning) == "tooltips[skill 418].effect.es");
+    CHECK_FALSE(tooltips[0].Text(MasterTooltipText::Effect).HasOwn("es"));
+    CHECK(tooltips[1].Text(MasterTooltipText::Effect).Get("en") == "by %0.2f");
+
+    tooltips.clear();
+    REQUIRE(ReadTooltips(R"({"skill": 418, "classes": ["fairyElf"], "effect": "by %0.2f"})", tooltips).empty());
+    issues.clear();
+    Data::Skills::CheckValuelessEffects(nodes, tooltips, "MasterSkillTooltips.json", issues);
+    CHECK(FirstField(issues, ItemDataIssueSeverity::Fatal) == "tooltips[skill 418].effect.en");
 }

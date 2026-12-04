@@ -57,14 +57,25 @@ constexpr int MaxNodeIndex = 255;
 constexpr int MaxByteValue = 255;
 
 // The tooltip formats the level line into a row of 100 characters, the other texts into a buffer of 512, and cuts what
-// doesn't fit; these keep the texts the data means to show inside them.
-constexpr size_t LevelLineLength = 63;
-constexpr int LevelLineConversions = 3;
-constexpr size_t TextLength = 255;
-constexpr int TextConversions = 2;
+// doesn't fit. It passes the rank, level and max level to the level line, the skill's value to the effect, the points
+// to the points line and nothing to the rest: the most characters, the most conversions and their letter.
+struct TextFormat
+{
+    size_t length;
+    int conversions;
+    char conversion;
+};
 
-constexpr std::string_view FormatFlags = "-+ #0";
-constexpr std::string_view FormatConversions = "diuoxXcfFeEgGaA";
+constexpr size_t TextLength = 255;
+constexpr std::array<TextFormat, static_cast<size_t>(MasterTooltipText::Count)> TextFormats = {{
+    {63, 3, 'd'},
+    {TextLength, 1, 'f'},
+    {TextLength, 1, 'd'},
+    {TextLength, 0, 'd'},
+    {TextLength, 0, 'd'},
+    {TextLength, 0, 'd'},
+    {TextLength, 0, 'd'},
+}};
 
 const Items::Json::KeySet NodeKeys{Keys::Classes, Keys::Index,          Keys::Column,
                                    Keys::Skill,   Keys::RequiredPoints, Keys::MaxLevel,
@@ -110,8 +121,9 @@ bool IsDigit(char c)
     return c >= '0' && c <= '9';
 }
 
-// The conversions of a printf format, or -1 for one the tooltip can't print safely.
-int CountSafeConversions(std::string_view text)
+// The conversions of a printf format, or -1 when one is not `conversion` as the texts write it: %d, or %f with an
+// optional 0 flag and a precision of one digit, as in %0.2f.
+int CountSafeConversions(std::string_view text, char conversion)
 {
     int conversions = 0;
     for (size_t at = text.find('%'); at != std::string_view::npos; at = text.find('%', at))
@@ -122,19 +134,18 @@ int CountSafeConversions(std::string_view text)
             ++at;
             continue;
         }
-        while (at < text.size() && FormatFlags.find(text[at]) != std::string_view::npos)
+        if (conversion == 'f')
         {
-            ++at;
-        }
-        if (at < text.size() && text[at] == '.')
-        {
-            ++at;
-            if (at < text.size() && IsDigit(text[at]))
+            if (at < text.size() && text[at] == '0')
             {
                 ++at;
             }
+            if (at + 1 < text.size() && text[at] == '.' && IsDigit(text[at + 1]))
+            {
+                at += 2;
+            }
         }
-        if (at >= text.size() || FormatConversions.find(text[at]) == std::string_view::npos)
+        if (at >= text.size() || text[at] != conversion)
         {
             return -1;
         }
@@ -383,8 +394,8 @@ bool ReadText(EntryReader& reader, MasterTooltipText which, LocalizedString& tex
     {
         return false;
     }
-    constexpr const char* Unsafe = "the tooltip can't format it: too long, a conversion other than a number, a "
-                                   "width, a precision over one digit, or too many conversions";
+    constexpr const char* Unsafe = "the tooltip can't format it: too long, or a conversion for a value it doesn't "
+                                   "pass (%d in the level and points lines, one %0.2f in the effect, none elsewhere)";
     if (!IsSafeTooltipText(which, read.GetNeutral()))
     {
         return reader.Fail(reader.Field(key) + "." + std::string(LocalizedString::NeutralLocale), Unsafe);
@@ -525,11 +536,52 @@ std::string WriteMasterSkillTooltipsJson(std::span<const MasterSkillTooltip> too
     return WriteList(MasterSkillTooltipsFormatVersion, Keys::Tooltips, std::move(entries));
 }
 
+void CheckValuelessEffects(std::span<const MasterTreeNode> nodes, std::vector<MasterSkillTooltip>& tooltips,
+                           const std::string& source, std::vector<ItemDataIssue>& issues)
+{
+    for (MasterSkillTooltip& tooltip : tooltips)
+    {
+        const bool valueless = std::any_of(nodes.begin(), nodes.end(),
+                                           [&](const MasterTreeNode& node)
+                                           {
+                                               return node.skill == tooltip.skill &&
+                                                      (node.classes & tooltip.classes) != 0 &&
+                                                      node.defaultValue == -1.0f;
+                                           });
+        if (!valueless)
+        {
+            continue;
+        }
+        const std::string field = std::string(Keys::Tooltips) + "[skill " + std::to_string(tooltip.skill) + "]." +
+                                  TextKeys[static_cast<size_t>(MasterTooltipText::Effect)] + ".";
+        constexpr const char* Valueless = "its node has no value (defaultValue -1), so the effect gets none to format";
+        LocalizedString& effect = tooltip.texts[static_cast<size_t>(MasterTooltipText::Effect)];
+        if (CountSafeConversions(effect.GetNeutral(), 'f') != 0)
+        {
+            AddIssue(issues, ItemDataIssueSeverity::Fatal, source, field + std::string(LocalizedString::NeutralLocale),
+                     Valueless);
+        }
+        std::vector<std::string> unsafe;
+        for (const auto& [locale, translation] : effect.GetTranslations())
+        {
+            if (CountSafeConversions(translation, 'f') != 0)
+            {
+                unsafe.push_back(locale);
+            }
+        }
+        for (const std::string& locale : unsafe)
+        {
+            AddIssue(issues, ItemDataIssueSeverity::Warning, source, field + locale,
+                     std::string(Valueless) + "; the English text is shown");
+            effect.Set(locale, "");
+        }
+    }
+}
+
 bool IsSafeTooltipText(MasterTooltipText which, std::string_view text)
 {
-    const bool levelLine = which == MasterTooltipText::LevelLine;
-    const int conversions = CountSafeConversions(text);
-    return WideLength(text) <= (levelLine ? LevelLineLength : TextLength) && conversions >= 0 &&
-           conversions <= (levelLine ? LevelLineConversions : TextConversions);
+    const TextFormat& format = TextFormats[static_cast<size_t>(which)];
+    const int conversions = CountSafeConversions(text, format.conversion);
+    return WideLength(text) <= format.length && conversions >= 0 && conversions <= format.conversions;
 }
 } // namespace Data::Skills

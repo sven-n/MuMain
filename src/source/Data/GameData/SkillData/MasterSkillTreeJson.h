@@ -26,7 +26,13 @@ void ReadMasterSkillTooltipsJson(std::string_view text, const std::string& sourc
 
 std::string WriteMasterSkillTooltipsJson(std::span<const MasterSkillTooltip> tooltips);
 
-// Whether the tooltip can format the text into its fixed size buffers: few enough characters and whole number or
-// float conversions, each without a width and with a precision of one digit at most.
+// The tooltip passes no value to the effect of a node without one (defaultValue -1): a conversion in its English
+// effect is fatal, a translation with one is left out with a warning. `source` names the tooltips file.
+void CheckValuelessEffects(std::span<const MasterTreeNode> nodes, std::vector<MasterSkillTooltip>& tooltips,
+                           const std::string& source, std::vector<Items::ItemDataIssue>& issues);
+
+// Whether the tooltip can format the text into its fixed size buffers with the values it passes: few enough
+// characters, up to three %d in the level line, one %f (as %0.2f) in the effect, one %d in the points line, and no
+// conversion in the other texts.
 bool IsSafeTooltipText(MasterTooltipText which, std::string_view text);
 } // namespace Data::Skills

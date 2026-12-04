@@ -2792,7 +2792,7 @@
         "en": "Rank %d, Skill Level: %d/10"
       },
       "effect": {
-        "en": "Learns 'Party Healing'.#Additional 3 party members around the target gets healed. The amount healed decreases by 20% every time the target changes. Cooldown: 10 seconds"
+        "en": "Learns 'Party Healing'.#Additional 3 party members around the target gets healed. The amount healed decreases by 20%% every time the target changes. Cooldown: 10 seconds"
       },
       "pointsLine": {
         "en": "Required Point: %d point"
@@ -3485,7 +3485,7 @@
         "en": "Rank %d, Skill Level: %d/20"
       },
       "effect": {
-        "en": "Innovation skill's defense reduction increases by %0.2f and duration increases by %0.2f."
+        "en": "Innovation skill's defense reduction increases by %0.2f."
       },
       "pointsLine": {
         "en": "Required Point: %d point"
@@ -4276,7 +4276,7 @@
         "en": "Rank %d, Skill Level: %d/10"
       },
       "effect": {
-        "en": "Learns 'Death Blow'.#Forcefully pierces the target to inflict double damage by consuming 30% of max HP."
+        "en": "Learns 'Death Blow'.#Forcefully pierces the target to inflict double damage by consuming 30%% of max HP."
       },
       "pointsLine": {
         "en": "Required Point: %d point"
@@ -5485,7 +5485,7 @@
         "pt": "Posição %d, nível de habilidade %d/10"
       },
       "effect": {
-        "en": "Learn 'blood howling'.#Gives a 10% chance to bleed targets for 10 sec. Cool Time-2 mins.",
+        "en": "Learn 'blood howling'.#Gives a 10%% chance to bleed targets for 10 sec. Cool Time-2 mins.",
         "es": "Aprender 'Rugido de sangre'. #Posibilidad del 10%% de sangrar al objetivo por 10 seg. Disponible c/ 2 min.",
         "pt": "Uivo de sangue. #Se ativado dá 10%% de chance de sangrar o alvo por 10 segundos. Usado a cada 2 min. "
       },
