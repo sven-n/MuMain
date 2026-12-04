@@ -52,6 +52,9 @@ planes, and for Orbital the zoom distance and how far you have rotated it.
 - **Eight Default zoom rungs** (was five). The ladder now adds three
   closer-in steps below the previous floor; the starting rung sits one
   step in from the original middle. F11 returns you to that starting rung.
+- **The zoom is data.** The rungs, whether the wheel needs Ctrl and whether
+  the zoom starts locked come from `Data/Camera/PlayerZoom.json`
+  ([camera data](camera-data.md)).
 - **Per-map camera overrides removed.** Castle Siege, PK Field, the
   6th-character home, and a few others used to forcibly clamp or reposition
   the camera. They now all share the same Default-camera zoom range.

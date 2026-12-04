@@ -29,7 +29,7 @@ NodePosition NodeBoxPosition(int column, int slotInRank, int rank);
 // A node's slot within its rank, from its 1-based index in the tree data.
 int SlotInRank(int treeIndex);
 
-// The @spritesheet sprite drawing a skill's icon cell (SKILL_ATTRIBUTE::Magic_Icon) from the
+// The @spritesheet sprite drawing a skill's icon cell (MasterSkillDefinition::magicIcon) from the
 // lit atlas (new_Master_Icon.jpg) when the node can be raised, else from the grey one
 // (new_Master_Non_Icon.jpg).
 std::string IconSpriteName(int magicIcon, bool usable);

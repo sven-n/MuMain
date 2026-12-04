@@ -59,12 +59,14 @@
 #include "Core/Utilities/FrameProfiler.h"
 #include "Core/Utilities/Benchmark/BenchRecorder.h"
 #include <SDL3/SDL.h>
+#include "Core/Content/ContentAudit.h"
 #include "Core/Content/ContentStore.h"
 #include "Render/Models/ZzzBMD.h"
 #include "Engine/Object/ZzzInfomation.h"
 #include "Engine/Object/ZzzObject.h"
 #include "Engine/AI/ZzzAI.h"
 #include "Engine/Object/ZzzCharacter.h"
+#include "GameLogic/Monsters/MonsterPacks.h"
 #include "Engine/Object/AnimationTaskPool.h"
 #include "Engine/Object/ZzzInterface.h"
 #include "Engine/Object/ZzzInventory.h"
@@ -717,8 +719,6 @@ void DestroyWindow()
     ReleaseCharacters();
 
     SAFE_DELETE(GateAttribute);
-
-    SAFE_DELETE(SkillAttribute);
 
     SAFE_DELETE(CharacterMachine);
 
@@ -1721,6 +1721,8 @@ bool IterateClient()
     }
     // A map change a packet started: the next steps, between frames.
     World::MapLoad::Pump(mu::BitmapUploadsOverStagingCap);
+    // Monsters whose files arrived after their spawn take their own model.
+    RemakeMonstersWhoseFilesArrived();
     if (World::MapLoad::TakeFailure())
     {
         ReconnectManager::Instance().OnMapFilesFailed();
@@ -2083,6 +2085,7 @@ static std::string OpenContent()
         return "cannot open " + root + " (" + SDL_GetError() + "), reading the working directory";
     }
     Content::Open(storage);
+    Content::Audit::StartFromEnvironment();
     return root;
 }
 
@@ -2141,7 +2144,12 @@ bool StartClient(char* szCmdLine)
     g_teardown.Push([] { mu::log::Shutdown(); });
     // Runs late in the quit: after the last settings are written.
     g_teardown.Push([] { Core::Platform::CommitUserFiles(); });
-    g_teardown.Push([] { Content::Close(); });
+    g_teardown.Push(
+        []
+        {
+            Content::Audit::Stop();
+            Content::Close();
+        });
     // Installed before SDL starts so init failures are captured; SDL_Quit may still log, so it outlives SDL.
     static std::optional<Core::Log::Sdl::ScopedLogOutput> sdlLogOutput;
     sdlLogOutput.emplace();
@@ -2566,7 +2574,6 @@ bool StartClient(char* szCmdLine)
 
     RendomMemoryDump = new BYTE[Random::Rand() % 100 + 1];
     GateAttribute = new GATE_ATTRIBUTE[MAX_GATES]{};
-    SkillAttribute = new SKILL_ATTRIBUTE[MAX_SKILLS]{};
     ItemAttRibuteMemoryDump = new ITEM_ATTRIBUTE[MAX_ITEM + 1024]{};
     ItemAttribute = ItemAttRibuteMemoryDump + Random::Rand() % 1024;
     CharacterMemoryDump = new CHARACTER[MAX_CHARACTERS_CLIENT + 1 + 128]{};
@@ -2575,7 +2582,6 @@ bool StartClient(char* szCmdLine)
 
     memset(GateAttribute, 0, sizeof(GATE_ATTRIBUTE) * (MAX_GATES));
     memset(ItemAttribute, 0, sizeof(ITEM_ATTRIBUTE) * (MAX_ITEM));
-    memset(SkillAttribute, 0, sizeof(SKILL_ATTRIBUTE) * (MAX_SKILLS));
     memset(CharacterMachine, 0, sizeof(CHARACTER_MACHINE));
 
     CharacterAttribute = &CharacterMachine->Character;
@@ -2664,6 +2670,7 @@ bool StartClient(char* szCmdLine)
         {
             // A map load quit midway holds world state (a texture batch) that the teardown after this releases.
             World::MapLoad::Cancel();
+            GameLogic::Monsters::Packs::Cancel();
             if (SocketClient != nullptr)
             {
                 SocketClient->Close();

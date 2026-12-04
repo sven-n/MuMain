@@ -1483,6 +1483,10 @@ void CSystem::Hide(DWORD dwKey)
     {
         m_pNewEmpireGuardianNPC->ClosingProcess();
     }
+    else if (dwKey == INTERFACE_CURSEDTEMPLE_NPC)
+    {
+        m_pNewCursedTempleEnterWindow->ClosingProcess();
+    }
     else if (dwKey == INTERFACE_EMPIREGUARDIAN_TIMER)
     {
         m_pNewEmpireGuardianTimer->ClosingProcess();

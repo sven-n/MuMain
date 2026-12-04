@@ -184,6 +184,7 @@ void CMuItemBasicsUI::RenderShape(ItemDefinition& item, int itemType)
         ImGui::TextDisabled("%s", I18N::Editor::TheItemIsWornOrInAnItemWindowItsSizeAndSlotStayAsTheyAre);
     }
     Fields::Check(m_draft, I18N::Metadata::TwoHand, item.twoHanded);
+    Fields::Byte(m_draft, I18N::Editor::MaximumSockets, item.maximumSockets);
     Fields::Enum(m_draft, I18N::Editor::WingTier, item.wingTier, {{Data::Items::WingTier::None, I18N::Editor::None}});
     // "By the group" picks the kind the group gives, which then follows the
     // group, slot and classes again (CItemDataHandler::SetItem); none is a

@@ -7,6 +7,7 @@
 #include "GameLogic/Items/CSItemOption.h"
 #include "GameLogic/Buffs/BuffValues.h"
 #include "Network/Server/SocketSystem.h"
+#include "GameLogic/Skills/MasterSkillLevels.h"
 
 #include <array>
 #include <cmath>
@@ -53,7 +54,7 @@ void AddOwnBuff(CriticalDamageRate& rate)
     }
     for (const CriticalRateBuff& buff : CriticalRateBuffs)
     {
-        const CSkillTreeInfo& masterSkill = CharacterAttribute->MasterSkillInfo[buff.masterSkill];
+        const CSkillTreeInfo& masterSkill = g_MasterSkillLevels.Get(buff.masterSkill);
         if (masterSkill.GetSkillLevel() > 0 && g_isCharacterBuff((&Hero->Object), buff.buff))
         {
             rate.buffSkill = buff.masterSkill;

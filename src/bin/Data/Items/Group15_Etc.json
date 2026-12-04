@@ -460,6 +460,7 @@
         "pl": "Zwój: Nova",
         "pt": "Pergaminho de nova"
       },
+      "tags": ["needsHeroStatusQuest"],
       "width": 1,
       "height": 2,
       "statProfile": "scroll",
@@ -679,6 +680,7 @@
         "pl": "Zwój: Wizardry Enhance",
         "pt": "Perg. Aum. Poder de Magia"
       },
+      "tags": ["needsHeroStatusQuest"],
       "width": 1,
       "height": 2,
       "statProfile": "scroll",

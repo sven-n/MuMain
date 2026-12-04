@@ -1,6 +1,6 @@
 // post_composite.frag.hlsl — the processed 3D scene: the scene image darkened by its ambient
-// occlusion (an HDR scene then tone mapped),
-// with its bloom screen-blended on top, colour graded through the map's lookup table and dithered.
+// occlusion, with its bloom, turned into graded display colour (color_grading.hlsli: the tone map of
+// tone_map.hlsli, then the grading table) and dithered.
 // Draws into the frame's destination before the UI.
 // CompositeUniforms mirrors mu::SdlGpuCompositeUniform.
 Texture2D scene : register(t0, space2);
@@ -17,11 +17,13 @@ cbuffer CompositeUniforms : register(b0, space3)
 {
     float2 inverseTargetSize;
     float bloomScale;     // 0: no bloom
-    float gradingStrength; // 0: ungraded; else blend of the graded colour with the ungraded one
+    float gradingStrength; // 0: no table bound; else the look's grading strength
     float toneMapKnee;     // channels above it roll off towards 1; 1: none
     float ditherAmount;    // 0: no dither
     float ambientOcclusionStrength; // 0: no ambient occlusion
     float ambientOcclusionEffects;  // 1: the bloom source holds this frame's additive light
+    float4 toneMapParameters;       // mu::ToneMapParameters from frame extensions; zeros without one
+    float4 styleParameters;         // the player's style (PlayerStyle.h); w 0: none
 };
 struct FSInput
 {
@@ -29,22 +31,11 @@ struct FSInput
     float2 uv : TEXCOORD0;
 };
 
-// The lookup table is a 32x32x32 colour cube stored as 32 slices of 32x32 side by side
-// (1024x32): red runs along x inside a slice, green along y, blue picks the slice.
-static const float kGradingSize = 32.0;
-
 // Defined after main so the compiled shader declares its textures in binding order (scene,
 // bloom, grading): spirv-cross numbers Metal textures in that order.
-float3 Grade(float3 color);
 float AmbientOcclusion(float2 uv);
-
-// The HDR scene's tone map: unchanged up to the knee, then an exponential shoulder towards 1, so
-// stacked light rolls off instead of clipping. The same curve as skinned_lit.frag's highlight knee.
-float ToneMapChannel(float value)
-{
-    const float range = 1.0 - toneMapKnee;
-    return value > toneMapKnee ? toneMapKnee + range * (1.0 - exp(-(value - toneMapKnee) / range)) : value;
-}
+float3 SceneToGradedDisplay(float3 color, float3 glow);
+float3 PlayerStyle(float3 display);
 
 // Interleaved gradient noise in [0, 1): an ordered dither pattern without a texture.
 float DitherNoise(float2 pixel)
@@ -58,44 +49,15 @@ float4 main(FSInput input) : SV_Target
     float4 color = scene.Sample(sceneSampler, uv);
     if (ambientOcclusionStrength > 0.0)
         color.rgb *= AmbientOcclusion(uv);
-    if (toneMapKnee < 1.0)
-    {
-        // Blending over light above 1 (inverse colour) can leave negative values: black.
-        color.rgb = max(color.rgb, 0.0);
-        color.rgb = float3(ToneMapChannel(color.r), ToneMapChannel(color.g), ToneMapChannel(color.b));
-    }
+    float3 glow = 0.0;
     if (bloomScale > 0.0)
-    {
-        // Screen blend: a dark pixel gains about the glow's light, a bright one little, so glows
-        // light their surroundings without washing bright surfaces out to white.
-        const float3 glow = saturate(bloom.Sample(bloomSampler, uv).rgb * bloomScale);
-        color.rgb = 1.0 - (1.0 - color.rgb) * (1.0 - glow);
-    }
-    if (gradingStrength > 0.0)
-    {
-        // Render::PostProcessing::BlendGrading mirrors this blend.
-        color.rgb = lerp(color.rgb, Grade(color.rgb), gradingStrength);
-    }
+        glow = bloom.Sample(bloomSampler, uv).rgb * bloomScale;
+    color.rgb = SceneToGradedDisplay(color.rgb, glow);
+    if (styleParameters.w > 0.0)
+        color.rgb = PlayerStyle(color.rgb);
     if (ditherAmount > 0.0)
         color.rgb += (DitherNoise(input.pos.xy) - 0.5) * ditherAmount;
     return color;
-}
-
-float3 Grade(float3 color)
-{
-    const float lastEntry = kGradingSize - 1.0;
-    const float blue = color.b * lastEntry;
-    const float lowerSlice = floor(blue);
-    const float upperSlice = min(lowerSlice + 1.0, lastEntry);
-    const float sliceBlend = blue - lowerSlice;
-
-    // Texel centres of the red/green entry inside one slice.
-    const float x = (color.r * lastEntry + 0.5) / (kGradingSize * kGradingSize);
-    const float y = (color.g * lastEntry + 0.5) / kGradingSize;
-    const float sliceWidth = 1.0 / kGradingSize;
-    const float3 lower = grading.Sample(gradingSampler, float2(x + lowerSlice * sliceWidth, y)).rgb;
-    const float3 upper = grading.Sample(gradingSampler, float2(x + upperSlice * sliceWidth, y)).rgb;
-    return lerp(lower, upper, sliceBlend);
 }
 
 // The share of the scene's light its ambient occlusion leaves. Additive light (effects, glows) is
@@ -110,3 +72,15 @@ float AmbientOcclusion(float2 uv)
     }
     return max(1.0 - (1.0 - visibility) * ambientOcclusionStrength, 0.0);
 }
+
+// Warmth as a white balance that keeps luminance, contrast around mid grey, then brightness as a display gamma.
+float3 PlayerStyle(float3 display)
+{
+    const float3 balance = float3(1.0 + styleParameters.y, 1.0, 1.0 - styleParameters.y);
+    display *= balance / dot(balance, float3(0.2126, 0.7152, 0.0722));
+    display = saturate((display - 0.5) * styleParameters.z + 0.5);
+    return pow(display, styleParameters.x);
+}
+
+#include "tone_map.hlsli"
+#include "color_grading.hlsli"

@@ -5,6 +5,7 @@
 #include <vector>
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <span>
 #include <string>
 #include <string_view>
@@ -222,6 +223,10 @@ public:
     // Enhanced lighting: Blinn-Phong strength of this model's lit, non-skin meshes, declared by
     // its item model ("material.specular"); 0 = no highlight.
     float SpecularStrength = 0.f;
+    // glTF metallic-roughness values declared by its item model ("material.roughness", "material.metallic") for a
+    // surface shading that uses them; nothing when not declared.
+    std::optional<float> Roughness;
+    std::optional<float> Metallic;
     bool          ContrastEnable;
     vec3_t        BodyLight;
     int           BoneHead;

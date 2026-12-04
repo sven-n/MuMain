@@ -134,26 +134,6 @@ std::string PutValuesOnOneLine(const std::string& text, std::string_view key, ch
 }
 } // namespace
 
-bool ReadWholeNumber(const OrderedJson& json, long long& number)
-{
-    if (json.is_number_unsigned())
-    {
-        const auto value = json.get<unsigned long long>();
-        if (value > static_cast<unsigned long long>(std::numeric_limits<long long>::max()))
-        {
-            return false;
-        }
-        number = static_cast<long long>(value);
-        return true;
-    }
-    if (json.is_number_integer())
-    {
-        number = json.get<long long>();
-        return true;
-    }
-    return false;
-}
-
 bool IsName(std::string_view text)
 {
     return !text.empty() &&

@@ -48,9 +48,10 @@ public:
     void Release();
     // The targets, while the pass is off.
     void ReleaseTargets();
+    // The targets for a depth of `size`. False when they cannot be created.
+    [[nodiscard]] bool EnsureTargets(SdlGpuTargetSize size);
 
 private:
-    [[nodiscard]] bool EnsureTargets(SdlGpuTargetSize size);
     // False when the pass could not be opened.
     [[nodiscard]] bool RunPass(SDL_GPUCommandBuffer* commandBuffer, SDL_GPUGraphicsPipeline* pipeline,
                                SDL_GPUTexture* target, const SDL_GPUTextureSamplerBinding* inputs, Uint32 inputCount,

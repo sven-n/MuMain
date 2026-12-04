@@ -127,10 +127,10 @@ void AddMasterPart(SkillBuffValue& value, const LearnedMaster& master, MasterSki
 
 int FindSkillBuff(int skill)
 {
-    return Data::Skills::FindMasterSkillBuff(skill, g_MasterSkillDatabase.GetAll());
+    return Data::Skills::FindSkillDataBuff(skill);
 }
 
-bool ComputeSkillBuff(int skill, const CHARACTER_ATTRIBUTE& caster, const BuffCasterStats& stats,
+bool ComputeSkillBuff(int skill, const MasterSkillLevels& masters, const BuffCasterStats& stats,
                       SkillBuffValues& values)
 {
     values = SkillBuffValues{};
@@ -151,9 +151,9 @@ bool ComputeSkillBuff(int skill, const CHARACTER_ATTRIBUTE& caster, const BuffCa
     {
         const int at = chain[step];
         const MasterSkillDefinition* master = g_MasterSkillDatabase.Find(at);
-        if (master != nullptr && at >= 0 && at <= AT_SKILL_MASTER_END && caster.MasterSkillInfo[at].GetSkillLevel() > 0)
+        if (master != nullptr && masters.Get(at).GetSkillLevel() > 0)
         {
-            learned[learnedCount++] = {master, caster.MasterSkillInfo[at].GetSkillValue()};
+            learned[learnedCount++] = {master, masters.Get(at).GetSkillValue()};
         }
     }
 

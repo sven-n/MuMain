@@ -1975,6 +1975,9 @@
   <data name="Potion priority" xml:space="preserve">
     <value>Potion priority</value>
   </data>
+  <data name="Maximum sockets" xml:space="preserve">
+    <value>Maximum sockets</value>
+  </data>
   <data name="Stats" xml:space="preserve">
     <value>Stats</value>
   </data>
@@ -2094,6 +2097,12 @@
   </data>
   <data name="Specular" xml:space="preserve">
     <value>Specular</value>
+  </data>
+  <data name="Roughness" xml:space="preserve">
+    <value>Roughness</value>
+  </data>
+  <data name="Metallic" xml:space="preserve">
+    <value>Metallic</value>
   </data>
   <data name="Glow color" xml:space="preserve">
     <value>Glow color</value>
@@ -5604,6 +5613,9 @@
   </data>
   <data name="Name cases note" xml:space="preserve">
     <value>The cases each language declines item names in (Data/Items/Tooltips/NameCases.json).</value>
+  </data>
+  <data name="Skills" xml:space="preserve">
+    <value>Skills</value>
   </data>
   <data name="Buffs" xml:space="preserve">
     <value>Buffs</value>

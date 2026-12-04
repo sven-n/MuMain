@@ -21,6 +21,7 @@
 #include "Character/CharacterManager.h"
 #include "GameLogic/Skills/SkillManager.h"
 #include "UI/HUD/Skills/SkillIconAtlas.h"
+#include "UI/HUD/Skills/SkillRowIcon.h"
 #include "UI/HUD/Skills/SkillTooltip.h"
 #include "UI/Scaling/UITransform.h"
 #include "Core/Time/CTimCheck.h"
@@ -46,6 +47,7 @@
 #include "GameLogic/Quests/QuestMng.h"
 #include "UI/Social/FriendWindow.h"
 #include "Engine/Object/ZzzOpenData.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 
 mu::ui::window::CSkillList::CSkillList()
 {
@@ -423,7 +425,7 @@ bool IsHudSkillUsable(ActionSkillType bySkillType)
 {
     bool bCantSkill = false;
 
-    const BYTE bySkillUseType = SkillAttribute[bySkillType].SkillUseType;
+    const BYTE bySkillUseType = g_SkillDatabase.Get(bySkillType).SkillUseType;
 
     if (!gSkillManager.AreSkillAttributeRequirementsMet(bySkillType))
     {
@@ -635,10 +637,7 @@ Rml::String mu::ui::window::CSkillList::GetSkillIconDecorator(int iIndex)
     }
 
     const UI::Skills::Icon::SkillIcon icon =
-        UI::Skills::Icon::ResolveSkillIcon({.skillType = bySkillType,
-                                            .skillUseType = SkillAttribute[bySkillType].SkillUseType,
-                                            .magicIcon = SkillAttribute[bySkillType].Magic_Icon,
-                                            .usable = IsHudSkillUsable(bySkillType)});
+        UI::Skills::Icon::ResolveRowIcon(bySkillType, g_SkillDatabase.Get(bySkillType), IsHudSkillUsable(bySkillType));
     const std::string sprite = UI::Skills::Icon::IconSpriteName(icon);
     return sprite.empty() ? Rml::String("none") : "image(" + sprite + ")";
 }
@@ -700,7 +699,7 @@ namespace
         if (iSkillType == AT_SKILL_PLASMA_STORM_FENRIR && !CheckAttack())
             return 0.f;
 
-        int iSkillMaxDelay = SkillAttribute[iSkillType].Delay;
+        int iSkillMaxDelay = g_SkillDatabase.Get(iSkillType).Delay;
         if (iSkillMaxDelay == 0)
             return 0.f; // avoid a divide-by-zero the original's own float division would also hit
 
@@ -733,7 +732,7 @@ void mu::ui::window::CSkillList::RebuildGridSnapshot()
         if (iSkillType == 0 || (iSkillType >= AT_SKILL_STUN && iSkillType <= AT_SKILL_REMOVAL_BUFF))
             continue;
 
-        BYTE bySkillUseType = SkillAttribute[iSkillType].SkillUseType;
+        BYTE bySkillUseType = g_SkillDatabase.Get(iSkillType).SkillUseType;
         if (bySkillUseType == SKILL_USE_TYPE_MASTER || bySkillUseType == SKILL_USE_TYPE_MASTERLEVEL)
             continue;
 
@@ -837,7 +836,7 @@ void mu::ui::window::CSkillList::OnHotkeySlotClick(int iSlotIndex)
     WORD bySkillType = CharacterAttribute->Skill[m_iHotKeySkillType[iIndex]];
     if (bySkillType == 0 || (bySkillType >= AT_SKILL_STUN && bySkillType <= AT_SKILL_REMOVAL_BUFF))
         return;
-    if (SkillAttribute[bySkillType].SkillUseType == SKILL_USE_TYPE_MASTERLEVEL)
+    if (g_SkillDatabase.Get(bySkillType).SkillUseType == SKILL_USE_TYPE_MASTERLEVEL)
         return;
 
     m_wHeroPriorSkill = CharacterAttribute->Skill[Hero->CurrentSkill];
@@ -863,7 +862,7 @@ void mu::ui::window::CSkillList::OnHotkeySlotHover(int iSlotIndex, float slotLef
     WORD bySkillType = CharacterAttribute->Skill[m_iHotKeySkillType[iIndex]];
     if (bySkillType == 0 || (bySkillType >= AT_SKILL_STUN && bySkillType <= AT_SKILL_REMOVAL_BUFF))
         return;
-    if (SkillAttribute[bySkillType].SkillUseType == SKILL_USE_TYPE_MASTERLEVEL)
+    if (g_SkillDatabase.Get(bySkillType).SkillUseType == SKILL_USE_TYPE_MASTERLEVEL)
         return;
 
     QueueTooltip(m_iHotKeySkillType[iIndex], slotLeft + kSlotTooltipOffsetX, slotTop - kTooltipGapAbove);

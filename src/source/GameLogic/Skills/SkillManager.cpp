@@ -6,6 +6,7 @@
 #include "Character/CharacterManager.h"
 #include "World/MapInfra/MapManager.h"
 #include "Engine/Object/ZzzCharacter.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 
 CSkillManager gSkillManager;
 
@@ -64,6 +65,7 @@ const std::map<ActionSkillType, ActionSkillType> SKILL_REPLACEMENTS = {
     {AT_SKILL_ALICE_DRAINLIFE_STR, AT_SKILL_ALICE_DRAINLIFE},
     {AT_SKILL_ALICE_CHAINLIGHTNING_STR, AT_SKILL_ALICE_CHAINLIGHTNING},
     {AT_SKILL_ALICE_BERSERKER_STR, AT_SKILL_ALICE_BERSERKER},
+    {AT_SKILL_BerserkerProficiency, AT_SKILL_ALICE_BERSERKER_STR},
     {AT_SKILL_ALICE_SLEEP_STR, AT_SKILL_ALICE_SLEEP},
     {AT_SKILL_LIGHTNING_SHOCK_STR, AT_SKILL_LIGHTNING_SHOCK},
     {AT_SKILL_STRIKE_OF_DESTRUCTION_STR, AT_SKILL_STRIKE_OF_DESTRUCTION},
@@ -97,7 +99,6 @@ constexpr int ENERGY_REQ_SCALE_SUMMON_PERCENT = 3;
 CSkillManager::CSkillManager() // OK
 {
     m_bSkillAttributeRequirementsCacheDirty = true;
-    memset(m_aSkillAttributeRequirementsMet, 0, sizeof(m_aSkillAttributeRequirementsMet));
 }
 
 CSkillManager::~CSkillManager() // OK
@@ -130,7 +131,7 @@ bool CSkillManager::FindHeroSkill(ActionSkillType eSkillType)
 
 void CSkillManager::GetSkillInformation(int iType, int iLevel, wchar_t* lpszName, int* piMana, int* piDistance, int* piSkillMana)
 {
-    SKILL_ATTRIBUTE* p = &SkillAttribute[iType];
+    const SKILL_ATTRIBUTE* p = &g_SkillDatabase.Get(iType);
     if (lpszName)
     {
         wcscpy(lpszName, p->Name);
@@ -155,7 +156,7 @@ void CSkillManager::GetSkillInformation_Energy(int iType, int* piEnergy)
 {
     if (!piEnergy) return;
 
-    SKILL_ATTRIBUTE* p = &SkillAttribute[iType];
+    const SKILL_ATTRIBUTE* p = &g_SkillDatabase.Get(iType);
 
     // Skills with no energy cost in the BMD are free regardless of their
     // character-level requirement. Without this short-circuit the formula
@@ -192,7 +193,7 @@ void CSkillManager::GetSkillInformation_Energy(int iType, int* piEnergy)
 
 void CSkillManager::GetSkillInformation_Charisma(int iType, int* piCharisma)
 {
-    SKILL_ATTRIBUTE* p = &SkillAttribute[iType];
+    const SKILL_ATTRIBUTE* p = &g_SkillDatabase.Get(iType);
 
     if (piCharisma)
     {
@@ -202,7 +203,7 @@ void CSkillManager::GetSkillInformation_Charisma(int iType, int* piCharisma)
 
 void CSkillManager::GetSkillInformation_Damage(int iType, int* piDamage)
 {
-    SKILL_ATTRIBUTE* p = &SkillAttribute[iType];
+    const SKILL_ATTRIBUTE* p = &g_SkillDatabase.Get(iType);
 
     if (piDamage)
     {
@@ -212,7 +213,7 @@ void CSkillManager::GetSkillInformation_Damage(int iType, int* piDamage)
 
 float CSkillManager::GetSkillDistance(int Index, CHARACTER* c)
 {
-    auto Distance = (float)(SkillAttribute[Index].Distance);
+    auto Distance = (float)(g_SkillDatabase.Get(Index).Distance);
 
     if (c != nullptr && c->Helper.Type == MODEL_DARK_HORSE_ITEM)
     {
@@ -224,9 +225,14 @@ float CSkillManager::GetSkillDistance(int Index, CHARACTER* c)
 
 bool CSkillManager::CheckSkillDelay(int SkillIndex)
 {
+    if (SkillIndex < 0 || SkillIndex >= MAX_SKILL_SLOTS)
+    {
+        return false;
+    }
+
     int Skill = CharacterAttribute->Skill[SkillIndex];
 
-    int Delay = SkillAttribute[Skill].Delay;
+    int Delay = g_SkillDatabase.Get(Skill).Delay;
 
     if (!CheckAttack() && (
         Skill == AT_SKILL_CHAIN_DRIVE ||
@@ -260,7 +266,7 @@ void CSkillManager::CalcSkillDelay(int time)
 {
     int iSkillNumber;
     iSkillNumber = CharacterAttribute->SkillNumber + 2;
-    iSkillNumber = std::min<int>(iSkillNumber, MAX_SKILLS);
+    iSkillNumber = std::min<int>(iSkillNumber, MAX_SKILL_SLOTS);
 
     for (int i = 0; i < iSkillNumber; ++i)
     {
@@ -278,7 +284,7 @@ void CSkillManager::CalcSkillDelay(int time)
 BYTE CSkillManager::GetSkillMasteryType(ActionSkillType iType)
 {
     BYTE MasteryType = 255;
-    if (const SKILL_ATTRIBUTE* p = &SkillAttribute[iType])
+    if (const SKILL_ATTRIBUTE* p = g_SkillDatabase.Find(iType))
     {
         MasteryType = p->MasteryType;
     }
@@ -316,18 +322,14 @@ bool CSkillManager::skillVScharactorCheck(const DemendConditionInfo& basicInfo, 
 
 bool CSkillManager::AreSkillAttributeRequirementsMet(ActionSkillType skillType)
 {
-    if (skillType >= MAX_SKILLS)
-    {
-        return false;
-    }
-
     // Rebuild cache if dirty (on first call after stat/skill changes)
     if (m_bSkillAttributeRequirementsCacheDirty)
     {
         RebuildSkillAttributeRequirementsCache();
     }
 
-    return m_aSkillAttributeRequirementsMet[skillType];
+    return skillType >= 0 && skillType < static_cast<int>(m_aSkillAttributeRequirementsMet.size()) &&
+           m_aSkillAttributeRequirementsMet[skillType];
 }
 
 void CSkillManager::InvalidateSkillAttributeRequirementsCache()
@@ -358,7 +360,8 @@ void CSkillManager::RebuildSkillAttributeRequirementsCache()
     heroCharacterInfo.SkillEnergy = CharacterMachine->Character.Energy + CharacterMachine->Character.AddEnergy;
     heroCharacterInfo.SkillCharisma = CharacterMachine->Character.Charisma + CharacterMachine->Character.AddCharisma;
 
-    for (int skillType = 0; skillType < MAX_SKILLS; ++skillType)
+    m_aSkillAttributeRequirementsMet.assign(static_cast<size_t>(g_SkillDatabase.Count()), false);
+    for (int skillType = 0; skillType < g_SkillDatabase.Count(); ++skillType)
     {
         ActionSkillType baseSkill = MasterSkillToBaseSkillIndex(static_cast<ActionSkillType>(skillType));
         if (isGuardian && (baseSkill == AT_SKILL_TELEPORT_ALLY || baseSkill == AT_SKILL_TELEPORT))
@@ -368,14 +371,14 @@ void CSkillManager::RebuildSkillAttributeRequirementsCache()
         }
 
         DemendConditionInfo skillRequirements;
-        skillRequirements.SkillLevel = SkillAttribute[baseSkill].Level;
-        skillRequirements.SkillStrength = SkillAttribute[baseSkill].Strength;
-        skillRequirements.SkillDexterity = SkillAttribute[baseSkill].Dexterity;
+        skillRequirements.SkillLevel = g_SkillDatabase.Get(baseSkill).Level;
+        skillRequirements.SkillStrength = g_SkillDatabase.Get(baseSkill).Strength;
+        skillRequirements.SkillDexterity = g_SkillDatabase.Get(baseSkill).Dexterity;
         skillRequirements.SkillVitality = 0;
         int reqEnergy = 0;
         GetSkillInformation_Energy(baseSkill, &reqEnergy);
         skillRequirements.SkillEnergy = static_cast<WORD>(reqEnergy);
-        skillRequirements.SkillCharisma = SkillAttribute[baseSkill].Charisma;
+        skillRequirements.SkillCharisma = g_SkillDatabase.Get(baseSkill).Charisma;
 
         m_aSkillAttributeRequirementsMet[skillType] = (skillRequirements <= heroCharacterInfo);
     }

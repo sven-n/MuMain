@@ -85,6 +85,19 @@ The generator takes two flags:
   `char*`. Today: `Game,Dialog`. Add a new group here if it needs wide chars
   (most do; the `Editor` group is the only narrow one).
 
+## Overriding texts without editing these files
+
+A distribution or a fork can keep its own wording, or add texts of a locale, outside `src/Localization`:
+put `.resx` files with the same names in a folder and configure with
+`-DMU_LOCALIZATION_OVERLAY_DIR=<folder>`. Each file holds only the entries it changes or adds:
+
+- an entry with a key of the file of the same name replaces that text;
+- a locale file the input folder doesn't have adds the locale to the group;
+- a key the default locale doesn't have is warned about and skipped, as in the input files;
+- a group the input folder doesn't have is an error.
+
+The same checks as for the other files apply to the merged texts.
+
 ## Generated C++ API
 
 ### Per-group accessors
@@ -667,6 +680,14 @@ Buff names and descriptions are not in the `.resx` files either. They are in
 `src/bin/Data/Buffs/Buffs.json` ([buff-data.md](buff-data.md)): each buff's
 `displayName` and `description` hold the texts by language code. The game
 shows them in the UI language and falls back to English.
+
+## Skill names
+
+Skill names are in `src/bin/Data/Skills/Skills.json`
+([skill-data.md](skill-data.md)): each skill's `displayName` holds the names by
+language code (`en`, `es` and `pt`, from the original client's skill files).
+The game shows them in the UI language and falls back to English; the skill
+table is renamed when the language changes.
 
 ## Warp names
 

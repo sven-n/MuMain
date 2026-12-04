@@ -21,6 +21,7 @@ SamplerState terrainSunSampler : register(s3, space2);
 #include "scene_lighting.hlsli"
 #include "dynamic_lighting.hlsli"
 #include "clouds.hlsli"
+#include "ground_light.hlsli"
 struct FSInput
 {
     float4 pos : SV_Position;
@@ -36,10 +37,12 @@ struct FSInput
 float3 WorldDynamicLighting(float3 worldPosition)
 {
     float3 light = float3(0.0, 0.0, 0.0);
-    const uint count = min(min(dynamicWorldLightCount, dynamicLightCount), MaxDynamicLights);
+    uint lights = DynamicLightsAt(worldPosition) & FirstLights(min(dynamicWorldLightCount, dynamicLightCount));
     [loop]
-    for (uint i = 0; i < count; ++i)
+    while (lights != 0u)
     {
+        const uint i = firstbitlow(lights);
+        lights &= lights - 1u;
         const float4 positionAndRadius = dynamicLightPositionAndRadius[i];
         light += dynamicLightColor[i].rgb * PointLightFalloff(positionAndRadius.xyz - worldPosition, positionAndRadius.w);
     }
@@ -58,26 +61,24 @@ float4 main(FSInput input) : SV_Target
         groundShadowMask.Sample(groundShadowSampler, input.pos.xy / float2(maskWidth, maskHeight)).rg;
     // The sun's shadows dim the ground's own light, the point lights' shadows the point lights.
     float2 shadow = 1.0 - groundShadowOpacity * (1.0 - visibility);
-    const bool sunShadows = sunShadowParameters.x > 0.0;
-    const float sunVisible = sunShadows ? SunVisibility(input.worldPosition, float3(0.0, 0.0, 1.0)) : 1.0;
-    shadow.x *= 1.0 - sunShadowParameters.x * (1.0 - sunVisible);
-    // A cloud takes away direct sunlight only, where the sun reaches.
-    const float cloud = sunShadows ? CloudLight(input.worldPosition.xy, cloudParameters, cloudOffset.xy) : 1.0;
-    float3 ground = input.color.rgb * shadow.x;
-    if (cloud < 1.0 && lightingParameters.y > 0.0)
+    // Branches, not selects: SPIR-V's select would run the shadow lookup and the clouds without shadows too.
+    float sunVisible = 1.0;
+    float cloud = 1.0;
+    if (sunShadowParameters.x > 0.0)
     {
-        // Cell centres: the terrain's 256 cells of 100 world units (TERRAIN_SIZE, TERRAIN_SCALE).
-        const float2 cellUv = (input.worldPosition.xy / 100.0 + 0.5) / 256.0;
-        // A branch that isn't uniform: Sample's implicit derivatives are undefined here, and WGSL rejects them.
-        const float3 direct = terrainSunLight.SampleLevel(terrainSunSampler, cellUv, 0).rgb;
-        ground = max(ground - direct * sunVisible * (1.0 - cloud), 0.0);
+        sunVisible = SunVisibility(input.worldPosition, float3(0.0, 0.0, 1.0));
+        // A cloud takes away direct sunlight only, where the sun reaches.
+        cloud = CloudLight(input.worldPosition.xy, cloudParameters, cloudOffset.xy);
     }
+    shadow.x *= 1.0 - sunShadowParameters.x * (1.0 - sunVisible);
+    const float3 ground = GroundLight(input.color.rgb, shadow.x, sunVisible, cloud, input.worldPosition.xy);
     // Shade, from shadows and clouds, turns towards the sky's blue.
     const float3 skyShade = lerp(float3(1.0, 1.0, 1.0), skyFill.rgb, skyFill.w * (1.0 - sunVisible * cloud));
     // Darkening that outweighed the ground's own light takes from the point lights it was added after.
     const float3 pointLight = max(WorldDynamicLighting(input.worldPosition) * shadow.y + input.darkening, 0.0);
-    const float3 light = saturate(ground * skyShade + pointLight);
-    float4 color = float4(texel.rgb * light, texel.a * input.color.a);
+    const float3 summed = ground * skyShade + pointLight;
+    const float3 light = KeepsLightAboveOne() ? summed : saturate(summed);
+    float4 color = float4(DrawColor(TexelColor(texel.rgb) * light), texel.a * input.color.a);
     if (alphaToCoverage)
     {
         // Anti-aliased cutout, as in basic_textured.frag: coverage keeps the
@@ -88,6 +89,6 @@ float4 main(FSInput input) : SV_Target
     }
     else if (alphaDiscardEnabled && color.a <= alphaThreshold) discard;
     if (fogEnabled && sceneFogColor.w > 0.0)
-        color.rgb = lerp(color.rgb, sceneFogColor.rgb, EnhancedFogAmount(input.eyeDepth));
+        color.rgb = lerp(color.rgb, DrawFogColor(), EnhancedFogAmount(input.eyeDepth));
     return color;
 }

@@ -70,6 +70,8 @@ struct FinalPassPlan
     {
         return edgeSmoothing || upscale || sharpen;
     }
+
+    friend bool operator==(const FinalPassPlan&, const FinalPassPlan&) = default;
 };
 
 // The passes a frame takes. A scene drawn smaller than the window is upscaled and, if the player

@@ -82,6 +82,13 @@ namespace CfgKeys
     inline constexpr wchar_t CfgKeySunlight[] = L"Sunlight";
     inline constexpr wchar_t CfgKeyLightMood[] = L"LightMood";
     inline constexpr wchar_t CfgKeyPostProcessing[] = L"PostProcessing";
+    // Quality switches inside post-processing: off removes the pass whatever the look's strength.
+    inline constexpr wchar_t CfgKeyBloom[] = L"Bloom";
+    inline constexpr wchar_t CfgKeyAmbientOcclusion[] = L"AmbientOcclusion";
+    // The player's style choices (Render/PostProcessing/PlayerStyle.h), in steps; 0 leaves the look as it is.
+    inline constexpr wchar_t CfgKeyStyleBrightness[] = L"StyleBrightness";
+    inline constexpr wchar_t CfgKeyStyleWarmth[] = L"StyleWarmth";
+    inline constexpr wchar_t CfgKeyStyleContrast[] = L"StyleContrast";
     // The character realism features (smooth turning, look-at, flight feel, mount lean, foot
     // placement and the like); off moves and draws characters as before them. Both looks.
     inline constexpr wchar_t CfgKeyEnhancedMovement[] = L"EnhancedMovement";
@@ -175,6 +182,9 @@ namespace CfgDefaults
     inline constexpr bool CfgDefaultSunlight = true;
     inline constexpr bool CfgDefaultLightMood = true;
     inline constexpr bool CfgDefaultPostProcessing = true;
+    inline constexpr bool CfgDefaultBloom = true;
+    inline constexpr bool CfgDefaultAmbientOcclusion = true;
+    inline constexpr int CfgDefaultStyleStep = 0;
     inline constexpr bool CfgDefaultEnhancedMovement = false;
 
     inline constexpr bool CfgDefaultDisableEffects = false;

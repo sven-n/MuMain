@@ -19,9 +19,14 @@ public:
     // Everything, at shutdown.
     void Release();
 
-    // This frame asks for a map of ResolutionFor(`requested`) (SetSceneLighting), or for none.
+    // This frame's scene lighting asks for a map of ResolutionFor(`requested`), or for none. The map is
+    // allocated when the next frame starts (Prepare).
     void Request(Uint32 requested);
     void Cancel();
+    [[nodiscard]] bool Requested() const
+    {
+        return m_requested;
+    }
     // The size the look asks for, map or no map: choosing a size other than one that failed tries again.
     void Want(Uint32 requested);
     // The wanted size failed to allocate: the flat shadows stay until another size is wanted, or the device is rebuilt.
@@ -41,9 +46,14 @@ public:
         m_fallbackCleared = true;
     }
 
-    // Starts the frame: the map to draw into at the requested size, or null without a request (the map
-    // is then released).
-    [[nodiscard]] SDL_GPUTexture* PrepareMap();
+    // Starts the frame with a map `size` texels a side, or none (0, released). False when it could not
+    // be allocated: that size is not tried again until another one is wanted.
+    [[nodiscard]] bool Prepare(Uint32 size);
+    // The map to draw this frame's shadows into: the prepared one while the scene lighting asks for it.
+    [[nodiscard]] SDL_GPUTexture* MapToDraw() const
+    {
+        return m_requested ? m_map : nullptr;
+    }
     // The map holds this frame's shadows.
     void MarkReady()
     {

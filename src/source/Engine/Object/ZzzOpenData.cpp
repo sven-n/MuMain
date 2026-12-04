@@ -1,4 +1,7 @@
 ﻿#include "stdafx.h"
+#include "Camera/CameraManager.h"
+#include "Data/DataHandler/CameraData/PlayerZoomStorage.h"
+#include "Data/GameData/CameraData/PlayerZoom.h"
 #include "Core/Platform/Quit.h"
 #include "Core/Platform/UserFolder.h"
 #include "Core/Content/ContentStore.h"
@@ -40,7 +43,7 @@
 #include "GameLogic/Quests/QuestMng.h"
 #include "Network/Server/ServerListManager.h"
 #include "GameLogic/Social/MonkSystem.h"
-#include "Data/DataHandler/SkillData/SkillDataHandler.h"
+#include "Data/DataHandler/SkillData/SkillStorage.h"
 
 #include "Data/DataHandler/EffectData/EffectDataHandler.h"
 #include "Data/DataHandler/ModelData/ModelFileDataHandler.h"
@@ -51,6 +54,7 @@
 #include "Data/DataHandler/MonsterData/MonsterModelLoader.h"
 #include "Data/DataHandler/BuffData/BuffStorage.h"
 #include "Data/DataHandler/SkillData/MasterSkillStorage.h"
+#include "Data/DataHandler/SkillData/MasterSkillTreeStorage.h"
 #include "Data/DataHandler/MapData/MapObjectSoundStorage.h"
 #include "Data/DataHandler/MapData/WarpStorage.h"
 #include "I18N/All.h"
@@ -399,6 +403,28 @@ static void OpenBuffData()
     }
 }
 
+// Loads the camera's zoom settings (Data/Camera/PlayerZoom.json); errors stop
+// the game.
+static void OpenCameraData()
+{
+    std::string errorMessage;
+    if (!Data::CameraData::LoadPlayerZoom(errorMessage))
+    {
+        StopOnDataError("Camera data error", errorMessage);
+    }
+    CameraManager::Instance().SetZoomLocked(Data::CameraData::CurrentPlayerZoom().lockedAtStart);
+}
+
+// Loads the skill table (Data/Skills/Skills.json); errors stop the game.
+static void OpenSkillData()
+{
+    std::string errorMessage;
+    if (!Data::Skills::LoadSkills(errorMessage))
+    {
+        StopOnDataError("Skill data error", errorMessage);
+    }
+}
+
 // Loads the master skills' buff parts (Data/Skills/MasterSkills.json), after the
 // buffs and the skill data it is checked against; errors stop the game.
 static void OpenMasterSkillData()
@@ -408,6 +434,20 @@ static void OpenMasterSkillData()
     {
         StopOnDataError("Master skill data error", errorMessage);
     }
+}
+
+// Loads the master skill tree and its tooltips (Data/Skills/MasterSkillTree.json,
+// MasterSkillTooltips.json) into the master level window; errors stop the game.
+static void OpenMasterSkillTreeData()
+{
+    Data::Skills::MasterSkillTreeLoadResult tree;
+    std::string errorMessage;
+    if (!Data::Skills::LoadMasterSkillTree(tree, errorMessage))
+    {
+        StopOnDataError("Master skill tree data error", errorMessage);
+        return;
+    }
+    mu::ui::window::CMasterLevel::SetTreeData(std::move(tree.nodes), std::move(tree.tooltips));
 }
 
 // Loads the effect types (Data/Effects) and builds the effect registry from
@@ -2245,12 +2285,12 @@ static void OpenBasicDataStep9()
     OpenMonsterData();
     OpenMapData();
     OpenBuffData();
+    OpenCameraData();
 
     mu_swprintf(Text, L"Data\\Local\\%ls\\Quest_%ls.bmd", g_strSelectedML.c_str(), g_strSelectedML.c_str());
     g_csQuest.OpenQuestScript(Text);
 
-    mu_swprintf(Text, L"Data\\Local\\%ls\\Skill_%ls.bmd", g_strSelectedML.c_str(), g_strSelectedML.c_str());
-    g_SkillDataHandler.Load(Text);
+    OpenSkillData();
     OpenMasterSkillData();
 
     mu_swprintf(Text, L"Data\\Local\\%ls\\SocketItem_%ls.bmd", g_strSelectedML.c_str(), g_strSelectedML.c_str());
@@ -2270,8 +2310,7 @@ static void OpenBasicDataStep9()
 
     OpenNameFilterFile(L"Data\\Local\\FilterName.bmd");
 
-    g_pMasterLevelInterface->OpenMasterSkillTreeData(L"Data\\Local\\MasterSkillTreeData.bmd");
-    g_pMasterLevelInterface->OpenMasterSkillTooltip(L"Data\\Local\\Eng\\MasterSkillTooltip_eng.bmd");
+    OpenMasterSkillTreeData();
 }
 
 static void OpenBasicDataStep10()

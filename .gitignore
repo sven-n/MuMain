@@ -61,10 +61,11 @@ src/bin/Data/Items/**/*.tmp
 !src/bin/Data/Monsters/
 !src/bin/Data/Monsters/**
 src/bin/Data/Monsters/**/*.tmp
-# The master skills' buff parts (Data/Skills/MasterSkills.json, buffs design B18) are source-controlled; the
-# skill effects beside them (Data/Skill) are not.
+# The skill table (Data/Skills/Skills.json) and the master skills' buff parts (Data/Skills/MasterSkills.json) are
+# source-controlled; the skill effects beside them (Data/Skill) are not.
 !src/bin/Data/Skills/
 !src/bin/Data/Skills/**
+src/bin/Data/Skills/**/*.tmp
 # Effect data (JSON), e.g. the glow colors of the items.
 !src/bin/Data/Effects/
 !src/bin/Data/Effects/**
@@ -131,3 +132,6 @@ docs/reviews/
 # In-game test runner output (docs/in-game-tests.md)
 in-game-test-results/
 __pycache__/
+# Camera data (Data/Camera/PlayerZoom.json).
+!src/bin/Data/Camera/
+!src/bin/Data/Camera/**

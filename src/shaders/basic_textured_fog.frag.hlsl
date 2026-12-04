@@ -16,7 +16,9 @@ struct FSInput
 
 float4 main(FSInput input) : SV_Target
 {
-    float4 color = tex.Sample(s, input.uv) * input.color;
+    const float4 texel = tex.Sample(s, input.uv);
+    float4 color =
+        float4(DrawColor(TexelColor(texel.rgb) * PaintedColor(input.color.rgb)), texel.a * input.color.a);
     if (alphaToCoverage)
     {
         // Anti-aliased cutout, as in basic_textured.frag: coverage keeps the
@@ -27,6 +29,6 @@ float4 main(FSInput input) : SV_Target
     }
     else if (alphaDiscardEnabled && color.a <= alphaThreshold) discard;
     if (fogEnabled && sceneFogColor.w > 0.0)
-        color.rgb = lerp(color.rgb, sceneFogColor.rgb, EnhancedFogAmount(input.eyeDepth));
+        color.rgb = lerp(color.rgb, DrawFogColor(), EnhancedFogAmount(input.eyeDepth));
     return color;
 }

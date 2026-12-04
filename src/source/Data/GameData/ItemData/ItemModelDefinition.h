@@ -114,6 +114,10 @@ struct ItemMaterial
 {
     // Strength of the view-dependent highlight, 0 (none, the default) to 1.
     double specular = 0.0;
+    // glTF's metallic-roughness values, 0 to 1, for a surface shading that uses them (FrameExtension's
+    // AdjustSurfaceMaterial); the built-in shading reads only `specular`. Nothing: the shading's own default.
+    std::optional<double> roughness;
+    std::optional<double> metallic;
 
     bool operator==(const ItemMaterial&) const = default;
 };

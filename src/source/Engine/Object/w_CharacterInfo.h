@@ -118,6 +118,8 @@ public:
     // A new character in this slot (Initialize, CreateCharacterPointer): none of the last one's movement state, its
     // turn or the lean, bank, bow and hover it added, so nothing of it stays as a tilt. Facing Object.Angle[2].
     void ResetMovement();
+    // No attack, skill or cast in progress: the combat state Initialize starts a character with.
+    void ResetCombatState();
     void            ClearDisplayName();
     void			Destroy();
     void			InitPetInfo(int iPetType);
@@ -176,6 +178,8 @@ public:
     BYTE        TargetAngle;
     float        Dead; // Number of reference frames after death
     WORD		Skill;
+    // The last Summoner curse skill this character cast; its cast lights keep drawing it after `Skill` is cleared.
+    WORD CastEffectSkill;
     BYTE        SwordCount;
     // The attacks a monster's rotation (its attacks' `otherwise`, Q-MN69)
     // played since the monster was created.

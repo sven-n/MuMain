@@ -260,6 +260,10 @@ static void UpdateUIAndInput()
         g_pPartyManager->Update();
         g_pNewUISystem->Update();
     }
+    // The party list's update clears which character each member is (Party[].index) after the
+    // picking found them this frame; find them again so the HP bars over their heads and the
+    // nearby-member buff values see them.
+    g_pPartyManager->SearchPartyMember();
 
     if (MouseLButton == true &&
         false == g_pNewUISystem->CheckMouseUse() &&

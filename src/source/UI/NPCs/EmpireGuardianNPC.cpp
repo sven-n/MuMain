@@ -150,6 +150,9 @@ void CEmpireGuardianNPC::OpenningProcess()
 
 void CEmpireGuardianNPC::ClosingProcess()
 {
+    // Jerint opened a dialog on the server; until it hears the dialog closed, it refuses the use of every item
+    // (potions included) and other NPCs.
+    SocketClient->ToGameServer()->SendCloseNpcRequest();
 }
 
 // Into the theme's .entry-item-box (the original's 20x27 centred at y 50 + 70).

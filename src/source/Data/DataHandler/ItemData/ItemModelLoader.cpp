@@ -137,7 +137,12 @@ void CheckModel(int itemType, const ItemModelDefinition& model, const LookNames&
 // that uses the data of a shared model.
 void ApplyMaterial(int itemType, const ItemModelDefinition& model)
 {
-    Models[ToModelSlot(itemType)].SpecularStrength = static_cast<float>(model.material.specular);
+    BMD& bmd = Models[ToModelSlot(itemType)];
+    bmd.SpecularStrength = static_cast<float>(model.material.specular);
+    const auto toFloat = [](const std::optional<double>& value)
+    { return value ? std::optional<float>(static_cast<float>(*value)) : std::nullopt; };
+    bmd.Roughness = toFloat(model.material.roughness);
+    bmd.Metallic = toFloat(model.material.metallic);
 }
 
 // Opens the .bmd file into the slot; whether it was opened.
@@ -289,6 +294,8 @@ void SwapOpenedModels(int firstItemType, int secondItemType)
     gLoadData.SwapModels(firstSlot, secondSlot);
     // The material values are the model's (ApplyMaterial), so they move with it.
     std::swap(Models[firstSlot].SpecularStrength, Models[secondSlot].SpecularStrength);
+    std::swap(Models[firstSlot].Roughness, Models[secondSlot].Roughness);
+    std::swap(Models[firstSlot].Metallic, Models[secondSlot].Metallic);
 }
 
 std::vector<ItemModelProblem> ReopenModels(std::span<const int> itemTypes, const LookNames& lookNames)

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Core/Globals/_define.h"
+#include "Data/GameData/Common/DataJson.h"
 #include "Data/GameData/Common/LocalizedString.h"
 #include "Data/GameData/ItemData/ItemDataIssue.h"
 #include "Data/GameData/ItemData/ItemType.h"
@@ -25,7 +26,11 @@
 // and report their problems as ItemDataIssue.
 namespace Data::Items::Json
 {
-using OrderedJson = nlohmann::ordered_json;
+using Data::Json::KeySet;
+using Data::Json::OrderedJson;
+using Data::Json::ReadWholeNumber;
+using Data::Json::ReadWholeNumberInRange;
+using Data::Json::WarnAboutUnknownKeys;
 
 constexpr int Indent = 2;
 
@@ -35,11 +40,6 @@ constexpr const char* FormatVersion = "formatVersion";
 constexpr const char* Group = "group";
 constexpr const char* Number = "number";
 } // namespace Keys
-
-// Reads a whole number without narrowing it, so a huge value cannot wrap
-// around to a valid one. False when it is not a whole number or does not
-// fit in a long long.
-bool ReadWholeNumber(const OrderedJson& json, long long& number);
 
 void AddFileIssue(std::vector<ItemDataIssue>& issues, const std::string& source, int group, const std::string& field,
                   const std::string& message);
@@ -77,22 +77,6 @@ template <typename TAddIssue> bool ReadNumber(const OrderedJson& json, int& numb
 
 // Names in the data (e.g. glow colors) have only letters and digits.
 bool IsName(std::string_view text);
-
-// Reads a whole number from `minimum` to `maximum` into `value`. Anything else is a problem, added with
-// addFatal(field, message); then false is returned.
-template <typename TAddFatal>
-bool ReadWholeNumberInRange(const OrderedJson& json, const std::string& field, int minimum, int maximum, int& value,
-                            TAddFatal&& addFatal)
-{
-    long long number = 0;
-    if (!json.is_number_integer() || !ReadWholeNumber(json, number) || number < minimum || number > maximum)
-    {
-        addFatal(field, "must be a whole number from " + std::to_string(minimum) + " to " + std::to_string(maximum));
-        return false;
-    }
-    value = static_cast<int>(number);
-    return true;
-}
 
 // Reads the field `key` of an object, a name of letters and digits (IsName), into `name`. A missing one or anything
 // else is a problem, added with addFatal(field + "." + key, message); then false is returned.
@@ -153,23 +137,6 @@ bool ReadLocalizedString(const OrderedJson& json, const std::string& field, Loca
         text.Set(locale, entry.get<std::string>());
     }
     return valid;
-}
-
-using KeySet = std::set<std::string, std::less<>>;
-
-// Warns about each field of `json` that is not in knownKeys, with
-// addWarning(prefix + field, message).
-template <typename TAddWarning>
-void WarnAboutUnknownKeys(const OrderedJson& json, const KeySet& knownKeys, const std::string& prefix,
-                          TAddWarning&& addWarning)
-{
-    for (const auto& [key, value] : json.items())
-    {
-        if (!knownKeys.contains(key))
-        {
-            addWarning(prefix + key, "unknown field, ignored");
-        }
-    }
 }
 
 // A value for each item level 0 to 15: one number when all are the same, else the list.

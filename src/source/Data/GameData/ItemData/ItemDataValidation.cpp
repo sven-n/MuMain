@@ -11,6 +11,7 @@
 #include "ItemType.h"
 #include "PartModelSlots.h"
 #include "Core/Text/Utf8.h"
+#include "Data/GameData/SkillData/SkillNumber.h"
 
 #include <algorithm>
 #include <iterator>
@@ -226,6 +227,18 @@ void ValidateExcellentBonus(const ItemDefinition& definition, std::vector<ItemDa
     }
 }
 
+// An item holds at most MAX_SOCKETS seed spheres (ITEM::SocketSeedID).
+void ValidateMaximumSockets(const ItemDefinition& definition, std::vector<ItemDataIssue>& issues)
+{
+    if (definition.maximumSockets > MAX_SOCKETS)
+    {
+        AddIssue(issues, ItemDataIssueSeverity::Error, definition,
+                 std::to_string(definition.maximumSockets) + " sockets, more than an item holds (" +
+                     std::to_string(MAX_SOCKETS) + ")",
+                 "maximumSockets");
+    }
+}
+
 // attackType picks the item's ancient bonus definition (AncientBonusNames, 1 to 4) until the item sets link one.
 void ValidateAttackType(const ItemDefinition& definition, std::vector<ItemDataIssue>& issues)
 {
@@ -426,6 +439,7 @@ void ValidateItems(std::span<const ItemDefinition> items, std::vector<ItemDataIs
         ValidatePetStats(definition, issues);
         ValidateClassRequirements(definition, issues);
         ValidateExcellentBonus(definition, issues);
+        ValidateMaximumSockets(definition, issues);
         ValidateExcellentRaisesLevel(definition, issues);
         ValidateAttackType(definition, issues);
         ValidateRequirementsByLevel(definition, issues);
@@ -544,8 +558,8 @@ void ValidateDescriptionPlaceholders(std::span<const ItemDefinition> items, cons
                                  "\"" + value +
                                      "\" names no skill or monster: \"skillMana:\" and \"skillName:\" "
                                      "take a skill's number below " +
-                                     std::to_string(MAX_SKILLS) + ", \"monsterName:\" a monster's below " +
-                                     std::to_string(MAX_MONSTER));
+                                     std::to_string(Skills::MaxSkillNumber + 1) +
+                                     ", \"monsterName:\" a monster's below " + std::to_string(MAX_MONSTER));
                     }
                 }
                 else if (!isValue(value))

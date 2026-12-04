@@ -117,6 +117,7 @@ TEST_CASE("Data Checks: a click on a file area's problem opens its window, the m
         {MuEditor::DataChecks::CreateItemOptionCheckArea(), &ToolWindows::itemOptions, I18N::Editor::ItemOptions},
         // No tool edits the buffs yet.
         {MuEditor::DataChecks::CreateBuffCheckArea(), nullptr, I18N::Editor::Buffs},
+        {MuEditor::DataChecks::CreateSkillCheckArea(), &ToolWindows::skillEditor, I18N::Editor::Skills},
     };
     for (Case& each : cases)
     {

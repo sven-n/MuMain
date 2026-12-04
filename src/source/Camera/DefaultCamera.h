@@ -92,6 +92,7 @@ private:
     // These are direct copies of the static functions from CameraUtility.cpp
     // We're NOT refactoring them yet - just moving them as-is
     void CalculateCameraViewFar();
+    void ScaleSceneWithZoom();
     void AdjustHeroHeight();
     void CalculateCameraPosition();
     void SetCameraAngle();

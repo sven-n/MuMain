@@ -4,6 +4,7 @@
 
 #include "ClientDataScope.h"
 #include "HeroScope.h"
+#include "SkillTableScope.h"
 #include "TooltipDataScope.h"
 
 #include "Core/Utilities/StringUtils.h"
@@ -21,6 +22,7 @@
 #include "UI/Core/UIManager.h"
 #include "UI/Inventory/UIJewelHarmony.h"
 #include "UI/Inventory/ItemMng.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 
 #include <algorithm>
 #include <cwctype>
@@ -248,7 +250,7 @@ TEST_CASE("The hero's own mastered buff adds its master skill's value to the cri
     hero.HeroCharacter().Object.m_BuffMap.RegisterBuff(EFFECT_MAGIC_CIRCLE_ENHANCED);
     CHECK(GetHeroCriticalDamageRate().buffSkill == AT_SKILL_UNDEFINED);
 
-    hero.Hero().MasterSkillInfo[AT_SKILL_EXPANSION_OF_WIZARDRY_MASTERY] = CSkillTreeInfo(20, 9.016f, 9.4f);
+    hero.MasterSkills().Set(AT_SKILL_EXPANSION_OF_WIZARDRY_MASTERY, CSkillTreeInfo(20, 9.016f, 9.4f));
     CriticalDamageRate rate = GetHeroCriticalDamageRate();
     CHECK(rate.buffSkill == AT_SKILL_EXPANSION_OF_WIZARDRY_MASTERY);
     CHECK(rate.buff == doctest::Approx(9.016f));
@@ -260,7 +262,7 @@ TEST_CASE("The hero's own mastered buff adds its master skill's value to the cri
 
     // The Dark Lord's Critical Damage Increase with its third power-up.
     hero.HeroCharacter().Object.m_BuffMap.RegisterBuff(EFFECT_GREATER_CRITICAL_DAMAGE_MASTERED);
-    hero.Hero().MasterSkillInfo[AT_SKILL_ADD_CRITICAL_STR3] = CSkillTreeInfo(1, 1.806f, 2.1f);
+    hero.MasterSkills().Set(AT_SKILL_ADD_CRITICAL_STR3, CSkillTreeInfo(1, 1.806f, 2.1f));
     rate = GetHeroCriticalDamageRate();
     CHECK(rate.buffSkill == AT_SKILL_ADD_CRITICAL_STR3);
     CHECK(rate.Buff() == 2);
@@ -306,7 +308,8 @@ TEST_CASE("The character window's critical damage rate line and its hint [data][
     CHECK(line.text == "Critical damage rate: 33% (+9%)");
     CHECK(line.source == "buffed");
 
-    const std::string buffName = StringUtils::WideToNarrow(SkillAttribute[AT_SKILL_EXPANSION_OF_WIZARDRY_MASTERY].Name);
+    const std::string buffName =
+        StringUtils::WideToNarrow(g_SkillDatabase.GetRows()[AT_SKILL_EXPANSION_OF_WIZARDRY_MASTERY].Name);
     REQUIRE_FALSE(buffName.empty());
     const std::vector<UI::RmlBridge::Tooltip::Line> hint = UI::Character::BuildCriticalDamageRateHint(rate);
     CHECK(Texts(hint) == std::vector<std::string>{"Critical damage rate",
@@ -327,12 +330,12 @@ TEST_CASE("The character window's critical damage rate line and its hint [data][
                                    "Scroll of Battle: +20%", "Total: 62%"});
 
     // A missing name shows the skill's number or the item's group and number, so the parts stay apart.
-    const wchar_t skillName = SkillAttribute[AT_SKILL_EXPANSION_OF_WIZARDRY_MASTERY].Name[0];
+    const wchar_t skillName = g_SkillDatabase.GetRows()[AT_SKILL_EXPANSION_OF_WIZARDRY_MASTERY].Name[0];
     const wchar_t scrollName = ItemAttribute[ITEM_SCROLL_OF_BATTLE].Name[0];
-    SkillAttribute[AT_SKILL_EXPANSION_OF_WIZARDRY_MASTERY].Name[0] = L'\0';
+    g_SkillDatabase.GetRows()[AT_SKILL_EXPANSION_OF_WIZARDRY_MASTERY].Name[0] = L'\0';
     ItemAttribute[ITEM_SCROLL_OF_BATTLE].Name[0] = L'\0';
     const std::vector<std::string> unnamed = Texts(UI::Character::BuildCriticalDamageRateHint(rate));
-    SkillAttribute[AT_SKILL_EXPANSION_OF_WIZARDRY_MASTERY].Name[0] = skillName;
+    g_SkillDatabase.GetRows()[AT_SKILL_EXPANSION_OF_WIZARDRY_MASTERY].Name[0] = skillName;
     ItemAttribute[ITEM_SCROLL_OF_BATTLE].Name[0] = scrollName;
     CHECK(unnamed[4] == "#383: +9%");
     CHECK(unnamed[5] == "14/97: +20%");
@@ -456,6 +459,8 @@ TEST_CASE("A staff's harmony option adds critical damage like a weapon's [data][
 // value. Only the hero's own buff counts: a party member's adds what that member's stats give.
 TEST_CASE("The hero's own Increase Critical Damage adds to every critical hit [data][items]")
 {
+    // The master skill levels hold a level for the skills of the skill table.
+    SkillTableScope skills;
     EquipmentScope equipment;
     HeroScope& hero = equipment.Hero();
     hero.Hero().Class = CLASS_DARK_LORD;
@@ -472,7 +477,7 @@ TEST_CASE("The hero's own Increase Critical Damage adds to every critical hit [d
     CHECK(bonus.Buff() == 146);
     CHECK(bonus.Total() == 146);
 
-    hero.Hero().MasterSkillInfo[AT_SKILL_ADD_CRITICAL_STR1] = CSkillTreeInfo(1, 5.5f, 6.f);
+    hero.MasterSkills().Set(AT_SKILL_ADD_CRITICAL_STR1, CSkillTreeInfo(1, 5.5f, 6.f));
     CHECK(GetHeroCriticalDamageBonus().Buff() == 152);
 
     hero.HeroCharacter().Object.m_BuffMap.UnRegisterBuff(eBuff_AddCriticalDamage);
@@ -494,7 +499,7 @@ TEST_CASE("The character window's damage line hint [data][items]")
 
     bonus.buffSkill = AT_SKILL_ADD_CRITICAL;
     bonus.buff = 146.67f;
-    const std::string buffName = StringUtils::WideToNarrow(SkillAttribute[AT_SKILL_ADD_CRITICAL].Name);
+    const std::string buffName = StringUtils::WideToNarrow(g_SkillDatabase.GetRows()[AT_SKILL_ADD_CRITICAL].Name);
     REQUIRE_FALSE(buffName.empty());
     std::vector<UI::RmlBridge::Tooltip::Line> hint = UI::Character::BuildDamageHint(range, bonus, 0);
     CHECK(Texts(hint) == std::vector<std::string>{"Damage", "Normal hit: 1909~2575", "Critical hit: 2721",
@@ -562,7 +567,7 @@ TEST_CASE("The critical hit texts are built again only when what they show chang
     parts.rate.buffSkill = AT_SKILL_EXPANSION_OF_WIZARDRY_MASTERY;
     parts.rate.buff = 9.f;
     CHECK(texts.Update(parts));
-    wchar_t& skillName = SkillAttribute[AT_SKILL_EXPANSION_OF_WIZARDRY_MASTERY].Name[0];
+    wchar_t& skillName = g_SkillDatabase.GetRows()[AT_SKILL_EXPANSION_OF_WIZARDRY_MASTERY].Name[0];
     const wchar_t skillLetter = skillName;
     skillName = L'X';
     CHECK(texts.Update(parts));

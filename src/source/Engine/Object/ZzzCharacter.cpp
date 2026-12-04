@@ -7,11 +7,13 @@
 
 #include "stdafx.h"
 #include "Render/Effects/AuraJointLifecycle.h"
+#include "Core/Content/ContentAudit.h"
 #include "Core/Utilities/Random.h"
 #include <execution>
 #include <optional>
 #include <algorithm>
 #include <span>
+#include <memory>
 #include "Render/Drawing/LegacyCalls.h"
 #include "UI/Chat/Chat.h"
 #include "Core/Globals/_enum.h"
@@ -52,6 +54,8 @@
 #include "Engine/Object/ZzzOpenData.h"
 #include "GameLogic/Monsters/MonsterSetupApply.h"
 #include "GameLogic/Monsters/UnknownMonsters.h"
+#include "GameLogic/Monsters/MonsterPacks.h"
+#include "Data/DataHandler/MonsterData/MonsterModelLoader.h"
 #include "World/GameMaps/MonsterSpawnWorld.h"
 #include "Scenes/SceneCore.h"
 #include "Scenes/MainScene.h"
@@ -215,6 +219,7 @@ namespace
 #include "UI/Core/WindowSystem.h"
 #include "Render/Lighting/LightMoodSetting.h"
 #include "Render/Effects/EffectDraw.h"
+#include "Render/Effects/SummonerCastEffects.h"
 
 CHARACTER* CharactersClient;
 CHARACTER CharacterView;
@@ -4058,6 +4063,8 @@ void PlayUntargetedAttackHitSound(CHARACTER* attacker, OBJECT* object)
 
 void MoveCharacter(CHARACTER* c, OBJECT* o)
 {
+    // Before combat below clears Skill, and whether or not the character is drawn this frame.
+    Render::Effects::SummonerCastEffects::LatchCastSkill(*c);
     std::optional<Audio::ScopedSoundPlace> place;
     Audio::PlaceCharacter(place, *c);
     if (o->Type == MODEL_WARCRAFT)
@@ -4732,6 +4739,7 @@ void MoveCharacter(CHARACTER* c, OBJECT* o)
             break;
         case AT_SKILL_ALICE_BERSERKER:
         case AT_SKILL_ALICE_BERSERKER_STR:
+        case AT_SKILL_BerserkerProficiency:
             Vector(1.0f, 0.1f, 0.2f, Light);
             CreateEffect(BITMAP_MAGIC + 1, o->Position, o->Angle, Light, 11, o);
             CreateEffect(MODEL_ALICE_BUFFSKILL_EFFECT, o->Position, o->Angle, Light, 0, o);
@@ -9561,6 +9569,27 @@ void UpdatePlayerBodyParts(CHARACTER* c)
     }
 }
 
+bool CreateMagicSkeletonCloth(OBJECT* o)
+{
+    constexpr int MeshIndex = 2;
+    constexpr int BoneIndex = 18;
+    if (!CPhysicsClothMesh::CanCreate(o->Type, MeshIndex))
+    {
+        static bool reported = false;
+        if (!reported)
+            g_ErrorReport.Write(L"Magic Skeleton cloth creation failed: model=%d\r\n", o->Type);
+        reported = true;
+        return false;
+    }
+    auto cloth = std::make_unique<CPhysicsClothMesh[]>(1);
+    cloth[0].Create(o, MeshIndex, BoneIndex, PCT_HEAVY);
+    cloth[0].AddCollisionSphere(0.0f, 0.0f, 0.0f, 50.0f, BoneIndex);
+    cloth[0].AddCollisionSphere(0.0f, -20.0f, 0.0f, 30.0f, BoneIndex);
+    o->m_pCloth = cloth.release();
+    o->m_byNumCloth = 1;
+    return true;
+}
+
 // Creates, simulates and drops a character's cloth, under the conditions its draw renders it.
 void UpdateCharacterCloth(CHARACTER* c)
 {
@@ -9573,18 +9602,13 @@ void UpdateCharacterCloth(CHARACTER* c)
         monster == MONSTER_MAGIC_SKELETON_5 || monster == MONSTER_MAGIC_SKELETON_6 ||
         monster == MONSTER_MAGIC_SKELETON_7)
     {
-        if (!o->m_pCloth)
+        // Cloth reads skinned vertices during update, before this model's first draw.
+        // Refresh them for this instance every tick: fixed vertices read them too.
+        SkinObjectMeshes(o, &Models[o->Type], true);
+        if (o->m_pCloth || CreateMagicSkeletonCloth(o))
         {
-            auto* pCloth = new CPhysicsClothMesh[1];
-            pCloth[0].Create(o, 2, 18, PCT_HEAVY);
-            pCloth[0].AddCollisionSphere(0.0f, 0.0f, 0.0f, 50.0f, 18);
-            pCloth[0].AddCollisionSphere(0.0f, -20.0f, 0.0f, 30.0f, 18);
-            o->m_pCloth = (void*)pCloth;
-            o->m_byNumCloth = 1;
-        }
-        if (!((CPhysicsCloth*)o->m_pCloth)[0].Move2(0.005f, 5))
-        {
-            DeleteCloth(c, o);
+            if (!((CPhysicsCloth*)o->m_pCloth)[0].Move2(0.005f, 5))
+                DeleteCloth(c, o);
         }
     }
     else if (c->MonsterIndex == MONSTER_MEGA_CRUST || c->MonsterIndex == MONSTER_ALPHA_CRUST ||
@@ -10888,137 +10912,7 @@ void UpdatePlayerEffects(CHARACTER* c, OBJECT* o, BMD* b)
     }
     else if (o->CurrentAction >= PLAYER_SKILL_SLEEP && o->CurrentAction <= PLAYER_SKILL_SLEEP_FENRIR)
     {
-        auto iSkillType = CharacterAttribute->Skill[Hero->CurrentSkill];
-
-        vec3_t vLight, vRelativePos, vWorldPos;
-        Vector(1.0f, 1.0f, 1.0f, vLight);
-        Vector(0.f, 0.f, 0.f, vRelativePos);
-        Vector(0.f, 0.f, 0.f, vWorldPos);
-        b->TransformPosition(o->BoneTransform[37], vRelativePos, vWorldPos, true); // "Bip01 L Hand"
-
-        float fRot = (WorldTime * 0.0006f) * 360.0f;
-
-        // shiny
-        if (iSkillType == AT_SKILL_ALICE_SLEEP || iSkillType == AT_SKILL_ALICE_SLEEP_STR)
-        {
-            Vector(0.5f, 0.2f, 0.8f, vLight);
-        }
-        else if (iSkillType == AT_SKILL_ALICE_BLIND)
-        {
-            Vector(1.0f, 1.0f, 1.0f, vLight);
-        }
-        else if (iSkillType == AT_SKILL_ALICE_THORNS)
-        {
-            Vector(0.8f, 0.5f, 0.2f, vLight);
-        }
-        else if (iSkillType == AT_SKILL_ALICE_BERSERKER || iSkillType == AT_SKILL_ALICE_BERSERKER_STR)
-        {
-            Vector(1.0f, 0.1f, 0.2f, vLight);
-        }
-        else if (iSkillType == AT_SKILL_ALICE_WEAKNESS)
-        {
-            Vector(0.8f, 0.1f, 0.1f, vLight);
-        }
-        else if (iSkillType == AT_SKILL_ALICE_ENERVATION)
-        {
-            VectorCopy(Render::Effects::StatDownDebuffLights::DefenseDownColor, vLight);
-        }
-
-        if (iSkillType == AT_SKILL_ALICE_SLEEP || iSkillType == AT_SKILL_ALICE_SLEEP_STR ||
-            iSkillType == AT_SKILL_ALICE_THORNS || iSkillType == AT_SKILL_ALICE_BERSERKER ||
-            iSkillType == AT_SKILL_ALICE_BERSERKER_STR || iSkillType == AT_SKILL_ALICE_WEAKNESS ||
-            iSkillType == AT_SKILL_ALICE_ENERVATION)
-        {
-            CreateSprite(BITMAP_SHINY + 5, vWorldPos, 1.0f, vLight, o, fRot);
-            CreateSprite(BITMAP_SHINY + 5, vWorldPos, 0.7f, vLight, o, -fRot);
-        }
-        else if (iSkillType == AT_SKILL_ALICE_BLIND)
-        {
-            CreateSprite(BITMAP_SHINY + 5, vWorldPos, 1.0f, vLight, o, fRot, 1);
-            CreateSprite(BITMAP_SHINY + 5, vWorldPos, 0.7f, vLight, o, -fRot, 1);
-        }
-
-        // pin_light
-        if (iSkillType == AT_SKILL_ALICE_SLEEP || iSkillType == AT_SKILL_ALICE_SLEEP_STR)
-        {
-            Vector(0.7f, 0.0f, 0.8f, vLight);
-        }
-        else if (iSkillType == AT_SKILL_ALICE_BLIND)
-        {
-            Vector(1.0f, 1.0f, 1.0f, vLight);
-        }
-        else if (iSkillType == AT_SKILL_ALICE_THORNS)
-        {
-            Vector(0.8f, 0.5f, 0.2f, vLight);
-        }
-        else if (iSkillType == AT_SKILL_ALICE_BERSERKER || iSkillType == AT_SKILL_ALICE_BERSERKER_STR)
-        {
-            Vector(1.0f, 0.1f, 0.2f, vLight);
-        }
-        else if (iSkillType == AT_SKILL_ALICE_WEAKNESS)
-        {
-            Vector(0.8f, 0.1f, 0.1f, vLight);
-        }
-        else if (iSkillType == AT_SKILL_ALICE_ENERVATION)
-        {
-            VectorCopy(Render::Effects::StatDownDebuffLights::DefenseDownColor, vLight);
-        }
-
-        if (iSkillType == AT_SKILL_ALICE_SLEEP || iSkillType == AT_SKILL_ALICE_SLEEP_STR ||
-            iSkillType == AT_SKILL_ALICE_THORNS || iSkillType == AT_SKILL_ALICE_BERSERKER ||
-            iSkillType == AT_SKILL_ALICE_BERSERKER_STR || iSkillType == AT_SKILL_ALICE_WEAKNESS ||
-            iSkillType == AT_SKILL_ALICE_ENERVATION)
-        {
-            CreateSprite(BITMAP_PIN_LIGHT, vWorldPos, 1.7f, vLight, o, (float)(Random::Rand() % 360));
-            CreateSprite(BITMAP_PIN_LIGHT, vWorldPos, 1.5f, vLight, o, (float)(Random::Rand() % 360));
-        }
-        else if (iSkillType == AT_SKILL_ALICE_BLIND)
-        {
-            CreateSprite(BITMAP_PIN_LIGHT, vWorldPos, 1.7f, vLight, o, (float)(Random::Rand() % 360), 1);
-            CreateSprite(BITMAP_PIN_LIGHT, vWorldPos, 1.5f, vLight, o, (float)(Random::Rand() % 360), 1);
-        }
-
-        // cra04, clud64
-        if (iSkillType == AT_SKILL_ALICE_SLEEP || iSkillType == AT_SKILL_ALICE_SLEEP_STR)
-        {
-            Vector(0.6f, 0.1f, 0.8f, vLight);
-        }
-        else if (iSkillType == AT_SKILL_ALICE_BLIND)
-        {
-            Vector(1.0f, 1.0f, 1.0f, vLight);
-        }
-        else if (iSkillType == AT_SKILL_ALICE_THORNS)
-        {
-            Vector(0.8f, 0.5f, 0.2f, vLight);
-        }
-        else if (iSkillType == AT_SKILL_ALICE_BERSERKER || iSkillType == AT_SKILL_ALICE_BERSERKER_STR)
-        {
-            Vector(1.0f, 0.1f, 0.2f, vLight);
-        }
-        else if (iSkillType == AT_SKILL_ALICE_WEAKNESS)
-        {
-            Vector(0.8f, 0.1f, 0.1f, vLight);
-        }
-        else if (iSkillType == AT_SKILL_ALICE_ENERVATION)
-        {
-            VectorCopy(Render::Effects::StatDownDebuffLights::DefenseDownColor, vLight);
-        }
-        if (rand_fps_check(1))
-        {
-            if (iSkillType == AT_SKILL_ALICE_SLEEP || iSkillType == AT_SKILL_ALICE_SLEEP_STR ||
-                iSkillType == AT_SKILL_ALICE_THORNS || iSkillType == AT_SKILL_ALICE_BERSERKER ||
-                iSkillType == AT_SKILL_ALICE_BERSERKER_STR || iSkillType == AT_SKILL_ALICE_WEAKNESS ||
-                iSkillType == AT_SKILL_ALICE_ENERVATION)
-            {
-                CreateParticle(BITMAP_LIGHT + 2, vWorldPos, o->Angle, vLight, 0, 1.0f);
-                CreateParticle(BITMAP_CLUD64, vWorldPos, o->Angle, vLight, 3, 0.5f);
-            }
-            else if (iSkillType == AT_SKILL_ALICE_BLIND)
-            {
-                CreateParticle(BITMAP_LIGHT + 2, vWorldPos, o->Angle, vLight, 4, 1.0f);
-                CreateParticle(BITMAP_CLUD64, vWorldPos, o->Angle, vLight, 5, 0.5f);
-            }
-        }
+        Render::Effects::SummonerCastEffects::Create(*c, *b);
     }
     // ChainLighting
     else if (o->CurrentAction == PLAYER_SKILL_CHAIN_LIGHTNING)
@@ -12557,6 +12451,7 @@ namespace
 void ResetCharacterAttackState(CHARACTER* character)
 {
     character->Skill = 0;
+    character->CastEffectSkill = 0;
     character->AttackTime = 0;
     character->LastAttackEffectTime = -1;
     character->TargetCharacter = -1;
@@ -13696,7 +13591,7 @@ void ReadEquipmentExtended(int Key, BYTE flags, BYTE* Equipment, CHARACTER* pCha
         
         if (Equipment[offset] != 0xFF && Equipment[offset + 1] != 0xFF)
         {
-            short number = Equipment[offset + 1] + ((Equipment[offset] & 0xF) << 4);
+            short number = Equipment[offset + 1] + ((Equipment[offset] & 0xF) << 8);
             BYTE group = (Equipment[offset] & 0xF0) >> 4;
             if (number > MAX_ITEM_INDEX)
             {
@@ -13822,6 +13717,15 @@ void Setting_Monster(CHARACTER* c, EMonsterType Type)
 
 CHARACTER* CreateMonster(EMonsterType Type, int PositionX, int PositionY, int Key)
 {
+    Content::Audit::NoteMonster(static_cast<int>(Type));
+    // Where the monster's files arrive after start-up and are not here yet, a stand-in stands for it; the pump of
+    // the packs makes the monster again, in place, when they are.
+    if (!GameLogic::Monsters::Packs::ReadyToCreate(static_cast<int>(Type), Key))
+    {
+        CHARACTER* standIn = GameLogic::Monsters::Unknown::CreateStandIn(PositionX, PositionY, Key);
+        Setting_Monster(standIn, Type);
+        return standIn;
+    }
     // A monster comes from its entry in the monster data (MN4), on every map.
     Data::Monsters::UnknownReason why = Data::Monsters::UnknownReason::NoEntry;
     if (const Data::Monsters::MonsterDefinition* entry = g_MonsterDatabase.Find(Type))
@@ -13840,6 +13744,28 @@ CHARACTER* CreateMonster(EMonsterType Type, int PositionX, int PositionY, int Ke
     CHARACTER* c = GameLogic::Monsters::Unknown::Create(Type, why, PositionX, PositionY, Key);
     Setting_Monster(c, Type);
     return c;
+}
+
+void RemakeMonstersWhoseFilesArrived()
+{
+    GameLogic::Monsters::Packs::Pump(
+        [](const GameLogic::Monsters::Packs::Waiting& monster)
+        {
+            const CHARACTER* standIn = FindCharacterByKey(monster.key);
+            // The slot may hold another monster by now: that one is not remade.
+            if (standIn != nullptr && standIn->MonsterIndex == monster.number)
+            {
+                // A model whose file was missing before the pack came is tried again.
+                Data::Monsters::ModelLoader::ForgetMissingFiles();
+                if (monster.respawn)
+                {
+                    monster.respawn(*standIn);
+                    return;
+                }
+                CreateMonster(static_cast<EMonsterType>(monster.number), standIn->PositionX, standIn->PositionY,
+                              monster.key);
+            }
+        });
 }
 
 CHARACTER* CreateHero(int Index, CLASS_TYPE Class, int Skin, float x, float y, float Rotate)
@@ -13940,7 +13866,8 @@ bool AreWeaponsOnBack(const CHARACTER* c, const OBJECT* o)
     {
         bBindBack = true;
     }
-    if (o->CurrentAction >= PLAYER_GREETING1 && o->CurrentAction <= PLAYER_SALUTE1)
+    if ((o->CurrentAction >= PLAYER_GREETING1 && o->CurrentAction <= PLAYER_SALUTE1) ||
+        o->CurrentAction == PLAYER_POINT_DANCE)
     {
         bBindBack = true;
     }

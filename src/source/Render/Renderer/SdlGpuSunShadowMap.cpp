@@ -81,22 +81,27 @@ SDL_GPUTexture* SdlGpuSunShadowMap::FallbackToClear() const
     return m_fallbackCleared ? nullptr : m_fallback;
 }
 
-SDL_GPUTexture* SdlGpuSunShadowMap::PrepareMap()
+bool SdlGpuSunShadowMap::Prepare(Uint32 size)
 {
     m_ready = false;
-    if (!m_requested)
+    if (size == 0u)
     {
         ReleaseMap();
-        return nullptr;
+        return true;
     }
-    if (m_mapSize != m_resolution)
+    if (m_mapSize == size)
     {
-        ReleaseMap();
-        m_map = CreateDepth(m_resolution);
-        m_mapSize = m_map ? m_resolution : 0u;
-        m_failedSize = m_map ? 0u : m_resolution;
+        return true;
     }
-    return m_map;
+    ReleaseMap();
+    if (m_failedSize == size)
+    {
+        return false;
+    }
+    m_map = CreateDepth(size);
+    m_mapSize = m_map ? size : 0u;
+    m_failedSize = m_map ? 0u : size;
+    return m_map != nullptr;
 }
 
 SDL_GPUTexture* SdlGpuSunShadowMap::CreateDepth(Uint32 size) const

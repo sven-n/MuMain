@@ -13,6 +13,7 @@
 #include "UI/RmlBridge/RmlSyncField.h"
 #include "UI/RmlBridge/RmlTheme.h"
 #include "UI/Social/SocialWindowBase.h"
+#include "Data/GameData/SkillData/SkillDatabase.h"
 
 #include <RmlUi/Core/ElementDocument.h>
 
@@ -111,7 +112,7 @@ void CMuHelperSkillPicker::PrepareSkillsToRender()
             if (iSkillType == 0 || (iSkillType >= AT_SKILL_STUN && iSkillType <= AT_SKILL_REMOVAL_BUFF))
                 continue;
 
-            const BYTE bySkillUseType = SkillAttribute[iSkillType].SkillUseType;
+            const BYTE bySkillUseType = g_SkillDatabase.Get(iSkillType).SkillUseType;
             if (bySkillUseType == SKILL_USE_TYPE_MASTER || bySkillUseType == SKILL_USE_TYPE_MASTERLEVEL)
                 continue;
 
@@ -233,6 +234,7 @@ bool CMuHelperSkillPicker::IsBuffSkill(int iSkillType)
     // Summoner
     case AT_SKILL_ALICE_BERSERKER:
     case AT_SKILL_ALICE_BERSERKER_STR:
+    case AT_SKILL_BerserkerProficiency:
     case AT_SKILL_ALICE_THORNS:
     // RF
     case AT_SKILL_ATT_UP_OURFORCES:

@@ -1978,6 +1978,9 @@
   <data name="Potion priority" xml:space="preserve">
     <value>Trankreihenfolge</value>
   </data>
+  <data name="Maximum sockets" xml:space="preserve">
+    <value>Maximale Sockel</value>
+  </data>
   <data name="Stats" xml:space="preserve">
     <value>Werte</value>
   </data>
@@ -2097,6 +2100,12 @@
   </data>
   <data name="Specular" xml:space="preserve">
     <value>Glanz</value>
+  </data>
+  <data name="Roughness" xml:space="preserve">
+    <value>Rauheit</value>
+  </data>
+  <data name="Metallic" xml:space="preserve">
+    <value>Metallisch</value>
   </data>
   <data name="Glow color" xml:space="preserve">
     <value>Leuchtfarbe</value>
@@ -5325,6 +5334,9 @@
   </data>
   <data name="Name cases note" xml:space="preserve">
     <value>Die Fälle, in denen jede Sprache Gegenstandsnamen dekliniert (Data/Items/Tooltips/NameCases.json).</value>
+  </data>
+  <data name="Skills" xml:space="preserve">
+    <value>Fertigkeiten</value>
   </data>
   <data name="Buffs" xml:space="preserve">
     <value>Buffs</value>

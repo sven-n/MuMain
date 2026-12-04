@@ -1,0 +1,1203 @@
+# Every field the client reads of every skill row as the game loads it, in English (Eng), Portuguese (Por) and
+# Spanish (Spn): the language, the skill number, the name (UTF-8, control characters as \xNN), then the fields in
+# the columns below. Rows with no name and every field zero are left out. Written from Skill_<language>.bmd; the
+# Portuguese and Spanish rows took the English fields and their names read as Windows-1252 when the skills moved
+# to Data/Skills/Skills.json.
+# language	skill	name	Level	Damage	Mana	AbilityGuage	Distance	Delay	Energy	Charisma	MasteryType	SkillUseType	SkillBrand	KillCount	RequireClass[0]	RequireClass[1]	RequireClass[2]	RequireClass[3]	RequireClass[4]	RequireClass[5]	RequireClass[6]	SkillRank	Magic_Icon	TypeSkill	Strength	Dexterity	Effect
+Eng	1	Poison	30	12	42	0	6	0	100	0	1	0	0	0	1	0	0	1	0	0	0	0	0	2	0	0	0
+Eng	2	Meteorite	21	21	12	0	6	0	100	0	4	0	0	0	1	0	0	1	0	1	0	0	0	0	0	0	0
+Eng	3	Lightning	13	17	15	0	6	0	100	0	2	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Eng	4	Fire Ball	5	8	3	0	6	0	100	0	3	0	0	0	1	0	0	1	0	1	0	0	0	0	0	0	0
+Eng	5	Flame	35	25	50	0	6	0	100	0	3	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Eng	6	Teleport	17	0	30	0	6	0	100	0	255	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+Eng	7	Ice	25	10	38	0	6	0	100	0	0	0	0	0	1	0	0	1	0	1	0	0	0	2	0	0	0
+Eng	8	Twister	40	35	60	0	6	0	100	0	5	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Eng	9	Evil Spirit	50	45	90	0	6	0	100	0	255	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Eng	10	Hellfire	60	120	160	0	0	0	100	0	3	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Eng	11	Power Wave	9	14	5	0	6	0	100	0	255	0	0	0	1	0	0	1	0	1	0	0	0	0	0	0	0
+Eng	12	Aqua Beam	74	80	140	0	6	0	110	0	6	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Eng	13	Cometfall	80	70	150	0	3	0	150	0	2	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Eng	14	Inferno	88	100	200	0	0	0	200	0	3	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Eng	15	Teleport Ally	83	0	90	25	6	0	188	0	255	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0
+Eng	16	Soul Barrier	77	0	70	22	6	0	126	0	255	0	0	0	1	0	0	0	0	0	0	0	0	1	0	0	4
+Eng	17	Energy Ball	1	3	1	0	6	0	0	0	255	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Eng	18	Defense	0	0	30	0	0	0	0	0	255	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	0
+Eng	19	Falling Slash	0	0	9	0	3	0	0	0	255	0	0	0	0	1	0	1	1	0	1	0	0	0	0	0	0
+Eng	20	Lunge	0	0	9	0	2	0	0	0	255	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	0
+Eng	21	Uppercut	0	0	8	0	2	0	0	0	255	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	0
+Eng	22	Cyclone	0	0	9	0	2	0	0	0	255	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	0
+Eng	23	Slash	0	0	10	0	2	0	0	0	255	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	0
+Eng	24	Triple Shot	0	0	5	0	6	0	0	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Eng	26	Heal	8	0	20	0	6	0	100	0	255	0	0	0	0	0	1	0	0	0	0	0	0	3	0	0	0
+Eng	27	Greater Defense	13	0	30	0	6	0	100	0	255	0	0	0	0	0	1	0	0	0	0	0	0	1	0	0	2
+Eng	28	Greater Damage	18	0	40	0	6	0	100	0	255	0	0	0	0	0	1	0	0	0	0	0	0	1	0	0	1
+Eng	30	Summon Goblin	0	0	40	0	0	0	30	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Eng	31	Summon Stone Golem	0	0	70	0	0	0	60	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Eng	32	Summon Assassin	0	0	110	0	0	0	90	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Eng	33	Summon Elite Yeti	0	0	160	0	0	0	130	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Eng	34	Summon Dark Knight	0	0	200	0	0	0	170	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Eng	35	Summon Bali	0	0	250	0	0	0	210	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Eng	36	Summon Soldier	0	0	350	0	0	0	300	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Eng	38	Decay	96	95	110	7	6	0	243	0	1	0	0	0	2	0	0	0	0	0	0	0	0	2	0	0	0
+Eng	39	Ice Storm	93	80	100	5	6	0	223	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0
+Eng	40	Nova	100	0	180	45	6	0	258	0	3	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0
+Eng	41	Twisting Slash	0	0	10	10	2	0	0	0	5	0	0	0	0	1	0	1	0	0	0	0	0	0	0	0	0
+Eng	42	Rageful Blow	170	60	25	20	3	0	0	0	4	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0
+Eng	43	Death Stab	160	70	15	12	2	0	0	0	5	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0
+Eng	44	Crescent Moon Slash	0	90	22	15	4	0	0	0	255	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0
+Eng	45	Lance	0	90	150	10	6	0	0	0	255	0	0	0	1	0	0	0	0	1	0	0	0	0	0	0	0
+Eng	46	Starfall	0	120	20	15	8	0	0	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Eng	47	Impale	28	15	8	0	3	0	0	0	255	0	0	0	0	1	0	1	0	0	0	0	0	0	0	0	0
+Eng	48	Swell Life	120	0	22	24	0	0	0	0	255	0	0	0	0	1	0	0	0	0	0	0	0	1	0	0	8
+Eng	49	Fire Breath	110	30	9	0	3	0	0	0	255	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0
+Eng	50	Flame of Evil (Monster)	60	120	160	0	0	0	100	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Eng	51	Ice Arrow	0	105	10	12	8	0	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	2	0	0	0
+Eng	52	Penetration	130	70	7	9	6	0	0	0	5	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Eng	55	Fire Slash	0	80	15	20	2	0	0	0	1	0	0	0	0	0	0	1	0	0	0	0	0	2	0	0	0
+Eng	56	Power Slash	0	0	15	0	5	0	100	0	255	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Eng	57	Spiral Slash	0	75	20	15	5	0	0	0	255	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Eng	60	Force	0	10	10	0	4	0	0	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Eng	61	Fire Burst	74	100	25	0	6	0	20	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Eng	62	Earthshake	0	150	0	50	10	10000	0	0	2	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Eng	63	Summon	98	0	70	30	0	30000	34	400	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Eng	64	Increase Critical Damage	82	0	50	50	0	0	25	300	255	0	0	0	0	0	0	0	1	0	0	0	0	1	0	0	5
+Eng	65	Electric Spike	92	250	0	100	10	5000	29	340	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Eng	66	Force Wave	0	50	10	0	4	0	0	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Eng	67	Stun	0	0	70	50	2	0	0	0	255	1	0	4	1	1	1	1	1	1	0	0	0	2	0	0	0
+Eng	68	Cancel Stun	0	0	25	30	0	0	0	0	255	1	0	2	1	1	1	1	1	1	0	0	0	0	0	0	0
+Eng	69	Swell Mana	0	0	35	30	0	0	0	0	255	1	0	4	1	1	1	1	1	1	0	0	0	1	0	0	9
+Eng	70	Invisibility	0	0	80	60	0	0	0	0	255	1	0	5	1	1	1	1	1	1	0	0	0	0	0	0	0
+Eng	71	Cancel Invisibility	0	0	40	30	0	0	0	0	255	1	0	2	1	1	1	1	1	1	0	0	0	0	0	0	0
+Eng	72	Abolish Magic	0	0	90	70	0	0	0	0	255	1	0	8	0	0	0	0	1	0	0	0	0	0	0	0	0
+Eng	73	Mana Rays	0	85	130	7	6	0	0	0	255	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Eng	74	Fire Blast	0	150	30	10	6	0	0	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Eng	76	Plasma Storm	110	60	50	20	6	1500	0	0	255	0	0	0	2	2	2	1	1	2	1	0	0	0	0	0	0
+Eng	77	Infinity Arrow	220	0	50	10	6	200	0	0	255	0	0	0	0	0	2	0	0	0	0	0	0	1	0	0	6
+Eng	78	Fire Scream	102	130	45	10	6	0	32	70	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Eng	79	Explosion	0	0	0	0	2	0	0	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Eng	200	Summon Monster	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Eng	201	Magic Attack Immunity	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Eng	202	Physical Attack Immunity	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Eng	203	Potion of Bless	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Eng	204	Potion of Soul	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Eng	210	Spell of Protection	0	0	30	0	0	0	0	0	0	0	0	5	1	1	1	1	1	1	0	0	0	1	0	0	0
+Eng	211	Spell of Restriction	0	0	30	0	3	0	0	0	0	0	0	5	1	1	1	1	1	1	0	0	0	2	0	0	0
+Eng	212	Spell of Pursuit	0	0	30	0	0	0	0	0	0	0	0	10	1	1	1	1	1	1	0	0	0	0	0	0	0
+Eng	213	Shied-Burn	0	0	30	0	3	0	0	0	0	0	0	5	1	1	1	1	1	1	0	0	0	0	0	0	0
+Eng	214	Drain Life	35	35	50	0	6	0	93	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Eng	215	Chain Lightning	75	70	85	0	6	0	75	0	2	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Eng	217	Damage Reflection	80	0	40	10	5	5000	111	0	255	0	0	0	0	0	0	0	0	1	0	0	0	1	0	0	71
+Eng	218	Berserker	83	0	100	50	5	5000	181	0	255	0	0	0	0	0	0	0	0	1	0	0	0	1	0	0	81
+Eng	219	Sleep	40	0	20	3	6	0	100	0	255	0	0	0	0	0	0	0	0	1	0	0	0	2	0	0	0
+Eng	221	Weakness	93	0	50	15	6	4000	173	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Eng	222	Innovation	111	0	70	15	6	4000	201	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Eng	223	Explosion	50	40	90	5	6	4000	100	0	3	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Eng	224	Requiem	75	65	110	10	6	4000	99	0	5	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Eng	225	Pollution	85	80	120	15	6	4000	115	0	2	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Eng	230	Lightning Shock	93	95	115	7	6	0	216	0	2	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Eng	232	Strike of Destruction	100	110	30	24	5	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0
+Eng	233	Expansion of Wizardry	220	0	200	50	6	0	118	0	255	0	0	0	2	0	0	0	0	0	0	0	0	1	0	0	82
+Eng	234	Recovery	100	0	40	10	6	0	37	0	255	0	0	0	0	0	2	0	0	0	0	0	0	3	0	0	0
+Eng	235	Multi-Shot	100	40	10	7	6	0	0	0	255	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0
+Eng	236	Flame Strike	100	140	20	25	3	0	0	0	3	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Eng	237	Gigantic Storm	220	110	120	10	6	0	118	0	5	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Eng	238	Chaotic Diseier	100	190	50	15	6	0	16	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Eng	239	Doppeganger Self Explosion Skill	0	140	20	25	3	0	0	0	3	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Eng	260	Killing Blow	0	0	9	0	2	0	0	0	4	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Eng	261	Beast Uppercut	0	0	9	0	2	0	0	0	3	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Eng	262	Chain Drive	150	0	15	20	4	700	0	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Eng	263	Dark Side	180	0	70	0	4	0	0	0	5	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Eng	264	Dragon Roar	150	0	50	30	3	700	0	0	4	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Eng	265	Dragon Slasher	200	0	100	100	4	3000	0	0	5	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Eng	266	Ignore Defense	120	0	50	10	3	0	80	0	255	0	0	0	0	0	0	0	0	0	1	0	0	1	0	0	129
+Eng	267	Increase Health	80	0	50	10	7	0	35	0	255	0	0	0	0	0	0	0	0	0	1	0	0	1	0	0	130
+Eng	268	Increase Block	50	0	50	10	7	0	30	0	255	0	0	0	0	0	0	0	0	0	1	0	0	1	0	0	131
+Eng	269	Charge	0	90	20	15	4	0	0	0	255	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Eng	270	Phoenix Shot	0	0	30	0	4	1200	0	0	4	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Eng	300	Durability Reduction (1)	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	1	0	0	0	0	0
+Eng	301	PvP Defence Rate Increase	0	12	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	1	1	0	0	0	0
+Eng	302	Maximum SD increase	0	13	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	2	2	0	0	0	0
+Eng	303	Automatic Mana Recovery Increase	0	7	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	2	3	0	0	0	0
+Eng	304	Poison Resistance Increase	0	1	0	0	0	0	0	0	1	3	0	0	3	3	3	3	3	3	0	2	4	0	0	0	0
+Eng	305	Durability Reduction (2)	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	3	5	0	0	0	0
+Eng	306	SD Recovery Speed Increase	0	1	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	3	6	0	0	0	0
+Eng	307	Automatic HP Recovery Increase	0	1	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	3	7	0	0	0	0
+Eng	308	Lightning Resistance Increase	0	1	0	0	0	0	0	0	2	3	0	0	3	3	3	3	3	3	0	3	8	0	0	0	0
+Eng	309	Defense Increase	0	16	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	4	9	0	0	0	0
+Eng	310	Automatic AG Recovery Increase	0	1	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	4	10	0	0	0	0
+Eng	311	Ice Resistance Increase	0	1	0	0	0	0	0	0	0	3	0	0	3	3	3	3	3	3	0	4	11	0	0	0	0
+Eng	312	Durability Reduction (3)	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	5	12	0	0	0	0
+Eng	313	Defense Success Rate Increase	0	1	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	5	13	0	0	0	0
+Eng	314	Cast Invincibility	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	6	14	0	0	0	0
+Eng	315	Armor Set Bonus Increase	0	3	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	6	15	0	0	0	0
+Eng	316	Vengeance	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	6	16	0	0	0	0
+Eng	317	Energy Increase	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	17	0	0	0	0
+Eng	318	Stamina Increase	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	18	0	0	0	0
+Eng	319	Agility Increase	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	19	0	0	0	0
+Eng	320	Strength Increase	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	20	0	0	0	0
+Eng	321	Wing of Storm Absorption PowUp	0	38	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	8	21	0	0	0	0
+Eng	322	Wing of Storm Defense PowUp	0	17	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	8	22	0	0	0	0
+Eng	323	Iron Defense	0	1	0	0	0	0	0	0	255	4	0	0	3	3	3	3	3	3	3	6	14	0	0	0	0
+Eng	324	Wing of Storm Attack PowUp	0	17	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	9	24	0	0	0	0
+Eng	325	Attack Success Rate Increase	0	13	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	1	25	0	0	0	0
+Eng	326	Cyclone Strengthener	0	3	9	0	2	0	0	0	255	4	22	0	0	3	0	0	0	0	0	2	26	0	0	0	0
+Eng	327	Slash Strengthener	0	4	10	0	2	0	0	0	255	4	23	0	0	3	0	0	0	0	0	2	27	0	0	0	0
+Eng	328	Falling Slash Strengthener	0	4	9	0	3	0	0	0	255	4	19	0	0	3	0	0	0	0	0	2	28	0	0	0	0
+Eng	329	Lunge Strengthener	0	4	9	0	2	0	0	0	255	4	20	0	0	3	0	0	0	0	0	2	29	0	0	0	0
+Eng	330	Twisting Slash Strengthener	0	4	10	10	2	0	0	0	255	4	41	0	0	3	0	0	0	0	0	3	30	0	0	0	0
+Eng	331	Rageful Blow Strengthener	170	22	25	22	3	0	0	0	255	4	42	0	0	3	0	0	0	0	0	3	31	0	0	0	0
+Eng	332	Twisting Slash Mastery	0	1	22	20	2	0	0	0	255	4	330	0	0	3	0	0	0	0	0	4	32	0	0	0	0
+Eng	333	Rageful Blow Mastery	170	1	50	30	3	0	0	0	4	4	331	0	0	3	0	0	0	0	0	4	33	0	0	0	0
+Eng	334	Maximum Life Increase	0	9	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	4	34	0	0	0	0
+Eng	335	Weapon Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	4	35	0	0	0	0
+Eng	336	Slash Strengthener	160	22	15	13	2	0	0	0	5	4	43	0	0	3	0	0	0	0	0	5	36	0	0	0	0
+Eng	337	Strike of Destruction Strengthener	29285	0	30	24	5	0	0	0	0	4	232	0	0	3	0	0	0	0	0	5	37	0	0	0	0
+Eng	338	Maximum Mana Increase	0	9	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	5	38	0	0	0	0
+Eng	339	Death Stab Proficiency	160	7	30	26	2	0	0	0	5	4	336	0	0	3	0	0	0	0	0	6	39	0	0	0	0
+Eng	340	Strike of Destruction Proficiency	121	7	30	24	5	0	0	0	0	4	337	0	0	3	0	0	0	0	0	6	40	0	0	0	0
+Eng	341	Maximum AG Increase	0	8	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	6	41	0	0	0	0
+Eng	342	Death Stab Mastery	160	7	30	26	2	0	0	0	5	4	339	0	0	3	0	0	0	0	0	7	42	0	0	0	0
+Eng	343	Strike of Destruction Mastery	100	1	30	24	5	0	0	0	0	4	340	0	0	3	0	0	0	0	0	7	43	0	0	0	0
+Eng	344	Blood Storm	0	25	87	29	3	10000	0	0	255	4	0	0	0	3	0	3	0	0	0	8	44	0	0	0	0
+Eng	345	Combo Strengthener	0	7	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	8	45	0	0	0	0
+Eng	346	Blood Storm Strengthener	0	22	95	31	3	10000	0	0	255	4	344	0	0	3	0	3	0	0	0	9	46	0	0	0	0
+Eng	347	Attack Rate	0	14	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	1	47	0	0	0	0
+Eng	348	Two-handed Sword Strengthener	0	4	0	0	0	0	0	0	255	3	0	0	0	3	0	3	0	0	0	2	48	0	0	0	0
+Eng	349	One-handed Sword Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	0	3	0	3	0	0	0	2	49	0	0	0	0
+Eng	350	Mace Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	2	50	0	0	0	0
+Eng	351	Spear Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	2	51	0	0	0	0
+Eng	352	Two-handed Sword Mastery	0	5	0	0	0	0	0	0	255	3	0	0	0	3	0	3	0	0	0	3	52	0	0	0	0
+Eng	353	One-handed Sword Mastery	0	23	0	0	0	0	0	0	255	3	0	0	0	3	0	3	0	0	0	3	53	0	0	0	0
+Eng	354	Mace Mastery	0	1	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	3	54	0	0	0	0
+Eng	355	Spear Mastery	0	1	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	3	55	0	0	0	0
+Eng	356	Swell Life Strengthener	120	7	24	26	0	0	0	0	255	4	48	0	0	3	0	0	0	0	0	4	56	1	0	0	8
+Eng	357	Mana Reduction	0	18	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	4	57	0	0	0	0
+Eng	358	Monster Attack SD Increment	0	11	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	4	58	0	0	0	0
+Eng	359	Monster Attack Life Increment	0	6	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	4	59	0	0	0	0
+Eng	360	Swell Life Proficiency	120	7	26	28	0	0	0	0	255	4	356	0	0	3	0	0	0	0	0	5	60	1	0	0	135
+Eng	361	Minimum Attack Power Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	3	0	3	3	0	0	5	61	0	0	0	0
+Eng	362	Monster Attack Mana Increment	0	6	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	5	62	0	0	0	0
+Eng	363	Swell Life Mastery	120	7	28	30	0	0	0	0	255	4	360	0	0	3	0	0	0	0	0	6	63	1	0	0	136
+Eng	364	Maximum Attack Power Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	3	0	3	3	0	0	6	64	0	0	0	0
+Eng	366	Increases critical damage rate	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	6	66	0	0	0	0
+Eng	367	Restores all Mana	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	67	0	0	0	0
+Eng	368	Restores all HP	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	68	0	0	0	0
+Eng	369	Increases excellent damage rate	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	69	0	0	0	0
+Eng	370	Increases double damage rate	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	8	70	0	0	0	0
+Eng	371	Increases chance of ignore Def	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	9	71	0	0	0	0
+Eng	372	Restores all SD	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	8	72	0	0	0	0
+Eng	373	Increases triple damage rate	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	9	73	0	0	0	0
+Eng	374	Eternal Wings Absorption PowUp	0	38	0	0	0	0	0	0	255	3	0	0	3	0	0	0	0	0	0	8	74	0	0	0	0
+Eng	375	Eternal Wings Defense PowUp	0	17	0	0	0	0	0	0	255	3	0	0	3	0	0	0	0	0	0	8	75	0	0	0	0
+Eng	377	Eternal Wings Attack PowUp	0	17	0	0	0	0	0	0	255	3	0	0	3	0	0	0	0	0	0	9	77	0	0	0	0
+Eng	378	Flame Strengthener	35	4	55	0	6	0	100	0	3	4	5	0	3	0	0	0	0	0	0	2	78	0	0	0	0
+Eng	379	Lightning Strengthener	13	4	20	0	6	0	100	0	2	4	3	0	3	0	0	0	0	0	0	2	79	0	0	0	0
+Eng	380	Expansion of Wizardry Strengthener	29285	0	220	55	6	0	118	0	255	4	233	0	3	0	0	0	0	0	0	2	80	1	0	0	138
+Eng	381	Inferno Strengthener	88	22	220	0	0	0	200	0	3	4	14	0	3	0	0	0	0	0	0	3	81	0	0	0	0
+Eng	382	Blast Strengthener	80	4	165	0	3	0	150	0	2	4	13	0	3	0	0	0	0	0	0	3	82	0	0	0	0
+Eng	383	Expansion of Wizardry Mastery	220	1	220	55	6	0	118	0	255	4	380	0	3	0	0	0	0	0	0	3	83	1	0	0	139
+Eng	384	Poison Strengthener	30	3	46	0	6	0	100	0	1	4	1	0	3	0	0	0	0	0	0	3	84	0	0	0	0
+Eng	385	Evil Spirit Strengthener	50	3	108	0	6	0	100	0	255	4	9	0	3	0	0	0	0	0	0	4	85	0	0	0	0
+Eng	386	Magic Mastery	50	22	0	0	0	0	0	0	255	3	0	0	3	0	0	0	0	0	0	4	86	0	0	0	0
+Eng	387	Decay Strengthener	96	22	120	10	6	0	243	0	1	4	38	0	3	0	0	0	0	0	0	4	87	0	0	0	0
+Eng	388	Hellfire Strengthener	60	3	176	0	0	0	100	0	3	4	10	0	3	0	0	0	0	0	0	5	88	0	0	0	0
+Eng	389	Ice Strengthener	25	3	42	0	6	0	100	0	0	4	7	0	3	0	0	0	0	0	0	5	89	0	0	0	0
+Eng	390	Meteor Strengthener	21	4	13	0	6	0	100	0	4	4	2	0	3	0	0	0	0	0	0	6	90	0	0	0	0
+Eng	391	Ice Storm Strengthener	93	22	110	5	6	0	223	0	0	4	39	0	3	0	0	0	0	0	0	6	91	0	0	0	0
+Eng	392	Nova Strengthener	100	22	198	49	6	0	258	0	3	4	40	0	3	0	0	0	0	0	0	7	92	0	0	0	0
+Eng	393	Ice Storm Mastery	93	1	110	5	6	0	223	0	0	4	391	0	3	0	0	0	0	0	0	7	93	0	0	0	0
+Eng	394	Meteor Mastery	21	1	14	0	6	0	100	0	4	4	390	0	3	0	0	0	0	0	0	8	95	0	0	0	0
+Eng	395	Nova Cast Strengthener	100	22	198	49	6	0	258	0	3	4	58	0	3	0	0	0	0	0	0	7	92	0	0	0	0
+Eng	397	One-handed Staff Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	3	0	0	3	0	0	0	2	97	0	0	0	0
+Eng	398	Two-handed Staff Strengthener	0	4	0	0	0	0	0	0	255	3	0	0	3	0	0	3	0	0	0	2	98	0	0	0	0
+Eng	399	Shield Strengthener	0	10	0	0	0	0	0	0	255	3	0	0	3	0	0	0	0	0	0	2	99	0	0	0	0
+Eng	400	One-handed Staff Mastery	0	23	0	0	0	0	0	0	255	3	0	0	3	0	0	3	0	0	0	3	100	0	0	0	0
+Eng	401	Two-handed Staff Mastery	0	5	0	0	0	0	0	0	255	3	0	0	3	0	0	3	0	0	0	3	101	0	0	0	0
+Eng	402	Shield Mastery	0	17	0	0	0	0	0	0	255	3	0	0	3	0	0	0	0	0	0	3	102	0	0	0	0
+Eng	403	Soul Barrier Strengthener	77	7	77	24	6	0	126	0	255	4	16	0	3	0	0	0	0	0	0	4	103	1	0	0	4
+Eng	404	Soul Barrier Proficiency	77	10	84	26	6	0	126	0	255	4	403	0	3	0	0	0	0	0	0	5	104	1	0	0	4
+Eng	405	Minimum Wizardry Increase	0	22	0	0	0	0	0	0	255	3	0	0	3	0	0	3	0	0	0	5	105	0	0	0	0
+Eng	406	Soul Barrier Mastery	77	7	92	28	6	0	126	0	255	4	404	0	3	0	0	0	0	0	0	6	106	1	0	0	140
+Eng	407	Maximum Wizardry Increase	0	3	0	0	0	0	0	0	255	3	0	0	3	0	0	3	0	0	0	6	107	0	0	0	0
+Eng	409	Illusion Wings Absorption PowUp	0	38	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	8	109	0	0	0	0
+Eng	410	Illusion Wings Defense PowUp	0	17	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	8	110	0	0	0	0
+Eng	411	Multi-Shot Strengthener	100	22	11	7	6	0	0	0	255	4	235	0	0	0	3	0	0	0	0	6	111	0	0	0	0
+Eng	412	Illusion Wings Attack PowUp	0	17	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	9	112	0	0	0	0
+Eng	413	Heal Strengthener	8	22	22	0	6	0	100	0	255	4	26	0	0	0	3	0	0	0	0	2	113	3	0	0	0
+Eng	414	Triple Shot Strengthener	0	3	5	0	6	0	0	0	255	4	24	0	0	0	3	0	0	0	0	2	114	0	0	0	0
+Eng	415	Summoned Monster Strengthener (1)	41	16	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	2	115	0	0	0	0
+Eng	416	Penetration Strengthener	130	3	10	11	6	0	0	0	5	4	52	0	0	0	3	0	0	0	0	3	116	0	0	0	0
+Eng	417	Defense Increase Strengthener	13	22	33	0	6	0	100	0	255	4	27	0	0	0	3	0	0	0	0	3	117	1	0	0	2
+Eng	418	Triple Shot Mastery	0	0	9	0	6	0	0	0	255	4	414	0	0	0	3	0	0	0	0	3	118	0	0	0	0
+Eng	419	Summoned Monster Strengthener (2)	41	16	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	119	0	0	0	0
+Eng	420	Attack Increase Strengthener	18	22	44	0	6	0	100	0	255	4	28	0	0	0	3	0	0	0	0	4	120	1	0	0	1
+Eng	421	Weapon Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	4	121	0	0	0	0
+Eng	422	Attack Increase Mastery	18	22	48	0	6	0	100	0	255	4	420	0	0	0	3	0	0	0	0	5	122	1	0	0	1
+Eng	423	Defense Increase Mastery	13	22	36	0	6	0	100	0	255	4	417	0	0	0	3	0	0	0	0	5	123	1	0	0	2
+Eng	424	Ice Arrow Strengthener	0	22	15	18	8	0	0	0	0	4	51	0	0	0	3	0	0	0	0	5	124	0	0	0	0
+Eng	425	Cure	0	0	72	10	6	3000	0	0	255	4	0	0	0	0	3	0	0	0	0	6	125	3	0	0	0
+Eng	426	Party Healing	0	0	66	12	6	10000	100	0	255	4	0	0	0	0	3	0	0	0	0	7	126	3	0	0	0
+Eng	427	Poison Arrow	0	27	22	27	6	10000	0	0	1	4	0	0	0	0	3	0	0	0	0	8	127	2	0	0	0
+Eng	428	Summoned Monster Strengthener (3)	41	16	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	7	128	0	0	0	0
+Eng	429	Party Healing Strengthener	0	22	72	13	6	10000	100	0	255	4	426	0	0	0	3	0	0	0	0	8	129	3	0	0	0
+Eng	430	Bless	0	0	108	18	6	3000	100	0	255	4	0	0	0	0	3	0	0	0	0	8	130	1	0	0	142
+Eng	431	Multi-Shot Mastery	100	1	12	8	6	0	0	0	255	4	411	0	0	0	3	0	0	0	0	7	243	0	0	0	0
+Eng	432	Summon Satyros	0	0	525	52	0	0	280	0	255	4	0	0	0	0	3	0	0	0	0	8	132	0	0	0	0
+Eng	433	Bless Strengthener	0	10	118	20	6	3000	100	0	255	4	430	0	0	0	3	0	0	0	0	9	133	1	0	0	142
+Eng	434	Poison Arrow Strengthener	0	22	24	29	6	10000	0	0	1	4	427	0	0	0	3	0	0	0	0	9	131	0	0	0	0
+Eng	435	Bow Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	2	135	0	0	0	0
+Eng	436	Crossbow Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	2	136	0	0	0	0
+Eng	437	Shield Strengthener	0	10	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	2	137	0	0	0	0
+Eng	438	Bow Mastery	0	23	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	138	0	0	0	0
+Eng	439	Crossbow Mastery	0	5	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	139	0	0	0	0
+Eng	440	Shield Mastery	0	15	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	140	0	0	0	0
+Eng	441	Infinity Arrow Strengthener	220	1	55	11	6	200	0	0	255	4	77	0	0	0	3	0	0	0	0	5	141	1	0	0	6
+Eng	442	Minimum Attack Power Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	5	61	0	0	0	0
+Eng	443	Maximum Attack Power Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	6	143	0	0	0	0
+Eng	445	DimensionWings Absorb PowUp	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	8	145	0	0	0	0
+Eng	446	DimensionWings Defense PowUp	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	8	146	0	0	0	0
+Eng	447	DimensionWings Attack PowUp	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	9	147	0	0	0	0
+Eng	448	Fire Tome Strengthener	0	3	0	0	0	0	0	0	3	3	0	0	0	0	0	0	0	3	0	2	148	0	0	0	0
+Eng	449	Wind Tome Strengthener	0	3	0	0	0	0	0	0	5	3	0	0	0	0	0	0	0	3	0	2	149	0	0	0	0
+Eng	450	Lightning Tome Strengthener	0	3	0	0	0	0	0	0	2	3	0	0	0	0	0	0	0	3	0	2	150	0	0	0	0
+Eng	451	Fire Tome Mastery	0	7	0	0	0	0	0	0	3	3	0	0	0	0	0	0	0	3	0	3	151	2	0	0	0
+Eng	452	Wind Tome Mastery	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	3	152	0	0	0	0
+Eng	453	Lightning Tome Mastery	0	7	0	0	0	0	0	0	2	3	0	0	0	0	0	0	0	3	0	3	153	0	0	0	0
+Eng	454	Sleep Strengthener	40	1	30	7	6	0	100	0	255	4	219	0	0	0	0	0	0	3	0	3	154	2	0	0	0
+Eng	455	Chain Lightning Strengthener	75	22	103	0	6	0	75	0	2	4	215	0	0	0	0	0	0	3	0	4	155	0	0	0	0
+Eng	456	Lightning Shock Strengthener	93	22	125	10	6	0	216	0	2	4	230	0	0	0	0	0	0	3	0	4	156	0	0	0	0
+Eng	457	Magic Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	5	157	0	0	0	0
+Eng	458	Drain Life Strengthener	35	22	57	0	6	0	93	0	255	4	214	0	0	0	0	0	0	3	0	5	158	0	0	0	0
+Eng	459	Weakness Strengthener	93	3	55	17	6	4000	173	0	255	4	221	0	0	0	0	0	0	3	0	7	159	2	0	0	0
+Eng	460	Innovation Strengthener	111	3	77	17	6	4000	201	0	255	4	222	0	0	0	0	0	0	3	0	6	160	2	0	0	0
+Eng	461	Blind	0	0	115	25	3	10000	201	0	255	4	0	0	0	0	0	0	0	3	0	8	161	2	0	0	0
+Eng	462	Drain Life Mastery	35	17	62	0	6	0	93	0	255	4	458	0	0	0	0	0	0	3	0	7	162	2	0	0	0
+Eng	463	Blind Strengthener	0	1	126	27	3	10000	201	0	255	4	461	0	0	0	0	0	0	3	0	9	163	2	0	0	0
+Eng	465	Stick Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	2	165	0	0	0	0
+Eng	466	Other World Tome Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	2	166	0	0	0	0
+Eng	467	Stick Mastery	0	5	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	3	167	0	0	0	0
+Eng	468	Other World Tome Mastery	0	23	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	3	168	0	0	0	0
+Eng	469	Berserker Strengthener	83	7	150	75	5	5000	181	0	255	4	218	0	0	0	0	0	0	3	0	4	169	1	0	0	81
+Eng	470	Berserker Proficiency	83	7	165	82	5	5000	181	0	255	4	469	0	0	0	0	0	0	3	0	5	170	1	0	0	81
+Eng	471	Minimum Wizardry/Curse Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	5	171	0	0	0	0
+Eng	472	Berserker Mastery	83	10	181	90	5	5000	181	0	255	4	470	0	0	0	0	0	0	3	0	6	172	1	0	0	152
+Eng	473	Maximum Wizardry/Curse Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	6	173	0	0	0	0
+Eng	475	Wing of Ruin Absorption PowUp	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	8	175	0	0	0	0
+Eng	476	Wing of Ruin Defense PowUp	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	8	176	0	0	0	0
+Eng	478	Wing of Ruin Attack PowUp	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	9	178	0	0	0	0
+Eng	479	Cyclone Strengthener	0	3	9	0	2	0	0	0	255	4	22	0	0	0	0	3	0	0	0	2	179	0	0	0	0
+Eng	480	Lightning Strengthener	13	3	20	0	6	0	100	0	2	4	3	0	0	0	0	3	0	0	0	2	180	0	0	0	0
+Eng	481	Twisting Slash Strengthener	0	3	10	10	2	0	0	0	255	4	41	0	0	0	0	3	0	0	0	2	181	0	0	0	0
+Eng	482	Power Slash Strengthener	0	3	15	0	5	0	100	0	255	4	56	0	0	0	0	3	0	0	0	2	182	0	0	0	0
+Eng	483	Flame Strengthener	35	3	55	0	6	0	100	0	3	4	5	0	0	0	0	3	0	0	0	3	183	0	0	0	0
+Eng	484	Blast Strengthener	80	3	165	0	3	0	150	0	2	4	13	0	0	0	0	3	0	0	0	3	184	0	0	0	0
+Eng	485	Weapon Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	3	185	0	0	0	0
+Eng	486	Inferno Strengthener	88	22	220	0	0	0	200	0	3	4	14	0	0	0	0	3	0	0	0	4	186	0	0	0	0
+Eng	487	Evil Spirit Strengthener	50	3	108	0	6	0	100	0	255	4	9	0	0	0	0	3	0	0	0	4	187	0	0	0	0
+Eng	488	Magic Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	4	188	0	0	0	0
+Eng	489	Ice Strengthener	25	3	42	0	6	0	100	0	0	4	7	0	0	0	0	3	0	0	0	5	189	0	0	0	0
+Eng	490	Blood Attack Strengthener	0	22	15	22	3	0	0	0	1	4	55	0	0	0	0	3	0	0	0	5	190	2	0	0	0
+Eng	491	Ice Mastery	25	1	46	0	6	0	100	0	0	4	489	0	0	0	0	3	0	0	0	6	246	0	0	0	0
+Eng	492	Flame Strike Strengthener	0	22	30	37	3	0	0	0	3	4	236	0	0	0	0	3	0	0	0	6	192	0	0	0	0
+Eng	493	Fire Slash Mastery	0	7	17	24	3	0	0	0	1	4	490	0	0	0	0	3	0	0	0	7	193	2	0	0	0
+Eng	494	Flame Strike Mastery	0	7	33	40	3	0	0	0	3	4	492	0	0	0	0	3	0	0	0	7	194	0	0	0	0
+Eng	495	Earth Prison	0	26	180	15	0	10000	127	0	4	4	0	0	3	0	0	3	0	0	0	8	197	0	0	0	0
+Eng	496	Gigantic Storm Strengthener	220	22	132	11	6	0	118	0	5	4	237	0	0	0	0	3	0	0	0	7	199	0	0	0	0
+Eng	497	Earth Prison Strengthener	0	22	198	17	0	10000	127	0	4	4	495	0	3	0	0	3	0	0	0	9	201	0	0	0	0
+Eng	504	Emperor Cape Absorption PowUp	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	8	204	0	0	0	0
+Eng	505	Emperor Cape Defense PowUp	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	8	205	0	0	0	0
+Eng	506	Adds Command Stat	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	8	206	0	0	0	0
+Eng	507	Emperor Cape Attack PowUp	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	9	207	0	0	0	0
+Eng	508	Fire Burst Strengthener	74	3	25	0	6	0	20	0	255	4	61	0	0	0	0	0	3	0	0	2	208	0	0	0	0
+Eng	509	Force Wave Strengthener	0	4	15	0	4	0	0	0	255	4	60	0	0	0	0	0	3	0	0	2	209	0	0	0	0
+Eng	510	Dark Horse Strengthener (1)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	2	210	0	0	0	0
+Eng	511	Critical DMG Increase PowUp	82	3	75	75	0	0	25	300	255	4	64	0	0	0	0	0	3	0	0	3	211	1	0	0	5
+Eng	512	Earthshake Strengthener	0	22	0	75	10	10000	0	0	2	4	62	0	0	0	0	0	3	0	0	3	212	0	0	0	0
+Eng	513	Weapon Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	3	213	0	0	0	0
+Eng	514	Fire Burst Mastery	74	1	27	0	6	0	20	0	255	4	508	0	0	0	0	0	3	0	0	4	214	0	0	0	0
+Eng	515	Critical DMG Increase PowUp (2)	82	10	82	82	0	0	25	300	255	4	511	0	0	0	0	0	3	0	0	4	215	1	0	0	5
+Eng	516	Earthshake Mastery	0	1	0	75	10	10000	0	0	2	4	512	0	0	0	0	0	3	0	0	4	216	0	0	0	0
+Eng	517	Critical DMG Increase PowUp (3)	82	7	100	100	0	0	25	300	255	4	515	0	0	0	0	0	3	0	0	5	217	1	0	0	148
+Eng	518	Fire Scream Strengthener	102	22	45	11	6	0	32	70	255	4	78	0	0	0	0	0	3	0	0	5	218	0	0	0	0
+Eng	519	Electric Spark Strengthener	92	3	0	150	10	5000	29	340	255	4	65	0	0	0	0	0	3	0	0	6	219	0	0	0	0
+Eng	520	Fire Scream Mastery	102	5	49	12	6	0	32	70	255	4	518	0	0	0	0	0	3	0	0	6	220	0	0	0	0
+Eng	521	Iron Defense 	0	28	64	29	0	60000	0	0	255	4	0	0	0	0	0	0	3	0	0	8	23	1	0	0	0
+Eng	522	Critical Damage Increase Mastery	0	1	110	110	0	0	25	300	255	4	517	0	0	0	0	0	3	0	0	7	222	1	0	0	149
+Eng	523	Chaotic Diseier Strengthener	100	22	75	22	6	0	16	0	255	4	238	0	0	0	0	0	3	0	0	7	223	0	0	0	0
+Eng	524	Iron Defense Strengthener	0	3	70	31	0	60000	0	0	255	4	521	0	0	0	0	0	3	0	0	9	224	1	0	0	0
+Eng	526	Dark Spirit Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	2	226	0	0	0	0
+Eng	527	Scepter Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	2	227	0	0	0	0
+Eng	528	Shield Strengthener	0	10	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	2	228	0	0	0	0
+Eng	529	Use Scepter : Pet Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	2	229	0	0	0	0
+Eng	530	Dark Spirit Strengthener (2)	0	7	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	3	230	0	0	0	0
+Eng	531	Scepter Mastery	0	5	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	3	231	0	0	0	0
+Eng	532	Shield Mastery	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	3	232	0	0	0	0
+Eng	533	Command Attack Increase	0	20	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	3	233	0	0	0	0
+Eng	534	Dark Spirit Strengthener (3)	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	5	234	0	0	0	0
+Eng	535	Pet Durability Strengthener	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	5	235	0	0	0	0
+Eng	536	Dark Spirit Strengthener (4)	0	23	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	6	236	0	0	0	0
+Eng	538	Dark Spirit Strengthener (5)	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	7	238	0	0	0	0
+Eng	539	Spirit Lord	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	8	239	0	0	0	0
+Eng	548	Reigning Cloak Absorption PowUp	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	8	248	0	0	0	0
+Eng	549	Reigning Cloak Defense PowUp	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	8	249	0	0	0	0
+Eng	550	Reigning Cloak Attack PowUp	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	9	250	0	0	0	0
+Eng	551	Killing Blow Strengthener	0	22	10	0	2	0	0	0	4	4	260	0	0	0	0	0	0	0	3	2	251	0	0	0	0
+Eng	552	Beast Uppercut Strengthener	0	22	10	0	2	0	0	0	3	4	261	0	0	0	0	0	0	0	3	2	252	0	0	0	0
+Eng	554	Killing Blow Mastery	0	1	10	0	2	0	0	0	4	4	551	0	0	0	0	0	0	0	3	3	254	0	0	0	0
+Eng	555	Beast Uppercut Mastery	0	1	10	0	2	0	0	0	3	4	552	0	0	0	0	0	0	0	3	3	255	0	0	0	0
+Eng	556	Def Success Rate Strengthener	0	5	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	13	0	0	0	0
+Eng	557	Weapon Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	35	0	0	0	0
+Eng	558	Chain Drive Strengthener	150	22	22	22	4	700	0	0	0	4	262	0	0	0	0	0	0	0	3	5	258	0	0	0	0
+Eng	559	Dark Side Strengthener	180	22	84	0	4	0	0	0	5	4	263	0	0	0	0	0	0	0	3	5	259	0	0	0	0
+Eng	560	Dragon Roar Strengthener	150	22	60	33	3	700	0	0	4	4	264	0	0	0	0	0	0	0	3	5	260	0	0	0	0
+Eng	561	Dragon Roar Mastery	150	1	66	36	3	700	0	0	4	4	560	0	0	0	0	0	0	0	3	6	261	2	0	0	0
+Eng	562	Chain Drive Mastery	150	1	24	22	4	700	0	0	0	4	558	0	0	0	0	0	0	0	3	7	262	2	0	0	0
+Eng	563	Dark Side Mastery	180	0	92	0	6	0	0	0	5	4	559	0	0	0	0	0	0	0	3	7	263	0	0	0	0
+Eng	564	Dragon Slasher Strengthener	200	1	110	110	4	3000	0	0	5	4	265	0	0	0	0	0	0	0	3	7	264	0	0	0	0
+Eng	565	Blood Howling	0	0	100	200	0	120000	0	0	255	4	0	0	0	0	0	0	0	0	3	8	265	1	0	0	0
+Eng	566	Dragon Slasher Mastery	200	38	121	121	4	3000	0	0	5	4	564	0	0	0	0	0	0	0	3	8	266	0	0	0	0
+Eng	567	Blood Howling Strengthener	0	38	110	220	0	120000	0	0	255	4	565	0	0	0	0	0	0	0	3	9	267	1	0	0	0
+Eng	568	Equipped Weapon Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	2	268	0	0	0	0
+Eng	569	Def SuccessRate Increase PowUp	50	22	55	11	7	0	30	0	255	4	268	0	0	0	0	0	0	0	3	2	269	1	0	0	153
+Eng	571	Equipped Weapon Mastery	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	3	271	0	0	0	0
+Eng	572	DefSuccessRate Increase Mastery	50	22	60	12	7	0	30	0	255	4	569	0	0	0	0	0	0	0	3	3	272	1	0	0	154
+Eng	573	Stamina Increase Strengthener	80	5	55	11	7	0	35	0	255	4	267	0	0	0	0	0	0	0	3	4	273	1	0	0	155
+Eng	574	Defense Switch	0	20	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	274	0	0	0	0
+Eng	578	Durability Reduction (1)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	1	0	0	0	0	0
+Eng	579	Increase PvP Defense Rate	0	29	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	1	1	0	0	0	0
+Eng	580	Increase Maximum SD	0	33	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	2	2	0	0	0	0
+Eng	581	Increase Mana Recovery Rate	0	7	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	2	3	0	0	0	0
+Eng	582	Increase Poison Resistance	0	1	0	0	0	0	0	0	1	3	0	0	0	0	0	0	0	0	3	2	4	0	0	0	0
+Eng	583	Durability Reduction (2)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	3	5	0	0	0	0
+Eng	584	Increase SD Recovery Rate	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	3	6	0	0	0	0
+Eng	585	Increase HP Recovery Rate	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	3	7	0	0	0	0
+Eng	586	Increase Lightning Resistance	0	1	0	0	0	0	0	0	2	3	0	0	0	0	0	0	0	0	3	3	8	0	0	0	0
+Eng	587	Increases Defense	0	35	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	9	0	0	0	0
+Eng	588	Increases AG Recovery Rate	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	10	0	0	0	0
+Eng	589	Increase Ice Resistance	0	1	0	0	0	0	0	0	0	3	0	0	0	0	0	0	0	0	3	4	11	0	0	0	0
+Eng	590	Durability Reduction(3)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	5	12	0	0	0	0
+Eng	591	Increase Defense Success Rate	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	5	13	0	0	0	0
+Eng	592	Cast Invincibility	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	6	14	0	0	0	0
+Eng	593	Increase Set Defense	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	6	15	0	0	0	0
+Eng	594	Vengeance	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	6	16	0	0	0	0
+Eng	595	Increase Energy	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	17	0	0	0	0
+Eng	596	Increase HP	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	18	0	0	0	0
+Eng	597	Increase Agility	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	19	0	0	0	0
+Eng	598	Increase Strength	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	20	0	0	0	0
+Eng	599	Increase Attack Success Rate	0	30	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	1	25	0	0	0	0
+Eng	600	Increase Maximum HP	0	34	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	34	0	0	0	0
+Eng	601	Increase Maximum Mana	0	34	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	5	38	0	0	0	0
+Eng	602	Increase Maximum AG	0	37	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	6	41	0	0	0	0
+Eng	603	Increase PvP Attack Rate	0	31	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	1	47	0	0	0	0
+Eng	604	Decrease Mana	0	18	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	57	0	0	0	0
+Eng	605	Recover SD from Monster Kills	0	11	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	58	0	0	0	0
+Eng	606	Recover HP from Monster Kills	0	6	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	59	0	0	0	0
+Eng	607	Increase Minimum Attack Power	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	5	61	0	0	0	0
+Eng	608	Recover Mana from Monster Kills	0	6	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	5	62	0	0	0	0
+Eng	609	Increase Maximum Attack Power	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	6	64	0	0	0	0
+Eng	610	Increases Critical Damage Chance	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	6	66	0	0	0	0
+Eng	611	Recover Mana Fully	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	67	0	0	0	0
+Eng	612	Recovers HP Fully	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	68	0	0	0	0
+Eng	613	Increase Excellent Damage Chance	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	69	0	0	0	0
+Eng	614	Increase Double Damage Chance	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	8	70	0	0	0	0
+Eng	615	Increase Ignore Def Chance	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	9	71	0	0	0	0
+Eng	616	Recovers SD Fully	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	8	72	0	0	0	0
+Eng	617	Increase Triple Damage Chance	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	9	73	0	0	0	0
+Por	1	Veneno	30	12	42	0	6	0	100	0	1	0	0	0	1	0	0	1	0	0	0	0	0	2	0	0	0
+Por	2	Meteorito	21	21	12	0	6	0	100	0	4	0	0	0	1	0	0	1	0	1	0	0	0	0	0	0	0
+Por	3	Raio	13	17	15	0	6	0	100	0	2	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Por	4	Bola de fogo	5	8	3	0	6	0	100	0	3	0	0	0	1	0	0	1	0	1	0	0	0	0	0	0	0
+Por	5	Chama	35	25	50	0	6	0	100	0	3	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Por	6	Teletransporte	17	0	30	0	6	0	100	0	255	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+Por	7	Gelo	25	10	38	0	6	0	100	0	0	0	0	0	1	0	0	1	0	1	0	0	0	2	0	0	0
+Por	8	Twister	40	35	60	0	6	0	100	0	5	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Por	9	Espírito maligno	50	45	90	0	6	0	100	0	255	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Por	10	Fogo do inferno	60	120	160	0	0	0	100	0	3	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Por	11	Onda de poder	9	14	5	0	6	0	100	0	255	0	0	0	1	0	0	1	0	1	0	0	0	0	0	0	0
+Por	12	Raio de água	74	80	140	0	6	0	110	0	6	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Por	13	Queda do cometa	80	70	150	0	3	0	150	0	2	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Por	14	Inferno	88	100	200	0	0	0	200	0	3	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Por	15	Teletransportar aliado	83	0	90	25	6	0	188	0	255	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0
+Por	16	Barreira da alma	77	0	70	22	6	0	126	0	255	0	0	0	1	0	0	0	0	0	0	0	0	1	0	0	4
+Por	17	Bola de energia	1	3	1	0	6	0	0	0	255	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Por	18	Defesa	0	0	30	0	0	0	0	0	255	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	0
+Por	19	Golpe em queda	0	0	9	0	3	0	0	0	255	0	0	0	0	1	0	1	1	0	1	0	0	0	0	0	0
+Por	20	Impulso	0	0	9	0	2	0	0	0	255	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	0
+Por	21	Gancho	0	0	8	0	2	0	0	0	255	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	0
+Por	22	Ciclone	0	0	9	0	2	0	0	0	255	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	0
+Por	23	Golpe	0	0	10	0	2	0	0	0	255	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	0
+Por	24	Tiro triplo	0	0	5	0	6	0	0	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Por	26	Cura	8	0	20	0	6	0	100	0	255	0	0	0	0	0	1	0	0	0	0	0	0	3	0	0	0
+Por	27	Maior defesa	13	0	30	0	6	0	100	0	255	0	0	0	0	0	1	0	0	0	0	0	0	1	0	0	2
+Por	28	Maior dano	18	0	40	0	6	0	100	0	255	0	0	0	0	0	1	0	0	0	0	0	0	1	0	0	1
+Por	30	Invocar Goblin	0	0	40	0	0	0	30	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Por	31	Invocar Golem de pedra	0	0	70	0	0	0	60	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Por	32	Invocar Assassino	0	0	110	0	0	0	90	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Por	33	Invocar Ieti de elite	0	0	160	0	0	0	130	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Por	34	Invocar Cavaleiro negro	0	0	200	0	0	0	170	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Por	35	Invocar Bali	0	0	250	0	0	0	210	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Por	36	Invocar Soldado	0	0	350	0	0	0	300	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Por	38	Apodrecimento	96	95	110	7	6	0	243	0	1	0	0	0	2	0	0	0	0	0	0	0	0	2	0	0	0
+Por	39	Tempestade de gelo	93	80	100	5	6	0	223	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0
+Por	40	Nova	100	0	180	45	6	0	258	0	3	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0
+Por	41	Golpe com torção	0	0	10	10	2	0	0	0	5	0	0	0	0	1	0	1	0	0	0	0	0	0	0	0	0
+Por	42	Golpe raivoso	170	60	25	20	3	0	0	0	4	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0
+Por	43	Facada da morte	160	70	15	12	2	0	0	0	5	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0
+Por	44	Golpe da lua crescente	0	90	22	15	4	0	0	0	255	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0
+Por	45	Lança	0	90	150	10	6	0	0	0	255	0	0	0	1	0	0	0	0	1	0	0	0	0	0	0	0
+Por	46	Chuva de estrelas	0	120	20	15	8	0	0	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Por	47	Empalar	28	15	8	0	3	0	0	0	255	0	0	0	0	1	0	1	0	0	0	0	0	0	0	0	0
+Por	48	Expandir vida	120	0	22	24	0	0	0	0	255	0	0	0	0	1	0	0	0	0	0	0	0	1	0	0	8
+Por	49	Sopro de fogo	110	30	9	0	3	0	0	0	255	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0
+Por	50	Chama do mal (Monstro)	60	120	160	0	0	0	100	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Por	51	Flecha de gelo	0	105	10	12	8	0	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	2	0	0	0
+Por	52	Penetração	130	70	7	9	6	0	0	0	5	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Por	55	Golpe de fogo	0	80	15	20	2	0	0	0	1	0	0	0	0	0	0	1	0	0	0	0	0	2	0	0	0
+Por	56	Golpe poderoso	0	0	15	0	5	0	100	0	255	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Por	57	Golpe em espiral	0	75	20	15	5	0	0	0	255	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Por	60	Força	0	10	10	0	4	0	0	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Por	61	Explosão de fogo	74	100	25	0	6	0	20	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Por	62	Terremoto	0	150	0	50	10	10000	0	0	2	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Por	63	Invocar	98	0	70	30	0	30000	34	400	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Por	64	Aumentar dano crítico	82	0	50	50	0	0	25	300	255	0	0	0	0	0	0	0	1	0	0	0	0	1	0	0	5
+Por	65	Ponta elétrica	92	250	0	100	10	5000	29	340	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Por	66	Onda de força	0	50	10	0	4	0	0	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Por	67	Atordoamento	0	0	70	50	2	0	0	0	255	1	0	4	1	1	1	1	1	1	0	0	0	2	0	0	0
+Por	68	Cancelar atordoamento	0	0	25	30	0	0	0	0	255	1	0	2	1	1	1	1	1	1	0	0	0	0	0	0	0
+Por	69	Expandir mana	0	0	35	30	0	0	0	0	255	1	0	4	1	1	1	1	1	1	0	0	0	1	0	0	9
+Por	70	Invisibilidade	0	0	80	60	0	0	0	0	255	1	0	5	1	1	1	1	1	1	0	0	0	0	0	0	0
+Por	71	Cancelar invisibilidade	0	0	40	30	0	0	0	0	255	1	0	2	1	1	1	1	1	1	0	0	0	0	0	0	0
+Por	72	Abolir magia	0	0	90	70	0	0	0	0	255	1	0	8	0	0	0	0	1	0	0	0	0	0	0	0	0
+Por	73	Raios de mana	0	85	130	7	6	0	0	0	255	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Por	74	Explosão de fogo	0	150	30	10	6	0	0	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Por	76	Tempestade de plasma	110	60	50	20	6	1500	0	0	255	0	0	0	2	2	2	1	1	2	1	0	0	0	0	0	0
+Por	77	Flecha do infinito	220	0	50	10	6	200	0	0	255	0	0	0	0	0	2	0	0	0	0	0	0	1	0	0	6
+Por	78	Grito de fogo	102	130	45	10	6	0	32	70	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Por	79	Explosão	0	0	0	0	2	0	0	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Por	200	Invocar monstro	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Por	201	Imunidade a ataque de magia	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Por	202	Imunidade a ataque físico	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Por	203	Poção da bênção	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Por	204	Poção da alma	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Por	210	Magia de proteção	0	0	30	0	0	0	0	0	0	0	0	5	1	1	1	1	1	1	0	0	0	1	0	0	0
+Por	211	Magia de restrição	0	0	30	0	3	0	0	0	0	0	0	5	1	1	1	1	1	1	0	0	0	2	0	0	0
+Por	212	Magia da perseguição	0	0	30	0	0	0	0	0	0	0	0	10	1	1	1	1	1	1	0	0	0	0	0	0	0
+Por	213	Escudo queimado	0	0	30	0	3	0	0	0	0	0	0	5	1	1	1	1	1	1	0	0	0	0	0	0	0
+Por	214	Drenar vida	35	35	50	0	6	0	93	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Por	215	Relâmpago em cadeia	75	70	85	0	6	0	75	0	2	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Por	217	Reflexo de dano	80	0	40	10	5	5000	111	0	255	0	0	0	0	0	0	0	0	1	0	0	0	1	0	0	71
+Por	218	Berserker	83	0	100	50	5	5000	181	0	255	0	0	0	0	0	0	0	0	1	0	0	0	1	0	0	81
+Por	219	Dormir	40	0	20	3	6	0	100	0	255	0	0	0	0	0	0	0	0	1	0	0	0	2	0	0	0
+Por	221	Fraqueza	93	0	50	15	6	4000	173	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Por	222	Inovação	111	0	70	15	6	4000	201	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Por	223	Explosão	50	40	90	5	6	4000	100	0	3	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Por	224	Requiem	75	65	110	10	6	4000	99	0	5	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Por	225	Poluição	85	80	120	15	6	4000	115	0	2	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Por	230	Choque de relâmpago	93	95	115	7	6	0	216	0	2	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Por	232	Golpe da destruição	100	110	30	24	5	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0
+Por	233	Expansão de magia	220	0	200	50	6	0	118	0	255	0	0	0	2	0	0	0	0	0	0	0	0	1	0	0	82
+Por	234	Recuperação	100	0	40	10	6	0	37	0	255	0	0	0	0	0	2	0	0	0	0	0	0	3	0	0	0
+Por	235	Multi-disparo	100	40	10	7	6	0	0	0	255	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0
+Por	236	Ataque de chama	100	140	20	25	3	0	0	0	3	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Por	237	Tempestade gigante	220	110	120	10	6	0	118	0	5	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Por	238	Diseier caótico	100	190	50	15	6	0	16	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Por	239	Habilidade de autoexplosão do Doppeganger	0	140	20	25	3	0	0	0	3	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Por	260	Killing Blow	0	0	9	0	2	0	0	0	4	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Por	261	Beast Uppercut	0	0	9	0	2	0	0	0	3	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Por	262	Chain Drive	150	0	15	20	4	700	0	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Por	263	Dark Side	180	0	70	0	4	0	0	0	5	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Por	264	Dragon Roar	150	0	50	30	3	700	0	0	4	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Por	265	Dragon Slasher	200	0	100	100	4	3000	0	0	5	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Por	266	Ignore Defense	120	0	50	10	3	0	80	0	255	0	0	0	0	0	0	0	0	0	1	0	0	1	0	0	129
+Por	267	Increase Health	80	0	50	10	7	0	35	0	255	0	0	0	0	0	0	0	0	0	1	0	0	1	0	0	130
+Por	268	Increase Block	50	0	50	10	7	0	30	0	255	0	0	0	0	0	0	0	0	0	1	0	0	1	0	0	131
+Por	269	Charge	0	90	20	15	4	0	0	0	255	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Por	270	Phoenix Shot	0	0	30	0	4	1200	0	0	4	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Por	300	Durability Reduction (1)	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	1	0	0	0	0	0
+Por	301	PvP Defence Rate Increase	0	12	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	1	1	0	0	0	0
+Por	302	Maximum SD increase	0	13	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	2	2	0	0	0	0
+Por	303	Automatic Mana Recovery Increase	0	7	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	2	3	0	0	0	0
+Por	304	Poison Resistance Increase	0	1	0	0	0	0	0	0	1	3	0	0	3	3	3	3	3	3	0	2	4	0	0	0	0
+Por	305	Durability Reduction (2)	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	3	5	0	0	0	0
+Por	306	SD Recovery Speed Increase	0	1	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	3	6	0	0	0	0
+Por	307	Automatic HP Recovery Increase	0	1	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	3	7	0	0	0	0
+Por	308	Lightning Resistance Increase	0	1	0	0	0	0	0	0	2	3	0	0	3	3	3	3	3	3	0	3	8	0	0	0	0
+Por	309	Defense Increase	0	16	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	4	9	0	0	0	0
+Por	310	Automatic AG Recovery Increase	0	1	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	4	10	0	0	0	0
+Por	311	Ice Resistance Increase	0	1	0	0	0	0	0	0	0	3	0	0	3	3	3	3	3	3	0	4	11	0	0	0	0
+Por	312	Durability Reduction (3)	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	5	12	0	0	0	0
+Por	313	Defense Success Rate Increase	0	1	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	5	13	0	0	0	0
+Por	314	Cast Invincibility	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	6	14	0	0	0	0
+Por	315	Armor Set Bonus Increase	0	3	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	6	15	0	0	0	0
+Por	316	Vengeance	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	6	16	0	0	0	0
+Por	317	Energy Increase	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	17	0	0	0	0
+Por	318	Stamina Increase	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	18	0	0	0	0
+Por	319	Agility Increase	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	19	0	0	0	0
+Por	320	Strength Increase	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	20	0	0	0	0
+Por	321	Reforço de absorção de Asa da tempestade	0	38	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	8	21	0	0	0	0
+Por	322	Reforço de defesa de Asa da tempestade	0	17	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	8	22	0	0	0	0
+Por	323	Iron Defense	0	1	0	0	0	0	0	0	255	4	0	0	3	3	3	3	3	3	3	6	14	0	0	0	0
+Por	324	Reforço de ataque de Asa da tempestade	0	17	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	9	24	0	0	0	0
+Por	325	Attack Success Rate Increase	0	13	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	1	25	0	0	0	0
+Por	326	Cyclone Strengthener	0	3	9	0	2	0	0	0	255	4	22	0	0	3	0	0	0	0	0	2	26	0	0	0	0
+Por	327	Slash Strengthener	0	4	10	0	2	0	0	0	255	4	23	0	0	3	0	0	0	0	0	2	27	0	0	0	0
+Por	328	Falling Slash Strengthener	0	4	9	0	3	0	0	0	255	4	19	0	0	3	0	0	0	0	0	2	28	0	0	0	0
+Por	329	Lunge Strengthener	0	4	9	0	2	0	0	0	255	4	20	0	0	3	0	0	0	0	0	2	29	0	0	0	0
+Por	330	Twisting Slash Strengthener	0	4	10	10	2	0	0	0	255	4	41	0	0	3	0	0	0	0	0	3	30	0	0	0	0
+Por	331	Rageful Blow Strengthener	170	22	25	22	3	0	0	0	255	4	42	0	0	3	0	0	0	0	0	3	31	0	0	0	0
+Por	332	Twisting Slash Mastery	0	1	22	20	2	0	0	0	255	4	330	0	0	3	0	0	0	0	0	4	32	0	0	0	0
+Por	333	Rageful Blow Mastery	170	1	50	30	3	0	0	0	4	4	331	0	0	3	0	0	0	0	0	4	33	0	0	0	0
+Por	334	Maximum Life Increase	0	9	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	4	34	0	0	0	0
+Por	335	Weapon Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	4	35	0	0	0	0
+Por	336	Slash Strengthener	160	22	15	13	2	0	0	0	5	4	43	0	0	3	0	0	0	0	0	5	36	0	0	0	0
+Por	337	Strike of Destruction Strengthener	29285	0	30	24	5	0	0	0	0	4	232	0	0	3	0	0	0	0	0	5	37	0	0	0	0
+Por	338	Maximum Mana Increase	0	9	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	5	38	0	0	0	0
+Por	339	Death Stab Proficiency	160	7	30	26	2	0	0	0	5	4	336	0	0	3	0	0	0	0	0	6	39	0	0	0	0
+Por	340	Strike of Destruction Proficiency	121	7	30	24	5	0	0	0	0	4	337	0	0	3	0	0	0	0	0	6	40	0	0	0	0
+Por	341	Maximum AG Increase	0	8	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	6	41	0	0	0	0
+Por	342	Death Stab Mastery	160	7	30	26	2	0	0	0	5	4	339	0	0	3	0	0	0	0	0	7	42	0	0	0	0
+Por	343	Strike of Destruction Mastery	100	1	30	24	5	0	0	0	0	4	340	0	0	3	0	0	0	0	0	7	43	0	0	0	0
+Por	344	Blood Storm	0	25	87	29	3	10000	0	0	255	4	0	0	0	3	0	3	0	0	0	8	44	0	0	0	0
+Por	345	Combo Strengthener	0	7	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	8	45	0	0	0	0
+Por	346	Blood Storm Strengthener	0	22	95	31	3	10000	0	0	255	4	344	0	0	3	0	3	0	0	0	9	46	0	0	0	0
+Por	347	Attack Rate	0	14	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	1	47	0	0	0	0
+Por	348	Two-handed Sword Strengthener	0	4	0	0	0	0	0	0	255	3	0	0	0	3	0	3	0	0	0	2	48	0	0	0	0
+Por	349	One-handed Sword Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	0	3	0	3	0	0	0	2	49	0	0	0	0
+Por	350	Mace Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	2	50	0	0	0	0
+Por	351	Spear Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	2	51	0	0	0	0
+Por	352	Two-handed Sword Mastery	0	5	0	0	0	0	0	0	255	3	0	0	0	3	0	3	0	0	0	3	52	0	0	0	0
+Por	353	One-handed Sword Mastery	0	23	0	0	0	0	0	0	255	3	0	0	0	3	0	3	0	0	0	3	53	0	0	0	0
+Por	354	Mace Mastery	0	1	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	3	54	0	0	0	0
+Por	355	Spear Mastery	0	1	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	3	55	0	0	0	0
+Por	356	Swell Life Strengthener	120	7	24	26	0	0	0	0	255	4	48	0	0	3	0	0	0	0	0	4	56	1	0	0	8
+Por	357	Mana Reduction	0	18	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	4	57	0	0	0	0
+Por	358	Monster Attack SD Increment	0	11	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	4	58	0	0	0	0
+Por	359	Monster Attack Life Increment	0	6	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	4	59	0	0	0	0
+Por	360	Swell Life Proficiency	120	7	26	28	0	0	0	0	255	4	356	0	0	3	0	0	0	0	0	5	60	1	0	0	135
+Por	361	Minimum Attack Power Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	3	0	3	3	0	0	5	61	0	0	0	0
+Por	362	Monster Attack Mana Increment	0	6	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	5	62	0	0	0	0
+Por	363	Swell Life Mastery	120	7	28	30	0	0	0	0	255	4	360	0	0	3	0	0	0	0	0	6	63	1	0	0	136
+Por	364	Maximum Attack Power Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	3	0	3	3	0	0	6	64	0	0	0	0
+Por	366	Increases critical damage rate	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	6	66	0	0	0	0
+Por	367	Restores all Mana	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	67	0	0	0	0
+Por	368	Restores all HP	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	68	0	0	0	0
+Por	369	Increases excellent damage rate	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	69	0	0	0	0
+Por	370	Increases double damage rate	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	8	70	0	0	0	0
+Por	371	Increases chance of ignoring enemy's defense	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	9	71	0	0	0	0
+Por	372	Restores all SD	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	8	72	0	0	0	0
+Por	373	Increases triple damage rate	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	9	73	0	0	0	0
+Por	374	Reforço de absorção de Asas eternas	0	38	0	0	0	0	0	0	255	3	0	0	3	0	0	0	0	0	0	8	74	0	0	0	0
+Por	375	Reforço de defesa de Asas eternas	0	17	0	0	0	0	0	0	255	3	0	0	3	0	0	0	0	0	0	8	75	0	0	0	0
+Por	377	Reforço de ataque de Asas eternas	0	17	0	0	0	0	0	0	255	3	0	0	3	0	0	0	0	0	0	9	77	0	0	0	0
+Por	378	Flame Strengthener	35	4	55	0	6	0	100	0	3	4	5	0	3	0	0	0	0	0	0	2	78	0	0	0	0
+Por	379	Lightning Strengthener	13	4	20	0	6	0	100	0	2	4	3	0	3	0	0	0	0	0	0	2	79	0	0	0	0
+Por	380	Expansion of Wizardry Strengthener	29285	0	220	55	6	0	118	0	255	4	233	0	3	0	0	0	0	0	0	2	80	1	0	0	138
+Por	381	Inferno Strengthener	88	22	220	0	0	0	200	0	3	4	14	0	3	0	0	0	0	0	0	3	81	0	0	0	0
+Por	382	Blast Strengthener	80	4	165	0	3	0	150	0	2	4	13	0	3	0	0	0	0	0	0	3	82	0	0	0	0
+Por	383	Expansion of Wizardry Mastery	220	1	220	55	6	0	118	0	255	4	380	0	3	0	0	0	0	0	0	3	83	1	0	0	139
+Por	384	Poison Strengthener	30	3	46	0	6	0	100	0	1	4	1	0	3	0	0	0	0	0	0	3	84	0	0	0	0
+Por	385	Evil Spirit Strengthener	50	3	108	0	6	0	100	0	255	4	9	0	3	0	0	0	0	0	0	4	85	0	0	0	0
+Por	386	Magic Mastery	50	22	0	0	0	0	0	0	255	3	0	0	3	0	0	0	0	0	0	4	86	0	0	0	0
+Por	387	Decay Strengthener	96	22	120	10	6	0	243	0	1	4	38	0	3	0	0	0	0	0	0	4	87	0	0	0	0
+Por	388	Hellfire Strengthener	60	3	176	0	0	0	100	0	3	4	10	0	3	0	0	0	0	0	0	5	88	0	0	0	0
+Por	389	Ice Strengthener	25	3	42	0	6	0	100	0	0	4	7	0	3	0	0	0	0	0	0	5	89	0	0	0	0
+Por	390	Reforço de Meteoro	21	4	13	0	6	0	100	0	4	4	2	0	3	0	0	0	0	0	0	6	90	0	0	0	0
+Por	391	Ice Storm Strengthener	93	22	110	5	6	0	223	0	0	4	39	0	3	0	0	0	0	0	0	6	91	0	0	0	0
+Por	392	Nova Strengthener	100	22	198	49	6	0	258	0	3	4	40	0	3	0	0	0	0	0	0	7	92	0	0	0	0
+Por	393	Ice Storm Mastery	93	1	110	5	6	0	223	0	0	4	391	0	3	0	0	0	0	0	0	7	93	0	0	0	0
+Por	394	Maestria de Meteoro	21	1	14	0	6	0	100	0	4	4	390	0	3	0	0	0	0	0	0	8	95	0	0	0	0
+Por	395	Reforço de Lançamento de nova	100	22	198	49	6	0	258	0	3	4	58	0	3	0	0	0	0	0	0	7	92	0	0	0	0
+Por	397	One-handed Staff Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	3	0	0	3	0	0	0	2	97	0	0	0	0
+Por	398	Two-handed Staff Strengthener	0	4	0	0	0	0	0	0	255	3	0	0	3	0	0	3	0	0	0	2	98	0	0	0	0
+Por	399	Shield Strengthener	0	10	0	0	0	0	0	0	255	3	0	0	3	0	0	0	0	0	0	2	99	0	0	0	0
+Por	400	One-handed Staff Mastery	0	23	0	0	0	0	0	0	255	3	0	0	3	0	0	3	0	0	0	3	100	0	0	0	0
+Por	401	Two-handed Staff Mastery	0	5	0	0	0	0	0	0	255	3	0	0	3	0	0	3	0	0	0	3	101	0	0	0	0
+Por	402	Shield Mastery	0	17	0	0	0	0	0	0	255	3	0	0	3	0	0	0	0	0	0	3	102	0	0	0	0
+Por	403	Soul Barrier Strengthener	77	7	77	24	6	0	126	0	255	4	16	0	3	0	0	0	0	0	0	4	103	1	0	0	4
+Por	404	Soul Barrier Proficiency	77	10	84	26	6	0	126	0	255	4	403	0	3	0	0	0	0	0	0	5	104	1	0	0	4
+Por	405	Minimum Wizardry Increase	0	22	0	0	0	0	0	0	255	3	0	0	3	0	0	3	0	0	0	5	105	0	0	0	0
+Por	406	Soul Barrier Mastery	77	7	92	28	6	0	126	0	255	4	404	0	3	0	0	0	0	0	0	6	106	1	0	0	140
+Por	407	Maximum Wizardry Increase	0	3	0	0	0	0	0	0	255	3	0	0	3	0	0	3	0	0	0	6	107	0	0	0	0
+Por	409	Reforço de absorção de Asa da ilusão	0	38	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	8	109	0	0	0	0
+Por	410	Reforço de defesa de Asa da ilusão	0	17	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	8	110	0	0	0	0
+Por	411	Reforço de Multidisparo	100	22	11	7	6	0	0	0	255	4	235	0	0	0	3	0	0	0	0	6	111	0	0	0	0
+Por	412	Reforço de ataque de Asa da ilusão	0	17	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	9	112	0	0	0	0
+Por	413	Heal Strengthener	8	22	22	0	6	0	100	0	255	4	26	0	0	0	3	0	0	0	0	2	113	3	0	0	0
+Por	414	Triple Shot Strengthener	0	3	5	0	6	0	0	0	255	4	24	0	0	0	3	0	0	0	0	2	114	0	0	0	0
+Por	415	Summoned Monster Strengthener (1)	41	16	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	2	115	0	0	0	0
+Por	416	Penetration Strengthener	130	3	10	11	6	0	0	0	5	4	52	0	0	0	3	0	0	0	0	3	116	0	0	0	0
+Por	417	Defense Increase Strengthener	13	22	33	0	6	0	100	0	255	4	27	0	0	0	3	0	0	0	0	3	117	1	0	0	2
+Por	418	Triple Shot Mastery	0	0	9	0	6	0	0	0	255	4	414	0	0	0	3	0	0	0	0	3	118	0	0	0	0
+Por	419	Summoned Monster Strengthener (2)	41	16	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	119	0	0	0	0
+Por	420	Attack Increase Strengthener	18	22	44	0	6	0	100	0	255	4	28	0	0	0	3	0	0	0	0	4	120	1	0	0	1
+Por	421	Weapon Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	4	121	0	0	0	0
+Por	422	Attack Increase Mastery	18	22	48	0	6	0	100	0	255	4	420	0	0	0	3	0	0	0	0	5	122	1	0	0	1
+Por	423	Defense Increase Mastery	13	22	36	0	6	0	100	0	255	4	417	0	0	0	3	0	0	0	0	5	123	1	0	0	2
+Por	424	Ice Arrow Strengthener	0	22	15	18	8	0	0	0	0	4	51	0	0	0	3	0	0	0	0	5	124	0	0	0	0
+Por	425	Cure	0	0	72	10	6	3000	0	0	255	4	0	0	0	0	3	0	0	0	0	6	125	3	0	0	0
+Por	426	Party Healing	0	0	66	12	6	10000	100	0	255	4	0	0	0	0	3	0	0	0	0	7	126	3	0	0	0
+Por	427	Poison Arrow	0	27	22	27	6	10000	0	0	1	4	0	0	0	0	3	0	0	0	0	8	127	2	0	0	0
+Por	428	Summoned Monster Strengthener (3)	41	16	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	7	128	0	0	0	0
+Por	429	Party Healing Strengthener	0	22	72	13	6	10000	100	0	255	4	426	0	0	0	3	0	0	0	0	8	129	3	0	0	0
+Por	430	Bless	0	0	108	18	6	3000	100	0	255	4	0	0	0	0	3	0	0	0	0	8	130	1	0	0	142
+Por	431	Maestria de Multidisparo	100	1	12	8	6	0	0	0	255	4	411	0	0	0	3	0	0	0	0	7	243	0	0	0	0
+Por	432	Summon Satyros	0	0	525	52	0	0	280	0	255	4	0	0	0	0	3	0	0	0	0	8	132	0	0	0	0
+Por	433	Bless Strengthener	0	10	118	20	6	3000	100	0	255	4	430	0	0	0	3	0	0	0	0	9	133	1	0	0	142
+Por	434	Reforço de Flecha envenenada	0	22	24	29	6	10000	0	0	1	4	427	0	0	0	3	0	0	0	0	9	131	0	0	0	0
+Por	435	Bow Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	2	135	0	0	0	0
+Por	436	Crossbow Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	2	136	0	0	0	0
+Por	437	Shield Strengthener	0	10	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	2	137	0	0	0	0
+Por	438	Bow Mastery	0	23	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	138	0	0	0	0
+Por	439	Crossbow Mastery	0	5	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	139	0	0	0	0
+Por	440	Shield Mastery	0	15	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	140	0	0	0	0
+Por	441	Infinity Arrow Strengthener	220	1	55	11	6	200	0	0	255	4	77	0	0	0	3	0	0	0	0	5	141	1	0	0	6
+Por	442	Minimum Attack Power Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	5	61	0	0	0	0
+Por	443	Maximum Attack Power Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	6	143	0	0	0	0
+Por	445	Reforço de absorção de Asa da dimensão	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	8	145	0	0	0	0
+Por	446	Reforço de defesa de Asa da dimensão	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	8	146	0	0	0	0
+Por	447	Reforço de ataque de Asa da dimensão	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	9	147	0	0	0	0
+Por	448	Fire Tome Strengthener	0	3	0	0	0	0	0	0	3	3	0	0	0	0	0	0	0	3	0	2	148	0	0	0	0
+Por	449	Wind Tome Strengthener	0	3	0	0	0	0	0	0	5	3	0	0	0	0	0	0	0	3	0	2	149	0	0	0	0
+Por	450	Lightning Tome Strengthener	0	3	0	0	0	0	0	0	2	3	0	0	0	0	0	0	0	3	0	2	150	0	0	0	0
+Por	451	Fire Tome Mastery	0	7	0	0	0	0	0	0	3	3	0	0	0	0	0	0	0	3	0	3	151	2	0	0	0
+Por	452	Wind Tome Mastery	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	3	152	0	0	0	0
+Por	453	Lightning Tome Mastery	0	7	0	0	0	0	0	0	2	3	0	0	0	0	0	0	0	3	0	3	153	0	0	0	0
+Por	454	Sleep Strengthener	40	1	30	7	6	0	100	0	255	4	219	0	0	0	0	0	0	3	0	3	154	2	0	0	0
+Por	455	Chain Lightning Strengthener	75	22	103	0	6	0	75	0	2	4	215	0	0	0	0	0	0	3	0	4	155	0	0	0	0
+Por	456	Lightning Shock Strengthener	93	22	125	10	6	0	216	0	2	4	230	0	0	0	0	0	0	3	0	4	156	0	0	0	0
+Por	457	Magic Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	5	157	0	0	0	0
+Por	458	Drain Life Strengthener	35	22	57	0	6	0	93	0	255	4	214	0	0	0	0	0	0	3	0	5	158	0	0	0	0
+Por	459	Weakness Strengthener	93	3	55	17	6	4000	173	0	255	4	221	0	0	0	0	0	0	3	0	7	159	2	0	0	0
+Por	460	Innovation Strengthener	111	3	77	17	6	4000	201	0	255	4	222	0	0	0	0	0	0	3	0	6	160	2	0	0	0
+Por	461	Blind	0	0	115	25	3	10000	201	0	255	4	0	0	0	0	0	0	0	3	0	8	161	2	0	0	0
+Por	462	Drain Life Mastery	35	17	62	0	6	0	93	0	255	4	458	0	0	0	0	0	0	3	0	7	162	2	0	0	0
+Por	463	Reforço de Cegueira	0	1	126	27	3	10000	201	0	255	4	461	0	0	0	0	0	0	3	0	9	163	2	0	0	0
+Por	465	Stick Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	2	165	0	0	0	0
+Por	466	Other World Tome Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	2	166	0	0	0	0
+Por	467	Stick Mastery	0	5	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	3	167	0	0	0	0
+Por	468	Other World Tome Mastery	0	23	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	3	168	0	0	0	0
+Por	469	Berserker Strengthener	83	7	150	75	5	5000	181	0	255	4	218	0	0	0	0	0	0	3	0	4	169	1	0	0	81
+Por	470	Berserker Proficiency	83	7	165	82	5	5000	181	0	255	4	469	0	0	0	0	0	0	3	0	5	170	1	0	0	81
+Por	471	Minimum Wizardry/Curse Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	5	171	0	0	0	0
+Por	472	Berserker Mastery	83	10	181	90	5	5000	181	0	255	4	470	0	0	0	0	0	0	3	0	6	172	1	0	0	152
+Por	473	Maximum Wizardry/Curse Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	6	173	0	0	0	0
+Por	475	Reforço de absorção de Asa da dimensão	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	8	175	0	0	0	0
+Por	476	Reforço de defesa de Asa da dimensão	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	8	176	0	0	0	0
+Por	478	Reforço de ataque de Asa da dimensão	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	9	178	0	0	0	0
+Por	479	Cyclone Strengthener	0	3	9	0	2	0	0	0	255	4	22	0	0	0	0	3	0	0	0	2	179	0	0	0	0
+Por	480	Lightning Strengthener	13	3	20	0	6	0	100	0	2	4	3	0	0	0	0	3	0	0	0	2	180	0	0	0	0
+Por	481	Twisting Slash Strengthener	0	3	10	10	2	0	0	0	255	4	41	0	0	0	0	3	0	0	0	2	181	0	0	0	0
+Por	482	Power Slash Strengthener	0	3	15	0	5	0	100	0	255	4	56	0	0	0	0	3	0	0	0	2	182	0	0	0	0
+Por	483	Flame Strengthener	35	3	55	0	6	0	100	0	3	4	5	0	0	0	0	3	0	0	0	3	183	0	0	0	0
+Por	484	Blast Strengthener	80	3	165	0	3	0	150	0	2	4	13	0	0	0	0	3	0	0	0	3	184	0	0	0	0
+Por	485	Weapon Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	3	185	0	0	0	0
+Por	486	Inferno Strengthener	88	22	220	0	0	0	200	0	3	4	14	0	0	0	0	3	0	0	0	4	186	0	0	0	0
+Por	487	Evil Spirit Strengthener	50	3	108	0	6	0	100	0	255	4	9	0	0	0	0	3	0	0	0	4	187	0	0	0	0
+Por	488	Magic Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	4	188	0	0	0	0
+Por	489	Ice Strengthener	25	3	42	0	6	0	100	0	0	4	7	0	0	0	0	3	0	0	0	5	189	0	0	0	0
+Por	490	Blood Attack Strengthener	0	22	15	22	3	0	0	0	1	4	55	0	0	0	0	3	0	0	0	5	190	2	0	0	0
+Por	491	Maestria de gelo	25	1	46	0	6	0	100	0	0	4	489	0	0	0	0	3	0	0	0	6	246	0	0	0	0
+Por	492	Flame Strike Strengthener	0	22	30	37	3	0	0	0	3	4	236	0	0	0	0	3	0	0	0	6	192	0	0	0	0
+Por	493	Fire Slash Mastery	0	7	17	24	3	0	0	0	1	4	490	0	0	0	0	3	0	0	0	7	193	2	0	0	0
+Por	494	Flame Strike Mastery	0	7	33	40	3	0	0	0	3	4	492	0	0	0	0	3	0	0	0	7	194	0	0	0	0
+Por	495	Prisão da Terra	0	26	180	15	0	10000	127	0	4	4	0	0	3	0	0	3	0	0	0	8	197	0	0	0	0
+Por	496	Reforço de Tempestade gigante	220	22	132	11	6	0	118	0	5	4	237	0	0	0	0	3	0	0	0	7	199	0	0	0	0
+Por	497	Reforço de Prisão da Terra	0	22	198	17	0	10000	127	0	4	4	495	0	3	0	0	3	0	0	0	9	201	0	0	0	0
+Por	504	Reforço de absorção da Capa do imperador	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	8	204	0	0	0	0
+Por	505	Reforço de defesa da Capa do imperador	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	8	205	0	0	0	0
+Por	506	Adds Command Stat	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	8	206	0	0	0	0
+Por	507	Reforço de ataque da Capa do imperador	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	9	207	0	0	0	0
+Por	508	Fire Burst Strengthener	74	3	25	0	6	0	20	0	255	4	61	0	0	0	0	0	3	0	0	2	208	0	0	0	0
+Por	509	Force Wave Strengthener	0	4	15	0	4	0	0	0	255	4	60	0	0	0	0	0	3	0	0	2	209	0	0	0	0
+Por	510	Dark Horse Strengthener (1)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	2	210	0	0	0	0
+Por	511	Critical DMG Increase PowUp	82	3	75	75	0	0	25	300	255	4	64	0	0	0	0	0	3	0	0	3	211	1	0	0	5
+Por	512	Earthshake Strengthener	0	22	0	75	10	10000	0	0	2	4	62	0	0	0	0	0	3	0	0	3	212	0	0	0	0
+Por	513	Weapon Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	3	213	0	0	0	0
+Por	514	Fire Burst Mastery	74	1	27	0	6	0	20	0	255	4	508	0	0	0	0	0	3	0	0	4	214	0	0	0	0
+Por	515	Critical DMG Increase PowUp (2)	82	10	82	82	0	0	25	300	255	4	511	0	0	0	0	0	3	0	0	4	215	1	0	0	5
+Por	516	Earthshake Mastery	0	1	0	75	10	10000	0	0	2	4	512	0	0	0	0	0	3	0	0	4	216	0	0	0	0
+Por	517	Critical DMG Increase PowUp (3)	82	7	100	100	0	0	25	300	255	4	515	0	0	0	0	0	3	0	0	5	217	1	0	0	148
+Por	518	Fire Scream Strengthener	102	22	45	11	6	0	32	70	255	4	78	0	0	0	0	0	3	0	0	5	218	0	0	0	0
+Por	519	Electric Spark Strengthener	92	3	0	150	10	5000	29	340	255	4	65	0	0	0	0	0	3	0	0	6	219	0	0	0	0
+Por	520	Fire Scream Mastery	102	5	49	12	6	0	32	70	255	4	518	0	0	0	0	0	3	0	0	6	220	0	0	0	0
+Por	521	Defesa de ferro 	0	28	64	29	0	60000	0	0	255	4	0	0	0	0	0	0	3	0	0	8	23	1	0	0	0
+Por	522	Critical Damage Increase Mastery	0	1	110	110	0	0	25	300	255	4	517	0	0	0	0	0	3	0	0	7	222	1	0	0	149
+Por	523	Chaotic Diseier Strengthener	100	22	75	22	6	0	16	0	255	4	238	0	0	0	0	0	3	0	0	7	223	0	0	0	0
+Por	524	Reforço de Defesa de ferro	0	3	70	31	0	60000	0	0	255	4	521	0	0	0	0	0	3	0	0	9	224	1	0	0	0
+Por	526	Dark Spirit Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	2	226	0	0	0	0
+Por	527	Scepter Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	2	227	0	0	0	0
+Por	528	Shield Strengthener	0	10	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	2	228	0	0	0	0
+Por	529	Use Scepter : Pet Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	2	229	0	0	0	0
+Por	530	Dark Spirit Strengthener (2)	0	7	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	3	230	0	0	0	0
+Por	531	Scepter Mastery	0	5	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	3	231	0	0	0	0
+Por	532	Shield Mastery	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	3	232	0	0	0	0
+Por	533	Command Attack Increase	0	20	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	3	233	0	0	0	0
+Por	534	Dark Spirit Strengthener (3)	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	5	234	0	0	0	0
+Por	535	Pet Durability Strengthener	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	5	235	0	0	0	0
+Por	536	Dark Spirit Strengthener (4)	0	23	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	6	236	0	0	0	0
+Por	538	Dark Spirit Strengthener (5)	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	7	238	0	0	0	0
+Por	539	Spirit Lord	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	8	239	0	0	0	0
+Por	548	Reforço de absorção de Manto reinante	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	8	248	0	0	0	0
+Por	549	Reforço de defesa de Manto reinante	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	8	249	0	0	0	0
+Por	550	Reforço de ataque de Manto reinante	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	9	250	0	0	0	0
+Por	551	Killing Blow Strengthener	0	22	10	0	2	0	0	0	4	4	260	0	0	0	0	0	0	0	3	2	251	0	0	0	0
+Por	552	Beast Uppercut Strengthener	0	22	10	0	2	0	0	0	3	4	261	0	0	0	0	0	0	0	3	2	252	0	0	0	0
+Por	554	Killing Blow Mastery	0	1	10	0	2	0	0	0	4	4	551	0	0	0	0	0	0	0	3	3	254	0	0	0	0
+Por	555	Beast Uppercut Mastery	0	1	10	0	2	0	0	0	3	4	552	0	0	0	0	0	0	0	3	3	255	0	0	0	0
+Por	556	Def Success Rate Strengthener	0	5	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	13	0	0	0	0
+Por	557	Weapon Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	35	0	0	0	0
+Por	558	Chain Drive Strengthener	150	22	22	22	4	700	0	0	0	4	262	0	0	0	0	0	0	0	3	5	258	0	0	0	0
+Por	559	Dark Side Strengthener	180	22	84	0	4	0	0	0	5	4	263	0	0	0	0	0	0	0	3	5	259	0	0	0	0
+Por	560	Dragon Roar Strengthener	150	22	60	33	3	700	0	0	4	4	264	0	0	0	0	0	0	0	3	5	260	0	0	0	0
+Por	561	Dragon Roar Mastery	150	1	66	36	3	700	0	0	4	4	560	0	0	0	0	0	0	0	3	6	261	2	0	0	0
+Por	562	Chain Drive Mastery	150	1	24	22	4	700	0	0	0	4	558	0	0	0	0	0	0	0	3	7	262	2	0	0	0
+Por	563	Dark Side Mastery	180	0	92	0	6	0	0	0	5	4	559	0	0	0	0	0	0	0	3	7	263	0	0	0	0
+Por	564	Dragon Slasher Strengthener	200	1	110	110	4	3000	0	0	5	4	265	0	0	0	0	0	0	0	3	7	264	0	0	0	0
+Por	565	Blood Howling	0	0	100	200	0	120000	0	0	255	4	0	0	0	0	0	0	0	0	3	8	265	1	0	0	0
+Por	566	Dragon Slasher Mastery	200	38	121	121	4	3000	0	0	5	4	564	0	0	0	0	0	0	0	3	8	266	0	0	0	0
+Por	567	Blood Howling Strengthener	0	38	110	220	0	120000	0	0	255	4	565	0	0	0	0	0	0	0	3	9	267	1	0	0	0
+Por	568	Equipped Weapon Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	2	268	0	0	0	0
+Por	569	Def SuccessRate Increase PowUp	50	22	55	11	7	0	30	0	255	4	268	0	0	0	0	0	0	0	3	2	269	1	0	0	153
+Por	571	Equipped Weapon Mastery	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	3	271	0	0	0	0
+Por	572	DefSuccessRate Increase Mastery	50	22	60	12	7	0	30	0	255	4	569	0	0	0	0	0	0	0	3	3	272	1	0	0	154
+Por	573	Stamina Increase Strengthener	80	5	55	11	7	0	35	0	255	4	267	0	0	0	0	0	0	0	3	4	273	1	0	0	155
+Por	574	Defense Switch	0	20	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	274	0	0	0	0
+Por	578	Redução de durabilidade (1)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	1	0	0	0	0	0
+Por	579	Aumentar taxa de defesa pvp	0	29	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	1	1	0	0	0	0
+Por	580	Aumentar SD máximo	0	33	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	2	2	0	0	0	0
+Por	581	Aumentar taxa de recuperação de mana	0	7	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	2	3	0	0	0	0
+Por	582	Aumentar resistência a veneno	0	1	0	0	0	0	0	0	1	3	0	0	0	0	0	0	0	0	3	2	4	0	0	0	0
+Por	583	Redução de durabilidade (2)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	3	5	0	0	0	0
+Por	584	Aumentar taxa de recuperação de SD	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	3	6	0	0	0	0
+Por	585	Aumentar taxa de recuperação de PV	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	3	7	0	0	0	0
+Por	586	Aumentar resistência a relâmpago	0	1	0	0	0	0	0	0	2	3	0	0	0	0	0	0	0	0	3	3	8	0	0	0	0
+Por	587	Aumenta a defesa	0	35	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	9	0	0	0	0
+Por	588	Aumenta a taxa de recuperação de AG	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	10	0	0	0	0
+Por	589	Aumentar Resistência ao gelo	0	1	0	0	0	0	0	0	0	3	0	0	0	0	0	0	0	0	3	4	11	0	0	0	0
+Por	590	Redução de durabilidade (3)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	5	12	0	0	0	0
+Por	591	Aumentar taxa de sucesso de defesa	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	5	13	0	0	0	0
+Por	592	Lançar Invencibilidade	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	6	14	0	0	0	0
+Por	593	Aumentar defesa de conjunto	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	6	15	0	0	0	0
+Por	594	Vingança	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	6	16	0	0	0	0
+Por	595	Aumentar energia	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	17	0	0	0	0
+Por	596	Aumentar PV	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	18	0	0	0	0
+Por	597	Aumentar agilidade	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	19	0	0	0	0
+Por	598	Aumentar força	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	20	0	0	0	0
+Por	599	Aumentar taxa de sucesso de ataque	0	30	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	1	25	0	0	0	0
+Por	600	Aumentar PV máximo	0	34	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	34	0	0	0	0
+Por	601	Aumentar mana máxima	0	34	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	5	38	0	0	0	0
+Por	602	Aumentar AG máxima	0	37	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	6	41	0	0	0	0
+Por	603	Aumentar taxa de ataque pvp	0	31	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	1	47	0	0	0	0
+Por	604	Diminuir mana	0	18	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	57	0	0	0	0
+Por	605	Recuperar SD de morte de monstros	0	11	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	58	0	0	0	0
+Por	606	Recuperar PV de morte de monstros	0	6	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	59	0	0	0	0
+Por	607	Aumentar poder de ataque mínimo	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	5	61	0	0	0	0
+Por	608	Recuperar mana de morte de monstros	0	6	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	5	62	0	0	0	0
+Por	609	Aumentar poder de ataque máximo	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	6	64	0	0	0	0
+Por	610	Aumenta a chance de dano crítico	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	6	66	0	0	0	0
+Por	611	Recuperar mana completamente	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	67	0	0	0	0
+Por	612	Recuperar PV completamente	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	68	0	0	0	0
+Por	613	Aumentar chance de dano excelente	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	69	0	0	0	0
+Por	614	Aumentar chance de dobro do dano	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	8	70	0	0	0	0
+Por	615	Aumentar chance de ignorar defesa do inimigo	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	9	71	0	0	0	0
+Por	616	Recuperar SD completamente	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	8	72	0	0	0	0
+Por	617	Aumentar chance de triplo do dano	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	9	73	0	0	0	0
+Spn	1	Veneno	30	12	42	0	6	0	100	0	1	0	0	0	1	0	0	1	0	0	0	0	0	2	0	0	0
+Spn	2	Meteorito	21	21	12	0	6	0	100	0	4	0	0	0	1	0	0	1	0	1	0	0	0	0	0	0	0
+Spn	3	Relámpago	13	17	15	0	6	0	100	0	2	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Spn	4	Bola de Fuego	5	8	3	0	6	0	100	0	3	0	0	0	1	0	0	1	0	1	0	0	0	0	0	0	0
+Spn	5	Llama	35	25	50	0	6	0	100	0	3	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Spn	6	Telepuerto	17	0	30	0	6	0	100	0	255	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	7	Hielo	25	10	38	0	6	0	100	0	0	0	0	0	1	0	0	1	0	1	0	0	0	2	0	0	0
+Spn	8	Tornado	40	35	60	0	6	0	100	0	5	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Spn	9	Espíritu Maligno	50	45	90	0	6	0	100	0	255	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Spn	10	Fuego infernal	60	120	160	0	0	0	100	0	3	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Spn	11	Onda de Poder	9	14	5	0	6	0	100	0	255	0	0	0	1	0	0	1	0	1	0	0	0	0	0	0	0
+Spn	12	Columna de Agua	74	80	140	0	6	0	110	0	6	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Spn	13	Caída de Cometa	80	70	150	0	3	0	150	0	2	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Spn	14	Infierno	88	100	200	0	0	0	200	0	3	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Spn	15	Telepuerto Aliado	83	0	90	25	6	0	188	0	255	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	16	Barrera de Almas	77	0	70	22	6	0	126	0	255	0	0	0	1	0	0	0	0	0	0	0	0	1	0	0	4
+Spn	17	Bola de Energía	1	3	1	0	6	0	0	0	255	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+Spn	18	Defensa	0	0	30	0	0	0	0	0	255	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	0
+Spn	19	Azote descendente	0	0	9	0	3	0	0	0	255	0	0	0	0	1	0	1	1	0	1	0	0	0	0	0	0
+Spn	20	Arremetida	0	0	9	0	2	0	0	0	255	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	0
+Spn	21	Gancho ascendente	0	0	8	0	2	0	0	0	255	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	0
+Spn	22	Ciclón	0	0	9	0	2	0	0	0	255	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	0
+Spn	23	Azote	0	0	10	0	2	0	0	0	255	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	0
+Spn	24	Disparo Triple	0	0	5	0	6	0	0	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Spn	26	Curar	8	0	20	0	6	0	100	0	255	0	0	0	0	0	1	0	0	0	0	0	0	3	0	0	0
+Spn	27	Mayor Defensa	13	0	30	0	6	0	100	0	255	0	0	0	0	0	1	0	0	0	0	0	0	1	0	0	2
+Spn	28	Mayor Daño	18	0	40	0	6	0	100	0	255	0	0	0	0	0	1	0	0	0	0	0	0	1	0	0	1
+Spn	30	Invocar Duende	0	0	40	0	0	0	30	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Spn	31	Invocar Gólem de Piedra	0	0	70	0	0	0	60	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Spn	32	Invocar Asesino	0	0	110	0	0	0	90	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Spn	33	Invocar Yeti de Élite	0	0	160	0	0	0	130	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Spn	34	Invocar Caballero Oscuro	0	0	200	0	0	0	170	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Spn	35	Invocar Bali	0	0	250	0	0	0	210	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Spn	36	Invocar Soldado	0	0	350	0	0	0	300	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Spn	38	Decadencia	96	95	110	7	6	0	243	0	1	0	0	0	2	0	0	0	0	0	0	0	0	2	0	0	0
+Spn	39	Tormenta de Hielo	93	80	100	5	6	0	223	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	40	Nova	100	0	180	45	6	0	258	0	3	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	41	Azote Tornado	0	0	10	10	2	0	0	0	5	0	0	0	0	1	0	1	0	0	0	0	0	0	0	0	0
+Spn	42	Golpe Furioso	170	60	25	20	3	0	0	0	4	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0
+Spn	43	Puñalada de la Muerte	160	70	15	12	2	0	0	0	5	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0
+Spn	44	Azote de Medialuna	0	90	22	15	4	0	0	0	255	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0
+Spn	45	Lance	0	90	150	10	6	0	0	0	255	0	0	0	1	0	0	0	0	1	0	0	0	0	0	0	0
+Spn	46	Caída de Estrella	0	120	20	15	8	0	0	0	255	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Spn	47	Atravesar	28	15	8	0	3	0	0	0	255	0	0	0	0	1	0	1	0	0	0	0	0	0	0	0	0
+Spn	48	Aumentar Vida	120	0	22	24	0	0	0	0	255	0	0	0	0	1	0	0	0	0	0	0	0	1	0	0	8
+Spn	49	Aliento de Fuego	110	30	9	0	3	0	0	0	255	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0
+Spn	50	Llama del Mal (Monstruo)	60	120	160	0	0	0	100	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	51	Flecha de Hielo	0	105	10	12	8	0	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	2	0	0	0
+Spn	52	Penetración	130	70	7	9	6	0	0	0	5	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0
+Spn	55	Azote de Fuego	0	80	15	20	2	0	0	0	1	0	0	0	0	0	0	1	0	0	0	0	0	2	0	0	0
+Spn	56	Azote de Poder	0	0	15	0	5	0	100	0	255	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Spn	57	Azote en Espiral	0	75	20	15	5	0	0	0	255	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Spn	60	Fuerza	0	10	10	0	4	0	0	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Spn	61	Explosión de Fuego	74	100	25	0	6	0	20	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Spn	62	Sismo	0	150	0	50	10	10000	0	0	2	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Spn	63	Invocar	98	0	70	30	0	30000	34	400	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Spn	64	Incremento Daño Crítico	82	0	50	50	0	0	25	300	255	0	0	0	0	0	0	0	1	0	0	0	0	1	0	0	5
+Spn	65	Descarga Eléctrica	92	250	0	100	10	5000	29	340	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Spn	66	Onda de Fuerza	0	50	10	0	4	0	0	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Spn	67	Aturdir	0	0	70	50	2	0	0	0	255	1	0	4	1	1	1	1	1	1	0	0	0	2	0	0	0
+Spn	68	Cancelar Aturdir	0	0	25	30	0	0	0	0	255	1	0	2	1	1	1	1	1	1	0	0	0	0	0	0	0
+Spn	69	Aumentar Maná	0	0	35	30	0	0	0	0	255	1	0	4	1	1	1	1	1	1	0	0	0	1	0	0	9
+Spn	70	Invisibilidad	0	0	80	60	0	0	0	0	255	1	0	5	1	1	1	1	1	1	0	0	0	0	0	0	0
+Spn	71	Cancelar Invisibilidad	0	0	40	30	0	0	0	0	255	1	0	2	1	1	1	1	1	1	0	0	0	0	0	0	0
+Spn	72	Abolir Magia	0	0	90	70	0	0	0	0	255	1	0	8	0	0	0	0	1	0	0	0	0	0	0	0	0
+Spn	73	Rayos de Maná	0	85	130	7	6	0	0	0	255	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Spn	74	Ráfaga de Fuego	0	150	30	10	6	0	0	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Spn	76	Tormenta de Plasma	110	60	50	20	6	1500	0	0	255	0	0	0	2	2	2	1	1	2	1	0	0	0	0	0	0
+Spn	77	Flecha Infinita	220	0	50	10	6	200	0	0	255	0	0	0	0	0	2	0	0	0	0	0	0	1	0	0	6
+Spn	78	Alarido de Fuego	102	130	45	10	6	0	32	70	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Spn	79	Explosión	0	0	0	0	2	0	0	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Spn	200	Invocar Monstruo	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	201	Inmunidad de Ataque Mágico	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	202	Inmunidad de Ataque Físico	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	203	Pócima de Bendición	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	204	Pócima de Almas	0	0	40	0	0	0	90	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+Spn	210	Hechizo de Protección	0	0	30	0	0	0	0	0	0	0	0	5	1	1	1	1	1	1	0	0	0	1	0	0	0
+Spn	211	Hechizo de Restricción	0	0	30	0	3	0	0	0	0	0	0	5	1	1	1	1	1	1	0	0	0	2	0	0	0
+Spn	212	Hechizo de Persecución	0	0	30	0	0	0	0	0	0	0	0	10	1	1	1	1	1	1	0	0	0	0	0	0	0
+Spn	213	Quemar Escudo	0	0	30	0	3	0	0	0	0	0	0	5	1	1	1	1	1	1	0	0	0	0	0	0	0
+Spn	214	Drenar Vida	35	35	50	0	6	0	93	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Spn	215	Relámpago Encadenado	75	70	85	0	6	0	75	0	2	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Spn	217	Reflejo de Daño	80	0	40	10	5	5000	111	0	255	0	0	0	0	0	0	0	0	1	0	0	0	1	0	0	71
+Spn	218	Energúmeno	83	0	100	50	5	5000	181	0	255	0	0	0	0	0	0	0	0	1	0	0	0	1	0	0	81
+Spn	219	Dormir	40	0	20	3	6	0	100	0	255	0	0	0	0	0	0	0	0	1	0	0	0	2	0	0	0
+Spn	221	Debilidad	93	0	50	15	6	4000	173	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Spn	222	Innovación	111	0	70	15	6	4000	201	0	255	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Spn	223	Explosión	50	40	90	5	6	4000	100	0	3	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Spn	224	Réquiem	75	65	110	10	6	4000	99	0	5	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Spn	225	Contaminación	85	80	120	15	6	4000	115	0	2	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Spn	230	Descarga de Relámpagos	93	95	115	7	6	0	216	0	2	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+Spn	232	Ataque de Destrucción	100	110	30	24	5	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0
+Spn	233	Expansión de Magia	220	0	200	50	6	0	118	0	255	0	0	0	2	0	0	0	0	0	0	0	0	1	0	0	82
+Spn	234	Recuperación	100	0	40	10	6	0	37	0	255	0	0	0	0	0	2	0	0	0	0	0	0	3	0	0	0
+Spn	235	Disparo Múltiple	100	40	10	7	6	0	0	0	255	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0
+Spn	236	Ataque con Llamas	100	140	20	25	3	0	0	0	3	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Spn	237	Tormenta Gigantesca	220	110	120	10	6	0	118	0	5	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Spn	238	Diseier Caótico	100	190	50	15	6	0	16	0	255	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0
+Spn	239	Habilidad de Autoexplosión Doppeganger	0	140	20	25	3	0	0	0	3	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+Spn	260	Killing Blow	0	0	9	0	2	0	0	0	4	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Spn	261	Beast Uppercut	0	0	9	0	2	0	0	0	3	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Spn	262	Chain Drive	150	0	15	20	4	700	0	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Spn	263	Dark Side	180	0	70	0	4	0	0	0	5	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Spn	264	Dragon Roar	150	0	50	30	3	700	0	0	4	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Spn	265	Dragon Slasher	200	0	100	100	4	3000	0	0	5	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Spn	266	Ignore Defense	120	0	50	10	3	0	80	0	255	0	0	0	0	0	0	0	0	0	1	0	0	1	0	0	129
+Spn	267	Increase Health	80	0	50	10	7	0	35	0	255	0	0	0	0	0	0	0	0	0	1	0	0	1	0	0	130
+Spn	268	Increase Block	50	0	50	10	7	0	30	0	255	0	0	0	0	0	0	0	0	0	1	0	0	1	0	0	131
+Spn	269	Charge	0	90	20	15	4	0	0	0	255	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Spn	270	Phoenix Shot	0	0	30	0	4	1200	0	0	4	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
+Spn	300	Durability Reduction (1)	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	1	0	0	0	0	0
+Spn	301	PvP Defence Rate Increase	0	12	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	1	1	0	0	0	0
+Spn	302	Maximum SD increase	0	13	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	2	2	0	0	0	0
+Spn	303	Automatic Mana Recovery Increase	0	7	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	2	3	0	0	0	0
+Spn	304	Poison Resistance Increase	0	1	0	0	0	0	0	0	1	3	0	0	3	3	3	3	3	3	0	2	4	0	0	0	0
+Spn	305	Durability Reduction (2)	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	3	5	0	0	0	0
+Spn	306	SD Recovery Speed Increase	0	1	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	3	6	0	0	0	0
+Spn	307	Automatic HP Recovery Increase	0	1	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	3	7	0	0	0	0
+Spn	308	Lightning Resistance Increase	0	1	0	0	0	0	0	0	2	3	0	0	3	3	3	3	3	3	0	3	8	0	0	0	0
+Spn	309	Defense Increase	0	16	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	4	9	0	0	0	0
+Spn	310	Automatic AG Recovery Increase	0	1	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	4	10	0	0	0	0
+Spn	311	Ice Resistance Increase	0	1	0	0	0	0	0	0	0	3	0	0	3	3	3	3	3	3	0	4	11	0	0	0	0
+Spn	312	Durability Reduction (3)	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	5	12	0	0	0	0
+Spn	313	Defense Success Rate Increase	0	1	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	5	13	0	0	0	0
+Spn	314	Cast Invincibility	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	6	14	0	0	0	0
+Spn	315	Armor Set Bonus Increase	0	3	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	6	15	0	0	0	0
+Spn	316	Vengeance	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	6	16	0	0	0	0
+Spn	317	Energy Increase	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	17	0	0	0	0
+Spn	318	Stamina Increase	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	18	0	0	0	0
+Spn	319	Agility Increase	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	19	0	0	0	0
+Spn	320	Strength Increase	0	17	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	20	0	0	0	0
+Spn	321	Reforzador de Absorción de Ala de Tormenta	0	38	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	8	21	0	0	0	0
+Spn	322	Reforzador de Defensa de Ala de Tormenta	0	17	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	8	22	0	0	0	0
+Spn	323	Iron Defense	0	1	0	0	0	0	0	0	255	4	0	0	3	3	3	3	3	3	3	6	14	0	0	0	0
+Spn	324	Reforzador de Ataque de Ala de Tormenta	0	17	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	9	24	0	0	0	0
+Spn	325	Attack Success Rate Increase	0	13	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	1	25	0	0	0	0
+Spn	326	Cyclone Strengthener	0	3	9	0	2	0	0	0	255	4	22	0	0	3	0	0	0	0	0	2	26	0	0	0	0
+Spn	327	Slash Strengthener	0	4	10	0	2	0	0	0	255	4	23	0	0	3	0	0	0	0	0	2	27	0	0	0	0
+Spn	328	Falling Slash Strengthener	0	4	9	0	3	0	0	0	255	4	19	0	0	3	0	0	0	0	0	2	28	0	0	0	0
+Spn	329	Lunge Strengthener	0	4	9	0	2	0	0	0	255	4	20	0	0	3	0	0	0	0	0	2	29	0	0	0	0
+Spn	330	Twisting Slash Strengthener	0	4	10	10	2	0	0	0	255	4	41	0	0	3	0	0	0	0	0	3	30	0	0	0	0
+Spn	331	Rageful Blow Strengthener	170	22	25	22	3	0	0	0	255	4	42	0	0	3	0	0	0	0	0	3	31	0	0	0	0
+Spn	332	Twisting Slash Mastery	0	1	22	20	2	0	0	0	255	4	330	0	0	3	0	0	0	0	0	4	32	0	0	0	0
+Spn	333	Rageful Blow Mastery	170	1	50	30	3	0	0	0	4	4	331	0	0	3	0	0	0	0	0	4	33	0	0	0	0
+Spn	334	Maximum Life Increase	0	9	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	4	34	0	0	0	0
+Spn	335	Weapon Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	4	35	0	0	0	0
+Spn	336	Slash Strengthener	160	22	15	13	2	0	0	0	5	4	43	0	0	3	0	0	0	0	0	5	36	0	0	0	0
+Spn	337	Strike of Destruction Strengthener	29285	0	30	24	5	0	0	0	0	4	232	0	0	3	0	0	0	0	0	5	37	0	0	0	0
+Spn	338	Maximum Mana Increase	0	9	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	5	38	0	0	0	0
+Spn	339	Death Stab Proficiency	160	7	30	26	2	0	0	0	5	4	336	0	0	3	0	0	0	0	0	6	39	0	0	0	0
+Spn	340	Strike of Destruction Proficiency	121	7	30	24	5	0	0	0	0	4	337	0	0	3	0	0	0	0	0	6	40	0	0	0	0
+Spn	341	Maximum AG Increase	0	8	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	6	41	0	0	0	0
+Spn	342	Death Stab Mastery	160	7	30	26	2	0	0	0	5	4	339	0	0	3	0	0	0	0	0	7	42	0	0	0	0
+Spn	343	Strike of Destruction Mastery	100	1	30	24	5	0	0	0	0	4	340	0	0	3	0	0	0	0	0	7	43	0	0	0	0
+Spn	344	Blood Storm	0	25	87	29	3	10000	0	0	255	4	0	0	0	3	0	3	0	0	0	8	44	0	0	0	0
+Spn	345	Combo Strengthener	0	7	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	8	45	0	0	0	0
+Spn	346	Blood Storm Strengthener	0	22	95	31	3	10000	0	0	255	4	344	0	0	3	0	3	0	0	0	9	46	0	0	0	0
+Spn	347	Attack Rate	0	14	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	1	47	0	0	0	0
+Spn	348	Two-handed Sword Strengthener	0	4	0	0	0	0	0	0	255	3	0	0	0	3	0	3	0	0	0	2	48	0	0	0	0
+Spn	349	One-handed Sword Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	0	3	0	3	0	0	0	2	49	0	0	0	0
+Spn	350	Mace Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	2	50	0	0	0	0
+Spn	351	Spear Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	2	51	0	0	0	0
+Spn	352	Two-handed Sword Mastery	0	5	0	0	0	0	0	0	255	3	0	0	0	3	0	3	0	0	0	3	52	0	0	0	0
+Spn	353	One-handed Sword Mastery	0	23	0	0	0	0	0	0	255	3	0	0	0	3	0	3	0	0	0	3	53	0	0	0	0
+Spn	354	Mace Mastery	0	1	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	3	54	0	0	0	0
+Spn	355	Spear Mastery	0	1	0	0	0	0	0	0	255	3	0	0	0	3	0	0	0	0	0	3	55	0	0	0	0
+Spn	356	Swell Life Strengthener	120	7	24	26	0	0	0	0	255	4	48	0	0	3	0	0	0	0	0	4	56	1	0	0	8
+Spn	357	Mana Reduction	0	18	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	4	57	0	0	0	0
+Spn	358	Monster Attack SD Increment	0	11	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	4	58	0	0	0	0
+Spn	359	Monster Attack Life Increment	0	6	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	4	59	0	0	0	0
+Spn	360	Swell Life Proficiency	120	7	26	28	0	0	0	0	255	4	356	0	0	3	0	0	0	0	0	5	60	1	0	0	135
+Spn	361	Minimum Attack Power Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	3	0	3	3	0	0	5	61	0	0	0	0
+Spn	362	Monster Attack Mana Increment	0	6	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	5	62	0	0	0	0
+Spn	363	Swell Life Mastery	120	7	28	30	0	0	0	0	255	4	360	0	0	3	0	0	0	0	0	6	63	1	0	0	136
+Spn	364	Maximum Attack Power Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	3	0	3	3	0	0	6	64	0	0	0	0
+Spn	366	Increases critical damage rate	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	6	66	0	0	0	0
+Spn	367	Restores all Mana	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	67	0	0	0	0
+Spn	368	Restores all HP	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	68	0	0	0	0
+Spn	369	Increases excellent damage rate	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	7	69	0	0	0	0
+Spn	370	Increases double damage rate	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	8	70	0	0	0	0
+Spn	371	Increases chance of ignore Def	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	9	71	0	0	0	0
+Spn	372	Restores all SD	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	8	72	0	0	0	0
+Spn	373	Increases triple damage rate	0	38	0	0	0	0	0	0	255	3	0	0	3	3	3	3	3	3	0	9	73	0	0	0	0
+Spn	374	Reforzador de Absorción de Alas Eternas	0	38	0	0	0	0	0	0	255	3	0	0	3	0	0	0	0	0	0	8	74	0	0	0	0
+Spn	375	Reforzador de Defensa de Alas Eternas	0	17	0	0	0	0	0	0	255	3	0	0	3	0	0	0	0	0	0	8	75	0	0	0	0
+Spn	377	Reforzador de Ataque de Alas Eternas	0	17	0	0	0	0	0	0	255	3	0	0	3	0	0	0	0	0	0	9	77	0	0	0	0
+Spn	378	Flame Strengthener	35	4	55	0	6	0	100	0	3	4	5	0	3	0	0	0	0	0	0	2	78	0	0	0	0
+Spn	379	Lightning Strengthener	13	4	20	0	6	0	100	0	2	4	3	0	3	0	0	0	0	0	0	2	79	0	0	0	0
+Spn	380	Expansion of Wizardry Strengthener	29285	0	220	55	6	0	118	0	255	4	233	0	3	0	0	0	0	0	0	2	80	1	0	0	138
+Spn	381	Inferno Strengthener	88	22	220	0	0	0	200	0	3	4	14	0	3	0	0	0	0	0	0	3	81	0	0	0	0
+Spn	382	Blast Strengthener	80	4	165	0	3	0	150	0	2	4	13	0	3	0	0	0	0	0	0	3	82	0	0	0	0
+Spn	383	Expansion of Wizardry Mastery	220	1	220	55	6	0	118	0	255	4	380	0	3	0	0	0	0	0	0	3	83	1	0	0	139
+Spn	384	Poison Strengthener	30	3	46	0	6	0	100	0	1	4	1	0	3	0	0	0	0	0	0	3	84	0	0	0	0
+Spn	385	Evil Spirit Strengthener	50	3	108	0	6	0	100	0	255	4	9	0	3	0	0	0	0	0	0	4	85	0	0	0	0
+Spn	386	Magic Mastery	50	22	0	0	0	0	0	0	255	3	0	0	3	0	0	0	0	0	0	4	86	0	0	0	0
+Spn	387	Decay Strengthener	96	22	120	10	6	0	243	0	1	4	38	0	3	0	0	0	0	0	0	4	87	0	0	0	0
+Spn	388	Hellfire Strengthener	60	3	176	0	0	0	100	0	3	4	10	0	3	0	0	0	0	0	0	5	88	0	0	0	0
+Spn	389	Ice Strengthener	25	3	42	0	6	0	100	0	0	4	7	0	3	0	0	0	0	0	0	5	89	0	0	0	0
+Spn	390	Reforzador de Meteorito	21	4	13	0	6	0	100	0	4	4	2	0	3	0	0	0	0	0	0	6	90	0	0	0	0
+Spn	391	Ice Storm Strengthener	93	22	110	5	6	0	223	0	0	4	39	0	3	0	0	0	0	0	0	6	91	0	0	0	0
+Spn	392	Nova Strengthener	100	22	198	49	6	0	258	0	3	4	40	0	3	0	0	0	0	0	0	7	92	0	0	0	0
+Spn	393	Ice Storm Mastery	93	1	110	5	6	0	223	0	0	4	391	0	3	0	0	0	0	0	0	7	93	0	0	0	0
+Spn	394	Maestría de Meteorito	21	1	14	0	6	0	100	0	4	4	390	0	3	0	0	0	0	0	0	8	95	0	0	0	0
+Spn	395	Reforzador de Lanzamiento de Nova	100	22	198	49	6	0	258	0	3	4	58	0	3	0	0	0	0	0	0	7	92	0	0	0	0
+Spn	397	One-handed Staff Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	3	0	0	3	0	0	0	2	97	0	0	0	0
+Spn	398	Two-handed Staff Strengthener	0	4	0	0	0	0	0	0	255	3	0	0	3	0	0	3	0	0	0	2	98	0	0	0	0
+Spn	399	Shield Strengthener	0	10	0	0	0	0	0	0	255	3	0	0	3	0	0	0	0	0	0	2	99	0	0	0	0
+Spn	400	One-handed Staff Mastery	0	23	0	0	0	0	0	0	255	3	0	0	3	0	0	3	0	0	0	3	100	0	0	0	0
+Spn	401	Two-handed Staff Mastery	0	5	0	0	0	0	0	0	255	3	0	0	3	0	0	3	0	0	0	3	101	0	0	0	0
+Spn	402	Shield Mastery	0	17	0	0	0	0	0	0	255	3	0	0	3	0	0	0	0	0	0	3	102	0	0	0	0
+Spn	403	Soul Barrier Strengthener	77	7	77	24	6	0	126	0	255	4	16	0	3	0	0	0	0	0	0	4	103	1	0	0	4
+Spn	404	Soul Barrier Proficiency	77	10	84	26	6	0	126	0	255	4	403	0	3	0	0	0	0	0	0	5	104	1	0	0	4
+Spn	405	Minimum Wizardry Increase	0	22	0	0	0	0	0	0	255	3	0	0	3	0	0	3	0	0	0	5	105	0	0	0	0
+Spn	406	Soul Barrier Mastery	77	7	92	28	6	0	126	0	255	4	404	0	3	0	0	0	0	0	0	6	106	1	0	0	140
+Spn	407	Maximum Wizardry Increase	0	3	0	0	0	0	0	0	255	3	0	0	3	0	0	3	0	0	0	6	107	0	0	0	0
+Spn	409	Reforzador de Absorción de Ala de Ilusión	0	38	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	8	109	0	0	0	0
+Spn	410	Reforzador de Defensa de Ala de Ilusión	0	17	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	8	110	0	0	0	0
+Spn	411	Reforzador de Disparo Múltiple	100	22	11	7	6	0	0	0	255	4	235	0	0	0	3	0	0	0	0	6	111	0	0	0	0
+Spn	412	Reforzador de Ataque de Ala de Ilusión	0	17	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	9	112	0	0	0	0
+Spn	413	Heal Strengthener	8	22	22	0	6	0	100	0	255	4	26	0	0	0	3	0	0	0	0	2	113	3	0	0	0
+Spn	414	Triple Shot Strengthener	0	3	5	0	6	0	0	0	255	4	24	0	0	0	3	0	0	0	0	2	114	0	0	0	0
+Spn	415	Summoned Monster Strengthener (1)	41	16	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	2	115	0	0	0	0
+Spn	416	Penetration Strengthener	130	3	10	11	6	0	0	0	5	4	52	0	0	0	3	0	0	0	0	3	116	0	0	0	0
+Spn	417	Defense Increase Strengthener	13	22	33	0	6	0	100	0	255	4	27	0	0	0	3	0	0	0	0	3	117	1	0	0	2
+Spn	418	Triple Shot Mastery	0	0	9	0	6	0	0	0	255	4	414	0	0	0	3	0	0	0	0	3	118	0	0	0	0
+Spn	419	Summoned Monster Strengthener (2)	41	16	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	119	0	0	0	0
+Spn	420	Attack Increase Strengthener	18	22	44	0	6	0	100	0	255	4	28	0	0	0	3	0	0	0	0	4	120	1	0	0	1
+Spn	421	Weapon Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	4	121	0	0	0	0
+Spn	422	Attack Increase Mastery	18	22	48	0	6	0	100	0	255	4	420	0	0	0	3	0	0	0	0	5	122	1	0	0	1
+Spn	423	Defense Increase Mastery	13	22	36	0	6	0	100	0	255	4	417	0	0	0	3	0	0	0	0	5	123	1	0	0	2
+Spn	424	Ice Arrow Strengthener	0	22	15	18	8	0	0	0	0	4	51	0	0	0	3	0	0	0	0	5	124	0	0	0	0
+Spn	425	Cure	0	0	72	10	6	3000	0	0	255	4	0	0	0	0	3	0	0	0	0	6	125	3	0	0	0
+Spn	426	Party Healing	0	0	66	12	6	10000	100	0	255	4	0	0	0	0	3	0	0	0	0	7	126	3	0	0	0
+Spn	427	Poison Arrow	0	27	22	27	6	10000	0	0	1	4	0	0	0	0	3	0	0	0	0	8	127	2	0	0	0
+Spn	428	Summoned Monster Strengthener (3)	41	16	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	7	128	0	0	0	0
+Spn	429	Party Healing Strengthener	0	22	72	13	6	10000	100	0	255	4	426	0	0	0	3	0	0	0	0	8	129	3	0	0	0
+Spn	430	Bless	0	0	108	18	6	3000	100	0	255	4	0	0	0	0	3	0	0	0	0	8	130	1	0	0	142
+Spn	431	Maestría de Disparo Múltiple	100	1	12	8	6	0	0	0	255	4	411	0	0	0	3	0	0	0	0	7	243	0	0	0	0
+Spn	432	Summon Satyros	0	0	525	52	0	0	280	0	255	4	0	0	0	0	3	0	0	0	0	8	132	0	0	0	0
+Spn	433	Bless Strengthener	0	10	118	20	6	3000	100	0	255	4	430	0	0	0	3	0	0	0	0	9	133	1	0	0	142
+Spn	434	Reforzador de Flecha de Veneno	0	22	24	29	6	10000	0	0	1	4	427	0	0	0	3	0	0	0	0	9	131	0	0	0	0
+Spn	435	Bow Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	2	135	0	0	0	0
+Spn	436	Crossbow Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	2	136	0	0	0	0
+Spn	437	Shield Strengthener	0	10	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	2	137	0	0	0	0
+Spn	438	Bow Mastery	0	23	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	138	0	0	0	0
+Spn	439	Crossbow Mastery	0	5	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	139	0	0	0	0
+Spn	440	Shield Mastery	0	15	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	3	140	0	0	0	0
+Spn	441	Infinity Arrow Strengthener	220	1	55	11	6	200	0	0	255	4	77	0	0	0	3	0	0	0	0	5	141	1	0	0	6
+Spn	442	Minimum Attack Power Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	5	61	0	0	0	0
+Spn	443	Maximum Attack Power Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	0	3	0	0	0	0	6	143	0	0	0	0
+Spn	445	Reforzador de Absorción de Ala de Dimensión	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	8	145	0	0	0	0
+Spn	446	Reforzador de Defensa de Ala de Dimensión	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	8	146	0	0	0	0
+Spn	447	Reforzador de Ataque de Ala de Dimensión	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	9	147	0	0	0	0
+Spn	448	Fire Tome Strengthener	0	3	0	0	0	0	0	0	3	3	0	0	0	0	0	0	0	3	0	2	148	0	0	0	0
+Spn	449	Wind Tome Strengthener	0	3	0	0	0	0	0	0	5	3	0	0	0	0	0	0	0	3	0	2	149	0	0	0	0
+Spn	450	Lightning Tome Strengthener	0	3	0	0	0	0	0	0	2	3	0	0	0	0	0	0	0	3	0	2	150	0	0	0	0
+Spn	451	Fire Tome Mastery	0	7	0	0	0	0	0	0	3	3	0	0	0	0	0	0	0	3	0	3	151	2	0	0	0
+Spn	452	Wind Tome Mastery	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	3	152	0	0	0	0
+Spn	453	Lightning Tome Mastery	0	7	0	0	0	0	0	0	2	3	0	0	0	0	0	0	0	3	0	3	153	0	0	0	0
+Spn	454	Sleep Strengthener	40	1	30	7	6	0	100	0	255	4	219	0	0	0	0	0	0	3	0	3	154	2	0	0	0
+Spn	455	Chain Lightning Strengthener	75	22	103	0	6	0	75	0	2	4	215	0	0	0	0	0	0	3	0	4	155	0	0	0	0
+Spn	456	Lightning Shock Strengthener	93	22	125	10	6	0	216	0	2	4	230	0	0	0	0	0	0	3	0	4	156	0	0	0	0
+Spn	457	Magic Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	5	157	0	0	0	0
+Spn	458	Drain Life Strengthener	35	22	57	0	6	0	93	0	255	4	214	0	0	0	0	0	0	3	0	5	158	0	0	0	0
+Spn	459	Weakness Strengthener	93	3	55	17	6	4000	173	0	255	4	221	0	0	0	0	0	0	3	0	7	159	2	0	0	0
+Spn	460	Innovation Strengthener	111	3	77	17	6	4000	201	0	255	4	222	0	0	0	0	0	0	3	0	6	160	2	0	0	0
+Spn	461	Blind	0	0	115	25	3	10000	201	0	255	4	0	0	0	0	0	0	0	3	0	8	161	2	0	0	0
+Spn	462	Drain Life Mastery	35	17	62	0	6	0	93	0	255	4	458	0	0	0	0	0	0	3	0	7	162	2	0	0	0
+Spn	463	Reforzador de Cegar	0	1	126	27	3	10000	201	0	255	4	461	0	0	0	0	0	0	3	0	9	163	2	0	0	0
+Spn	465	Stick Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	2	165	0	0	0	0
+Spn	466	Other World Tome Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	2	166	0	0	0	0
+Spn	467	Stick Mastery	0	5	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	3	167	0	0	0	0
+Spn	468	Other World Tome Mastery	0	23	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	3	168	0	0	0	0
+Spn	469	Berserker Strengthener	83	7	150	75	5	5000	181	0	255	4	218	0	0	0	0	0	0	3	0	4	169	1	0	0	81
+Spn	470	Berserker Proficiency	83	7	165	82	5	5000	181	0	255	4	469	0	0	0	0	0	0	3	0	5	170	1	0	0	81
+Spn	471	Minimum Wizardry/Curse Increase	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	5	171	0	0	0	0
+Spn	472	Berserker Mastery	83	10	181	90	5	5000	181	0	255	4	470	0	0	0	0	0	0	3	0	6	172	1	0	0	152
+Spn	473	Maximum Wizardry/Curse Increase	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	3	0	6	173	0	0	0	0
+Spn	475	Reforzador de Absorción de Ala de Ruina	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	8	175	0	0	0	0
+Spn	476	Reforzador de Defensa de Ala de Ruina	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	8	176	0	0	0	0
+Spn	478	Reforzador de Ataque de Ala de Ruina	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	9	178	0	0	0	0
+Spn	479	Cyclone Strengthener	0	3	9	0	2	0	0	0	255	4	22	0	0	0	0	3	0	0	0	2	179	0	0	0	0
+Spn	480	Lightning Strengthener	13	3	20	0	6	0	100	0	2	4	3	0	0	0	0	3	0	0	0	2	180	0	0	0	0
+Spn	481	Twisting Slash Strengthener	0	3	10	10	2	0	0	0	255	4	41	0	0	0	0	3	0	0	0	2	181	0	0	0	0
+Spn	482	Power Slash Strengthener	0	3	15	0	5	0	100	0	255	4	56	0	0	0	0	3	0	0	0	2	182	0	0	0	0
+Spn	483	Flame Strengthener	35	3	55	0	6	0	100	0	3	4	5	0	0	0	0	3	0	0	0	3	183	0	0	0	0
+Spn	484	Blast Strengthener	80	3	165	0	3	0	150	0	2	4	13	0	0	0	0	3	0	0	0	3	184	0	0	0	0
+Spn	485	Weapon Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	3	185	0	0	0	0
+Spn	486	Inferno Strengthener	88	22	220	0	0	0	200	0	3	4	14	0	0	0	0	3	0	0	0	4	186	0	0	0	0
+Spn	487	Evil Spirit Strengthener	50	3	108	0	6	0	100	0	255	4	9	0	0	0	0	3	0	0	0	4	187	0	0	0	0
+Spn	488	Magic Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	3	0	0	0	4	188	0	0	0	0
+Spn	489	Ice Strengthener	25	3	42	0	6	0	100	0	0	4	7	0	0	0	0	3	0	0	0	5	189	0	0	0	0
+Spn	490	Blood Attack Strengthener	0	22	15	22	3	0	0	0	1	4	55	0	0	0	0	3	0	0	0	5	190	2	0	0	0
+Spn	491	Maestría de Hielo	25	1	46	0	6	0	100	0	0	4	489	0	0	0	0	3	0	0	0	6	246	0	0	0	0
+Spn	492	Flame Strike Strengthener	0	22	30	37	3	0	0	0	3	4	236	0	0	0	0	3	0	0	0	6	192	0	0	0	0
+Spn	493	Fire Slash Mastery	0	7	17	24	3	0	0	0	1	4	490	0	0	0	0	3	0	0	0	7	193	2	0	0	0
+Spn	494	Flame Strike Mastery	0	7	33	40	3	0	0	0	3	4	492	0	0	0	0	3	0	0	0	7	194	0	0	0	0
+Spn	495	Prisión de Tierra	0	26	180	15	0	10000	127	0	4	4	0	0	3	0	0	3	0	0	0	8	197	0	0	0	0
+Spn	496	Reforzador de Tormenta Colosal	220	22	132	11	6	0	118	0	5	4	237	0	0	0	0	3	0	0	0	7	199	0	0	0	0
+Spn	497	Reforzador de Prisión de Tierra	0	22	198	17	0	10000	127	0	4	4	495	0	3	0	0	3	0	0	0	9	201	0	0	0	0
+Spn	504	Reforzador de Absorción de la Capa del Emperador	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	8	204	0	0	0	0
+Spn	505	Reforzador de Defensa de la Capa del Emperador	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	8	205	0	0	0	0
+Spn	506	Adds Command Stat	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	8	206	0	0	0	0
+Spn	507	Reforzador de Ataque de la Capa del Emperador	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	9	207	0	0	0	0
+Spn	508	Fire Burst Strengthener	74	3	25	0	6	0	20	0	255	4	61	0	0	0	0	0	3	0	0	2	208	0	0	0	0
+Spn	509	Force Wave Strengthener	0	4	15	0	4	0	0	0	255	4	60	0	0	0	0	0	3	0	0	2	209	0	0	0	0
+Spn	510	Dark Horse Strengthener (1)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	2	210	0	0	0	0
+Spn	511	Critical DMG Increase PowUp	82	3	75	75	0	0	25	300	255	4	64	0	0	0	0	0	3	0	0	3	211	1	0	0	5
+Spn	512	Earthshake Strengthener	0	22	0	75	10	10000	0	0	2	4	62	0	0	0	0	0	3	0	0	3	212	0	0	0	0
+Spn	513	Weapon Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	3	213	0	0	0	0
+Spn	514	Fire Burst Mastery	74	1	27	0	6	0	20	0	255	4	508	0	0	0	0	0	3	0	0	4	214	0	0	0	0
+Spn	515	Critical DMG Increase PowUp (2)	82	10	82	82	0	0	25	300	255	4	511	0	0	0	0	0	3	0	0	4	215	1	0	0	5
+Spn	516	Earthshake Mastery	0	1	0	75	10	10000	0	0	2	4	512	0	0	0	0	0	3	0	0	4	216	0	0	0	0
+Spn	517	Critical DMG Increase PowUp (3)	82	7	100	100	0	0	25	300	255	4	515	0	0	0	0	0	3	0	0	5	217	1	0	0	148
+Spn	518	Fire Scream Strengthener	102	22	45	11	6	0	32	70	255	4	78	0	0	0	0	0	3	0	0	5	218	0	0	0	0
+Spn	519	Electric Spark Strengthener	92	3	0	150	10	5000	29	340	255	4	65	0	0	0	0	0	3	0	0	6	219	0	0	0	0
+Spn	520	Fire Scream Mastery	102	5	49	12	6	0	32	70	255	4	518	0	0	0	0	0	3	0	0	6	220	0	0	0	0
+Spn	521	Defensa de hierro	0	28	64	29	0	60000	0	0	255	4	0	0	0	0	0	0	3	0	0	8	23	1	0	0	0
+Spn	522	Critical Damage Increase Mastery	0	1	110	110	0	0	25	300	255	4	517	0	0	0	0	0	3	0	0	7	222	1	0	0	149
+Spn	523	Chaotic Diseier Strengthener	100	22	75	22	6	0	16	0	255	4	238	0	0	0	0	0	3	0	0	7	223	0	0	0	0
+Spn	524	Reforzador de Defensa de hierro	0	3	70	31	0	60000	0	0	255	4	521	0	0	0	0	0	3	0	0	9	224	1	0	0	0
+Spn	526	Dark Spirit Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	2	226	0	0	0	0
+Spn	527	Scepter Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	2	227	0	0	0	0
+Spn	528	Shield Strengthener	0	10	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	2	228	0	0	0	0
+Spn	529	Use Scepter : Pet Strengthener	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	2	229	0	0	0	0
+Spn	530	Dark Spirit Strengthener (2)	0	7	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	3	230	0	0	0	0
+Spn	531	Scepter Mastery	0	5	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	3	231	0	0	0	0
+Spn	532	Shield Mastery	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	3	232	0	0	0	0
+Spn	533	Command Attack Increase	0	20	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	3	233	0	0	0	0
+Spn	534	Dark Spirit Strengthener (3)	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	5	234	0	0	0	0
+Spn	535	Pet Durability Strengthener	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	5	235	0	0	0	0
+Spn	536	Dark Spirit Strengthener (4)	0	23	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	6	236	0	0	0	0
+Spn	538	Dark Spirit Strengthener (5)	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	7	238	0	0	0	0
+Spn	539	Spirit Lord	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	3	0	0	8	239	0	0	0	0
+Spn	548	Reforzador de Absorción de Camuflaje Reinante	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	8	248	0	0	0	0
+Spn	549	Reforzador de Defensa de Camuflaje Reinante	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	8	249	0	0	0	0
+Spn	550	Reforzador de Ataque de Camuflaje Reinante	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	9	250	0	0	0	0
+Spn	551	Killing Blow Strengthener	0	22	10	0	2	0	0	0	4	4	260	0	0	0	0	0	0	0	3	2	251	0	0	0	0
+Spn	552	Beast Uppercut Strengthener	0	22	10	0	2	0	0	0	3	4	261	0	0	0	0	0	0	0	3	2	252	0	0	0	0
+Spn	554	Killing Blow Mastery	0	1	10	0	2	0	0	0	4	4	551	0	0	0	0	0	0	0	3	3	254	0	0	0	0
+Spn	555	Beast Uppercut Mastery	0	1	10	0	2	0	0	0	3	4	552	0	0	0	0	0	0	0	3	3	255	0	0	0	0
+Spn	556	Def Success Rate Strengthener	0	5	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	13	0	0	0	0
+Spn	557	Weapon Mastery	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	35	0	0	0	0
+Spn	558	Chain Drive Strengthener	150	22	22	22	4	700	0	0	0	4	262	0	0	0	0	0	0	0	3	5	258	0	0	0	0
+Spn	559	Dark Side Strengthener	180	22	84	0	4	0	0	0	5	4	263	0	0	0	0	0	0	0	3	5	259	0	0	0	0
+Spn	560	Dragon Roar Strengthener	150	22	60	33	3	700	0	0	4	4	264	0	0	0	0	0	0	0	3	5	260	0	0	0	0
+Spn	561	Dragon Roar Mastery	150	1	66	36	3	700	0	0	4	4	560	0	0	0	0	0	0	0	3	6	261	2	0	0	0
+Spn	562	Chain Drive Mastery	150	1	24	22	4	700	0	0	0	4	558	0	0	0	0	0	0	0	3	7	262	2	0	0	0
+Spn	563	Dark Side Mastery	180	0	92	0	6	0	0	0	5	4	559	0	0	0	0	0	0	0	3	7	263	0	0	0	0
+Spn	564	Dragon Slasher Strengthener	200	1	110	110	4	3000	0	0	5	4	265	0	0	0	0	0	0	0	3	7	264	0	0	0	0
+Spn	565	Blood Howling	0	0	100	200	0	120000	0	0	255	4	0	0	0	0	0	0	0	0	3	8	265	1	0	0	0
+Spn	566	Dragon Slasher Mastery	200	38	121	121	4	3000	0	0	5	4	564	0	0	0	0	0	0	0	3	8	266	0	0	0	0
+Spn	567	Blood Howling Strengthener	0	38	110	220	0	120000	0	0	255	4	565	0	0	0	0	0	0	0	3	9	267	1	0	0	0
+Spn	568	Equipped Weapon Strengthener	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	2	268	0	0	0	0
+Spn	569	Def SuccessRate Increase PowUp	50	22	55	11	7	0	30	0	255	4	268	0	0	0	0	0	0	0	3	2	269	1	0	0	153
+Spn	571	Equipped Weapon Mastery	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	3	271	0	0	0	0
+Spn	572	DefSuccessRate Increase Mastery	50	22	60	12	7	0	30	0	255	4	569	0	0	0	0	0	0	0	3	3	272	1	0	0	154
+Spn	573	Stamina Increase Strengthener	80	5	55	11	7	0	35	0	255	4	267	0	0	0	0	0	0	0	3	4	273	1	0	0	155
+Spn	574	Defense Switch	0	20	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	274	0	0	0	0
+Spn	578	Reducción de Durabilidad (1)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	1	0	0	0	0	0
+Spn	579	Incrementar Índice de Defensa PVP	0	29	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	1	1	0	0	0	0
+Spn	580	Incrementar SD Máximo	0	33	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	2	2	0	0	0	0
+Spn	581	Incrementar Índice de Recuperación de Mana	0	7	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	2	3	0	0	0	0
+Spn	582	Incrementar Resistencia del Veneno	0	1	0	0	0	0	0	0	1	3	0	0	0	0	0	0	0	0	3	2	4	0	0	0	0
+Spn	583	Reducción de Durabilidad (2)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	3	5	0	0	0	0
+Spn	584	Incrementar Índice de Recuperación de SD	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	3	6	0	0	0	0
+Spn	585	Incrementar Índice de Recuperación de HP	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	3	7	0	0	0	0
+Spn	586	Incrementar Resistencia del Relámpago	0	1	0	0	0	0	0	0	2	3	0	0	0	0	0	0	0	0	3	3	8	0	0	0	0
+Spn	587	Aumenta la Defensa	0	35	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	9	0	0	0	0
+Spn	588	Aumenta el Índice de Recuperación de AG	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	10	0	0	0	0
+Spn	589	Aumentar Resistencia del Hielo	0	1	0	0	0	0	0	0	0	3	0	0	0	0	0	0	0	0	3	4	11	0	0	0	0
+Spn	590	Reducción de Durabilidad (3)	0	17	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	5	12	0	0	0	0
+Spn	591	Incrementar Índice de Éxito de la Defensa	0	1	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	5	13	0	0	0	0
+Spn	592	Lanzar Invencibilidad	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	6	14	0	0	0	0
+Spn	593	Incrementar Defensa Completa	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	6	15	0	0	0	0
+Spn	594	Venganza	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	6	16	0	0	0	0
+Spn	595	Incrementar Energía	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	17	0	0	0	0
+Spn	596	Incrementar HP	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	18	0	0	0	0
+Spn	597	Incrementar Agilidad	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	19	0	0	0	0
+Spn	598	Incrementar Fuerza	0	36	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	20	0	0	0	0
+Spn	599	Incrementar Índice de Éxito de Ataque	0	30	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	1	25	0	0	0	0
+Spn	600	Incrementar HP Máximo	0	34	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	34	0	0	0	0
+Spn	601	Incrementar Mana Máximo	0	34	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	5	38	0	0	0	0
+Spn	602	Incrementar AG Máximo	0	37	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	6	41	0	0	0	0
+Spn	603	Incrementar Índice de Ataque PVP	0	31	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	1	47	0	0	0	0
+Spn	604	Reducir Mana	0	18	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	57	0	0	0	0
+Spn	605	Recuperar SD al Asesinar de Monstruos	0	11	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	58	0	0	0	0
+Spn	606	Recuperar HP al Asesinar de Monstruos	0	6	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	4	59	0	0	0	0
+Spn	607	Incrementar Poder de Ataque Mínimo	0	22	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	5	61	0	0	0	0
+Spn	608	Recuperar Mana al Asesinar de Monstruos	0	6	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	5	62	0	0	0	0
+Spn	609	Incrementar Poder de Ataque Máximo	0	3	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	6	64	0	0	0	0
+Spn	610	Incrementa la Probabilidad de Daño Crítico	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	6	66	0	0	0	0
+Spn	611	Recuperar Mana Completamente	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	67	0	0	0	0
+Spn	612	Recupera HP Completamente	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	68	0	0	0	0
+Spn	613	Incrementar Probabilidad de Daño Superior	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	7	69	0	0	0	0
+Spn	614	Incrementar Probabilidad de Daño Doble	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	8	70	0	0	0	0
+Spn	615	Incrementar Probabilidad de Ignorar Defensa Enemi	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	9	71	0	0	0	0
+Spn	616	Recupera SD Completamente	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	8	72	0	0	0	0
+Spn	617	Incrementar Probabilidad de Daño Triple	0	38	0	0	0	0	0	0	255	3	0	0	0	0	0	0	0	0	3	9	73	0	0	0	0

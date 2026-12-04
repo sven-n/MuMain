@@ -3,24 +3,22 @@
 #include "Render/PostProcessing/PostProcessingSetting.h"
 
 #include "Core/Utilities/Log/MuLogger.h"
+#include "Data/GameConfig/GameConfig.h"
 #include "Render/Look/LookProfileSetting.h"
+#include "Render/PostProcessing/PlayerStyle.h"
 #include "Render/Renderer/MuRenderer.h"
 
 namespace Render::PostProcessing
 {
 namespace
 {
-bool s_postProcessingActive = false;
-
 bool ApplyToRenderer(bool enabled)
 {
     if (mu::GetRenderer().SetPostProcessing(enabled))
     {
-        s_postProcessingActive = enabled;
         mu::log::Get("render")->info("Post-processing {}", enabled ? "on" : "off");
         return true;
     }
-    s_postProcessingActive = false;
     mu::log::Get("render")->warn("Post-processing requested but unavailable; frames stay unprocessed");
     return false;
 }
@@ -33,7 +31,8 @@ bool SetPostProcessingEnabled(bool enabled)
 
 bool PostProcessingActive()
 {
-    return s_postProcessingActive;
+    const mu::FrameDescription& frame = mu::GetRenderer().Frame();
+    return frame.postProcessed && frame.compositeLook;
 }
 
 bool SetPostProcessingView(std::wstring_view name)
@@ -65,10 +64,13 @@ bool SetPostProcessingView(std::wstring_view name)
 void SubmitPostProcessingLook()
 {
     using Data::Maps::LookValue;
+    // A strength of 0 removes the pass (FrameDescription), so the quality switches cost nothing when off.
+    const GameConfig& config = GameConfig::GetInstance();
     mu::GetRenderer().SetPostProcessingLook(
-        {Render::Look::Value(LookValue::BloomStrength), Render::Look::Value(LookValue::BloomLevelFalloff),
-         Render::Look::Value(LookValue::GradingStrength), Render::Look::Value(LookValue::AmbientOcclusionStrength),
-         Render::Look::Value(LookValue::AmbientOcclusionRadius)});
+        {config.GetBloom() ? Render::Look::Value(LookValue::BloomStrength) : 0.0f,
+         Render::Look::Value(LookValue::BloomLevelFalloff), Render::Look::Value(LookValue::GradingStrength),
+         config.GetAmbientOcclusion() ? Render::Look::Value(LookValue::AmbientOcclusionStrength) : 0.0f,
+         Render::Look::Value(LookValue::AmbientOcclusionRadius), StyleParameters(config.GetStyle())});
 }
 
 } // namespace Render::PostProcessing

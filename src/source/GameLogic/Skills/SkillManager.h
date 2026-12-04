@@ -5,6 +5,7 @@
 #include "Core/Globals/_enum.h"
 
 #include <map>
+#include <vector>
 
 // The skill each strengthened, proficiency or mastery skill builds on.
 extern const std::map<ActionSkillType, ActionSkillType> SKILL_REPLACEMENTS;
@@ -63,7 +64,8 @@ private:
     void RebuildSkillAttributeRequirementsCache();
 
     bool m_bSkillAttributeRequirementsCacheDirty;
-    bool m_aSkillAttributeRequirementsMet[MAX_SKILLS];
+    // By skill number, as many as the skill table has.
+    std::vector<bool> m_aSkillAttributeRequirementsMet;
 };
 
 extern CSkillManager gSkillManager;

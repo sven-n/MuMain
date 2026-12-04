@@ -11,7 +11,6 @@
 #include "Data/DataHandler/ItemData/ItemDataHandler.h"
 #include "I18N/All.h"
 #include "Data/DataHandler/MonsterData/MonsterDataHandler.h"
-#include "Data/DataHandler/SkillData/SkillDataHandler.h"
 #include "Data/GameData/BuffData/BuffDatabase.h"
 #include "Data/GameData/ItemData/ItemDatabase.h"
 #include "Data/GameData/ItemData/ItemDescriptionPlaceholders.h"
@@ -20,6 +19,7 @@
 #include "Engine/Object/ZzzCharacter.h"
 #include "Engine/Object/ZzzInfomation.h"
 #include "Engine/Object/ItemDropModel.h"
+#include "Engine/Object/ItemTooltipLayers.h"
 #include "Engine/Object/ItemTooltipSnapshot.h"
 #include "Engine/Object/ItemTooltipValues.h"
 #include "Engine/Object/ZzzInventory.h"
@@ -336,6 +336,49 @@ TEST_CASE("A tooltip's durability, count and expiry lines follow the item [data]
     CHECK_FALSE(HasLine(withoutDate, L"Expiration Day", TEXT_COLOR_ORANGE));
     CHECK_FALSE(HasLine(withoutDate, Formatted(L"Durability: [%d/%d]", maxDurability, maxDurability)));
     items.DeleteItem(&timed);
+
+    SetItemTooltipTextMeasure(nullptr);
+}
+
+TEST_CASE("Layers add their lines to an item's tooltip, until removed [data][items][tooltip]")
+{
+    ProcessLocaleScope locale;
+    ClientDataScope client(ClientDirectory);
+    std::string errorMessage;
+    REQUIRE(g_ItemDataHandler.Load(errorMessage));
+    TooltipDataScope data;
+    HeroScope hero;
+    MakeBladeMaster(hero.Hero());
+    SetItemTooltipTextMeasure(&FixedWidthMeasure);
+
+    const ItemCreationParams kris = Engine::Items::TooltipSnapshot::FullItemParameters(0, 0);
+    const std::vector<ItemTooltipLine> plain = Engine::Items::TooltipSnapshot::TooltipOfParameters(kris);
+
+    const int first = Engine::Items::AddTooltipLinesLayer(
+        [](const ITEM&, std::vector<ItemTooltipLine>& lines)
+        {
+            lines.push_back({L"\n"});
+            lines.push_back({L"Rented", TEXT_COLOR_GREEN, true});
+        });
+    // More than the layers' rows: the rest is cut.
+    const int second = Engine::Items::AddTooltipLinesLayer(
+        [](const ITEM&, std::vector<ItemTooltipLine>& lines)
+        {
+            for (int i = 0; i < MaxItemLayerRows; ++i)
+            {
+                lines.push_back({L"Second", TEXT_COLOR_RED});
+            }
+        });
+
+    const std::vector<ItemTooltipLine> both = Engine::Items::TooltipSnapshot::TooltipOfParameters(kris);
+    CHECK(both.size() == plain.size() + MaxItemLayerRows);
+    CHECK(HasLine(both, L"Rented", TEXT_COLOR_GREEN));
+    CHECK(HasLine(both, L"Second", TEXT_COLOR_RED));
+
+    Engine::Items::RemoveTooltipLinesLayer(first);
+    CHECK_FALSE(HasLine(Engine::Items::TooltipSnapshot::TooltipOfParameters(kris), L"Rented", TEXT_COLOR_GREEN));
+    Engine::Items::RemoveTooltipLinesLayer(second);
+    CHECK(Engine::Items::TooltipSnapshot::TooltipOfParameters(kris).size() == plain.size());
 
     SetItemTooltipTextMeasure(nullptr);
 }

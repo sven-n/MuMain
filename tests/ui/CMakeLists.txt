@@ -286,6 +286,14 @@ mu_add_test(
 )
 
 mu_add_test(
+    NAME dance_command_tests
+    SOURCES
+        test_dance_command.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
+    LINK_LIBS MuClient
+)
+
+mu_add_test(
     NAME rml_themed_view_tests
     SOURCES
         test_rml_themed_view.cpp
@@ -428,3 +436,29 @@ mu_add_test(
         ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
     LINK_LIBS MuClient mu_test_rml_layout_fixture
 )
+
+mu_add_test(
+    NAME npc_window_handler_tests
+    SOURCES
+        test_npc_window_handlers.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
+    LINK_LIBS MuClient
+)
+
+# An event category of the cash shop starts on its first page (#1089).
+mu_add_test(
+    NAME shop_event_category_page_tests
+    SOURCES
+        test_shop_event_category_page.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
+    LINK_LIBS MuClient
+)
+# The inventory's drop preview decides like its release (#1158).
+mu_add_test(
+    NAME inventory_drop_rules_tests
+    SOURCES
+        test_inventory_drop_rules.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
+    LINK_LIBS MuClient
+)
+target_compile_definitions(inventory_drop_rules_tests PRIVATE MU_TEST_DATA_DIR="${CMAKE_SOURCE_DIR}/src/bin/Data")

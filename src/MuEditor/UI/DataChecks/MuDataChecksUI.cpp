@@ -43,6 +43,7 @@ std::vector<std::unique_ptr<DataCheckArea>> CreateAllAreas()
     areas.push_back(CreateServerListCheckArea());
     areas.push_back(CreateEffectCheckArea());
     areas.push_back(CreateBuffCheckArea());
+    areas.push_back(CreateSkillCheckArea());
     areas.push_back(CreateMapSoundCheckArea());
     areas.push_back(CreateWarpCheckArea());
     areas.push_back(Looks::CreateRenderStyleCheckArea());

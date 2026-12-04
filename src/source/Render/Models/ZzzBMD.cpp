@@ -2280,6 +2280,7 @@ void BMD::DrawMesh(const Render::ModelDrawing::MeshDraw& draw) const
             gltfModel ? CurrentWeightedSkinPalette(*gltfModel, draw.skin)
                       : SkinPalette{{&draw.skin.bones[0][0][0], static_cast<std::size_t>(MAX_BONES) * 12u},
                                     draw.skin.boneVersion};
+        const bool skinOrHair = texture->IsSkin || texture->IsHair;
         mu::SkinningParameters skinning{
             .boneMatrices = palette.matrices,
             .paletteVersion = palette.version,
@@ -2297,7 +2298,12 @@ void BMD::DrawMesh(const Render::ModelDrawing::MeshDraw& draw) const
             .textureCoordinates = textureCoordinates,
             .translate = draw.skin.translate,
             .lightEnabled = usesCpuLighting,
-            .specularStrength = texture->IsSkin || texture->IsHair ? 0.0f : SpecularStrength,
+            .surface = {.model = std::string_view(Name, strnlen(Name, sizeof(Name))),
+                        .mesh = meshIndex,
+                        .skinOrHair = skinOrHair,
+                        .specularStrength = skinOrHair ? 0.0f : SpecularStrength,
+                        .roughness = skinOrHair ? std::nullopt : Roughness,
+                        .metallic = skinOrHair ? std::nullopt : Metallic},
         };
         // A model file's normal map (Enhanced lighting only), for draws on the mesh's own coordinates.
         if (gltfModel && useMeshTextureCoordinates)

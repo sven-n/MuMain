@@ -27,10 +27,10 @@ cbuffer Skinning : register(b0, space1)
     uint4 textureCoordinateMode;
     float4 chromeParameters;
     float4 textureCoordinateParameters;
-    // xyz: camera position in this draw's vertex space; w: specular strength.
-    float4 eyePositionAndSpecular;
+    float4 eyePosition; // xyz: camera position in this draw's vertex space; w unused
     // Enhanced lighting: rows of the affine transform from this draw's vertex space to world space.
     float4 vertexToWorldRows[3];
+    float4 surfaceMaterial; // Enhanced lighting: mu::SurfaceMaterial, for surface_shading.hlsli
 };
 
 static const uint LightingClassic = 1;
@@ -68,11 +68,12 @@ struct VSOutput
     float eyeDepth : TEXCOORD3;
     float3 normal : TEXCOORD4;
     float3 viewVector : TEXCOORD5;
-    nointerpolation float4 lightDirectionAndSpecular : TEXCOORD6;
+    nointerpolation float3 lightDirection : TEXCOORD6;
     float4 worldPositionAndDynamicLights : TEXCOORD7; // w: 1 when the point lights apply
     float3 worldNormal : TEXCOORD8;
     float4 tangent : TEXCOORD9;                       // w: handedness, 0 without a normal map
     float4 worldTangentAndNormalMapScale : TEXCOORD10; // w: the map's scale, 0 without one
+    nointerpolation float4 surfaceMaterial : TEXCOORD11;
     float clipDist : SV_ClipDistance0;
 };
 
@@ -286,8 +287,9 @@ VSOutput main(VSInput input)
         : 1.0;
     output.eyeDepth = abs(output.pos.w);
     output.normal = skinnedNormal;
-    output.viewVector = eyePositionAndSpecular.xyz - skinnedPosition;
-    output.lightDirectionAndSpecular = float4(lightDirection.xyz, eyePositionAndSpecular.w);
+    output.viewVector = eyePosition.xyz - skinnedPosition;
+    output.lightDirection = lightDirection.xyz;
+    output.surfaceMaterial = surfaceMaterial;
     const float4 position = float4(skinnedPosition, 1.0);
     output.worldPositionAndDynamicLights =
         float4(dot(vertexToWorldRows[0], position), dot(vertexToWorldRows[1], position),

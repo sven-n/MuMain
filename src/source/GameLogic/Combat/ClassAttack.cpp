@@ -3,6 +3,7 @@
 #include "GameLogic/Combat/ClassAttack.h"
 #include "GameLogic/Combat/CombatTarget.h"
 #include "GameLogic/Combat/SkillCast.h"
+#include "GameLogic/Combat/SummonerCastAction.h"
 #include "Character/CharacterManager.h" // gCharacterManager
 #include "GameLogic/Buffs/w_Buff.h"     // UnRegisterBuff
 
@@ -63,6 +64,22 @@ extern bool EnableFastInput;
 extern int MouseUpdateTime, MouseUpdateTimeMax;
 extern int g_iFollowCharacter;
 extern int StandTime;
+
+namespace
+{
+constexpr WORD kUndefinedTargetKey = 0xffff;
+
+WORD GetExplicitAttackTargetKey(CHARACTER* c)
+{
+    if (SelectedCharacter == -1 || !CheckAttack())
+    {
+        return kUndefinedTargetKey;
+    }
+
+    const int key = getTargetCharacterKey(c, SelectedCharacter);
+    return key != -1 ? static_cast<WORD>(key) : kUndefinedTargetKey;
+}
+} // namespace
 extern BOOL g_bWhileMovingZone;
 extern DWORD g_dwLatestZoneMoving;
 
@@ -1233,8 +1250,8 @@ void AttackWizard(CHARACTER* c, int Skill, float Distance)
     case AT_SKILL_HELL_FIRE:
     case AT_SKILL_HELL_FIRE_STR:
     {
-        SendRequestMagicContinue(Skill, (c->PositionX),
-            (c->PositionY), (BYTE)(o->Angle[2] / 360.f * 256.f), 0, 0, 0xffff, 0);
+        SendRequestMagicContinue(Skill, (c->PositionX), (c->PositionY), (BYTE)(o->Angle[2] / 360.f * 256.f), 0, 0,
+                                 GetExplicitAttackTargetKey(c), 0);
         c->SkillSuccess = true;
         SetAttackSpeed();
         SetAction(o, PLAYER_SKILL_HELL);
@@ -1245,8 +1262,8 @@ void AttackWizard(CHARACTER* c, int Skill, float Distance)
     case AT_SKILL_INFERNO_STR:
     case AT_SKILL_INFERNO_STR_MG:
     {
-        SendRequestMagicContinue(Skill, (c->PositionX),
-            (c->PositionY), (BYTE)(o->Angle[2] / 360.f * 256.f), 0, 0, 0xffff, 0);
+        SendRequestMagicContinue(Skill, (c->PositionX), (c->PositionY), (BYTE)(o->Angle[2] / 360.f * 256.f), 0, 0,
+                                 GetExplicitAttackTargetKey(c), 0);
         c->SkillSuccess = true;
         SetAttackSpeed();
         SetAction(o, PLAYER_SKILL_INFERNO);
@@ -1361,13 +1378,11 @@ void AttackWizard(CHARACTER* c, int Skill, float Distance)
             }
         }
 
-        if (Skill != AT_SKILL_STUN && Skill != AT_SKILL_REMOVAL_STUN
-            && Skill != AT_SKILL_MANA && Skill != AT_SKILL_INVISIBLE
-            && Skill != AT_SKILL_REMOVAL_INVISIBLE && Skill != AT_SKILL_PLASMA_STORM_FENRIR
-            && Skill != AT_SKILL_ALICE_BERSERKER
-            && Skill != AT_SKILL_ALICE_BERSERKER_STR
-            && Skill != AT_SKILL_ALICE_WEAKNESS && Skill != AT_SKILL_ALICE_ENERVATION
-            )
+        if (Skill != AT_SKILL_STUN && Skill != AT_SKILL_REMOVAL_STUN && Skill != AT_SKILL_MANA &&
+            Skill != AT_SKILL_INVISIBLE && Skill != AT_SKILL_REMOVAL_INVISIBLE &&
+            Skill != AT_SKILL_PLASMA_STORM_FENRIR && Skill != AT_SKILL_ALICE_BERSERKER &&
+            Skill != AT_SKILL_ALICE_BERSERKER_STR && Skill != AT_SKILL_BerserkerProficiency &&
+            Skill != AT_SKILL_ALICE_WEAKNESS && Skill != AT_SKILL_ALICE_ENERVATION)
             return;
     }
 
@@ -1391,15 +1406,16 @@ void AttackWizard(CHARACTER* c, int Skill, float Distance)
             case AT_SKILL_EVIL_SPIRIT_STR:
             case AT_SKILL_EVIL_SPIRIT_STR_MG:
             {
-                SendRequestMagicContinue(Skill, (c->PositionX), (c->PositionY), (BYTE)(o->Angle[2] / 360.f * 256.f), 0, 0, 0xffff, &o->m_bySkillSerialNum);
+                SendRequestMagicContinue(Skill, (c->PositionX), (c->PositionY), (BYTE)(o->Angle[2] / 360.f * 256.f), 0,
+                                         0, GetExplicitAttackTargetKey(c), &o->m_bySkillSerialNum);
                 c->SkillSuccess = true;
                 SetPlayerMagic(c);
             }
             return;
             case AT_SKILL_FLASH:
             {
-                SendRequestMagicContinue(Skill, (c->PositionX),
-                    (c->PositionY), (BYTE)(o->Angle[2] / 360.f * 256.f), 0, 0, 0xffff, 0);
+                SendRequestMagicContinue(Skill, (c->PositionX), (c->PositionY), (BYTE)(o->Angle[2] / 360.f * 256.f), 0,
+                                         0, GetExplicitAttackTargetKey(c), 0);
                 c->SkillSuccess = true;
                 SetAttackSpeed();
 
@@ -1415,7 +1431,9 @@ void AttackWizard(CHARACTER* c, int Skill, float Distance)
             case AT_SKILL_FLAME:
             case AT_SKILL_FLAME_STR:
             case AT_SKILL_FLAME_STR_MG:
-                SendRequestMagicContinue(Skill, (BYTE)(c->TargetPosition[0] / TERRAIN_SCALE), (BYTE)(c->TargetPosition[1] / TERRAIN_SCALE), (BYTE)(o->Angle[2] / 360.f * 256.f), 0, 0, 0xffff, 0);
+                SendRequestMagicContinue(Skill, (BYTE)(c->TargetPosition[0] / TERRAIN_SCALE),
+                                         (BYTE)(c->TargetPosition[1] / TERRAIN_SCALE),
+                                         (BYTE)(o->Angle[2] / 360.f * 256.f), 0, 0, GetExplicitAttackTargetKey(c), 0);
                 c->SkillSuccess = true;
                 SetPlayerMagic(c);
                 return;
@@ -1613,22 +1631,7 @@ void AttackWizard(CHARACTER* c, int Skill, float Distance)
             if (SelectedCharacter == -1 || CharactersClient[SelectedCharacter].Object.Kind != KIND_PLAYER)
             {
                 LetHeroStop();
-
-                switch (c->Helper.Type)
-                {
-                case MODEL_HORN_OF_UNIRIA:
-                    SetAction(o, PLAYER_SKILL_SLEEP_UNI);
-                    break;
-                case MODEL_HORN_OF_DINORANT:
-                    SetAction(o, PLAYER_SKILL_SLEEP_DINO);
-                    break;
-                case MODEL_HORN_OF_FENRIR:
-                    SetAction(o, PLAYER_SKILL_SLEEP_FENRIR);
-                    break;
-                default:
-                    SetAction(o, PLAYER_SKILL_SLEEP);
-                    break;
-                }
+                GameLogic::Combat::PlaySummonerCastAction(c, Skill);
                 SendRequestMagic(Skill, HeroKey);
             }
 
@@ -1657,6 +1660,7 @@ void AttackWizard(CHARACTER* c, int Skill, float Distance)
         break;
         case AT_SKILL_ALICE_BERSERKER:
         case AT_SKILL_ALICE_BERSERKER_STR:
+        case AT_SKILL_BerserkerProficiency:
         case AT_SKILL_ALICE_WEAKNESS:
         case AT_SKILL_ALICE_ENERVATION:
             UseSkillSummon(c, o);

@@ -159,7 +159,8 @@ TEST_CASE("the 33 tuning controls have the specified bounds, steps, units and pl
     CHECK(covered.size() == Data::Maps::LookValueCount - 1 - Data::Maps::LightMoodValueCount);
     for (const Data::Maps::LookValueInfo& info : Data::Maps::LookValueInfos())
     {
-        if (info.value != LookValue::GroundShadowAngle)
+        // A feature's registered values are art direction: no player control.
+        if (info.value != LookValue::GroundShadowAngle && !Data::Maps::IsRegisteredValue(info.value))
         {
             CAPTURE(info.name);
             CHECK(Data::Maps::IsMoodValue(info.value) == !Render::Look::FindTuningControl(info.value).has_value());

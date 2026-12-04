@@ -1,0 +1,3616 @@
+{
+  "formatVersion": 1,
+  "nodes": [
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 1,
+      "skill": 300,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 4,
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 4,
+      "skill": 301,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 614.08
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 6,
+      "skill": 302,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 511.73
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 7,
+      "skill": 303,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 1.81
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 8,
+      "skill": 304,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 9,
+      "skill": 305,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 4,
+      "requiredSkills": [
+        300
+      ],
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 10,
+      "skill": 306,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        302
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 11,
+      "skill": 307,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "requiredSkills": [
+        303
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 12,
+      "skill": 308,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "requiredSkills": [
+        304
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 14,
+      "skill": 309,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 60.2
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 15,
+      "skill": 310,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        307
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 16,
+      "skill": 311,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        308
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 17,
+      "skill": 312,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        305
+      ],
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 18,
+      "skill": 313,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        309
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 37,
+      "column": 1,
+      "skill": 325,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 511.73
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 41,
+      "column": 1,
+      "skill": 326,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 42,
+      "column": 1,
+      "skill": 327,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 8.83
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 43,
+      "column": 1,
+      "skill": 328,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 8.83
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 44,
+      "column": 1,
+      "skill": 329,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 8.83
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 45,
+      "column": 1,
+      "skill": 330,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 8.83
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 46,
+      "column": 1,
+      "skill": 331,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 49,
+      "column": 1,
+      "skill": 332,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        330
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 50,
+      "column": 1,
+      "skill": 333,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        331
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 51,
+      "column": 1,
+      "skill": 334,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 102.35
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 52,
+      "column": 1,
+      "skill": 335,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 53,
+      "column": 1,
+      "skill": 336,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 54,
+      "column": 1,
+      "skill": 337,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 55,
+      "column": 1,
+      "skill": 338,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        334
+      ],
+      "defaultValue": 102.35
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 73,
+      "column": 2,
+      "skill": 347,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 818.77
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 77,
+      "column": 2,
+      "skill": 348,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 8.83
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 78,
+      "column": 2,
+      "skill": 349,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 79,
+      "column": 2,
+      "skill": 350,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 80,
+      "column": 2,
+      "skill": 351,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 81,
+      "column": 2,
+      "skill": 352,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        348
+      ],
+      "defaultValue": 11.54
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 82,
+      "column": 2,
+      "skill": 353,
+      "requiredPoints": 1,
+      "maxLevel": 10,
+      "requiredSkills": [
+        349
+      ],
+      "defaultValue": 1
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 83,
+      "column": 2,
+      "skill": 354,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        350
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 84,
+      "column": 2,
+      "skill": 355,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        351
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 85,
+      "column": 2,
+      "skill": 356,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 1.81
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 86,
+      "column": 2,
+      "skill": 357,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 7.22
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 87,
+      "column": 2,
+      "skill": 358,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 9.14
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 88,
+      "column": 2,
+      "skill": 359,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 43.19
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 89,
+      "column": 2,
+      "skill": 360,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        356
+      ],
+      "defaultValue": 1.81
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 90,
+      "column": 2,
+      "skill": 361,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "darkKnight"
+      ],
+      "index": 92,
+      "column": 2,
+      "skill": 362,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        359
+      ],
+      "defaultValue": 43.19
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 1,
+      "skill": 300,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 4,
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 4,
+      "skill": 301,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 614.08
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 6,
+      "skill": 302,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 511.73
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 7,
+      "skill": 303,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 1.81
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 8,
+      "skill": 304,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 9,
+      "skill": 305,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 4,
+      "requiredSkills": [
+        300
+      ],
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 10,
+      "skill": 306,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        302
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 11,
+      "skill": 307,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "requiredSkills": [
+        303
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 12,
+      "skill": 308,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "requiredSkills": [
+        304
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 14,
+      "skill": 309,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 60.2
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 15,
+      "skill": 310,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        307
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 16,
+      "skill": 311,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        308
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 17,
+      "skill": 312,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        305
+      ],
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 18,
+      "skill": 313,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        309
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 37,
+      "column": 1,
+      "skill": 325,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 511.73
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 41,
+      "column": 1,
+      "skill": 378,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 8.83
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 42,
+      "column": 1,
+      "skill": 379,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 8.83
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 43,
+      "column": 1,
+      "skill": 380,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 45,
+      "column": 1,
+      "skill": 381,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        378
+      ],
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 46,
+      "column": 1,
+      "skill": 382,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        379
+      ],
+      "defaultValue": 8.83
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 47,
+      "column": 1,
+      "skill": 383,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        380
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 48,
+      "column": 1,
+      "skill": 384,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 49,
+      "column": 1,
+      "skill": 385,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 1,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 50,
+      "column": 1,
+      "skill": 386,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        385
+      ],
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 51,
+      "column": 1,
+      "skill": 334,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 102.35
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 52,
+      "column": 1,
+      "skill": 387,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        384
+      ],
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 54,
+      "column": 1,
+      "skill": 388,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 55,
+      "column": 1,
+      "skill": 338,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        334
+      ],
+      "defaultValue": 102.35
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 56,
+      "column": 1,
+      "skill": 389,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 73,
+      "column": 2,
+      "skill": 347,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 818.77
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 77,
+      "column": 2,
+      "skill": 397,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 78,
+      "column": 2,
+      "skill": 398,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 8.83
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 79,
+      "column": 2,
+      "skill": 399,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 8.03
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 81,
+      "column": 2,
+      "skill": 400,
+      "requiredPoints": 1,
+      "maxLevel": 10,
+      "requiredSkills": [
+        397
+      ],
+      "defaultValue": 1
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 82,
+      "column": 2,
+      "skill": 401,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        398
+      ],
+      "defaultValue": 11.54
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 83,
+      "column": 2,
+      "skill": 402,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        399
+      ],
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 85,
+      "column": 2,
+      "skill": 403,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 1.81
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 86,
+      "column": 2,
+      "skill": 357,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 7.22
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 87,
+      "column": 2,
+      "skill": 358,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 9.14
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 88,
+      "column": 2,
+      "skill": 359,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 43.19
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 89,
+      "column": 2,
+      "skill": 404,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        403
+      ],
+      "defaultValue": 8.03
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 90,
+      "column": 2,
+      "skill": 405,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "darkWizard"
+      ],
+      "index": 92,
+      "column": 2,
+      "skill": 362,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        359
+      ],
+      "defaultValue": 43.19
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 1,
+      "skill": 300,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 4,
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 4,
+      "skill": 301,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 614.08
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 6,
+      "skill": 302,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 511.73
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 7,
+      "skill": 303,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 1.81
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 8,
+      "skill": 304,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 9,
+      "skill": 305,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 4,
+      "requiredSkills": [
+        300
+      ],
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 10,
+      "skill": 306,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        302
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 11,
+      "skill": 307,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "requiredSkills": [
+        303
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 12,
+      "skill": 308,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "requiredSkills": [
+        304
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 14,
+      "skill": 309,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 60.2
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 15,
+      "skill": 310,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        307
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 16,
+      "skill": 311,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        308
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 17,
+      "skill": 312,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        305
+      ],
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 18,
+      "skill": 313,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        309
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 37,
+      "column": 1,
+      "skill": 325,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 511.73
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 41,
+      "column": 1,
+      "skill": 413,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 43,
+      "column": 1,
+      "skill": 414,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 44,
+      "column": 1,
+      "skill": 415,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 60.2
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 45,
+      "column": 1,
+      "skill": 416,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 46,
+      "column": 1,
+      "skill": 417,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 4,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 47,
+      "column": 1,
+      "skill": 418,
+      "requiredPoints": 10,
+      "maxLevel": 10,
+      "requiredSkills": [
+        414
+      ],
+      "defaultValue": -1
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 48,
+      "column": 1,
+      "skill": 419,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        415
+      ],
+      "defaultValue": 60.2
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 49,
+      "column": 1,
+      "skill": 420,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 51,
+      "column": 1,
+      "skill": 421,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 52,
+      "column": 1,
+      "skill": 334,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 102.35
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 53,
+      "column": 1,
+      "skill": 422,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        420
+      ],
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 54,
+      "column": 1,
+      "skill": 423,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        417
+      ],
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 55,
+      "column": 1,
+      "skill": 424,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 56,
+      "column": 1,
+      "skill": 338,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        334
+      ],
+      "defaultValue": 102.35
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 73,
+      "column": 2,
+      "skill": 347,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 818.77
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 77,
+      "column": 2,
+      "skill": 435,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 78,
+      "column": 2,
+      "skill": 436,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 79,
+      "column": 2,
+      "skill": 437,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 8.03
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 81,
+      "column": 2,
+      "skill": 438,
+      "requiredPoints": 1,
+      "maxLevel": 10,
+      "requiredSkills": [
+        435
+      ],
+      "defaultValue": 1
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 82,
+      "column": 2,
+      "skill": 439,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        436
+      ],
+      "defaultValue": 11.54
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 83,
+      "column": 2,
+      "skill": 440,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        437
+      ],
+      "defaultValue": 18.06
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 86,
+      "column": 2,
+      "skill": 357,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 7.22
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 87,
+      "column": 2,
+      "skill": 358,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 9.14
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 88,
+      "column": 2,
+      "skill": 359,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 43.19
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 89,
+      "column": 2,
+      "skill": 441,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 90,
+      "column": 2,
+      "skill": 442,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "fairyElf"
+      ],
+      "index": 92,
+      "column": 2,
+      "skill": 362,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        359
+      ],
+      "defaultValue": 43.19
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 1,
+      "skill": 300,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 4,
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 4,
+      "skill": 301,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 614.08
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 6,
+      "skill": 302,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 511.73
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 7,
+      "skill": 303,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 1.81
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 8,
+      "skill": 304,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 9,
+      "skill": 305,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 4,
+      "requiredSkills": [
+        300
+      ],
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 10,
+      "skill": 306,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        302
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 11,
+      "skill": 307,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "requiredSkills": [
+        303
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 12,
+      "skill": 308,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "requiredSkills": [
+        304
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 14,
+      "skill": 309,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 60.2
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 15,
+      "skill": 310,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        307
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 16,
+      "skill": 311,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        308
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 17,
+      "skill": 312,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        305
+      ],
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 18,
+      "skill": 313,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        309
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 37,
+      "column": 1,
+      "skill": 325,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 511.73
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 41,
+      "column": 1,
+      "skill": 448,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 42,
+      "column": 1,
+      "skill": 449,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 43,
+      "column": 1,
+      "skill": 450,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 45,
+      "column": 1,
+      "skill": 451,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        448
+      ],
+      "defaultValue": 1.81
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 46,
+      "column": 1,
+      "skill": 452,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        449
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 47,
+      "column": 1,
+      "skill": 453,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        450
+      ],
+      "defaultValue": 1.81
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 48,
+      "column": 1,
+      "skill": 454,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 49,
+      "column": 1,
+      "skill": 455,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 50,
+      "column": 1,
+      "skill": 456,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 52,
+      "column": 1,
+      "skill": 334,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 102.35
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 53,
+      "column": 1,
+      "skill": 457,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 55,
+      "column": 1,
+      "skill": 458,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 56,
+      "column": 1,
+      "skill": 338,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        334
+      ],
+      "defaultValue": 102.35
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 73,
+      "column": 2,
+      "skill": 347,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 818.77
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 77,
+      "column": 2,
+      "skill": 465,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 78,
+      "column": 2,
+      "skill": 466,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 81,
+      "column": 2,
+      "skill": 467,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        465
+      ],
+      "defaultValue": 11.54
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 82,
+      "column": 2,
+      "skill": 468,
+      "requiredPoints": 1,
+      "maxLevel": 10,
+      "requiredSkills": [
+        466
+      ],
+      "defaultValue": 1
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 85,
+      "column": 2,
+      "skill": 469,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 1.81
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 86,
+      "column": 2,
+      "skill": 357,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 7.22
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 87,
+      "column": 2,
+      "skill": 358,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 9.14
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 88,
+      "column": 2,
+      "skill": 359,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 43.19
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 89,
+      "column": 2,
+      "skill": 470,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        469
+      ],
+      "defaultValue": 1.81
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 90,
+      "column": 2,
+      "skill": 471,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "summoner"
+      ],
+      "index": 92,
+      "column": 2,
+      "skill": 362,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        359
+      ],
+      "defaultValue": 43.19
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 1,
+      "skill": 300,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 4,
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 4,
+      "skill": 301,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 614.08
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 6,
+      "skill": 302,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 511.73
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 7,
+      "skill": 303,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 1.81
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 8,
+      "skill": 304,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 9,
+      "skill": 305,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 4,
+      "requiredSkills": [
+        300
+      ],
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 10,
+      "skill": 306,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        302
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 11,
+      "skill": 307,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "requiredSkills": [
+        303
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 12,
+      "skill": 308,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "requiredSkills": [
+        304
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 14,
+      "skill": 309,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 60.2
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 15,
+      "skill": 310,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        307
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 16,
+      "skill": 311,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        308
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 17,
+      "skill": 312,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        305
+      ],
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 18,
+      "skill": 313,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        309
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 37,
+      "column": 1,
+      "skill": 325,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 511.73
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 41,
+      "column": 1,
+      "skill": 479,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 42,
+      "column": 1,
+      "skill": 480,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 43,
+      "column": 1,
+      "skill": 481,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 7,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 44,
+      "column": 1,
+      "skill": 482,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 45,
+      "column": 1,
+      "skill": 483,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 46,
+      "column": 1,
+      "skill": 484,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        480
+      ],
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 48,
+      "column": 1,
+      "skill": 485,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        481,
+        482
+      ],
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 49,
+      "column": 1,
+      "skill": 486,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        483
+      ],
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 50,
+      "column": 1,
+      "skill": 487,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 1,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 51,
+      "column": 1,
+      "skill": 488,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        487
+      ],
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 52,
+      "column": 1,
+      "skill": 334,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 102.35
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 54,
+      "column": 1,
+      "skill": 490,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 55,
+      "column": 1,
+      "skill": 489,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 56,
+      "column": 1,
+      "skill": 338,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        334
+      ],
+      "defaultValue": 102.35
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 73,
+      "column": 2,
+      "skill": 347,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 818.77
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 77,
+      "column": 2,
+      "skill": 348,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 8.83
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 78,
+      "column": 2,
+      "skill": 349,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 79,
+      "column": 2,
+      "skill": 397,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 80,
+      "column": 2,
+      "skill": 398,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 8.83
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 81,
+      "column": 2,
+      "skill": 352,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        348
+      ],
+      "defaultValue": 11.54
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 82,
+      "column": 2,
+      "skill": 353,
+      "requiredPoints": 1,
+      "maxLevel": 10,
+      "requiredSkills": [
+        349
+      ],
+      "defaultValue": 1
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 83,
+      "column": 2,
+      "skill": 400,
+      "requiredPoints": 1,
+      "maxLevel": 10,
+      "requiredSkills": [
+        397
+      ],
+      "defaultValue": 1
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 84,
+      "column": 2,
+      "skill": 401,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        398
+      ],
+      "defaultValue": 11.54
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 86,
+      "column": 2,
+      "skill": 357,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 7.22
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 87,
+      "column": 2,
+      "skill": 358,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 9.14
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 88,
+      "column": 2,
+      "skill": 359,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 43.19
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 89,
+      "column": 2,
+      "skill": 405,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 90,
+      "column": 2,
+      "skill": 361,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "magicGladiator"
+      ],
+      "index": 92,
+      "column": 2,
+      "skill": 362,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        359
+      ],
+      "defaultValue": 43.19
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 1,
+      "skill": 300,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 4,
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 4,
+      "skill": 301,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 614.08
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 6,
+      "skill": 302,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 511.73
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 7,
+      "skill": 303,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 1.81
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 8,
+      "skill": 304,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 9,
+      "skill": 305,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 4,
+      "requiredSkills": [
+        300
+      ],
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 10,
+      "skill": 306,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        302
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 11,
+      "skill": 307,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "requiredSkills": [
+        303
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 12,
+      "skill": 308,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "requiredSkills": [
+        304
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 14,
+      "skill": 309,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 60.2
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 15,
+      "skill": 310,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        307
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 16,
+      "skill": 311,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        308
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 17,
+      "skill": 312,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        305
+      ],
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 18,
+      "skill": 313,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        309
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 37,
+      "column": 1,
+      "skill": 325,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 511.73
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 41,
+      "column": 1,
+      "skill": 508,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 4,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 42,
+      "column": 1,
+      "skill": 509,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 8.83
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 43,
+      "column": 1,
+      "skill": 510,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 46,
+      "column": 1,
+      "skill": 511,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 47,
+      "column": 1,
+      "skill": 512,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "requiredSkills": [
+        510
+      ],
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 48,
+      "column": 1,
+      "skill": 513,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 49,
+      "column": 1,
+      "skill": 514,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        508
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 50,
+      "column": 1,
+      "skill": 515,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "requiredSkills": [
+        511
+      ],
+      "defaultValue": 8.03
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 51,
+      "column": 1,
+      "skill": 516,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        512
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 52,
+      "column": 1,
+      "skill": 334,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 102.35
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 54,
+      "column": 1,
+      "skill": 517,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        515
+      ],
+      "defaultValue": 1.81
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 55,
+      "column": 1,
+      "skill": 518,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 56,
+      "column": 1,
+      "skill": 338,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        334
+      ],
+      "defaultValue": 102.35
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 73,
+      "column": 2,
+      "skill": 347,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 818.77
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 77,
+      "column": 2,
+      "skill": 526,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 78,
+      "column": 2,
+      "skill": 527,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 79,
+      "column": 2,
+      "skill": 528,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 8.03
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 80,
+      "column": 2,
+      "skill": 529,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 6.32
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 81,
+      "column": 2,
+      "skill": 530,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 4,
+      "requiredSkills": [
+        526
+      ],
+      "defaultValue": 1.81
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 82,
+      "column": 2,
+      "skill": 531,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        527
+      ],
+      "defaultValue": 11.54
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 83,
+      "column": 2,
+      "skill": 532,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        528
+      ],
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 84,
+      "column": 2,
+      "skill": 533,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        529
+      ],
+      "defaultValue": 38.22
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 86,
+      "column": 2,
+      "skill": 357,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 7.22
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 87,
+      "column": 2,
+      "skill": 358,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 9.14
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 88,
+      "column": 2,
+      "skill": 359,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 43.19
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 89,
+      "column": 2,
+      "skill": 534,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        530
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 90,
+      "column": 2,
+      "skill": 535,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 91,
+      "column": 2,
+      "skill": 361,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "darkLord"
+      ],
+      "index": 92,
+      "column": 2,
+      "skill": 362,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        359
+      ],
+      "defaultValue": 43.19
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 1,
+      "skill": 578,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 4,
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 4,
+      "skill": 579,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 255.87
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 6,
+      "skill": 580,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 307.04
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 7,
+      "skill": 581,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 1.81
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 8,
+      "skill": 582,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 9,
+      "skill": 583,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 4,
+      "requiredSkills": [
+        578
+      ],
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 10,
+      "skill": 584,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        580
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 11,
+      "skill": 585,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "requiredSkills": [
+        581
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 12,
+      "skill": 586,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "requiredSkills": [
+        582
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 14,
+      "skill": 587,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 33.71
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 15,
+      "skill": 588,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        585
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 16,
+      "skill": 589,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        586
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 17,
+      "skill": 590,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        583
+      ],
+      "defaultValue": 12.04
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 18,
+      "skill": 591,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        587
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 37,
+      "column": 1,
+      "skill": 599,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 204.69
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 41,
+      "column": 1,
+      "skill": 551,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 42,
+      "column": 1,
+      "skill": 552,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 45,
+      "column": 1,
+      "skill": 554,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        551
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 46,
+      "column": 1,
+      "skill": 555,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        552
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 51,
+      "column": 1,
+      "skill": 600,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 54.18
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 52,
+      "column": 1,
+      "skill": 557,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 53,
+      "column": 1,
+      "skill": 558,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 54,
+      "column": 1,
+      "skill": 559,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 55,
+      "column": 1,
+      "skill": 601,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        600
+      ],
+      "defaultValue": 54.18
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 56,
+      "column": 1,
+      "skill": 560,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 73,
+      "column": 2,
+      "skill": 603,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 327.51
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 77,
+      "column": 2,
+      "skill": 568,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 78,
+      "column": 2,
+      "skill": 569,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 81,
+      "column": 2,
+      "skill": 571,
+      "requiredPoints": 1,
+      "maxLevel": 10,
+      "requiredSkills": [
+        568
+      ],
+      "defaultValue": 1.2
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 82,
+      "column": 2,
+      "skill": 572,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        569
+      ],
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 85,
+      "column": 2,
+      "skill": 573,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 11.54
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 86,
+      "column": 2,
+      "skill": 604,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 7.22
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 87,
+      "column": 2,
+      "skill": 605,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 9.14
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 88,
+      "column": 2,
+      "skill": 606,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "arrow": 3,
+      "defaultValue": 43.19
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 90,
+      "column": 2,
+      "skill": 607,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "defaultValue": 5.02
+    },
+    {
+      "classes": [
+        "rageFighter"
+      ],
+      "index": 92,
+      "column": 2,
+      "skill": 608,
+      "requiredPoints": 1,
+      "maxLevel": 20,
+      "requiredSkills": [
+        606
+      ],
+      "defaultValue": 43.19
+    }
+  ]
+}

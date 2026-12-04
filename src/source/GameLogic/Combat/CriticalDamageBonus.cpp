@@ -4,11 +4,13 @@
 
 #include "Engine/Object/ZzzCharacter.h"
 #include "Engine/Object/ZzzInfomation.h"
+#include "GameLogic/Buffs/BuffServerValues.h"
 #include "GameLogic/Items/CSItemOption.h"
 #include "GameLogic/Skills/SkillManager.h"
 #include "Network/Server/SocketSystem.h"
 #include "UI/Core/UIManager.h"
 #include "UI/Inventory/UIJewelHarmony.h"
+#include "GameLogic/Skills/MasterSkillLevels.h"
 
 #include <array>
 #include <cmath>
@@ -91,7 +93,18 @@ bool KnowsCriticalDamageSkill()
 // can cast it too counts with the hero's values.
 void AddOwnBuff(CriticalDamageBonus& bonus)
 {
-    if (Hero == nullptr || CharacterAttribute == nullptr || !HasCriticalDamageBuff() || !KnowsCriticalDamageSkill())
+    if (Hero == nullptr || CharacterAttribute == nullptr || !HasCriticalDamageBuff())
+    {
+        return;
+    }
+    // The server's value counts for any caster, a party member too (buffs design B24).
+    if (const std::optional<double> sent = GameLogic::Buffs::GetHeroSentTotal("criticalDamageBonus"); sent.has_value())
+    {
+        bonus.buffSkill = AT_SKILL_ADD_CRITICAL;
+        bonus.buff = static_cast<float>(*sent);
+        return;
+    }
+    if (!KnowsCriticalDamageSkill())
     {
         return;
     }
@@ -99,7 +112,7 @@ void AddOwnBuff(CriticalDamageBonus& bonus)
     const float command = static_cast<float>(CharacterAttribute->Charisma + CharacterAttribute->AddCharisma);
     bonus.buffSkill = AT_SKILL_ADD_CRITICAL;
     bonus.buff = energy / EnergyPerDamage + command / CommandPerDamage;
-    const CSkillTreeInfo& powerUp = CharacterAttribute->MasterSkillInfo[AT_SKILL_ADD_CRITICAL_STR1];
+    const CSkillTreeInfo& powerUp = g_MasterSkillLevels.Get(AT_SKILL_ADD_CRITICAL_STR1);
     if (powerUp.GetSkillLevel() > 0)
     {
         bonus.buff += powerUp.GetSkillValue();

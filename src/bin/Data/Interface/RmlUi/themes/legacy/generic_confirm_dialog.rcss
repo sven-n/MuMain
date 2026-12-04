@@ -37,8 +37,10 @@
 }
 .gcd-sprite-back { left: 4dp; right: 4dp; top: 5dp; bottom: 5dp; decorator: image(msgbox-back-image); }
 .gcd-sprite-top { top: 0; height: 67dp; decorator: image(msgbox-top-image); }
-/* A single stretched fill, not native's tiled repeat. */
-.gcd-sprite-middle { top: 67dp; bottom: 50dp; decorator: image(msgbox-middle-image); }
+/* Native stacked the 15 px strip once per extra line from below the top piece, so it repeats down
+   from there instead of stretching (the strip spans its whole texture, so it wraps without seams;
+   engine-findings.md, image repeat modes). */
+.gcd-sprite-middle { top: 67dp; bottom: 50dp; decorator: image(msgbox-middle-image repeat-y left top); }
 .gcd-sprite-bottom { bottom: 0; height: 50dp; decorator: image(msgbox-bottom-image); }
 /* The overlay-portrait box is native's CDuelMsgBox/CDuelResultMsgBox: top edge at y=70, 67 + 7*15 +
    50 = 222 tall, the 148x138 crest drawn at y+15 behind the text. The text block ends right

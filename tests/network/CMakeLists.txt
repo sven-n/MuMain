@@ -63,6 +63,13 @@ mu_add_test(
 )
 
 mu_add_test(
+    NAME test_master_skill_list
+    SOURCES
+        test_master_skill_list.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/Network/Server/MasterSkillList.cpp
+)
+
+mu_add_test(
     NAME test_pickup_reply
     SOURCES
         test_pickup_reply.cpp
@@ -313,6 +320,14 @@ mu_add_test(
     NAME test_position_glide
     SOURCES
         test_position_glide.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
+    LINK_LIBS MuClient
+)
+
+mu_add_test(
+    NAME test_hidden_notice
+    SOURCES
+        test_hidden_notice.cpp
         ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
     LINK_LIBS MuClient
 )

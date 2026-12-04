@@ -43,6 +43,8 @@ namespace GameLogic::Items
     bool IsSocketSphereModel(int modelType);
     bool IsSocketSeedSphere(const ITEM* pItem);
     bool IsSocketSeedSphereType(int itemType);
+    // Equipment with socket slots.
+    bool IsSocketableType(int itemType);
 
     // Consumables
     bool IsHealingPotion(const ITEM* pItem);
@@ -77,6 +79,8 @@ namespace GameLogic::Items
     bool IsSecondClassQuestItem(const ITEM* pItem);
     bool IsSecondClassQuestItemType(int itemType);
     bool IsThirdClassQuestItem(const ITEM* pItem);
+    // Can only be read after the hero status quest.
+    bool NeedsHeroStatusQuest(const ITEM* pItem);
 
     // Class equipment
     bool IsDivineArchangelWeapon(const ITEM* pItem);

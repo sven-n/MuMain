@@ -107,7 +107,8 @@ namespace
         // row and centres it across the panel.
         ReconnectManager& mgr = ReconnectManager::Instance();
         SyncField(s_view.Binder(), &ReconnectDialogRmlModel::titleText, "title_text",
-                  StringUtils::WideToNarrow(I18N::Game::ConnectionLost));
+                  StringUtils::WideToNarrow(mgr.IsResuming() ? I18N::Game::ConnectingToTheServer
+                                                             : I18N::Game::ConnectionLost));
         SyncField(s_view.Binder(), &ReconnectDialogRmlModel::stepText, "step_text",
                   StringUtils::WideToNarrow(StepLabel(mgr.GetPhase())));
         Rml::String countdownText;

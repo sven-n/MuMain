@@ -207,6 +207,16 @@ target_compile_definitions(look_profile_data_tests PRIVATE
     MU_TEST_LOOK_V1_DIR="${CMAKE_CURRENT_SOURCE_DIR}/look_v1"
 )
 
+# A look value a feature registers (Data::Maps::RegisterLookValue): a binary of its own, so the value it registers
+# does not change what the other look tests count.
+mu_add_test(
+    NAME look_value_registry_tests
+    SOURCES
+        test_look_value_registry.cpp
+    LINK_LIBS
+        MuClient
+)
+
 # The editor's Graphics Look window, drawn and clicked; it needs the client globals of Winmain.cpp.
 if(ENABLE_EDITOR)
     mu_add_test(
@@ -233,6 +243,7 @@ mu_add_test(
         test_dark_lord_pet_tooltip.cpp
         test_item_bytes.cpp
         test_item_database_files.cpp
+        test_mu_helper_data.cpp
         test_item_descriptions.cpp
         test_item_exchange_file.cpp
         test_item_mesh_list.cpp
@@ -262,6 +273,28 @@ target_compile_definitions(test_item_database_files PRIVATE
     MU_TEST_DATA_DIR="${CMAKE_SOURCE_DIR}/src/bin/Data"
     MU_TEST_TOOLTIP_SNAPSHOT="${CMAKE_CURRENT_SOURCE_DIR}/item_tooltip_snapshot.txt"
     MU_TEST_CHAIN_TEXTS_BEFORE="${CMAKE_CURRENT_SOURCE_DIR}/item_chain_texts_before.json"
+)
+
+# The skill table (Data/Skills/Skills.json) and the master skill tree (Data/Skills/MasterSkillTree.json,
+# MasterSkillTooltips.json): their readers and writers, and the table as the game loads it against a baseline of
+# every row.
+# The loader pulls in client globals defined in Winmain.cpp.
+mu_add_test(
+    NAME skill_data_tests
+    SOURCES
+        test_master_skill_tree_json.cpp
+        test_skill_buffs.cpp
+        test_skill_database.cpp
+        test_skill_rows.cpp
+        test_skills_json.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
+    LINK_LIBS
+        MuClient
+)
+target_compile_definitions(skill_data_tests PRIVATE
+    MU_TEST_DATA_DIR="${CMAKE_SOURCE_DIR}/src/bin/Data"
+    MU_SKILL_ROWS_BASELINE="${CMAKE_CURRENT_SOURCE_DIR}/baseline/SkillRows.txt"
+    MU_SKILL_BUFFS_BASELINE="${CMAKE_CURRENT_SOURCE_DIR}/baseline/SkillBuffs.txt"
 )
 
 # Animates the shipped player model the way the character pre-pass does, and
@@ -388,7 +421,7 @@ target_compile_definitions(render_style_tests PRIVATE
 # Each case of the data tests once more, with the shipped client data read from a storage of the test's own and the
 # working directory elsewhere (ClientDataScope), so a loader that goes around the content layer (Core/Content) fails
 # here. The extra argument keeps this discovery's files apart from the first one's.
-foreach(data_test IN ITEMS monster_data_tests test_item_database_files)
+foreach(data_test IN ITEMS monster_data_tests skill_data_tests test_item_database_files)
     doctest_discover_tests(${data_test}
         TEST_PREFIX "content storage: "
         EXTRA_ARGS --no-version=true
@@ -404,3 +437,15 @@ endforeach()
 # an error on every load of its map.
 add_test(NAME model_files_are_readable
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/check_model_files.py" "${CMAKE_SOURCE_DIR}/src/bin/Data")
+
+# The camera zoom file (Data/Camera/PlayerZoom.json).
+mu_add_test(
+    NAME player_zoom_data_tests
+    SOURCES
+        test_player_zoom.cpp
+    LINK_LIBS
+        MuClient
+)
+target_compile_definitions(player_zoom_data_tests PRIVATE
+    MU_TEST_DATA_DIR="${CMAKE_SOURCE_DIR}/src/bin/Data"
+)

@@ -10,17 +10,13 @@ namespace Render::Lighting
 {
 namespace
 {
-bool s_enhancedLightingActive = false;
-
 bool ApplyToRenderer(bool enabled)
 {
     if (mu::GetRenderer().SetEnhancedLighting(enabled))
     {
-        s_enhancedLightingActive = enabled;
         mu::log::Get("render")->info("Enhanced lighting {}", enabled ? "on" : "off");
         return true;
     }
-    s_enhancedLightingActive = false;
     mu::log::Get("render")->warn("Enhanced lighting requested but unavailable; drawing Classic lighting");
     return false;
 }
@@ -33,7 +29,7 @@ bool SetEnhancedLightingEnabled(bool enabled)
 
 bool EnhancedLightingActive()
 {
-    return s_enhancedLightingActive;
+    return mu::GetRenderer().Frame().enhancedLighting;
 }
 
 void ApplyTuning(mu::SceneLighting& lighting)

@@ -181,6 +181,11 @@ namespace GameLogic::Items
         return HasTag(itemType, ItemTag::SocketSeedSphere);
     }
 
+    bool IsSocketableType(int itemType)
+    {
+        return g_ItemDatabase.GetMaximumSockets(itemType) > 0;
+    }
+
     bool IsHealingPotion(const ITEM* pItem)
     {
         return HasTag(pItem, ItemTag::HealingPotion);
@@ -314,6 +319,11 @@ namespace GameLogic::Items
     bool IsThirdClassQuestItem(const ITEM* pItem)
     {
         return HasTag(pItem, ItemTag::ThirdClassQuestItem);
+    }
+
+    bool NeedsHeroStatusQuest(const ITEM* pItem)
+    {
+        return HasTag(pItem, ItemTag::NeedsHeroStatusQuest);
     }
 
     bool IsDivineArchangelWeapon(const ITEM* pItem)

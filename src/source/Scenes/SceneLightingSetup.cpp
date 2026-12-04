@@ -75,7 +75,7 @@ void SubmitSceneLighting()
     // Also while the map is unusable: a size other than the one that failed brings it back.
     lighting.sunShadowResolution =
         static_cast<std::uint32_t>(Render::Look::Value(Data::Maps::LookValue::SunShadowResolution));
-    if (Render::Lighting::SunShadowsActive() && Hero && sun)
+    if (Render::Lighting::SunShadowsWanted() && Hero && sun)
     {
         using Data::Maps::LookValue;
         // The sun stands where the flat character shadows said it did: they fall towards

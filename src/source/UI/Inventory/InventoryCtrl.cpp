@@ -2,6 +2,8 @@
 #include "stdafx.h"
 #include "UI/Core/UIManager.h"
 #include "UI/Inventory/InventoryCtrl.h"
+#include "UI/Inventory/InventoryActionController.h"
+#include "UI/Inventory/JewelDropRules.h"
 #include "UI/RmlBridge/RmlElementBox.h"
 #include "UI/RmlBridge/RmlPanelGeometry.h"
 #include "UI/Inventory/ItemMng.h"
@@ -70,7 +72,6 @@ mu::ui::window::CPickedItem::CPickedItem()
     m_pSrcInventory = nullptr;
     m_pPickedItem = nullptr;
     m_bShow = true;
-    m_bUsedOnItem = false;
     m_Pos.x = m_Pos.y = 0;
     m_Size.cx = m_Size.cy = 0;
 }
@@ -112,7 +113,11 @@ bool mu::ui::window::CPickedItem::Create(CItemMng* pNewItemMng, CInventoryCtrl* 
 
 void mu::ui::window::CPickedItem::Release()
 {
-    m_pNewItemMng->DeleteDuplicatedItem(m_pPickedItem);
+    // A picked item which was never created has no item to delete.
+    if (m_pNewItemMng != nullptr)
+    {
+        m_pNewItemMng->DeleteDuplicatedItem(m_pPickedItem);
+    }
     m_pPickedItem = nullptr;
     m_pNewItemMng = nullptr;
     m_pSrcInventory = nullptr;
@@ -196,14 +201,19 @@ void mu::ui::window::CPickedItem::GetRect(RECT& rcBox)
     rcBox.bottom = rcBox.top + m_Size.cy;
 }
 
-void mu::ui::window::CPickedItem::MarkUsedOnItem()
+void mu::ui::window::CPickedItem::MarkUsedOnItem(int targetIndex)
 {
-    m_bUsedOnItem = true;
+    m_usedOnIndex = targetIndex;
 }
 
-bool mu::ui::window::CPickedItem::IsUsedOnItem() const
+void mu::ui::window::CPickedItem::ClearUsedOnItem()
 {
-    return m_bUsedOnItem;
+    m_usedOnIndex.reset();
+}
+
+std::optional<int> mu::ui::window::CPickedItem::GetUsedOnIndex() const
+{
+    return m_usedOnIndex;
 }
 
 int mu::ui::window::CPickedItem::GetSourceLinealPos()
@@ -1109,6 +1119,27 @@ bool mu::ui::window::CInventoryCtrl::DropActsOn(ITEM* pPickItem, ITEM* pTargetIt
     return bSuccess;
 }
 
+bool mu::ui::window::CInventoryCtrl::IsInventorySystemGrid() const
+{
+    return m_pOwner != nullptr && (m_pOwner == g_pMyInventory || m_pOwner == g_pMyInventoryExt);
+}
+
+const ITEM* mu::ui::window::CInventoryCtrl::ItemTheReleaseActsOn()
+{
+    const DropOutcome outcome = CInventoryActionController::DropOutcomeOn(this);
+    if (outcome != DropOutcome::ApplyJewel && outcome != DropOutcome::Stack)
+        return nullptr;
+    return FindItem(ms_pPickedItem->GetTargetLinealPos(this));
+}
+
+bool mu::ui::window::CInventoryCtrl::PreviewActsOn(ITEM* pPickItem, ITEM* pTargetItem, const ITEM* pActedOn)
+{
+    if (pTargetItem == nullptr)
+        return false;
+    // The inventory shows what its release does; other windows keep their own rule.
+    return IsInventorySystemGrid() ? pTargetItem == pActedOn : DropActsOn(pPickItem, pTargetItem);
+}
+
 // Render()'s cell pass, as state: the tint under each item, the drop preview under the item on the
 // cursor, and each item's stack count.
 void mu::ui::window::CInventoryCtrl::UpdateCells()
@@ -1191,22 +1222,17 @@ void mu::ui::window::CInventoryCtrl::UpdateCells()
     // The window's "normal" colour turns red where it refuses the item (the mix and lucky item
     // windows set it), and a box hanging off the grid is all red.
     const bool blocked = m_afColorStateNormal[0] >= 0.9f && m_afColorStateNormal[1] <= 0.3f;
+    const ITEM* pActedOn = IsInventorySystemGrid() ? ItemTheReleaseActsOn() : nullptr;
     for (int y = 0; y < nItemRow; y++)
     {
         for (int x = 0; x < nItemColumn; x++)
         {
             const int iCurSquareIndex = (iRowY + y) * m_nColumn + (iColumnX + x);
-            const char* state = blocked ? "drop-blocked" : "drop-free";
-            if (bWarning)
-            {
-                state = "drop-invalid";
-            }
-            else if (m_pdwItemCheckBox[iCurSquareIndex] > 1)
-            {
-                ITEM* pTargetItem = FindItemByKey(m_pdwItemCheckBox[iCurSquareIndex]);
-                state = pTargetItem && DropActsOn(pPickItem, pTargetItem) ? "drop-valid" : "drop-invalid";
-            }
-            m_Cells[iCurSquareIndex].drop = state;
+            UI::Inventory::DropCell cell{bWarning, blocked, m_pdwItemCheckBox[iCurSquareIndex] > 1, false};
+            if (cell.occupied && !cell.boxOffGrid)
+                cell.dropActsOnIt =
+                    PreviewActsOn(pPickItem, FindItemByKey(m_pdwItemCheckBox[iCurSquareIndex]), pActedOn);
+            m_Cells[iCurSquareIndex].drop = UI::Inventory::DropPreviewClass(cell);
         }
     }
 }

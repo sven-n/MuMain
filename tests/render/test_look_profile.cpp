@@ -101,7 +101,9 @@ TEST_CASE("dynamic.wrap rides in the dynamic lights block after the light count 
     CHECK(offsetof(mu::DynamicLightsUniform, lightCount) == 0);
     CHECK(offsetof(mu::DynamicLightsUniform, wrap) == 4);
     CHECK(offsetof(mu::DynamicLightsUniform, positionAndRadius) == 16);
-    CHECK(sizeof(mu::DynamicLightsUniform) == 16 * (1 + 2 * mu::kMaxDynamicLights));
+    CHECK(offsetof(mu::DynamicLightsUniform, grid) == 16 * (1 + 2 * mu::kMaxDynamicLights));
+    CHECK(sizeof(mu::DynamicLightsUniform) ==
+          16 * (2 + 2 * mu::kMaxDynamicLights + mu::kDynamicLightGridSize * mu::kDynamicLightGridSize / 4));
 
     // A selection carries the built-in wrap until the scene sets the profile's value.
     const std::vector<Render::Lighting::DynamicLight> none;
@@ -198,18 +200,42 @@ TEST_CASE(
     }
 
     // The guards: no table, or a diagnostic view, is ungraded (0).
-    CHECK(Post::CompositeGradingStrength(true, false, 0.8f) == 0.8f);
-    CHECK(Post::CompositeGradingStrength(true, false, 1.0f) == 1.0f);
-    CHECK(Post::CompositeGradingStrength(false, false, 0.8f) == 0.0f);
-    CHECK(Post::CompositeGradingStrength(true, true, 0.8f) == 0.0f);
+    using Post::GradingTableSource;
+    CHECK(Post::CompositeGradingStrength(GradingTableSource::Map, false, 0.8f) == 0.8f);
+    CHECK(Post::CompositeGradingStrength(GradingTableSource::Map, false, 1.0f) == 1.0f);
+    CHECK(Post::CompositeGradingStrength(GradingTableSource::None, false, 0.8f) == 0.0f);
+    CHECK(Post::CompositeGradingStrength(GradingTableSource::Map, true, 0.8f) == 0.0f);
     // A strength of 0 with a table is ungraded too: the composite skips the table (strength > 0)
     // while the bloom keeps its own scale, so bloom stays on without any grading.
-    CHECK(Post::CompositeGradingStrength(true, false, 0.0f) == 0.0f);
+    CHECK(Post::CompositeGradingStrength(GradingTableSource::Map, false, 0.0f) == 0.0f);
+    // A frame extension's table is used whole, whatever the map's strength; never in a diagnostic view.
+    CHECK(Post::CompositeGradingStrength(GradingTableSource::Extension, false, 0.0f) == 1.0f);
+    CHECK(Post::CompositeGradingStrength(GradingTableSource::Extension, true, 0.8f) == 0.0f);
+
+    // A frame extension's table is uploaded once per table and revision; a failed one is not retried.
+    using Post::GradingTableKey;
+    using Post::GradingUpload;
+    const int first = 0;
+    const int second = 0;
+    const GradingTableKey firstTable{&first, 1u};
+    CHECK(Post::ExtensionGradingUpload(std::nullopt, std::nullopt, firstTable) == GradingUpload::Upload);
+    CHECK(Post::ExtensionGradingUpload(firstTable, std::nullopt, firstTable) == GradingUpload::UseUploaded);
+    // The texture keeps the table it holds while another one fails.
+    const GradingTableKey secondTable{&second, 1u};
+    CHECK(Post::ExtensionGradingUpload(firstTable, secondTable, secondTable) == GradingUpload::Skip);
+    CHECK(Post::ExtensionGradingUpload(firstTable, secondTable, firstTable) == GradingUpload::UseUploaded);
+    CHECK(Post::ExtensionGradingUpload(firstTable, std::nullopt, {&first, 2u}) == GradingUpload::Upload);
+    // Another extension's table at the same revision is another table.
+    CHECK(Post::ExtensionGradingUpload(firstTable, std::nullopt, {&second, 1u}) == GradingUpload::Upload);
+    CHECK(Post::ExtensionGradingUpload(std::nullopt, firstTable, firstTable) == GradingUpload::Skip);
+    CHECK(Post::ExtensionGradingUpload(std::nullopt, firstTable, {&first, 2u}) == GradingUpload::Upload);
 
     // The strength replaces the former gradingEnabled flag in the last register lane.
     CHECK(offsetof(mu::SdlGpuCompositeUniform, bloomScale) == 8);
     CHECK(offsetof(mu::SdlGpuCompositeUniform, gradingStrength) == 12);
-    CHECK(sizeof(mu::SdlGpuCompositeUniform) == 32);
+    CHECK(offsetof(mu::SdlGpuCompositeUniform, toneMapParameters) == 32);
+    CHECK(offsetof(mu::SdlGpuCompositeUniform, styleParameters) == 48);
+    CHECK(sizeof(mu::SdlGpuCompositeUniform) == 64);
 }
 
 TEST_CASE("the developer tuning commands name their look values [render][look]")
