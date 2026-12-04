@@ -1432,6 +1432,27 @@ Fullscreen changes the monitor to the chosen resolution.</value>
   <data name="Edge Smoothing Tooltip" xml:space="preserve">
     <value>Also smooths what anti-aliasing misses: shimmer on highlights, rim light and fine texture. Enhanced look only; costs a little sharpness</value>
   </data>
+  <data name="Style Brightness" xml:space="preserve">
+    <value>Brightness</value>
+  </data>
+  <data name="Style Brightness Tooltip" xml:space="preserve">
+    <value>Lightens or darkens the picture without losing highlights. Enhanced look with post-processing</value>
+  </data>
+  <data name="Style Warmth" xml:space="preserve">
+    <value>Warmth</value>
+  </data>
+  <data name="Style Warmth Tooltip" xml:space="preserve">
+    <value>Warmer (more red) or cooler (more blue) colours. Enhanced look with post-processing</value>
+  </data>
+  <data name="Style Contrast" xml:space="preserve">
+    <value>Contrast</value>
+  </data>
+  <data name="Style Contrast Tooltip" xml:space="preserve">
+    <value>More or less difference between light and dark. Enhanced look with post-processing</value>
+  </data>
+  <data name="Style Default" xml:space="preserve">
+    <value>Default</value>
+  </data>
   <data name="Graphics Quality" xml:space="preserve">
     <value>Graphics quality</value>
   </data>

@@ -481,7 +481,8 @@ void SdlGpuPostProcessing::DrawComposite(SDL_GPUCommandBuffer* commandBuffer, SD
         hdr ? DitherAmount : 0.0f,
         ambientOcclusion && view == PostProcessingView::Scene ? look.ambientOcclusionStrength : 0.0f,
         m_bloomSourceRendered ? 1.0f : 0.0f,
-        {toneMap[0], toneMap[1], toneMap[2], toneMap[3]}};
+        {toneMap[0], toneMap[1], toneMap[2], toneMap[3]},
+        {look.style[0], look.style[1], look.style[2], view == PostProcessingView::Scene ? look.style[3] : 0.0f}};
     SDL_PushGPUFragmentUniformData(commandBuffer, 0, &uniform, sizeof(uniform));
     SDL_DrawGPUPrimitives(pass, FullscreenVertexCount, 1, 0, 0);
 }

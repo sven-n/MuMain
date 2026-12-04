@@ -18,6 +18,7 @@
 #include "Engine/Object/EnhancedMovement.h"
 #include "Engine/Object/ZzzOpenData.h"
 #include "Render/Lighting/LightMoodScales.h"
+#include "Render/PostProcessing/PlayerStyle.h"
 #include "Render/PostProcessing/PostProcessingSetting.h"
 #include "UI/Options/TuningRows.h"
 #include "Audio/AudioPlayer.h"
@@ -427,6 +428,19 @@ void mu::ui::window::COptionWindow::BindRenderOptionModel(Rml::DataModelConstruc
     c.Bind("graphics_quality_row_label", &model.graphicsQualityRowLabel);
     c.Bind("graphics_quality_value_label", &model.graphicsQualityValueLabel);
     c.Bind("graphics_quality_tooltip", &model.graphicsQualityTooltip);
+    c.Bind("style_labels", &model.styleLabels);
+    c.Bind("style_brightness_index", &model.styleBrightnessIndex);
+    c.Bind("style_brightness_row_label", &model.styleBrightnessRowLabel);
+    c.Bind("style_brightness_value_label", &model.styleBrightnessValueLabel);
+    c.Bind("style_brightness_tooltip", &model.styleBrightnessTooltip);
+    c.Bind("style_warmth_index", &model.styleWarmthIndex);
+    c.Bind("style_warmth_row_label", &model.styleWarmthRowLabel);
+    c.Bind("style_warmth_value_label", &model.styleWarmthValueLabel);
+    c.Bind("style_warmth_tooltip", &model.styleWarmthTooltip);
+    c.Bind("style_contrast_index", &model.styleContrastIndex);
+    c.Bind("style_contrast_row_label", &model.styleContrastRowLabel);
+    c.Bind("style_contrast_value_label", &model.styleContrastValueLabel);
+    c.Bind("style_contrast_tooltip", &model.styleContrastTooltip);
     c.Bind("bloom", &model.bloom);
     c.Bind("bloom_label", &model.bloomLabel);
     c.Bind("bloom_tooltip", &model.bloomTooltip);
@@ -993,6 +1007,11 @@ void mu::ui::window::COptionWindow::RmlDropdownOptionClick(int dropdownId, int o
     case DropdownGraphicsQuality:
         RmlGraphicsQualityChanged(optionIndex);
         break;
+    case DropdownStyleBrightness:
+    case DropdownStyleWarmth:
+    case DropdownStyleContrast:
+        RmlStyleChanged(dropdownId, optionIndex);
+        break;
     default:
         break;
     }
@@ -1281,6 +1300,26 @@ void mu::ui::window::COptionWindow::RmlToggleAmbientOcclusion()
 {
     GameConfig& config = GameConfig::GetInstance();
     config.SetAmbientOcclusion(!config.GetAmbientOcclusion());
+    config.Save();
+}
+
+void mu::ui::window::COptionWindow::RmlStyleChanged(int dropdown, int index)
+{
+    // See RmlResolutionChanged's own comment -- same settle-frame guard applies here.
+    if (m_rmlSyncCount < kRmlSelectSettleFrames)
+        return;
+    const int step = Render::PostProcessing::MinStyleStep + index;
+    if (step < Render::PostProcessing::MinStyleStep || step > Render::PostProcessing::MaxStyleStep)
+        return;
+    GameConfig& config = GameConfig::GetInstance();
+    Render::PostProcessing::PlayerStyle style = config.GetStyle();
+    if (dropdown == DropdownStyleBrightness)
+        style.brightness = step;
+    else if (dropdown == DropdownStyleWarmth)
+        style.warmth = step;
+    else
+        style.contrast = step;
+    config.SetStyle(style);
     config.Save();
 }
 
@@ -1958,6 +1997,14 @@ void mu::ui::window::COptionWindow::SyncRenderOptionLabels(OptionRmlModel& model
                                    StringUtils::WideToNarrow(I18N::Game::GraphicsQualityHigh),
                                    StringUtils::WideToNarrow(I18N::Game::GraphicsQualityUltra)};
     m_RmlView.MarkDirty("graphics_quality_labels");
+    model.styleLabels.clear();
+    for (int step = Render::PostProcessing::MinStyleStep; step <= Render::PostProcessing::MaxStyleStep; ++step)
+    {
+        model.styleLabels.push_back(step == 0  ? StringUtils::WideToNarrow(I18N::Game::StyleDefault)
+                                    : step > 0 ? "+" + std::to_string(step)
+                                               : std::to_string(step));
+    }
+    m_RmlView.MarkDirty("style_labels");
     model.anisotropyLabels = MultiplierLabels(s_AnisotropyValues);
     model.sharpnessLabels = PercentLabels(s_SharpnessValues, true);
     m_RmlView.MarkDirty("antialiasing_labels");
@@ -1994,6 +2041,14 @@ void mu::ui::window::COptionWindow::SyncRenderOptionModel(OptionRmlModel& model)
     syncMultiplierRow(model.sharpnessLabels, model.sharpnessIndex, "sharpness_index", model.sharpnessValueLabel,
                       "sharpness_value_label",
                       FindValueIndex(s_SharpnessValues, GameConfig::GetInstance().GetSharpness()));
+    const Render::PostProcessing::PlayerStyle style = GameConfig::GetInstance().GetStyle();
+    const auto styleIndex = [](int step) { return step - Render::PostProcessing::MinStyleStep; };
+    syncMultiplierRow(model.styleLabels, model.styleBrightnessIndex, "style_brightness_index",
+                      model.styleBrightnessValueLabel, "style_brightness_value_label", styleIndex(style.brightness));
+    syncMultiplierRow(model.styleLabels, model.styleWarmthIndex, "style_warmth_index", model.styleWarmthValueLabel,
+                      "style_warmth_value_label", styleIndex(style.warmth));
+    syncMultiplierRow(model.styleLabels, model.styleContrastIndex, "style_contrast_index",
+                      model.styleContrastValueLabel, "style_contrast_value_label", styleIndex(style.contrast));
     const std::optional<Render::Look::GraphicsQuality> quality =
         Render::Look::MatchingQuality(Render::Look::SavedQualitySettings());
     const int qualityIndex = quality ? static_cast<int>(*quality) : -1;
@@ -2092,6 +2147,12 @@ void mu::ui::window::COptionWindow::SyncRmlModel()
     SyncLabel(model.ambientOcclusionTooltip, "ambient_occlusion_tooltip", I18N::Game::AmbientOcclusionTooltip);
     SyncLabel(model.graphicsQualityRowLabel, "graphics_quality_row_label", I18N::Game::GraphicsQuality);
     SyncLabel(model.graphicsQualityTooltip, "graphics_quality_tooltip", I18N::Game::GraphicsQualityTooltip);
+    SyncLabel(model.styleBrightnessRowLabel, "style_brightness_row_label", I18N::Game::StyleBrightness);
+    SyncLabel(model.styleBrightnessTooltip, "style_brightness_tooltip", I18N::Game::StyleBrightnessTooltip);
+    SyncLabel(model.styleWarmthRowLabel, "style_warmth_row_label", I18N::Game::StyleWarmth);
+    SyncLabel(model.styleWarmthTooltip, "style_warmth_tooltip", I18N::Game::StyleWarmthTooltip);
+    SyncLabel(model.styleContrastRowLabel, "style_contrast_row_label", I18N::Game::StyleContrast);
+    SyncLabel(model.styleContrastTooltip, "style_contrast_tooltip", I18N::Game::StyleContrastTooltip);
     SyncLabel(model.antialiasingRowLabel, "antialiasing_row_label", I18N::Game::AntiAliasing);
     SyncLabel(model.antialiasingTooltip, "antialiasing_tooltip", I18N::Game::AntiAliasingTooltip);
     SyncLabel(model.anisotropyRowLabel, "anisotropy_row_label", I18N::Game::AnisotropicFiltering);

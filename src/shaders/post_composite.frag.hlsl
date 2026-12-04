@@ -23,6 +23,7 @@ cbuffer CompositeUniforms : register(b0, space3)
     float ambientOcclusionStrength; // 0: no ambient occlusion
     float ambientOcclusionEffects;  // 1: the bloom source holds this frame's additive light
     float4 toneMapParameters;       // mu::ToneMapParameters from frame extensions; zeros without one
+    float4 styleParameters;         // the player's style (PlayerStyle.h); w 0: none
 };
 struct FSInput
 {
@@ -34,6 +35,7 @@ struct FSInput
 // bloom, grading): spirv-cross numbers Metal textures in that order.
 float AmbientOcclusion(float2 uv);
 float3 SceneToGradedDisplay(float3 color, float3 glow);
+float3 PlayerStyle(float3 display);
 
 // Interleaved gradient noise in [0, 1): an ordered dither pattern without a texture.
 float DitherNoise(float2 pixel)
@@ -51,6 +53,8 @@ float4 main(FSInput input) : SV_Target
     if (bloomScale > 0.0)
         glow = bloom.Sample(bloomSampler, uv).rgb * bloomScale;
     color.rgb = SceneToGradedDisplay(color.rgb, glow);
+    if (styleParameters.w > 0.0)
+        color.rgb = PlayerStyle(color.rgb);
     if (ditherAmount > 0.0)
         color.rgb += (DitherNoise(input.pos.xy) - 0.5) * ditherAmount;
     return color;
@@ -67,6 +71,15 @@ float AmbientOcclusion(float2 uv)
         visibility = lerp(visibility, 1.0, saturate(effectLight * 4.0));
     }
     return max(1.0 - (1.0 - visibility) * ambientOcclusionStrength, 0.0);
+}
+
+// Warmth as a white balance that keeps luminance, contrast around mid grey, then brightness as a display gamma.
+float3 PlayerStyle(float3 display)
+{
+    const float3 balance = float3(1.0 + styleParameters.y, 1.0, 1.0 - styleParameters.y);
+    display *= balance / dot(balance, float3(0.2126, 0.7152, 0.0722));
+    display = saturate((display - 0.5) * styleParameters.z + 0.5);
+    return pow(display, styleParameters.x);
 }
 
 #include "tone_map.hlsli"
