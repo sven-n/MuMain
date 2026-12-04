@@ -211,6 +211,11 @@ static_assert(offsetof(FogUniform, fogEnd) == 20, "FogUniform std140 layout");
 static_assert(offsetof(FogUniform, fogPadding) == 24, "FogUniform HLSL cbuffer layout");
 static_assert(offsetof(FogUniform, fogColor) == 32, "FogUniform HLSL float4 register alignment");
 static_assert(sizeof(FogUniform) == 48, "FogUniform must be 48 bytes (HLSL cbuffer)");
+// The replay skips a push of uniforms equal to the last only when they fit its cache.
+static_assert(sizeof(SkinningVertexUniforms) <= Render::SdlGpuReplayState::kVertexUniformCapacity);
+static_assert(sizeof(VertexUniforms) <= Render::SdlGpuReplayState::kVertexUniformCapacity);
+static_assert(sizeof(ShadowVertexUniforms) <= Render::SdlGpuReplayState::kVertexUniformCapacity);
+static_assert(sizeof(FogUniform) <= Render::SdlGpuReplayState::kFragmentUniformCapacity);
 
 // Whether SDL picked its Metal backend; `driver` is SDL_GetGPUDeviceDriver's name.
 [[nodiscard]] static bool IsMetalDriver(const char* driver)
@@ -1324,9 +1329,17 @@ static void PushMovedVertexUniforms(const RenderCmd& command, bool skinned, cons
 }
 
 // Replays a recorded draw with `pipeline`: its own, or a variant of it for another pass.
+// False when this frame's vertices or strip indices could not reach the GPU (a buffer that failed to grow or to
+// map): no pass draws then, rather than read a short or stale buffer. Set by StageDeferredGpuData.
+static bool s_drawDataStaged = true;
+
 static void ReplayDrawCommand(const RenderCmd& command, SDL_GPUGraphicsPipeline* pipeline, const ReplayPass& pass,
                               bool boneDataReady, const SDL_Rect& scissor, Render::SdlGpuReplayState& state)
 {
+    if (!s_drawDataStaged)
+    {
+        return;
+    }
     // With one sample the frame's own pipelines already match; with more, a pass outside the
     // main one draws only through a twin (CreateSingleSamplePipelines guarantees a complete set,
     // or turns anti-aliasing off).
@@ -3648,11 +3661,19 @@ public:
         // 1-frame vertex delay that caused streak artifacts when vertex counts varied between frames.
         std::vector<BufferUpload> bufferUploads;
 
-        if (s_vtxOffset > 0u && EnsureVertexBufferCapacity(s_vtxOffset) &&
-            !StageAppended(s_vtxTransferBuf, s_vtxGpuBuf, s_vtxScratch.data(), s_vtxOffset, s_stagedVertices,
-                           bufferUploads))
+        s_drawDataStaged = true;
+        if (s_vtxOffset > 0u)
         {
-            mu::log::Get("render")->error("SDL_gpu -- failed to map vertex transfer buffer: {}", SDL_GetError());
+            if (!EnsureVertexBufferCapacity(s_vtxOffset))
+            {
+                s_drawDataStaged = false;
+            }
+            else if (!StageAppended(s_vtxTransferBuf, s_vtxGpuBuf, s_vtxScratch.data(), s_vtxOffset, s_stagedVertices,
+                                    bufferUploads))
+            {
+                mu::log::Get("render")->error("SDL_gpu -- failed to map vertex transfer buffer: {}", SDL_GetError());
+                s_drawDataStaged = false;
+            }
         }
 
         bool boneDataReady = s_boneRowScratch.empty();
@@ -3685,11 +3706,20 @@ public:
         }
 
         // EnsureStripIndexBuffer may release/create GPU resources, so it runs before the copy pass.
-        if (!s_stripIdxScratch.empty() && EnsureStripIndexBuffer(static_cast<Uint32>(s_stripIdxScratch.size())))
+        if (!s_stripIdxScratch.empty())
         {
             const Uint32 totalIdxBytes = static_cast<Uint32>(s_stripIdxScratch.size() * sizeof(Uint16));
-            StageAppended(s_stripIdxTransfer, s_stripIdxBuf, s_stripIdxScratch.data(), totalIdxBytes,
-                          s_stagedStripIndices, bufferUploads);
+            if (!EnsureStripIndexBuffer(static_cast<Uint32>(s_stripIdxScratch.size())))
+            {
+                s_drawDataStaged = false;
+            }
+            else if (!StageAppended(s_stripIdxTransfer, s_stripIdxBuf, s_stripIdxScratch.data(), totalIdxBytes,
+                                    s_stagedStripIndices, bufferUploads))
+            {
+                mu::log::Get("render")->error("SDL_gpu -- failed to map strip index transfer buffer: {}",
+                                              SDL_GetError());
+                s_drawDataStaged = false;
+            }
         }
 
         // Prepare texture update transfer buffers BEFORE the copy pass.
@@ -9131,7 +9161,7 @@ private:
             return true; // existing buffer is large enough
         }
 
-        // Release old buffers.
+        // Release old buffers. Until new ones exist there are none: a failed creation is retried by the next frame.
         if (s_stripIdxBuf)
         {
             SDL_ReleaseGPUBuffer(s_device, s_stripIdxBuf);
@@ -9142,6 +9172,7 @@ private:
             SDL_ReleaseGPUTransferBuffer(s_device, s_stripIdxTransfer);
             s_stripIdxTransfer = nullptr;
         }
+        s_stripIdxCapacity = 0u;
 
         const Uint32 byteSize = requiredIndices * sizeof(Uint16);
 

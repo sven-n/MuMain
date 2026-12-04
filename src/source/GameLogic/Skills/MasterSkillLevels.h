@@ -4,6 +4,9 @@
 
 #include <vector>
 
+// The level a master skill needs before the skills of the next rank that require it can be learned.
+constexpr auto MASTER_SKILL_LEVEL_REQ_FOR_NEXT_RANK = 10;
+
 // The hero's master skill levels and values by skill number, as the server sends them. Holds a level for every skill
 // of the skill table; a skill past its end has none.
 class MasterSkillLevels
@@ -15,6 +18,12 @@ public:
     const CSkillTreeInfo& Get(int skill) const
     {
         return skill >= 0 && skill < static_cast<int>(m_levels.size()) ? m_levels[skill] : NoLevel;
+    }
+
+    // Whether that skill is at the level the skills of the next rank that require it need.
+    bool UnlocksNextRank(int skill) const
+    {
+        return Get(skill).GetSkillLevel() >= MASTER_SKILL_LEVEL_REQ_FOR_NEXT_RANK;
     }
 
     // Logged and ignored for a skill the skill table does not have.

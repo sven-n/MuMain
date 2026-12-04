@@ -17,7 +17,6 @@ class ElementDocument;
 
 constexpr auto MAX_MASTER_SKILL_CATEGORY = Data::Skills::MasterTreeColumnCount;
 constexpr auto MAX_MASTER_SKILL_REQUIRES = Data::Skills::MasterTreeRequiredSkillCount;
-constexpr auto MASTER_SKILL_LEVEL_REQ_FOR_NEXT_RANK = 10;
 constexpr auto MAX_MASTER_TREE_RANK = 10;
 
 struct _MASTER_SKILLTREE_DATA
