@@ -209,7 +209,7 @@ namespace mu::ui::window
         // The player's style ([Render] StyleBrightness, StyleWarmth, StyleContrast), one step per option.
         void RmlStyleChanged(int dropdown, int index);
         // The player's tuning under each feature (Render/Look/TuningControls.h): a group's label
-        // or chevron expands it (never its switch), "More settings" its specialist rows. A slider
+        // or chevron expands it (never its switch), "Advanced" its specialist rows. A slider
         // previews while it is pressed, dragged or stepped by a key and is saved when the pointer
         // or key is released, the slider loses focus or the window closes
         // (FinishTuningInteraction()). Controls by Render::Look::TuningControlId, groups by

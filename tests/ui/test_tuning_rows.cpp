@@ -174,6 +174,7 @@ TEST_CASE("both option themes bind the same tuning groups, rows, sliders and res
     {
         CAPTURE(file.generic_string());
         const std::string markup = ReadFile(file);
+        std::size_t advancedLists = 0;
         for (int group = 0; group < GroupCount; ++group)
         {
             CAPTURE(group);
@@ -192,7 +193,7 @@ TEST_CASE("both option themes bind the same tuning groups, rows, sliders and res
             CHECK(Count(markup, "{{tuning_reason_" + g + "}}") == 1);
             CHECK(Count(markup, "data-for=\"row : tuning_rows_" + g + "\"") == 1);
             CHECK(Count(markup, "option_reset_tuning_group(" + g + ")") == 1);
-            // "More settings" only where the group has specialist rows, expanded on its own.
+            // "Advanced" only where the group has specialist rows, expanded on its own.
             bool specialist = false;
             for (const Render::Look::TuningControl& control : Render::Look::TuningControls())
             {
@@ -201,10 +202,11 @@ TEST_CASE("both option themes bind the same tuning groups, rows, sliders and res
             CHECK(Count(markup, "data-for=\"row : tuning_more_rows_" + g + "\"") == (specialist ? 1u : 0u));
             CHECK(Count(markup, "option_toggle_tuning_more(" + g + ")") == (specialist ? 1u : 0u));
             CHECK(Count(markup, "data-class-hidden=\"!tuning_more_expanded_" + g + "\"") == (specialist ? 1u : 0u));
+            advancedLists += specialist ? 1u : 0u;
         }
         // One slider template per row list: pointer, drag, keys and every way an interaction ends.
         const std::size_t lists = Count(markup, "data-for=\"row : tuning_");
-        CHECK(lists == 8);
+        CHECK(lists == Render::Look::TuningGroupCount + advancedLists);
         // The note that the look shows as authored, without the player's values.
         CHECK(Count(markup, "data-class-hidden=\"tuning_preview_note == ''\">{{tuning_preview_note}}") == 1);
         for (const char* binding :

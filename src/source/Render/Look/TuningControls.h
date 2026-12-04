@@ -12,7 +12,7 @@
 
 // The player's tuning controls of the Enhanced look: one per look value a player may change, plus
 // the light mood's strength. Each belongs to the feature it tunes (the options window shows it
-// under that feature's switch), common or under "More settings". The look values' ranges are the
+// under that feature's switch), common or under "Advanced". The look values' ranges are the
 // look profile's (Data::Maps::LookValueInfos); a control only adds the step a slider or a key
 // moves by and the unit it is shown in.
 namespace Render::Look
@@ -96,7 +96,7 @@ struct TuningControl
 {
     TuningControlId id = TuningControlId::DiffuseScale;
     TuningGroup group = TuningGroup::Lighting;
-    // Shown under the group's "More settings".
+    // Shown under the group's "Advanced": a value that sets the look itself (art direction).
     bool specialist = false;
     // The look value it sets; none for the light mood's strength (whole percent).
     std::optional<Data::Maps::LookValue> lookValue;

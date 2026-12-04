@@ -338,7 +338,7 @@
     <value>地图色彩调整的应用程度。设为 0 % 时不应用色彩调整，但保留泛光。</value>
   </data>
   <data name="Tuning More Settings" xml:space="preserve">
-    <value>更多设置</value>
+    <value>高级</value>
   </data>
   <data name="Tuning Reset" xml:space="preserve">
     <value>重置</value>
