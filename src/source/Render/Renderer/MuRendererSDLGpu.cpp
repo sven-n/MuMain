@@ -103,8 +103,9 @@ namespace
 
 // Maximum number of quads supported by the static quad index buffer.
 constexpr int k_MaxQuads = 4096;
-// Initial vertex capacity. CPU staging grows so stress frames keep late UI draws.
-constexpr Uint32 k_InitialVertexBufferSize = 64u * 1024u * 1024u;
+// Initial vertex capacity; EnsureVertexBufferCapacity doubles it on demand, so keep it small.
+// SDL cycles the transfer buffer while frames are in flight, so every copy costs this much again.
+constexpr Uint32 k_InitialVertexBufferSize = 8u * 1024u * 1024u;
 constexpr Uint32 k_InitialBoneBufferSize = 64u * 1024u;
 // Never read by a shader; only its handle matters (see CreateStorageRebindDummyBuffer).
 constexpr Uint32 k_StorageRebindDummyBufferSize = 16u;
