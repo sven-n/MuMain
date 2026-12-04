@@ -804,8 +804,7 @@ int mu::ui::window::CMasterLevel::BuildNodeHintLines(const _MASTER_SKILLTREE_DAT
 
             if (RequireSkill >= AT_SKILL_MASTER_BEGIN)
             {
-                auto requiredSkill = g_MasterSkillLevels.Get(RequireSkill);
-                iTextColor = requiredSkill.GetSkillValue() < 10 ? 2 : 0;
+                iTextColor = g_MasterSkillLevels.UnlocksNextRank(RequireSkill) ? 0 : 2;
                 FormatTooltipText(buffer, i == 0 ? tooltip.Info6 : tooltip.Info7);
                 lineCount = this->SetDivideString(buffer, 0, lineCount, iTextColor, 0, true);
             }
@@ -937,8 +936,7 @@ bool mu::ui::window::CMasterLevel::CheckParentSkill(const _MASTER_SKILLTREE_DATA
             return true;
         }
 
-        const auto reqSkillLevel = g_MasterSkillLevels.Get(requiredSkill).GetSkillLevel();
-        if (reqSkillLevel < MASTER_SKILL_LEVEL_REQ_FOR_NEXT_RANK)
+        if (!g_MasterSkillLevels.UnlocksNextRank(requiredSkill))
         {
             return false;
         }
