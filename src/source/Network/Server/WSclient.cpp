@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "Core/Platform/Quit.h"
 #include "Core/Utilities/Random.h"
+#include "GameLogic/Buffs/PartyBuffs.h"
 #include "App/Control/ControlTaps.h"
 #include "Audio/SoundPlaces.h"
 #include "Core/Utilities/Log/MuLogger.h"
@@ -4199,13 +4200,12 @@ void ReceiveMagicFinish(const BYTE* ReceiveBuffer)
     case AT_SKILL_ATT_UP_OURFORCES:
         UnRegisterBuff(eBuff_Att_up_Ourforces, o);
         break;
+    // Only the base skills: their master versions never add the base buff (ReceiveMagic), and the server ends the
+    // master buffs (153, 154, 155) itself.
     case AT_SKILL_HP_UP_OURFORCES:
-    case AT_SKILL_HP_UP_OURFORCES_STR:
         UnRegisterBuff(eBuff_Hp_up_Ourforces, o);
         break;
     case AT_SKILL_DEF_UP_OURFORCES:
-    case AT_SKILL_DEF_UP_OURFORCES_STR:
-    case AT_SKILL_DEF_UP_OURFORCES_MASTERY:
         UnRegisterBuff(eBuff_Def_up_Ourforces, o);
         break;
     case AT_SKILL_ALICE_THORNS:
@@ -5341,18 +5341,18 @@ BOOL ReceiveMagic(const BYTE* ReceiveBuffer, int Size, BOOL bEncrypted)
             CreateEffect(BITMAP_LIGHT_RED, _pObj->Position, _pObj->Angle, _pObj->Light, 1, _pObj, -1, 0, 0, 0, 1.5f);
         }
 
+        // The master skills' versions add no buff here: their buff is one of their own, which the server sends
+        // (Increase Health strengthened 155, Increase Block 153 and 154). The base buff next to it showed a second
+        // icon for one cast until the next map change.
         switch (MagicNumber)
         {
         case AT_SKILL_ATT_UP_OURFORCES:
             g_CharacterRegisterBuff(_pObj, eBuff_Att_up_Ourforces);
             break;
         case AT_SKILL_HP_UP_OURFORCES:
-        case AT_SKILL_HP_UP_OURFORCES_STR:
             g_CharacterRegisterBuff(_pObj, eBuff_Hp_up_Ourforces);
             break;
         case AT_SKILL_DEF_UP_OURFORCES:
-        case AT_SKILL_DEF_UP_OURFORCES_STR:
-        case AT_SKILL_DEF_UP_OURFORCES_MASTERY:
             g_CharacterRegisterBuff(_pObj, eBuff_Def_up_Ourforces);
             break;
         }
@@ -15513,9 +15513,23 @@ void ClearBuffLogicalEffect(eBuffState buff, OBJECT* o)
     }
 }
 
+// The light of a version of Increase Health or Increase Block (Buffs.json families) is its base buff's.
+static eBuffState PartyBuffLight(eBuffState buff)
+{
+    if (GameLogic::Buffs::IsIncreaseHealth(buff))
+    {
+        return eBuff_Hp_up_Ourforces;
+    }
+    if (GameLogic::Buffs::IsIncreaseBlock(buff))
+    {
+        return eBuff_Def_up_Ourforces;
+    }
+    return buff;
+}
+
 void InsertBuffPhysicalEffect(eBuffState buff, OBJECT* o)
 {
-    switch (buff)
+    switch (PartyBuffLight(buff))
     {
     case eBuff_CursedTempleProdection:
     {
@@ -15722,7 +15736,7 @@ void InsertBuffPhysicalEffect(eBuffState buff, OBJECT* o)
 
 void ClearBuffPhysicalEffect(eBuffState buff, OBJECT* o)
 {
-    switch (buff)
+    switch (PartyBuffLight(buff))
     {
     case eBuff_CursedTempleProdection:
     {

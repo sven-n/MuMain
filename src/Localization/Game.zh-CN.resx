@@ -1293,4 +1293,7 @@
   <data name="Socket items hint" xml:space="preserve">
     <value>拾取镶嵌孔数量不少于此值的物品 (1-5)。</value>
   </data>
+  <data name="Buff countdown" xml:space="preserve">
+    <value>增益倒计时</value>
+  </data>
 </root>

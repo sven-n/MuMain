@@ -132,6 +132,7 @@ void GameConfig::Load()
                                   CfgDefaults::CfgMinUIScalePercent, CfgDefaults::CfgMaxUIScalePercent);
     m_enableAnimationTaskPool =
         ReadBool(CfgSectionUI, CfgKeyEnableAnimationTaskPool, CfgDefaultEnableAnimationTaskPool);
+    SetBuffCountdownSeconds(ReadInt(CfgSectionUI, CfgKeyBuffCountdownSeconds, CfgDefaultBuffCountdownSeconds));
 
     m_zoom = ReadInt(CfgSectionCamera, CfgKeyZoom, CfgDefaultZoom);
     LoadRenderSettings();
@@ -183,6 +184,7 @@ void GameConfig::Save()
     WriteString(CfgSectionUI, CfgKeyFont, m_fontSelection);
     WriteString(CfgSectionUI, CfgKeyRmlTheme, m_rmlTheme);
     WriteInt(CfgSectionUI, CfgKeyUIScalePercent, m_uiScalePercent);
+    WriteInt(CfgSectionUI, CfgKeyBuffCountdownSeconds, m_buffCountdownSeconds);
 
     WriteInt(CfgSectionCamera, CfgKeyZoom, m_zoom);
     SaveRenderSettings();
@@ -464,6 +466,12 @@ void GameConfig::SetFontSelection(const std::wstring& font)
 void GameConfig::SetRmlTheme(const std::wstring& theme)
 {
     m_rmlTheme = theme;
+}
+
+void GameConfig::SetBuffCountdownSeconds(int seconds)
+{
+    m_buffCountdownSeconds =
+        std::clamp(seconds, CfgDefaults::CfgMinBuffCountdownSeconds, CfgDefaults::CfgMaxBuffCountdownSeconds);
 }
 
 void GameConfig::SetUIScalePercent(int percent)

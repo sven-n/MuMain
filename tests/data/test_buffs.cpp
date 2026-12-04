@@ -7,6 +7,7 @@
 #include "Data/GameData/BuffData/BuffDatabase.h"
 #include "Data/GameData/BuffData/BuffsJson.h"
 #include "Data/GameData/SkillData/MasterSkillsJson.h"
+#include "GameLogic/Buffs/PartyBuffs.h"
 #include "GameLogic/Buffs/w_BuffScriptLoader.h"
 #include "BuffTableScope.h"
 #include "TestFiles.h"
@@ -134,14 +135,20 @@ std::vector<bool> ShownOnStrip(const std::vector<int>& active)
 
 TEST_CASE("Buffs: entries read back as written (buffs design B1, B10, B12) [data][buffs]")
 {
-    const std::vector<BuffDefinition> buffs = {InfinityArrow(), SealOfAscension(), MaxAgBoostAura(), Poison()};
+    std::vector<BuffDefinition> buffs = {InfinityArrow(), SealOfAscension(), MaxAgBoostAura(), Poison()};
+    // A buff shows its time unless its entry says not to; only false is written.
+    buffs[3].showTime = false;
     const std::string text = Data::Buffs::WriteBuffsJson(buffs);
     const ReadResult read = Read(text);
 
     INFO(Messages(read.issues));
     CHECK(read.issues.empty());
     CHECK(read.buffs == buffs);
+    CHECK(read.buffs[0].showTime);
+    CHECK_FALSE(read.buffs[3].showTime);
     CHECK(text.find("\"hidden\"") == std::string::npos);
+    CHECK(text.find("\"showTime\": false") != std::string::npos);
+    CHECK(text.find("\"showTime\": true") == std::string::npos);
     CHECK(text.find("\"item\": {\n        \"group\": 13,\n        \"number\": 43\n      }") != std::string::npos);
 }
 
@@ -174,6 +181,8 @@ TEST_CASE("Buffs: wrong values are fatal and name the entry and field [data][buf
                "buffs[0].cancelSkill", "from 1 to 65534");
     fatalAbout(R"({ "number": 1, "name": "a", "kind": "buff", "group": 1)" + tail + R"(, "hidden": 1 })",
                "buffs[0].hidden", "true or false");
+    fatalAbout(R"({ "number": 1, "name": "a", "kind": "buff", "group": 1)" + tail + R"(, "showTime": "no" })",
+               "buffs[0].showTime", "true or false");
     fatalAbout(R"({ "number": 1, "name": "a", "kind": "buff", "group": 1)" + tail + R"(, "family": "a b" })",
                "buffs[0].family", "letters and digits");
     fatalAbout(R"({ "number": 1, "name": "a", "kind": "buff", "group": 1)" + tail + R"(, "item": [13, 43] })",
@@ -502,7 +511,8 @@ TEST_CASE("Buffs: the shipped file keeps the strip rules of the old client's cod
     for (const BuffDefinition& buff : loaded.buffs)
     {
         byNumber[buff.number] = &buff;
-        if (!buff.family.empty())
+        // The Rage Fighter's party buff families are new, not the old client's: their own test checks them.
+        if (!buff.family.empty() && buff.family != "increaseHealth" && buff.family != "increaseBlock")
         {
             families[buff.family].push_back(buff.number);
         }
@@ -532,6 +542,31 @@ TEST_CASE("Buffs: the shipped file keeps the strip rules of the old client's cod
             CHECK(byNumber[numbers[tier]]->tier == static_cast<int>(tier));
         }
     }
+}
+
+TEST_CASE("Buffs: the shipped buffs show the times Season 6 did and the other timed item buffs' (PR 3) [data][buffs]")
+{
+    const std::filesystem::path file = std::filesystem::path(MU_TEST_DATA_DIR) / "Buffs" / "Buffs.json";
+    const Data::Buffs::BuffsLoadResult loaded = Data::Buffs::LoadBuffsFile(file);
+    REQUIRE(loaded.issues.empty());
+    // The 48 buffs the original client kept a time for (InsertBuffLogicalEffect in WSclient.cpp before buffs PR 5,
+    // which names the duel watch, 98, without one), Expansion of Wizardry's master tiers (138, 139), which the strip
+    // shows in its place, and the item buffs with a duration it left out (104, 115 to 118). Skill buffs like Greater
+    // Defense show none.
+    const std::vector<int> timed = {29,  30,  31,  35,  36,  37,  38,  39,  40,  41,  42,  43,  44,  45,
+                                    46,  47,  48,  49,  50,  51,  52,  53,  54,  78,  79,  80,  82,  87,
+                                    88,  89,  90,  91,  92,  93,  94,  95,  96,  97,  99,  100, 101, 102,
+                                    103, 104, 112, 113, 114, 115, 116, 117, 118, 119, 121, 138, 139};
+    std::vector<int> shown;
+    for (const BuffDefinition& buff : loaded.buffs)
+    {
+        if (buff.showTime)
+        {
+            shown.push_back(buff.number);
+        }
+    }
+    std::sort(shown.begin(), shown.end());
+    CHECK(shown == timed);
 }
 
 TEST_CASE("Buffs: the strip shows the highest tier of each shipped family and no hidden effect [data][buffs]")
@@ -790,6 +825,8 @@ TEST_CASE(
     CHECK(BuffAttributes[FindBuffAttribute("defenseBase")].openMuId == "EB098C46-60D4-4CA6-BBD4-5B6270A1407B");
     CHECK(BuffAttributes[FindBuffAttribute("maximumWizBaseDmgIncrease")].openMuId ==
           "44B8236A-BF5B-4082-BA8B-5DEDA1458D33"); // MaximumWizBaseDmg
+    // What OpenMU's Decrease Block (132) sends.
+    CHECK(BuffAttributes[FindBuffAttribute("defenseRatePvm")].openMuId == "C520DD2D-1B06-4392-95EE-3C41F33E68DA");
     const Data::Buffs::OpenMuAttributeId sent{0x33, 0xF5, 0x35, 0x19, 0x16, 0xF3, 0x44, 0xC2,
                                               0x9D, 0x36, 0x43, 0x2C, 0x36, 0x32, 0x9C, 0x78};
     CHECK(FindBuffAttributeByOpenMuId(sent) == FindBuffAttribute("criticalDamageBonus"));
@@ -800,4 +837,47 @@ TEST_CASE(
     CHECK_FALSE(IsOpenMuIdText("33F53519-16F3-44C2-9D36-432C36329C7"));
     CHECK_FALSE(IsOpenMuIdText("33F53519+16F3-44C2-9D36-432C36329C78"));
     CHECK_FALSE(IsOpenMuIdText("33F53519-16F3-44C2-9D36-432C36329CXY"));
+}
+
+TEST_CASE("Buffs: every version of Increase Health and Increase Block is found by its family [data][buffs]")
+{
+    const std::filesystem::path file = std::filesystem::path(MU_TEST_DATA_DIR) / "Buffs" / "Buffs.json";
+    const Data::Buffs::BuffsLoadResult loaded = Data::Buffs::LoadBuffsFile(file);
+    REQUIRE(loaded.issues.empty());
+    BuffTableScope table(loaded.buffs, "en");
+
+    CHECK(std::vector<int>(g_BuffDatabase.FindFamily("increaseHealth").begin(),
+                           g_BuffDatabase.FindFamily("increaseHealth").end()) == std::vector<int>{130, 155});
+    CHECK(std::vector<int>(g_BuffDatabase.FindFamily("increaseBlock").begin(),
+                           g_BuffDatabase.FindFamily("increaseBlock").end()) == std::vector<int>{131, 153, 154});
+    CHECK(g_BuffDatabase.FindFamily("noSuchFamily").empty());
+
+    for (const int number : {130, 155})
+    {
+        INFO("buff " << number);
+        CHECK(GameLogic::Buffs::IsIncreaseHealth(number));
+        CHECK_FALSE(GameLogic::Buffs::IsIncreaseBlock(number));
+        OBJECT object;
+        object.m_BuffMap.RegisterBuff(static_cast<eBuffState>(number));
+        CHECK(GameLogic::Buffs::HasIncreaseHealth(&object));
+        CHECK_FALSE(GameLogic::Buffs::HasIncreaseBlock(&object));
+    }
+    for (const int number : {131, 153, 154})
+    {
+        INFO("buff " << number);
+        CHECK(GameLogic::Buffs::IsIncreaseBlock(number));
+        CHECK_FALSE(GameLogic::Buffs::IsIncreaseHealth(number));
+        OBJECT object;
+        object.m_BuffMap.RegisterBuff(static_cast<eBuffState>(number));
+        CHECK(GameLogic::Buffs::HasIncreaseBlock(&object));
+        CHECK_FALSE(GameLogic::Buffs::HasIncreaseHealth(&object));
+    }
+
+    // Another buff, Increase Attack (129), is neither.
+    OBJECT object;
+    object.m_BuffMap.RegisterBuff(eBuff_Att_up_Ourforces);
+    CHECK_FALSE(GameLogic::Buffs::IsIncreaseHealth(eBuff_Att_up_Ourforces));
+    CHECK_FALSE(GameLogic::Buffs::IsIncreaseBlock(eBuff_Att_up_Ourforces));
+    CHECK_FALSE(GameLogic::Buffs::HasIncreaseHealth(&object));
+    CHECK_FALSE(GameLogic::Buffs::HasIncreaseBlock(&object));
 }

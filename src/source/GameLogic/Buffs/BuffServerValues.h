@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Data/GameData/BuffData/BuffAttributes.h"
+#include "GameLogic/Buffs/BuffValues.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -103,16 +104,22 @@ ServerBuffValues& HeroServerBuffValues();
 // another server), and OpenMU removed every effect when the player left (buffs design section 4).
 void ForgetHeroSentBuffs();
 
-// How much a sent value raises its attribute, as a number of the attribute's unit: a factor as the fraction it adds
-// (1.22 gives 0.22), everything else in the client's unit (BuffAttribute::openMuScale: OpenMU's critical damage chance
-// 0.2 is the client's 20).
-double SentValueAmount(const SentValue& value);
+// Whether `value`, one of the `sent` values of a buff, is the AddRaw part OpenMU multiplies by a hero attribute
+// (BuffAttribute::rawPartTimes). Only with an AddFinal part of its attribute next to it: OpenMU before
+// MUnique/OpenMU#1637 sends one AddRaw value with both parts added up (Increase Block's 52.44), which is no fraction.
+bool IsMultipliedRawPart(const SentValue& value, std::span<const SentValue> sent);
+
+// How much `value`, one of the `sent` values of a buff, raises its attribute, as a number of the attribute's unit: a
+// factor as the fraction it adds (1.22 gives 0.22), everything else in the client's unit (BuffAttribute::openMuScale:
+// OpenMU's critical damage chance 0.2 is the client's 20). A multiplied raw part is that much of the hero attribute it
+// names in `stats` (Increase Block's master part: 0.44 of a defense rate of 600 is 264).
+double SentValueAmount(const SentValue& value, std::span<const SentValue> sent, const BuffCasterStats& stats);
 
 // The sum of what the server sent for `attribute` over the buffs `isActive` names whose values come from their caster
 // (Buffs.json `valuesFrom`), as SentValueAmount gives it; nullopt when none sent one. The data says which buffs count,
 // so a master skill's buff (Expansion of Wizardry's 138 and 139) counts like its base skill's (B24).
 std::optional<double> SumSentValues(const ServerBuffValues& values, int attribute,
-                                    const std::function<bool(int buff)>& isActive);
+                                    const std::function<bool(int buff)>& isActive, const BuffCasterStats& stats);
 
 // The same over the hero's buffs: the character window adds it to the stat; without it, the caller falls back to the
 // client's formula (B3).

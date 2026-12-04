@@ -4,6 +4,7 @@
 #include "stdafx.h"
 #include "GameLogic/Buffs/BuffValues.h"
 #include "GameLogic/Buffs/BuffServerValues.h"
+#include "GameLogic/Buffs/PartyBuffs.h"
 #include "Core/Utilities/Random.h"
 #include "UI/Core/UIManager.h"
 #include "Engine/Object/ZzzInfomation.h"
@@ -2293,7 +2294,7 @@ void CHARACTER_MACHINE::CalculateBasicState()
     {
         Character.AddVitality += static_cast<WORD>(std::max(0, GameLogic::Buffs::CutToWhole(*sent)));
     }
-    else if (g_isCharacterBuff((&Hero->Object), eBuff_Hp_up_Ourforces))
+    else if (GameLogic::Buffs::HasIncreaseHealth(&Hero->Object))
     {
         WORD _AddStat = 0;
         if (Character.Energy >= 132)

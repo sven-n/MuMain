@@ -7,6 +7,7 @@
 #include "Engine/Object/ZzzCharacter.h"
 #include "Engine/Object/ZzzInventory.h"
 #include "GameLogic/Buffs/w_Buff.h"
+#include "GameLogic/Skills/MasterSkillLevels.h"
 
 #include <algorithm>
 #include <cmath>
@@ -38,7 +39,22 @@ int CountPartyMembersInSight()
     }
     return count;
 }
+
 } // namespace
+
+int GetHeroDefenseRatePvm()
+{
+    if (CharacterAttribute == nullptr)
+    {
+        return 0;
+    }
+    const CHARACTER_ATTRIBUTE& hero = *CharacterAttribute;
+    const CSkillTreeInfo& first = g_MasterSkillLevels.Get(AT_SKILL_DefenseSuccessRateInc);
+    const CSkillTreeInfo& second = g_MasterSkillLevels.Get(AT_SKILL_IncreaseDefenseSuccessRate);
+    const float factor =
+        second.GetSkillLevel() > first.GetSkillLevel() ? second.GetSkillValue() : first.GetSkillValue();
+    return static_cast<int>(hero.SuccessfulBlocking * std::max(factor, 1.0f));
+}
 
 BuffCasterStats GetHeroCasterStats()
 {
@@ -61,6 +77,7 @@ BuffCasterStats GetHeroCasterStats()
         stats[At(BuffTermAttribute::TotalStrength)] + stats[At(BuffTermAttribute::TotalAgility)];
     stats[At(BuffTermAttribute::MaximumMana)] = hero.ManaMax;
     stats[At(BuffTermAttribute::NearbyPartyMemberCount)] = CountPartyMembersInSight();
+    stats[At(BuffTermAttribute::DefenseRatePvm)] = GetHeroDefenseRatePvm();
     return stats;
 }
 

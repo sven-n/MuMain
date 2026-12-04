@@ -105,6 +105,9 @@ struct BuffDefinition
     int tier = 0;
     // No icon on the buff strip.
     bool hidden = false;
+    // The time bar under its icon, its countdown and its tooltip's time line, when its time is known (buffs design
+    // B4 to B7); false hides them.
+    bool showTime = true;
     // The skill a right-click on its icon asks to cancel; 0 when it can't be cancelled.
     int cancelSkill = 0;
 

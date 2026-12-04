@@ -267,6 +267,14 @@ TEST_CASE("The other skill buffs have OpenMU's values and maximums [data][buffs]
     REQUIRE(ComputeSkillBuff(AT_SKILL_DEF_UP_OURFORCES, scope.hero.MasterSkills(),
                              Stats({{BuffTermAttribute::TotalEnergy, 500}}), values));
     CHECK(CutToWhole(Total(values, "increaseBlockBonus")) == 52);
+    // Its strengthener (569) adds its percent of the defense rate after the maximum: 52 + 44 % of 600.
+    Learn(scope.hero, AT_SKILL_DEF_UP_OURFORCES_STR, 44.0f);
+    REQUIRE(ComputeSkillBuff(AT_SKILL_DEF_UP_OURFORCES_STR, scope.hero.MasterSkills(),
+                             Stats({{BuffTermAttribute::TotalEnergy, 500}, {BuffTermAttribute::DefenseRatePvm, 600}}),
+                             values));
+    CHECK(values.buff->number == 153);
+    CHECK(values.powerUps[0].masterCount == 1);
+    CHECK(CutToWhole(Total(values, "increaseBlockBonus")) == 316);
     // Damage Reflection: 0.30 + energy/4200, at most 0.60.
     REQUIRE(ComputeSkillBuff(AT_SKILL_ALICE_THORNS, scope.hero.MasterSkills(),
                              Stats({{BuffTermAttribute::TotalEnergy, 3000}}), values));
@@ -634,13 +642,27 @@ TEST_CASE("The extended C1 07 brings the time left and each value by its OpenMU 
     CHECK_FALSE(ReadExtendedBuffStatus(cut).has_value());
 
     // A factor raises its attribute by what it adds to 1.
-    CHECK(GameLogic::Buffs::SentValueAmount({0, SentValueKind::Multiplicate, 1.25f}) == doctest::Approx(0.25));
-    CHECK(GameLogic::Buffs::SentValueAmount({0, SentValueKind::AddFinal, 30.0f}) == doctest::Approx(30.0));
+    CHECK(GameLogic::Buffs::SentValueAmount({0, SentValueKind::Multiplicate, 1.25f}, {}, BuffCasterStats{}) ==
+          doctest::Approx(0.25));
+    CHECK(GameLogic::Buffs::SentValueAmount({0, SentValueKind::AddFinal, 30.0f}, {}, BuffCasterStats{}) ==
+          doctest::Approx(30.0));
     // OpenMU keeps the critical damage chance as a fraction, the client in percent (the Scroll of Battle's 20).
-    CHECK(GameLogic::Buffs::SentValueAmount({Data::Buffs::FindBuffAttribute("criticalDamageChance"),
-                                             SentValueKind::AddRaw, 0.2f}) == doctest::Approx(20.0));
-    CHECK(GameLogic::Buffs::SentValueAmount({Data::Buffs::FindBuffAttribute("criticalDamageChance"),
-                                             SentValueKind::Multiplicate, 1.1f}) == doctest::Approx(10.0));
+    CHECK(GameLogic::Buffs::SentValueAmount(
+              {Data::Buffs::FindBuffAttribute("criticalDamageChance"), SentValueKind::AddRaw, 0.2f}, {},
+              BuffCasterStats{}) == doctest::Approx(20.0));
+    CHECK(GameLogic::Buffs::SentValueAmount(
+              {Data::Buffs::FindBuffAttribute("criticalDamageChance"), SentValueKind::Multiplicate, 1.1f}, {},
+              BuffCasterStats{}) == doctest::Approx(10.0));
+    // Increase Block's master part (AddRaw) is a fraction of the defense rate; its final part is flat.
+    const int increaseBlock = Data::Buffs::FindBuffAttribute("increaseBlockBonus");
+    const BuffCasterStats defenseRate = Stats({{BuffTermAttribute::DefenseRatePvm, 600.0}});
+    const std::vector<GameLogic::Buffs::SentValue> parts = {{increaseBlock, SentValueKind::AddFinal, 52.0f},
+                                                            {increaseBlock, SentValueKind::AddRaw, 0.44f}};
+    CHECK(GameLogic::Buffs::SentValueAmount(parts[0], parts, defenseRate) == doctest::Approx(52.0));
+    CHECK(GameLogic::Buffs::SentValueAmount(parts[1], parts, defenseRate) == doctest::Approx(264.0));
+    // OpenMU before MUnique/OpenMU#1637 sends both parts added up in one AddRaw value: no fraction of the defense rate.
+    const std::vector<GameLogic::Buffs::SentValue> oneValue = {{increaseBlock, SentValueKind::AddRaw, 52.44f}};
+    CHECK(GameLogic::Buffs::SentValueAmount(oneValue[0], oneValue, defenseRate) == doctest::Approx(52.44));
 }
 
 TEST_CASE("A buff's time is kept by its number and every new time restarts it (buffs design section 4, B25) [buffs]")
@@ -738,6 +760,21 @@ TEST_CASE("The buff tooltip shows the server's values, '?' without them, and ite
     sent.Set(155, read->values);
     CHECK(Texts(BuildBuffValueLines(Entry(155), sent, owner)) == std::vector<std::wstring>{L"Vitality +290"});
 
+    // Increase Block's master buff comes in two parts (OpenMU sends the final one first): 52 after the factors and
+    // 0.44 of the defense rate before them, 52 + 264 together.
+    read = ReadExtendedBuffStatus(ExtendedStatus(
+        154, 0, {{OpenMuIdOf("increaseBlockBonus"), 2, 52.0f}, {OpenMuIdOf("increaseBlockBonus"), 0, 0.44f}}));
+    REQUIRE(read.has_value());
+    sent.Set(154, read->values);
+    CHECK(Texts(BuildBuffValueLines(Entry(154), sent, Stats({{BuffTermAttribute::DefenseRatePvm, 600.0}}))) ==
+          std::vector<std::wstring>{L"Defense rate +316"});
+    // OpenMU before MUnique/OpenMU#1637 sends the two added up as one AddRaw value.
+    read = ReadExtendedBuffStatus(ExtendedStatus(154, 0, {{OpenMuIdOf("increaseBlockBonus"), 0, 52.44f}}));
+    REQUIRE(read.has_value());
+    sent.Set(154, read->values);
+    CHECK(Texts(BuildBuffValueLines(Entry(154), sent, Stats({{BuffTermAttribute::DefenseRatePvm, 600.0}}))) ==
+          std::vector<std::wstring>{L"Defense rate +52"});
+
     // B26: an item buff's lines from Buffs.json; one with a description shows that instead.
     CHECK(Texts(BuildBuffValueLines(Entry(45), sent, owner)) == std::vector<std::wstring>{L"Defense +60"});
     CHECK(Texts(BuildBuffValueLines(Entry(36), sent, owner)) == std::vector<std::wstring>{L"Attack power +25"});
@@ -762,11 +799,24 @@ TEST_CASE("The character stats sum the server's values over the buffs whose valu
     sent.Set(52, {SentValue{totalVitality, SentValueKind::AddRaw, 50.0f}});
     const auto all = [](int) { return true; };
 
-    CHECK(GameLogic::Buffs::SumSentValues(sent, minimumWizardry, all) == doctest::Approx(100.0));
-    CHECK(GameLogic::Buffs::SumSentValues(sent, minimumWizardry, [](int buff) { return buff == 82; }) ==
-          doctest::Approx(60.0));
-    CHECK_FALSE(GameLogic::Buffs::SumSentValues(sent, totalVitality, all).has_value());
-    CHECK_FALSE(GameLogic::Buffs::SumSentValues(sent, minimumWizardry, [](int) { return false; }).has_value());
+    const BuffCasterStats none{};
+
+    CHECK(GameLogic::Buffs::SumSentValues(sent, minimumWizardry, all, none) == doctest::Approx(100.0));
+    CHECK(GameLogic::Buffs::SumSentValues(
+              sent, minimumWizardry, [](int buff) { return buff == 82; }, none) == doctest::Approx(60.0));
+    CHECK_FALSE(GameLogic::Buffs::SumSentValues(sent, totalVitality, all, none).has_value());
+    CHECK_FALSE(GameLogic::Buffs::SumSentValues(sent, minimumWizardry, [](int) { return false; }, none).has_value());
+
+    // Increase Block's two parts: the final 52 and 0.44 of the hero's defense rate of 600.
+    const int increaseBlock = Data::Buffs::FindBuffAttribute("increaseBlockBonus");
+    sent.Set(154, {SentValue{increaseBlock, SentValueKind::AddFinal, 52.0f},
+                   SentValue{increaseBlock, SentValueKind::AddRaw, 0.44f}});
+    CHECK(GameLogic::Buffs::SumSentValues(
+              sent, increaseBlock, all, Stats({{BuffTermAttribute::DefenseRatePvm, 600.0}})) == doctest::Approx(316.0));
+    // One AddRaw value is the whole value (OpenMU before MUnique/OpenMU#1637).
+    sent.Set(154, {SentValue{increaseBlock, SentValueKind::AddRaw, 52.44f}});
+    CHECK(GameLogic::Buffs::SumSentValues(
+              sent, increaseBlock, all, Stats({{BuffTermAttribute::DefenseRatePvm, 600.0}})) == doctest::Approx(52.44));
 }
 
 void ReceiveSkillStatus(std::span<const BYTE> ReceiveBuffer);

@@ -42,48 +42,68 @@ void AddValueLine(std::vector<BuffTooltipLine>& lines, int attribute, double val
 // The total of the power-up at `index` from the sent amounts: its own, plus the totals its valueOf names, times the
 // total its multipliedBy names (buffs design B21). The loader rejects loops; `depth` stops one anyway.
 std::optional<double> ChainedTotal(const Data::Buffs::BuffDefinition& buff, const std::vector<SentValue>& values,
-                                   size_t index, int depth = 0)
+                                   const BuffCasterStats& stats, size_t index, int depth = 0)
 {
     if (index >= buff.powerUps.size() || depth > static_cast<int>(buff.powerUps.size()))
     {
         return std::nullopt;
     }
     const Data::Buffs::BuffPowerUp& powerUp = buff.powerUps[index];
-    const auto own = std::find_if(values.begin(), values.end(), [&powerUp](const SentValue& value)
-                                  { return value.attribute == powerUp.attributeIndex; });
+    // The server sends an attribute in two parts where the effect adds to it before and after its factors (Increase
+    // Block's master buffs); together they are the effect's value. A part OpenMU multiplies by a hero attribute
+    // (IsMultipliedRawPart) is the master skill's, which passes the maximum.
+    bool sent = false;
+    double total = 0.0;
+    double masterPart = 0.0;
+    for (const SentValue& value : values)
+    {
+        if (value.attribute == powerUp.attributeIndex)
+        {
+            sent = true;
+            if (IsMultipliedRawPart(value, values))
+            {
+                masterPart += SentValueAmount(value, values, stats);
+            }
+            else
+            {
+                total += SentValueAmount(value, values, stats);
+            }
+        }
+    }
     // A power-up made only of others (Berserker's wizardry multiplier) isn't one of the server's effect: it has no own
     // value, only those it adds.
-    if (own == values.end() && powerUp.valueOfIndices.empty())
+    if (!sent && powerUp.valueOfIndices.empty())
     {
         return std::nullopt;
     }
-    double total = own != values.end() ? SentValueAmount(*own) : 0.0;
     // OpenMU applies some maximums outside the effect (Berserker's life decrement stops at -10 % in its class rules),
     // so the sent value can pass the one the entry has. Where a master skill raises the attribute, the sent value is
     // the base stopped at its maximum plus the master part (B18), which passes the maximum rightly.
-    if (own != values.end() && powerUp.value.maximum && !g_MasterSkillDatabase.RaisesAttribute(powerUp.attributeIndex))
+    if (sent && powerUp.value.maximum && !g_MasterSkillDatabase.RaisesAttribute(powerUp.attributeIndex))
     {
         total = std::min(total, *powerUp.value.maximum);
     }
+    total += masterPart;
     for (const int added : powerUp.valueOfIndices)
     {
-        total += ChainedTotal(buff, values, static_cast<size_t>(added), depth + 1).value_or(0.0);
+        total += ChainedTotal(buff, values, stats, static_cast<size_t>(added), depth + 1).value_or(0.0);
     }
     if (powerUp.multipliedByIndex != Data::Buffs::NoPowerUp)
     {
         const std::optional<double> factor =
-            ChainedTotal(buff, values, static_cast<size_t>(powerUp.multipliedByIndex), depth + 1);
+            ChainedTotal(buff, values, stats, static_cast<size_t>(powerUp.multipliedByIndex), depth + 1);
         total *= factor.value_or(1.0);
     }
     return total;
 }
 
-std::vector<BuffTooltipLine> SentLines(const Data::Buffs::BuffDefinition& buff, const std::vector<SentValue>& values)
+std::vector<BuffTooltipLine> SentLines(const Data::Buffs::BuffDefinition& buff, const std::vector<SentValue>& values,
+                                       const BuffCasterStats& stats)
 {
     std::vector<BuffTooltipLine> lines;
     for (size_t index = 0; index < buff.powerUps.size(); ++index)
     {
-        const std::optional<double> total = ChainedTotal(buff, values, index);
+        const std::optional<double> total = ChainedTotal(buff, values, stats, index);
         if (total.has_value())
         {
             AddValueLine(lines, buff.powerUps[index].attributeIndex, *total);
@@ -97,7 +117,7 @@ std::vector<BuffTooltipLine> SentLines(const Data::Buffs::BuffDefinition& buff, 
                         { return powerUp.attributeIndex == value.attribute; });
         if (!listed)
         {
-            AddValueLine(lines, value.attribute, SentValueAmount(value));
+            AddValueLine(lines, value.attribute, SentValueAmount(value, values, stats));
         }
     }
     return lines;
@@ -132,7 +152,7 @@ std::vector<BuffTooltipLine> BuildBuffValueLines(const Data::Buffs::BuffDefiniti
     if (buff.valuesFrom == Data::Buffs::BuffValuesFrom::Caster)
     {
         const std::vector<SentValue>* values = sent.Find(buff.number);
-        return values != nullptr ? SentLines(buff, *values) : UnknownLines(buff);
+        return values != nullptr ? SentLines(buff, *values, owner) : UnknownLines(buff);
     }
     if (!buff.description.IsEmpty())
     {

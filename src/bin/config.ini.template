@@ -29,6 +29,8 @@ TranslateItemNames=1
 Font=
 RmlTheme=legacy
 UIScalePercent=100
+; Under how many seconds left a buff icon shows its seconds, 0 to 30; 0 shows none.
+BuffCountdownSeconds=10
 [Camera]
 Zoom=1735
 [Render]

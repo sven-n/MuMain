@@ -37,8 +37,9 @@ The design and the steps still to come are in
 | `item` | The item that gives the buff (`group`, `number`); left out for none. The item's tooltip shows the buff's values and duration (see [Values](#values)). Moving the item in the item tools does not move this link yet (the Buffs tool will); the buff then names a missing item, an error. |
 | `duration` | How long the buff lasts in seconds, in the [value format of the item options](item-data.md#item-options) (`{"values": 1800}`, without `per` terms), when the server sends no time; left out when only the server knows it. Only an item buff's countdown uses it. |
 | `powerUps` | What the buff raises, in their order: each an `attribute` and its value in the item options' format under `add`. `addFinal` and `percent` are read, but the client adds every value as `add` (a warning). See [Values](#values). |
-| `family`, `tier` | Buffs of one family are tiers of the same buff: when several are on, the buff strip shows only the highest tier. `tier` is left out for 0, the lowest. |
+| `family`, `tier` | Buffs of one family are tiers of the same buff: when several are on, the buff strip shows only the highest tier. `tier` is left out for 0, the lowest. The Rage Fighter's party buffs are found by family: any tier of `increaseHealth` or `increaseBlock` gets the aura light, the MU Helper's recast check and the character window's boosted line. |
 | `hidden` | `true`: the effect gets no icon on the buff strip. |
+| `showTime` | `false`: no time bar, countdown or time line for the buff, even when the server sends its time. Left out, the buff shows its time. The shipped file shows it for the 48 buffs the Season 6 client kept a time for (items, seals, scrolls, elixirs, Expansion of Wizardry), for Expansion of Wizardry's master skill buffs (138, 139) and for the item buffs with a duration it left out (104, 115 to 118). It hides it for the others, skill buffs like Greater Defense among them. |
 | `cancelSkill` | A right-click on the icon asks to cancel the buff and sends this skill to the server. The server decides whether it may be cancelled; OpenMU allows it for Infinity Arrow and Expansion of Wizardry and their strengthened tiers (skills 77, 441, 233, 380, 383). |
 
 A number or a name used twice, one tier of a family used twice, or a family of
@@ -135,14 +136,14 @@ hero as the caster; nothing else reads them yet.
 - **Units.** Each attribute in `BuffAttributes.h` is flat (`criticalDamageBonus`
   126) or a fraction OpenMU keeps as one (`soulBarrierReceiveDecrement` 0.30),
   which the tooltip shows in percent. `criticalDamageChance` stays in percent,
-  as the Scroll of Battle has it. `maximumWizBaseDmgIncrease` and
-  `defenseRatePvmIncrease` stand for OpenMU's x1.0 placeholders that a master
-  skill raises; they are no OpenMU names.
+  as the Scroll of Battle has it. `maximumWizBaseDmgIncrease` stands for
+  OpenMU's x1.0 placeholder that a master skill raises; it is no OpenMU name.
 - **Terms.** A term reads the caster's `level`, `totalLevel`, `masterLevel`,
   `totalStrength`, `totalAgility`, `totalVitality`, `totalEnergy`,
-  `totalLeadership`, `totalStrengthAndAgility`, `maximumMana` or
+  `totalLeadership`, `totalStrengthAndAgility`, `maximumMana`,
   `nearbyPartyMemberCount`: the party members the client sees, the hero not
-  counted, like OpenMU's count of the members in the caster's view.
+  counted, like OpenMU's count of the members in the caster's view, or
+  `defenseRatePvm`: the defense rate the character window shows before buffs.
 - **Chains.** Berserker's class rules multiply one power-up by another:
   `"multipliedBy": "berserkerManaMultiplier"` multiplies a power-up by that one
   (the physical damage bonus), `"valueOf"` adds that one's value to its own
@@ -179,10 +180,10 @@ seconds left and the effect's finished values, each named by OpenMU's
 attribute id. The others and the end come as the short C1 07.
 
 - **Ids.** `BuffAttributes.h` holds OpenMU's id of each attribute that OpenMU
-  has (`Stats.cs`); `maximumWizBaseDmgIncrease` and `defenseRatePvmIncrease`
-  carry those of `MaximumWizBaseDmg` and `DefenseRatePvm`, which they stand
-  for. A value of an id the list lacks, or of a kind the client doesn't
-  know, is left out and named once in `MuError.log`.
+  has (`Stats.cs`); `maximumWizBaseDmgIncrease` carries that of
+  `MaximumWizBaseDmg`, which it stands for. A value of an id the list lacks,
+  or of a kind the client doesn't know, is left out and named once in
+  `MuError.log`.
 - **Time.** The sent seconds win and restart the buff's time; 0 means the
   server sends no time for the buff (its admin turned it off on the "Effect
   times" page), so the buff shows none. A server without the extended packet
@@ -211,10 +212,24 @@ attribute id. The others and the end come as the short C1 07.
   Without sent values it keeps the original client's formulas for the base
   buffs. Not read yet: the maximum wizardry damage factor (138, 139), the final
   defense (154) and the critical damage chance (139, 148) of the master skills'
-  buffs. Increase Block's master skill buffs (153, 154) count only their flat
-  part: OpenMU adds the master skill's percent of the defense rate into the
-  same value (52.44 = 52 flat + 0.44 of the defense rate), so the window adds
-  52 where OpenMU adds 316 at a defense rate of 600.
+  buffs.
+- **Two parts.** Where an effect adds to an attribute before and after its
+  factors, the server sends both parts (an AddFinal and then an AddRaw value),
+  and the tooltip and the window add them up. An attribute's `rawPartTimes` in
+  `BuffAttributes.h` names the hero attribute OpenMU multiplies the AddRaw part
+  by: Increase Block's master skill buffs (153, 154) send a flat 52 and 0.44 of
+  the defense rate, 316 at a defense rate of 600. An AddRaw value without an
+  AddFinal one of its attribute isn't multiplied: OpenMU before
+  MUnique/OpenMU#1637 sends both parts added up as one AddRaw value (52.44),
+  which the client shows as it came. So a server whose admin removed the flat
+  power-up of 153 or 154, which then sends 0.44 alone, shows about +0. The
+  client's defense rate
+  leaves out a debuff that lowers it (OpenMU's `DecreaseBlockEffectInitializer`),
+  so while one is on the client shows a little more than the server counts (316
+  instead of 307 under one that takes 20). It also leaves out the shield mastery
+  master skills (OpenMU's `BonusDefenseRateWithShield`: Grand Master, High Elf
+  and Lord Emperor, who get the buff in a party), so with one and a shield the
+  client shows a little less.
 
 ## The buff tooltip
 
@@ -227,6 +242,25 @@ The tooltip of a buff icon shows its name, its value lines and its time:
 - another buff with a `description`: the description;
 - another buff with power-ups: a line per power-up with its number from this
   file ("Defense +60"), so a changed number shows in every language.
+
+## The time on the strip
+
+A buff icon with a known time gets a bar under it (unless its `showTime` is
+`false`), as wide as the icon and 2 dp tall, in the gap between the rows: 1 dp
+under the icon in the legacy theme, right under the modern theme's 1 dp icon
+border (22 dp wide there). It empties from right to left with the time left: green for a buff,
+red for a debuff (the tokens `buff-bar`, `debuff-bar` and `buff-bar-empty` in
+each theme's `tokens.ini`). A buff without a known time has no bar. In its
+last seconds the icon darkens a little (`buff-countdown-shade`) and shows the
+whole seconds left (8, 7, 6 ...). The player picks under how many seconds in
+the options window's Interface tab, "Buff countdown" (Off, or 5 to 30 s; `[UI]
+BuffCountdownSeconds` in `config.ini`, 10 by default).
+
+The server decides which times it sends (OpenMU's Effect times page,
+`SendDuration` per effect) and this file which times the client shows: a time
+the server sends for a buff whose `showTime` is `false` stays hidden. An admin
+who turns a time on in OpenMU ships the same change in the players'
+`Buffs.json`.
 
 ## Master skills
 
@@ -244,7 +278,9 @@ also holds the master skill's place in the tree; its format is described in
 - **The value** is the one the server sends for the hero's skill level
   (`CSkillTreeInfo::GetSkillValue`): a percent where OpenMU divides by 100.
 - **`how`**: `add` adds it (a fraction's attribute takes it as a percent, so 10
-  adds 0.10); `multiply` multiplies the value by 1 + value / 100, several of
+  adds 0.10, and an attribute with a `rawPartTimes` takes it as a percent of
+  that hero attribute, so Increase Block's 569 adds 44 % of the defense rate);
+  `multiply` multiplies the value by 1 + value / 100, several of
   them adding up to one factor as OpenMU sums them (Greater Damage's 420 and
   422). `extendsDuration` adds the value in seconds to the duration.
 - **Which count.** The tooltip of a skill counts the learned master skills from

@@ -9575,4 +9575,7 @@ Pełny ekran przełącza monitor na wybraną rozdzielczość.</value>
   <data name="Warp resets %d" xml:space="preserve">
     <value>R %d</value>
   </data>
+  <data name="Buff countdown" xml:space="preserve">
+    <value>Odliczanie wzmocnień</value>
+  </data>
 </root>

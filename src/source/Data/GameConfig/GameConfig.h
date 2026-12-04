@@ -105,6 +105,13 @@ public:
     int GetUIScalePercent() const { return m_uiScalePercent; }
     void SetUIScalePercent(int percent);
 
+    // Under how many seconds left a buff icon shows its seconds; 0 shows none ([UI] BuffCountdownSeconds).
+    int GetBuffCountdownSeconds() const
+    {
+        return m_buffCountdownSeconds;
+    }
+    void SetBuffCountdownSeconds(int seconds);
+
     // Chat commands - the favourites and the named templates of the command
     // window. They belong to the installation, not to a character.
     // A template is stored as "name|command|value|value|...".
@@ -302,6 +309,7 @@ private:
     std::wstring m_fontSelection;
     std::wstring m_rmlTheme;
     int m_uiScalePercent;
+    int m_buffCountdownSeconds = 0;
     bool m_enableAnimationTaskPool;
 
     int m_zoom;

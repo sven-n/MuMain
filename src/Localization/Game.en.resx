@@ -9747,4 +9747,7 @@ Fullscreen changes the monitor to the chosen resolution.</value>
   <data name="Warp resets %d" xml:space="preserve">
     <value>R %d</value>
   </data>
+  <data name="Buff countdown" xml:space="preserve">
+    <value>Buff countdown</value>
+  </data>
 </root>

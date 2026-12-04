@@ -101,13 +101,20 @@ void BuffDatabase::Build(std::span<const BuffDefinition> buffs, std::string_view
         }
     }
     std::map<std::string_view, int> lowestNumbers;
+    m_familyBuffs.clear();
     for (const BuffDefinition& buff : m_buffs)
     {
         if (!buff.family.empty() && Find(buff.number) != nullptr)
         {
             const auto entry = lowestNumbers.emplace(buff.family, buff.number).first;
             entry->second = std::min(entry->second, buff.number);
+            m_familyBuffs[buff.family].push_back(buff.number);
         }
+    }
+    for (auto& [family, numbers] : m_familyBuffs)
+    {
+        std::stable_sort(numbers.begin(), numbers.end(),
+                         [this](int left, int right) { return Find(left)->tier < Find(right)->tier; });
     }
     m_families.assign(m_buffs.size(), NoBuff);
     for (size_t index = 0; index < m_buffs.size(); ++index)
@@ -118,6 +125,7 @@ void BuffDatabase::Build(std::span<const BuffDefinition> buffs, std::string_view
             m_families[index] = lowest->second;
         }
     }
+    ++m_generation;
     SetDisplayLocale(locale);
 }
 
@@ -151,6 +159,16 @@ const BuffDefinition* BuffDatabase::Find(int number) const
         return nullptr;
     }
     return &m_buffs[m_indices[number]];
+}
+
+std::span<const int> BuffDatabase::FindFamily(std::string_view family) const
+{
+    const auto entry = m_familyBuffs.find(family);
+    if (entry == m_familyBuffs.end())
+    {
+        return {};
+    }
+    return entry->second;
 }
 
 const BuffDisplayTexts* BuffDatabase::FindTexts(int number) const

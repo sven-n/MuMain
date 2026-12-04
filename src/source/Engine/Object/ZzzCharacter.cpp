@@ -50,6 +50,7 @@
 #include "Engine/Object/ZzzInterface.h"
 #include "Engine/Object/ZzzInventory.h"
 #include "Render/Effects/StatDownDebuffLights.h"
+#include "GameLogic/Buffs/PartyBuffs.h"
 #include "Render/Effects/ZzzEffect.h"
 #include "Engine/Object/ZzzOpenData.h"
 #include "GameLogic/Monsters/MonsterSetupApply.h"
@@ -5591,8 +5592,7 @@ void MoveCharacterVisual(CHARACTER* c, OBJECT* o)
     // The head moves below only while the character is drawn and free to; a nod goes on (and ends) either way.
     const bool headMoves = o->Visible && !g_isCharacterBuff(o, eDeBuff_Harden) && !g_isCharacterBuff(o, eDeBuff_Stun) &&
                            !g_isCharacterBuff(o, eDeBuff_Sleep) && !g_isCharacterBuff(o, eBuff_Att_up_Ourforces) &&
-                           !g_isCharacterBuff(o, eBuff_Hp_up_Ourforces) &&
-                           !g_isCharacterBuff(o, eBuff_Def_up_Ourforces);
+                           !GameLogic::Buffs::HasIncreaseHealth(o) && !GameLogic::Buffs::HasIncreaseBlock(o);
     if (!headMoves)
     {
         Engine::Characters::RemoveNod(c);

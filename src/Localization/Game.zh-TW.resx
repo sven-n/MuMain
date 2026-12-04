@@ -9136,4 +9136,13 @@
   <data name="Warp resets %d" xml:space="preserve">
     <value>轉生 %d</value>
   </data>
+  <data name="Buff countdown" xml:space="preserve">
+    <value>增益倒數</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="Tuning Seconds Unit" xml:space="preserve">
+    <value>秒</value>
+  </data>
 </root>

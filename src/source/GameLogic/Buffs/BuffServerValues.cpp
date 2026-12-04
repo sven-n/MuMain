@@ -135,18 +135,36 @@ void ForgetHeroSentBuffs()
     HeroServerBuffValues().ClearAll();
 }
 
-double SentValueAmount(const SentValue& value)
+bool IsMultipliedRawPart(const SentValue& value, std::span<const SentValue> sent)
+{
+    if (value.kind != SentValueKind::AddRaw || value.attribute < 0 ||
+        value.attribute >= static_cast<int>(Data::Buffs::BuffAttributes.size()) ||
+        Data::Buffs::BuffAttributes[value.attribute].rawPartTimes == Data::Buffs::BuffTermAttribute::Unread)
+    {
+        return false;
+    }
+    return std::any_of(sent.begin(), sent.end(), [&value](const SentValue& other)
+                       { return other.attribute == value.attribute && other.kind == SentValueKind::AddFinal; });
+}
+
+double SentValueAmount(const SentValue& value, std::span<const SentValue> sent, const BuffCasterStats& stats)
 {
     const bool known = value.attribute >= 0 && value.attribute < static_cast<int>(Data::Buffs::BuffAttributes.size());
     const double scale = known ? Data::Buffs::BuffAttributes[value.attribute].openMuScale : 1.0;
     // A factor adds what it raises its attribute by, which is in OpenMU's unit too.
-    const double amount = value.kind == SentValueKind::Multiplicate ? static_cast<double>(value.value) - 1.0
-                                                                    : static_cast<double>(value.value);
+    double amount = value.kind == SentValueKind::Multiplicate ? static_cast<double>(value.value) - 1.0
+                                                              : static_cast<double>(value.value);
+    if (IsMultipliedRawPart(value, sent))
+    {
+        const Data::Buffs::BuffTermAttribute times = Data::Buffs::BuffAttributes[value.attribute].rawPartTimes;
+        // In float, as OpenMU's attributes compute: 0.44f times 600 is 264 there, 263.99998 in double.
+        amount = value.value * static_cast<float>(stats[static_cast<size_t>(times)]);
+    }
     return amount * scale;
 }
 
 std::optional<double> SumSentValues(const ServerBuffValues& values, int attribute,
-                                    const std::function<bool(int buff)>& isActive)
+                                    const std::function<bool(int buff)>& isActive, const BuffCasterStats& stats)
 {
     std::optional<double> total;
     for (const auto& [buff, sent] : values.All())
@@ -160,7 +178,7 @@ std::optional<double> SumSentValues(const ServerBuffValues& values, int attribut
         {
             if (value.attribute == attribute)
             {
-                total = total.value_or(0.0) + SentValueAmount(value);
+                total = total.value_or(0.0) + SentValueAmount(value, sent, stats);
             }
         }
     }
@@ -173,7 +191,7 @@ std::optional<double> GetHeroSentTotal(Data::Buffs::BuffAttributeName attribute)
     {
         return std::nullopt;
     }
-    return SumSentValues(HeroServerBuffValues(), attribute.Index(),
-                         [](int buff) { return g_isCharacterBuff((&Hero->Object), static_cast<eBuffState>(buff)); });
+    const auto isActive = [](int buff) { return g_isCharacterBuff((&Hero->Object), static_cast<eBuffState>(buff)); };
+    return SumSentValues(HeroServerBuffValues(), attribute.Index(), isActive, GetHeroCasterStats());
 }
 } // namespace GameLogic::Buffs

@@ -69,7 +69,7 @@ The window has five tabs:
 | Graphics | Quality: Enhanced graphics, Enhanced movement, anti-aliasing, anisotropic filtering, render level. Effects: the effect toggles. Shadows: the shadow toggles |
 | Audio | Sound and music volume, whisper sound |
 | Gameplay | Auto attack, slide help |
-| Interface | Language, translate item names, font, UI theme, S6 player models, FPS counter, debug info |
+| Interface | Language, translate item names, font, UI theme, texture pack, buff countdown, S6 player models, FPS counter, debug info |
 
 Each setting is a row with its name on the left and its control on the
 right, aligned in two columns. A tab's settings scroll when they don't fit,
@@ -163,6 +163,9 @@ window writes to these sections:
   English while the rest of the UI is in the chosen language. Monster and NPC
   names follow the language either way; only the monster in a transformation
   ring's name follows the checkbox.
+  `BuffCountdownSeconds` (default `10`, `0` to `30`): the Interface tab's
+  "Buff countdown" row, applied at once; under that many seconds left a buff
+  icon shows its seconds, `0` shows none.
   `EnableAnimationTaskPool` (`0`/`1`, set by hand only, like the
   `--enable-taskpool` command-line flag) animates characters on worker
   threads.

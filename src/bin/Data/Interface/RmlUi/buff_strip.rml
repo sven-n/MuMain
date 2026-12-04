@@ -1,4 +1,5 @@
 <rml>
+	<!-- bound-geometry: a time bar's fill width is the buff's time left, a gauge -->
 <head>
 	<title>Buff Strip</title>
 	<link type="text/rcss" href="base.rcss"/>
@@ -16,6 +17,12 @@
 			<div class="buff-slot" data-for="buff : buffs" data-event-mouseup="buff_cancel(it_index)"
 			     data-event-mouseover="buff_hover(it_index)" data-event-mouseout="buff_leave">
 				<div class="buff-icon-art" data-style-decorator="buff.decorator"></div>
+				<!-- The last seconds (buffs design B6): a shade over the icon and the whole seconds left. -->
+				<div class="buff-countdown" data-if="buff.countdown != ''">{{buff.countdown}}</div>
+				<!-- The time left (B4), only for a buff with a known time (B5); red for a debuff. -->
+				<div class="buff-bar" data-if="buff.has_bar">
+					<div class="buff-bar-fill" data-class-debuff="buff.debuff" data-style-width="buff.bar_width"></div>
+				</div>
 			</div>
 		</div>
 	</div>

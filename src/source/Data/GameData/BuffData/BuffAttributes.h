@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Data/GameData/BuffData/BuffValue.h"
+
 #include <algorithm>
 #include <array>
 #include <cstddef>
@@ -31,6 +33,10 @@ struct BuffAttribute
     // What OpenMU's value is multiplied by to read in this attribute's unit: 100 where OpenMU keeps a fraction and the
     // client a percent (criticalDamageChance, as the Scroll of Battle has it).
     double openMuScale = 1.0;
+    // The hero attribute OpenMU's class rules multiply the attribute's AddRaw part by, before
+    // its AddFinal part is added: Increase Block's master part is a fraction of the defense rate
+    // (CharacterClassInitialization.cs). Unread for none.
+    BuffTermAttribute rawPartTimes = BuffTermAttribute::Unread;
 };
 
 // OpenMU's attribute id as the extended C1 07 sends it: the 16 bytes in the order of the id's text form.
@@ -67,10 +73,9 @@ inline constexpr auto BuffAttributes = std::to_array<BuffAttribute>({
     {"vulcanusItemDropRate", BuffAttributeUnit::Flat, {}},
     {"partyExperienceBonus", BuffAttributeUnit::Flat, {}},
     {"vitalityBonus", BuffAttributeUnit::Flat, {}},
-    // OpenMU's Stats the skill buffs raise (PR 2b), in OpenMU's units; maximumWizBaseDmgIncrease and
-    // defenseRatePvmIncrease stand for OpenMU's x1.0 placeholders a master skill raises. criticalDamageChance (above)
-    // stays
-    // in percent, as the Scroll of Battle has it, so its master skill parts add their percent as it is.
+    // OpenMU's Stats the skill buffs raise (PR 2b), in OpenMU's units; maximumWizBaseDmgIncrease stands for OpenMU's
+    // x1.0 placeholder a master skill raises. criticalDamageChance (above) stays in percent, as the Scroll of Battle
+    // has it, so its master skill parts add their percent as it is.
     {"greaterDamageBonus", BuffAttributeUnit::Flat, "5CFE3ED7-AF45-4790-BDD9-0DC55B981296"},
     {"greaterDefenseBonus", BuffAttributeUnit::Flat, "5A7C3E9B-D1F4-4B82-8A6D-2F3E1C9B7A4D"},
     {"soulBarrierReceiveDecrement", BuffAttributeUnit::Fraction, "CBC5404A-6232-4BF3-9B85-9AA0AE0F9BA4"},
@@ -91,9 +96,12 @@ inline constexpr auto BuffAttributes = std::to_array<BuffAttribute>({
     {"minimumWizBaseDmg", BuffAttributeUnit::Flat, "65583A02-AB94-4A17-9B79-86ECC82DC835"},
     {"maximumWizBaseDmgIncrease", BuffAttributeUnit::Fraction, "44B8236A-BF5B-4082-BA8B-5DEDA1458D33"},
     {"defenseIgnoreChance", BuffAttributeUnit::Fraction, "56BDC72E-9D37-4EDA-8AC8-9E12473966FC"},
-    {"increaseBlockBonus", BuffAttributeUnit::Flat, "8F2D1A7C-4E6B-4A9D-B1F3-5C7E8A2D9F0B"},
-    {"defenseRatePvmIncrease", BuffAttributeUnit::Fraction, "C520DD2D-1B06-4392-95EE-3C41F33E68DA"},
+    {"increaseBlockBonus", BuffAttributeUnit::Flat, "8F2D1A7C-4E6B-4A9D-B1F3-5C7E8A2D9F0B", 1.0,
+     BuffTermAttribute::DefenseRatePvm},
     {"defenseFinal", BuffAttributeUnit::Flat, "0888AD48-0CC8-47CA-B6A3-99F3771AA5FC"},
+    // Lowered by the debuff 132 (OpenMU's DecreaseBlockEffectInitializer), whose tooltip is its description: listed so
+    // that its sent value isn't reported as unknown.
+    {"defenseRatePvm", BuffAttributeUnit::Flat, "C520DD2D-1B06-4392-95EE-3C41F33E68DA"},
 });
 
 // The index in BuffAttributes of a name the list lacks.

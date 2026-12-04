@@ -49,6 +49,7 @@ constexpr const char* Maximum = "maximum";
 constexpr const char* Family = "family";
 constexpr const char* Tier = "tier";
 constexpr const char* Hidden = "hidden";
+constexpr const char* ShowTime = "showTime";
 constexpr const char* CancelSkill = "cancelSkill";
 } // namespace Keys
 
@@ -61,10 +62,9 @@ constexpr int MaxDurationSeconds = 365 * 24 * 60 * 60;
 // A buff's group is a byte, as in the old BuffEffect files.
 constexpr int MaxBuffGroup = 255;
 
-const Items::Json::KeySet EntryKeys{Keys::Number,      Keys::Name,        Keys::Kind,   Keys::Group,
-                                    Keys::DisplayName, Keys::Description, Keys::Item,   Keys::ValuesFrom,
-                                    Keys::Duration,    Keys::PowerUps,    Keys::Family, Keys::Tier,
-                                    Keys::Hidden,      Keys::CancelSkill};
+const Items::Json::KeySet EntryKeys{Keys::Number,      Keys::Name, Keys::Kind,       Keys::Group,    Keys::DisplayName,
+                                    Keys::Description, Keys::Item, Keys::ValuesFrom, Keys::Duration, Keys::PowerUps,
+                                    Keys::Family,      Keys::Tier, Keys::Hidden,     Keys::ShowTime, Keys::CancelSkill};
 const Items::Json::KeySet ItemKeys{Keys::Group, Keys::Number};
 const Items::Json::KeySet PowerUpKeys{Keys::Attribute,
                                       Items::ItemOptionAddKeys[0],
@@ -108,8 +108,8 @@ public:
                ReadText(json, Keys::Description, false, buff.description) && ReadItem(json, buff.item) &&
                ReadValuesFrom(json, buff.valuesFrom) && ReadDuration(json, buff.valuesFrom, buff.duration) &&
                ReadPowerUps(json, buff.valuesFrom, buff.powerUps) && ReadFamily(json, buff) &&
-               ReadHidden(json, buff.hidden) && ReadCancelSkill(json, buff.cancelSkill) &&
-               WarnUnknown(json, EntryKeys, "");
+               ReadSwitch(json, Keys::Hidden, buff.hidden) && ReadSwitch(json, Keys::ShowTime, buff.showTime) &&
+               ReadCancelSkill(json, buff.cancelSkill) && WarnUnknown(json, EntryKeys, "");
     }
 
 private:
@@ -474,18 +474,19 @@ private:
         return tier == json.end() || ReadWhole(json, Keys::Tier, 0, MaxBuffTier, buff.tier);
     }
 
-    bool ReadHidden(const OrderedJson& json, bool& hidden)
+    // A true or false that may be left out; `value` keeps its default then.
+    bool ReadSwitch(const OrderedJson& json, const char* key, bool& value)
     {
-        const auto field = json.find(Keys::Hidden);
+        const auto field = json.find(key);
         if (field == json.end())
         {
             return true;
         }
         if (!field->is_boolean())
         {
-            return Fail(Keys::Hidden, "must be true or false");
+            return Fail(key, "must be true or false");
         }
-        hidden = field->get<bool>();
+        value = field->get<bool>();
         return true;
     }
 
@@ -618,6 +619,10 @@ OrderedJson WriteEntry(const BuffDefinition& buff)
     if (buff.hidden)
     {
         json[Keys::Hidden] = true;
+    }
+    if (!buff.showTime)
+    {
+        json[Keys::ShowTime] = false;
     }
     if (buff.cancelSkill != 0)
     {

@@ -28,10 +28,11 @@ enum class BuffTermAttribute : std::uint8_t
     TotalStrengthAndAgility,
     MaximumMana,
     NearbyPartyMemberCount,
+    DefenseRatePvm,
 };
 
 // How many attributes BuffTermAttribute has, Unread included: the size of a table indexed by it.
-constexpr size_t BuffTermAttributeCount = static_cast<size_t>(BuffTermAttribute::NearbyPartyMemberCount) + 1;
+constexpr size_t BuffTermAttributeCount = static_cast<size_t>(BuffTermAttribute::DefenseRatePvm) + 1;
 
 struct BuffTermAttributeName
 {
@@ -51,6 +52,7 @@ constexpr std::array<BuffTermAttributeName, BuffTermAttributeCount - 1> BuffTerm
     {"totalStrengthAndAgility", BuffTermAttribute::TotalStrengthAndAgility},
     {"maximumMana", BuffTermAttribute::MaximumMana},
     {"nearbyPartyMemberCount", BuffTermAttribute::NearbyPartyMemberCount},
+    {"defenseRatePvm", BuffTermAttribute::DefenseRatePvm},
 }};
 
 // The attribute of that name; Unread for a name the client doesn't read.

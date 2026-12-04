@@ -9156,4 +9156,13 @@ Tela cheia muda o monitor para a resolução escolhida.</value>
   <data name="Warp resets %d" xml:space="preserve">
     <value>R %d</value>
   </data>
+  <data name="Buff countdown" xml:space="preserve">
+    <value>Contagem regressiva de buffs</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Desativado</value>
+  </data>
+  <data name="Tuning Seconds Unit" xml:space="preserve">
+    <value>s</value>
+  </data>
 </root>
