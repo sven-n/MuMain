@@ -157,19 +157,30 @@ bool mu::ui::window::CNPCShop::UpdateMouseEvent()
                 int iIndex = (pItem->y * m_pNewInventoryCtrl->GetNumberOfColumn()) + pItem->x;
                 GambleSystem& _gambleSys = GambleSystem::Instance();
 
-                if (_gambleSys.IsGambleShop())
+                // A gamble item is also confirmed in a plain merchant window: OpenMU has no gamble window of its own.
+                if (_gambleSys.IsGambleShop() || GameLogic::Items::IsGambleItem(pItem))
                 {
                     _gambleSys.SetBuyItemInfo(iIndex, ItemValue(pItem, 0));
                     g_pNPCShop->SetStandbyItemKey(pItem->Key);
 
                     mu::ui::window::GenericDialogConfig cfg;
                     cfg.showCancel = true;
+                    cfg.cancelLabel = I18N::Game::Cancel;
                     cfg.item3D = *pItem;
-                    cfg.lines = { { I18N::Game::WouldYouLikeToPurchase, false } };
+                    // The price is the only thing which tells the gamble items apart before they are bought.
+                    wchar_t price[32];
+                    wchar_t priceLine[128];
+                    ConvertTaxGold(ItemValue(pItem, 0), price);
+                    mu_swprintf(priceLine, I18N::Game::PurchasePriceS, price);
+                    cfg.lines = {
+                        { GetItemName(pItem->Type, 0), true },
+                        { priceLine, false },
+                        { I18N::Game::WouldYouLikeToPurchase, false },
+                    };
                     cfg.onPrimary = []
                     {
                         GambleSystem& gambleSys = GambleSystem::Instance();
-                        if (gambleSys.IsGambleShop() && BuyCost == 0)
+                        if (g_pNewUISystem->IsVisible(mu::ui::window::INTERFACE_NPCSHOP) && BuyCost == 0)
                         {
                             const auto& itemInfo = gambleSys.GetBuyItemInfoConst();
                             SocketClient->ToGameServer()->SendBuyItemFromNpcRequest(itemInfo.ItemIndex);
