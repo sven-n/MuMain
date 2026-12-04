@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "Data/GameData/SkillData/MasterSkillTooltip.h"
+#include "Data/GameData/SkillData/MasterTreeNode.h"
 #include "Render/RmlUi/RmlUiRuntime.h"
 #include "UI/Core/WindowObject.h"
 #include "UI/HUD/MasterLevelRmlModel.h"
@@ -13,27 +15,10 @@ namespace Rml
 class ElementDocument;
 }
 
-constexpr auto MAX_MASTER_SKILL_DATA = 512;
-
-constexpr auto MAX_MASTER_SKILL_CATEGORY = 3;
-constexpr auto MAX_MASTER_SKILL_REQUIRES = 2;
+constexpr auto MAX_MASTER_SKILL_CATEGORY = Data::Skills::MasterTreeColumnCount;
+constexpr auto MAX_MASTER_SKILL_REQUIRES = Data::Skills::MasterTreeRequiredSkillCount;
 constexpr auto MASTER_SKILL_LEVEL_REQ_FOR_NEXT_RANK = 10;
 constexpr auto MAX_MASTER_TREE_RANK = 10;
-
-enum MASTER_SKILL_TREE_CLASS : WORD
-{
-    MASTER_SKILL_TREE_CLASS_NONE = 0,
-    MASTER_SKILL_TREE_CLASS_BLADEMASTER = 1,
-    MASTER_SKILL_TREE_CLASS_GRANDMASTER = 2,
-    
-    MASTER_SKILL_TREE_CLASS_HIGHELF = 4,
-    MASTER_SKILL_TREE_CLASS_DIMENSIONMASTER = 8,
-    MASTER_SKILL_TREE_CLASS_DUELMASTER = 16,
-    MASTER_SKILL_TREE_CLASS_LORDEMPEROR = 32,
-    MASTER_SKILL_TREE_CLASS_TEMPLEKNIGHT = 64,
-};
-
-DEFINE_ENUM_FLAG_OPERATORS(MASTER_SKILL_TREE_CLASS);
 
 struct _MASTER_SKILLTREE_DATA
 {
@@ -48,30 +33,16 @@ struct _MASTER_SKILLTREE_DATA
     float DefValue;
 };
 
+// A tooltip's texts in the display language (Data::Skills::MasterTooltipText).
 struct _MASTER_SKILL_TOOLTIP
 {
-    ActionSkillType SkillNumber;
-    MASTER_SKILL_TREE_CLASS ClassCode;
-    wchar_t Info1[64];
-    wchar_t Info2[256];
-    wchar_t Info3[32];
-    wchar_t Info4[64];
-    wchar_t Info5[64];
-    wchar_t Info6[64];
-    wchar_t Info7[64];
-};
-
-struct _MASTER_SKILL_TOOLTIP_FILE
-{
-    int SkillNumber;
-    MASTER_SKILL_TREE_CLASS ClassCode;
-    char Info1[64];
-    char Info2[256];
-    char Info3[32];
-    char Info4[64];
-    char Info5[64];
-    char Info6[64];
-    char Info7[64];
+    std::wstring Info1;
+    std::wstring Info2;
+    std::wstring Info3;
+    std::wstring Info4;
+    std::wstring Info5;
+    std::wstring Info6;
+    std::wstring Info7;
 };
 
 // The header texts of one class family's master skill tree (MasterLevel.cpp).
@@ -97,8 +68,10 @@ public:
     bool Create(CManager* pNewUIMng);
     void Release();
 
-    void OpenMasterSkillTreeData(const wchar_t* path);
-    void OpenMasterSkillTooltip(const wchar_t* path);
+    // The tree of every class and the tooltips, from Data/Skills (Data::Skills::LoadMasterSkillTree); kept for
+    // every window, as the data loads before the window exists.
+    static void SetTreeData(std::vector<Data::Skills::MasterTreeNode> nodes,
+                            std::vector<Data::Skills::MasterSkillTooltip> tooltips);
     void InitMasterSkillPoint();
     void SetMasterType(CLASS_TYPE Class);
 

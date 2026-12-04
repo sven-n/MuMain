@@ -54,6 +54,7 @@
 #include "Data/DataHandler/MonsterData/MonsterModelLoader.h"
 #include "Data/DataHandler/BuffData/BuffStorage.h"
 #include "Data/DataHandler/SkillData/MasterSkillStorage.h"
+#include "Data/DataHandler/SkillData/MasterSkillTreeStorage.h"
 #include "Data/DataHandler/MapData/MapObjectSoundStorage.h"
 #include "Data/DataHandler/MapData/WarpStorage.h"
 #include "I18N/All.h"
@@ -433,6 +434,20 @@ static void OpenMasterSkillData()
     {
         StopOnDataError("Master skill data error", errorMessage);
     }
+}
+
+// Loads the master skill tree and its tooltips (Data/Skills/MasterSkillTree.json,
+// MasterSkillTooltips.json) into the master level window; errors stop the game.
+static void OpenMasterSkillTreeData()
+{
+    Data::Skills::MasterSkillTreeLoadResult tree;
+    std::string errorMessage;
+    if (!Data::Skills::LoadMasterSkillTree(tree, errorMessage))
+    {
+        StopOnDataError("Master skill tree data error", errorMessage);
+        return;
+    }
+    mu::ui::window::CMasterLevel::SetTreeData(std::move(tree.nodes), std::move(tree.tooltips));
 }
 
 // Loads the effect types (Data/Effects) and builds the effect registry from
@@ -2295,8 +2310,7 @@ static void OpenBasicDataStep9()
 
     OpenNameFilterFile(L"Data\\Local\\FilterName.bmd");
 
-    g_pMasterLevelInterface->OpenMasterSkillTreeData(L"Data\\Local\\MasterSkillTreeData.bmd");
-    g_pMasterLevelInterface->OpenMasterSkillTooltip(L"Data\\Local\\Eng\\MasterSkillTooltip_eng.bmd");
+    OpenMasterSkillTreeData();
 }
 
 static void OpenBasicDataStep10()
