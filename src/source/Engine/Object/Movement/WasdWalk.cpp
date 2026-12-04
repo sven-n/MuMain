@@ -149,6 +149,11 @@ void ComputeWasdTileStep(int forward, int strafe, float cameraYawDeg, int& outSt
     outStepY = static_cast<int>(std::lround(std::sin(snapped)));
 }
 
+bool WasdLetterHotkeyAllowedNow()
+{
+    return WasdLetterHotkeyAllowed(WasdMovementEnabled(), Core::Input::IsKeyDown(VK_SHIFT));
+}
+
 void ResetWasdWalk()
 {
     s_wasdWalking = false;
@@ -170,7 +175,9 @@ bool UpdateWasdWalk(CHARACTER* c, OBJECT* o)
     const bool textInputActive = InputEnable || RmlUiRuntime::Instance().IsTextInputActive() ||
                                  (g_pNewUISystem && g_pNewUISystem->IsVisible(mu::ui::window::INTERFACE_CHATINPUTBOX));
 
-    const bool modifierHeld = Core::Input::IsKeyDown(VK_CONTROL) || Core::Input::IsKeyDown(VK_MENU);
+    // Shift + W/A/S/D runs the letter's hotkey (master tree, item slot, ...) instead of walking.
+    const bool modifierHeld = Core::Input::IsKeyDown(VK_CONTROL) || Core::Input::IsKeyDown(VK_MENU) ||
+                              Core::Input::IsKeyDown(VK_SHIFT);
 
     if (textInputActive || modifierHeld)
     {

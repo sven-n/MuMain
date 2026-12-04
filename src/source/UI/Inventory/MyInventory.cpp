@@ -772,7 +772,7 @@ bool CMyInventory::UpdateKeyEvent()
         }
     }
 
-    if (!Engine::Characters::WasdMovementEnabled() && CanOpenMyShopInterface() == true && IsPress('S'))
+    if (Engine::Characters::WasdLetterHotkeyAllowedNow() && CanOpenMyShopInterface() == true && IsPress('S'))
     {
         if (m_bMyShopOpen)
         {

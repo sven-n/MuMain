@@ -135,8 +135,9 @@ window writes to these sections:
     W/A/S/D walk the hero forward, back and sideways relative to the camera
     (snapped to the 8 tile directions, sliding along a wall on a diagonal), and
     the hotkeys on those letters (A master tree, D commands, S personal shop,
-    W item slot) do nothing. Typing in the chat or a text box, holding Ctrl or
-    Alt, or a window that forbids moving stops it. It takes effect at once.
+    W item slot) need Shift held (Shift+A, Shift+D, ...). Typing in the chat
+    or a text box, holding Ctrl, Alt or Shift, or a window that forbids moving
+    stops it. It takes effect at once.
   - `DisableEffects`, `DisableParticles`, `DisableSkillEffectModels`,
     `DisableBoids`, `DisableBodyShadows`, `DisableWingShadow`: the Graphics
     tab's toggles. A toggle another one already covers shows ticked and

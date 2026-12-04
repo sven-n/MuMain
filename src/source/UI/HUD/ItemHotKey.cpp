@@ -71,7 +71,7 @@ bool mu::ui::window::CItemHotKey::UpdateKeyEvent()
     {
         iIndex = GetHotKeyItemIndex(HOTKEY_Q);
     }
-    else if (!Engine::Characters::WasdMovementEnabled() && mu::ui::window::IsPress('W') == true)
+    else if (Engine::Characters::WasdLetterHotkeyAllowedNow() && mu::ui::window::IsPress('W') == true)
     {
         iIndex = GetHotKeyItemIndex(HOTKEY_W);
     }

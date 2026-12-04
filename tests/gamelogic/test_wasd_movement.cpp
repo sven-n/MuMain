@@ -77,3 +77,12 @@ TEST_CASE("WASD: the option is off unless the build turns it on")
     CHECK(Engine::Characters::WasdMovementEnabled());
     Engine::Characters::SetWasdMovementEnabled(before);
 }
+
+TEST_CASE("WASD: with the option on, Shift + letter runs the letter's hotkey")
+{
+    using Engine::Characters::WasdLetterHotkeyAllowed;
+    CHECK(WasdLetterHotkeyAllowed(false, false));
+    CHECK(WasdLetterHotkeyAllowed(false, true));
+    CHECK_FALSE(WasdLetterHotkeyAllowed(true, false));
+    CHECK(WasdLetterHotkeyAllowed(true, true));
+}
