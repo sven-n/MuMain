@@ -668,14 +668,6 @@ bool CMyInventory::UpdateMouseEvent()
             ResetMouseLButton();
             return false;
         }
-        if (pItemObj && GameLogic::Items::IsHighValueItem(pItemObj) == true)
-        {
-            g_pSystemLogBox->AddText(I18N::Game::YouAreNotAllowedToDropThisExpensiveItem, TYPE_ERROR_MESSAGE);
-            CInventoryCtrl::BackupPickedItem();
-
-            ResetMouseLButton();
-            return false;
-        }
         if (pItemObj && GameLogic::Items::IsDropBan(pItemObj))
         {
             g_pSystemLogBox->AddText(I18N::Game::ThisItemCannotBeDropped, TYPE_ERROR_MESSAGE);
@@ -705,8 +697,14 @@ bool CMyInventory::UpdateMouseEvent()
             const int iSourceIndex = pPickedItem->GetSourceLinealPos();
             const int tx = (int)(CollisionPosition[0] / TERRAIN_SCALE);
             const int ty = (int)(CollisionPosition[1] / TERRAIN_SCALE);
-            if (pPickedItem->GetOwnerInventory() == m_pNewInventoryCtrl
-                || g_pMyInventoryExt->GetOwnerOf(pPickedItem) != nullptr)
+            const bool isFromInventory = pPickedItem->GetOwnerInventory() == m_pNewInventoryCtrl
+                || g_pMyInventoryExt->GetOwnerOf(pPickedItem) != nullptr;
+            const bool isFromEquipment = pItemObj && pItemObj->ex_src_type == ITEM_EX_SRC_EQUIPMENT;
+            if ((isFromInventory || isFromEquipment) && pItemObj && GameLogic::Items::IsHighValueItem(pItemObj))
+            {
+                ConfirmExpensiveItemDrop(tx, ty);
+            }
+            else if (isFromInventory)
             {
                 if (Hero->Dead == 0)
                 {
@@ -714,7 +712,7 @@ bool CMyInventory::UpdateMouseEvent()
                     SendDropItem = iSourceIndex;
                 }
             }
-            else if (pItemObj && pItemObj->ex_src_type == ITEM_EX_SRC_EQUIPMENT)
+            else if (isFromEquipment)
             {
                 SocketClient->ToGameServer()->SendDropItemRequest(tx, ty, iSourceIndex);
                 SendDropItem = iSourceIndex;

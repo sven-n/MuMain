@@ -9750,4 +9750,7 @@ Fullscreen changes the monitor to the chosen resolution.</value>
   <data name="Buff countdown" xml:space="preserve">
     <value>Buff countdown</value>
   </data>
+  <data name="DropItemQuestion" xml:space="preserve">
+    <value>Drop %ls?</value>
+  </data>
 </root>
