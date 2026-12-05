@@ -215,6 +215,14 @@ mu_add_test(
 target_compile_definitions(test_received_attack_target PRIVATE MU_TEST_DATA_DIR="${CMAKE_SOURCE_DIR}/src/bin/Data")
 
 mu_add_test(
+    NAME test_player_target_rules
+    SOURCES
+        test_player_target_rules.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
+    LINK_LIBS MuClient
+)
+
+mu_add_test(
     NAME test_skill_hotkey_configuration
     SOURCES
         test_skill_hotkey_configuration.cpp
