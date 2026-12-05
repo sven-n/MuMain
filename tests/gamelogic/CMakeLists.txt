@@ -243,6 +243,12 @@ mu_add_test(
 )
 
 mu_add_test(
+    NAME test_teleport_state
+    SOURCES
+        test_teleport_state.cpp
+)
+
+mu_add_test(
     NAME test_master_skill_base
     SOURCES
         test_master_skill_base.cpp
