@@ -465,6 +465,55 @@ bool CInventoryActionController::TryEquipItem(CInventoryCtrl* targetControl, ITE
     return true;
 }
 
+void ConfirmExpensiveItemDrop(int tx, int ty)
+{
+    CPickedItem* pPickedItem = CInventoryCtrl::GetPickedItem();
+    const ITEM* pHeld = pPickedItem ? pPickedItem->GetItem() : nullptr;
+    if (pHeld == nullptr)
+    {
+        return;
+    }
+
+    ITEM item = *pHeld;
+    const int itemType = item.Type;
+    const int sourceIndex = pPickedItem->GetSourceLinealPos();
+    pPickedItem->HidePickedItem();
+
+    wchar_t question[256];
+    mu_swprintf(question, I18N::Game::DropItemQuestion, GetItemDisplayName(&item).c_str());
+
+    GenericDialogConfig cfg;
+    cfg.showCancel = true;
+    cfg.cancelLabel = I18N::Game::Cancel;
+    cfg.item3D = item;
+    cfg.lines = {
+        { I18N::Game::AnExpensiveItem, true },
+        { question, true },
+    };
+    // The question is about this held item; it goes away if the item is no longer the one held.
+    cfg.isValid = [itemType, sourceIndex]
+    {
+        CPickedItem* pPicked = CInventoryCtrl::GetPickedItem();
+        return pPicked != nullptr && pPicked->GetItem() != nullptr && pPicked->GetItem()->Type == itemType &&
+               pPicked->GetSourceLinealPos() == sourceIndex;
+    };
+    cfg.onPrimary = [tx, ty, sourceIndex]
+    {
+        if (Hero->Dead != 0)
+        {
+            CInventoryCtrl::BackupPickedItem();
+            return;
+        }
+        SocketClient->ToGameServer()->SendDropItemRequest(tx, ty, sourceIndex);
+        SendDropItem = sourceIndex;
+    };
+    cfg.onCancel = []
+    {
+        CInventoryCtrl::BackupPickedItem();
+    };
+    g_pGenericConfirmDialog->Show(std::move(cfg));
+}
+
 bool CInventoryActionController::TryDropItem(CInventoryCtrl* targetControl, ITEM* pItem) const
 {
     if (Hero->Dead != 0)
@@ -472,9 +521,9 @@ bool CInventoryActionController::TryDropItem(CInventoryCtrl* targetControl, ITEM
         return false;
     }
 
-    if (GameLogic::Items::IsHighValueItem(pItem))
+    if (pItem->Jewel_Of_Harmony_Option != 0)
     {
-        g_pSystemLogBox->AddText(I18N::Game::YouAreNotAllowedToDropThisExpensiveItem, TYPE_ERROR_MESSAGE);
+        g_pSystemLogBox->AddText(I18N::Game::ReinforcedItemCanTBeDropped, TYPE_ERROR_MESSAGE);
         return true;
     }
 
@@ -495,11 +544,18 @@ bool CInventoryActionController::TryDropItem(CInventoryCtrl* targetControl, ITEM
         return false;
     }
 
+    const bool isHighValue = GameLogic::Items::IsHighValueItem(pItem);
     targetControl->RemoveItem(pItem);
     pPickedItem->HidePickedItem();
 
     const int tx = Hero->PositionX;
     const int ty = Hero->PositionY;
+    if (isHighValue)
+    {
+        ConfirmExpensiveItemDrop(tx, ty);
+        return true;
+    }
+
     const int sourceIndex = pPickedItem->GetSourceLinealPos();
 
     SocketClient->ToGameServer()->SendDropItemRequest(tx, ty, sourceIndex);

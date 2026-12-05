@@ -22,6 +22,10 @@ enum class DropOutcome
     PutBack,    // it lands back on its own cells
 };
 
+// Asks whether to drop the held high-value item on the tile (tx, ty): OK sends the drop request,
+// Cancel puts the item back where it came from.
+void ConfirmExpensiveItemDrop(int tx, int ty);
+
 class CInventoryActionController
 {
 public:
