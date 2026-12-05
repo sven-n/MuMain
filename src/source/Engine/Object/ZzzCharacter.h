@@ -153,6 +153,14 @@ void SetPlayerStop(CHARACTER* c, bool playSounds = true);
 void SetPlayerWalk(CHARACTER* c, bool playSounds = true);
 
 void SetPlayerAttack(CHARACTER* c);
+// Starts a new attack of the character (AttackTime = 1). The running attack of the same skill whose effect wasn't
+// released yet (a high attack speed restarts the counter before its limit) is kept, and the next MoveCharacter
+// releases it. A different skill interrupts it, as before. `skill` is the new attack's skill (0: a basic attack).
+void StartAttack(CHARACTER* c, WORD skill);
+// The same, with the skill already in the character (c->Skill).
+void StartAttack(CHARACTER* c);
+// The frame starts over: overtaken attacks may be released again (at most a few per frame, for all characters).
+void ResetAttackReleaseBudget();
 void SetPlayerDie(CHARACTER* c);
 void SetPlayerMagic(CHARACTER* c);
 void SetPlayerTeleport(CHARACTER* c);

@@ -154,14 +154,15 @@ template <typename T> void Add(Dump& dump, const std::string& path, const T& val
                 Add(dump, path + "[" + std::to_string(i) + "]", value[i]);
         }
     }
-    else if constexpr (std::is_same_v<T, std::array<std::uint32_t, 4>>)
+    else if constexpr (std::is_same_v<T, std::array<std::uint32_t, 4>> ||
+                       std::is_same_v<T, std::array<ATTACK_RELEASE, 2>>)
     {
         for (size_t i = 0; i < value.size(); ++i)
             Add(dump, path + "[" + std::to_string(i) + "]", value[i]);
     }
     else if constexpr (std::is_same_v<T, OBJECT> || std::is_same_v<T, PART_t> || std::is_same_v<T, PATH_t> ||
                        std::is_same_v<T, PET_INFO> || std::is_same_v<T, PARTICLE> || std::is_same_v<T, JOINT> ||
-                       std::is_same_v<T, CharacterMotion>)
+                       std::is_same_v<T, CharacterMotion> || std::is_same_v<T, ATTACK_RELEASE>)
     {
         AddStruct(dump, path, value);
     }
@@ -240,13 +241,14 @@ struct DirtyFiller
             for (auto& element : value)
                 Set(element);
         }
-        else if constexpr (std::is_same_v<T, std::array<std::uint32_t, 4>>)
+        else if constexpr (std::is_same_v<T, std::array<std::uint32_t, 4>> ||
+                           std::is_same_v<T, std::array<ATTACK_RELEASE, 2>>)
         {
-            for (std::uint32_t& element : value)
+            for (auto& element : value)
                 Set(element);
         }
         else if constexpr (std::is_same_v<T, OBJECT> || std::is_same_v<T, PART_t> || std::is_same_v<T, PATH_t> ||
-                           std::is_same_v<T, CharacterMotion>)
+                           std::is_same_v<T, CharacterMotion> || std::is_same_v<T, ATTACK_RELEASE>)
         {
             VisitFields(value, value, *this);
         }

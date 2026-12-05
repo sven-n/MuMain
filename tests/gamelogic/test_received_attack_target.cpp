@@ -2,6 +2,7 @@
 #include "doctest.h"
 
 #include "Audio/DSPlaySound.h"
+#include "Engine/AI/ZzzAI.h"
 #include "Engine/Object/ZzzCharacter.h"
 #include "GameLogic/Events/w_CursedTemple.h"
 #include "Network/Server/WSclient.h"
@@ -16,8 +17,10 @@
 #include <algorithm>
 #include <array>
 #include <memory>
+#include <vector>
 
 void ReceiveAction(const BYTE* receiveBuffer, int size);
+BOOL ReceiveStraightAttack(const BYTE* receiveBuffer, int size, BOOL encrypted);
 void MoveCharacter(CHARACTER* c, OBJECT* o);
 extern int HeroIndex;
 extern int AttackPlayer;
@@ -627,4 +630,192 @@ TEST_CASE("Local targetless poison attacks retain signature silence [combat][rec
                            [](const auto& p) { return p.Live && p.Type == BITMAP_SMOKE; }));
         CHECK_FALSE(attacker.ReceivedAttackTargetUnknown);
     }
+}
+
+namespace
+{
+int CountHitSounds(const std::vector<MonsterRecorder::PlayedSound>& sounds)
+{
+    return static_cast<int>(
+        std::count_if(sounds.begin(), sounds.end(), [](const auto& sound)
+                      { return sound.id >= SOUND_ATTACK_MELEE_HIT1 && sound.id <= SOUND_ATTACK_MELEE_HIT4; }));
+}
+
+// Moves the character until its attack's effect was released (AttackTime back at 0); the hit sounds on the way.
+int RunAttackToItsRelease(CHARACTER& attacker, MonsterRecorder::LoadScope& audio)
+{
+    int hits = 0;
+    for (int frame = 0; frame < 100 && attacker.AttackTime > 0; ++frame)
+    {
+        MoveCharacter(&attacker, &attacker.Object);
+        hits += CountHitSounds(audio.TakePlayedSounds());
+    }
+    CHECK(attacker.AttackTime == 0);
+    return hits;
+}
+
+void DeliverStraightAttack(WORD skill, int sourceKey, int targetKey)
+{
+    PRECEIVE_STRAIGHTATTACK packet{};
+    packet.Header.Code = 0xC1;
+    packet.Header.Size = sizeof(packet);
+    packet.Header.HeadCode = 0x4A;
+    packet.AttackH = static_cast<BYTE>(skill >> 8);
+    packet.AttackL = static_cast<BYTE>(skill & 0xFF);
+    packet.SourceKeyH = static_cast<BYTE>(sourceKey >> 8);
+    packet.SourceKeyL = static_cast<BYTE>(sourceKey & 0xFF);
+    packet.TargetKeyH = static_cast<BYTE>(targetKey >> 8);
+    packet.TargetKeyL = static_cast<BYTE>(targetKey & 0xFF);
+    ReceiveStraightAttack(reinterpret_cast<const BYTE*>(&packet), sizeof(packet), FALSE);
+}
+} // namespace
+
+TEST_CASE("MoveCharacter keeps the hit of a basic attack the next one restarted before it [combat][received_attack]")
+{
+    MonsterRecorder::LoadScope audio(WD_0LORENCIA);
+    AttackScope scope;
+    ResetAttackReleaseBudget();
+    auto& attacker = scope.characters[AttackerSlot];
+
+    // At a normal attack speed: one attack, one hit.
+    scope.Receive(VictimKey, AT_ATTACK1);
+    audio.TakePlayedSounds();
+    CHECK(RunAttackToItsRelease(attacker, audio) == 1);
+    CHECK(attacker.OwedAttackCount == 0);
+
+    // At a high one the next attack comes before the hit: both hit.
+    scope.Receive(VictimKey, AT_ATTACK1);
+    MoveCharacter(&attacker, &attacker.Object);
+    const float runningTime = attacker.AttackTime;
+    REQUIRE(runningTime > 1);
+    REQUIRE(runningTime < g_iLimitAttackTime);
+    audio.TakePlayedSounds();
+    scope.Receive(VictimKey, AT_ATTACK2);
+    CHECK(attacker.OwedAttackCount == 1);
+
+    MoveCharacter(&attacker, &attacker.Object);
+    CHECK(CountHitSounds(audio.TakePlayedSounds()) == 1);
+    CHECK(attacker.OwedAttackCount == 0);
+    // The new attack lost no frame, and is still the character's attack.
+    CHECK(attacker.AttackTime == 2);
+    CHECK(attacker.TargetCharacter == VictimSlot);
+    CHECK(RunAttackToItsRelease(attacker, audio) == 1);
+}
+
+TEST_CASE("StartAttack keeps one attack for restarts without a frame between them [combat][received_attack]")
+{
+    MonsterRecorder::LoadScope audio(WD_0LORENCIA);
+    AttackScope scope;
+    ResetAttackReleaseBudget();
+    auto& attacker = scope.characters[AttackerSlot];
+    scope.Receive(VictimKey, AT_ATTACK1);
+    MoveCharacter(&attacker, &attacker.Object);
+    for (int i = 0; i < 3; ++i)
+        scope.Receive(VictimKey, AT_ATTACK2);
+    CHECK(attacker.OwedAttackCount == 1);
+}
+
+TEST_CASE("A basic attack that interrupts a skill doesn't bring the skill's effect back [combat][received_attack]")
+{
+    MonsterRecorder::LoadScope audio(WD_0LORENCIA);
+    AttackScope scope;
+    ResetAttackReleaseBudget();
+    auto& attacker = scope.characters[AttackerSlot];
+    SetPlayerAttack(&attacker);
+    attacker.Skill = AT_SKILL_FIRE_SCREAM;
+    attacker.TargetCharacter = VictimSlot;
+    attacker.AttackTime = 1;
+    MoveCharacter(&attacker, &attacker.Object);
+    REQUIRE(attacker.RunningAttackValid);
+
+    // A received basic attack, and the hero's own one.
+    scope.Receive(VictimKey, AT_ATTACK1);
+    CHECK(attacker.OwedAttackCount == 0);
+    attacker.Skill = AT_SKILL_FIRE_SCREAM;
+    attacker.AttackTime = 1;
+    MoveCharacter(&attacker, &attacker.Object);
+    StartAttack(&attacker, 0);
+    CHECK(attacker.OwedAttackCount == 0);
+}
+
+TEST_CASE("Dark Side's hits are one attack, not restarts [combat][received_attack]")
+{
+    MonsterRecorder::LoadScope audio(WD_0LORENCIA);
+    AttackScope scope;
+    ResetAttackReleaseBudget();
+    // The server's hits of the hero's Dark Side start the counter again, as the hero's own planned restart
+    // (UseSkillRagePosition) does: one attack going on, not one the attack speed overtook.
+    for (const WORD skill : {static_cast<WORD>(AT_SKILL_DARKSIDE), static_cast<WORD>(AT_SKILL_DARKSIDE_STR)})
+    {
+        CAPTURE(skill);
+        for (int hit = 0; hit < 4; ++hit)
+        {
+            Hero->Skill = skill;
+            Hero->RunningAttack.Skill = skill;
+            Hero->RunningAttack.Limit = g_iLimitAttackTime;
+            Hero->RunningAttackValid = true;
+            Hero->AttackTime = 5;
+            DeliverStraightAttack(skill, ObserverKey, VictimKey);
+            CHECK(Hero->AttackTime == 1);
+            CHECK(Hero->OwedAttackCount == 0);
+        }
+    }
+}
+
+TEST_CASE("An overtaken Fire Scream keeps the action of the attack after it [combat][received_attack]")
+{
+    MonsterRecorder::LoadScope audio(WD_0LORENCIA);
+    AttackScope scope;
+    ResetAttackReleaseBudget();
+    auto& attacker = scope.characters[AttackerSlot];
+    auto& o = attacker.Object;
+    o.BoneTransform = scope.bones.get();
+    attacker.Skill = AT_SKILL_FIRE_SCREAM;
+    attacker.TargetCharacter = VictimSlot;
+    // Actions that aren't attacks: the counter goes on without the impact frame of a basic attack.
+    SetAction(&o, PLAYER_STOP_MALE);
+    attacker.AttackTime = 1;
+    MoveCharacter(&attacker, &o);
+    const float angle = o.Angle[2];
+
+    // The next Fire Scream with its own action: the last one's release doesn't change it.
+    SetAction(&o, PLAYER_STOP_FEMALE);
+    StartAttack(&attacker);
+    REQUIRE(attacker.OwedAttackCount == 1);
+    MoveCharacter(&attacker, &o);
+    CHECK(o.CurrentAction == PLAYER_STOP_FEMALE);
+    CHECK(o.Angle[2] == angle);
+    CHECK(attacker.Skill == AT_SKILL_FIRE_SCREAM);
+    CHECK(attacker.AttackTime == 2);
+
+    // Its own release sets the strike as before.
+    attacker.AttackTime = static_cast<float>(g_iLimitAttackTime - 1);
+    MoveCharacter(&attacker, &o);
+    CHECK(o.CurrentAction == PLAYER_ATTACK_STRIKE);
+    o.BoneTransform = nullptr;
+}
+
+TEST_CASE("Overtaken attacks of one frame stop at the budget [combat][received_attack]")
+{
+    MonsterRecorder::LoadScope audio(WD_0LORENCIA);
+    AttackScope scope;
+    ResetAttackReleaseBudget();
+    auto& attacker = scope.characters[AttackerSlot];
+    scope.Receive(VictimKey, AT_ATTACK1);
+    MoveCharacter(&attacker, &attacker.Object);
+    audio.TakePlayedSounds();
+
+    int hits = 0;
+    for (int restart = 0; restart < 40; ++restart)
+    {
+        scope.Receive(VictimKey, AT_ATTACK1);
+        MoveCharacter(&attacker, &attacker.Object);
+        hits += CountHitSounds(audio.TakePlayedSounds());
+    }
+    // No frame started over (MoveCharactersClient): 16 hits, the rest dropped.
+    CHECK(hits == 16);
+    ResetAttackReleaseBudget();
+    scope.Receive(VictimKey, AT_ATTACK1);
+    MoveCharacter(&attacker, &attacker.Object);
+    CHECK(CountHitSounds(audio.TakePlayedSounds()) == 1);
 }
