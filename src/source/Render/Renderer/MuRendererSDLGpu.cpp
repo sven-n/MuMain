@@ -1173,6 +1173,35 @@ static void PushUiModelLightingUniforms()
 // The world-lit ground's slot 1: this frame's shadow mask once it holds its shadows, otherwise white,
 // which leaves the ground unshadowed.
 static SDL_GPUTextureSamplerBinding GroundShadowMaskBinding();
+// Which of the recorded commands a replay pass draws.
+enum class ReplaySelection : std::uint8_t
+{
+    AllCommands,
+    BloomSources,
+    GroundShadows,    // the ground shadows, into the ground shadow mask
+    SunShadowCasters, // solid world draws, into the sun shadow map
+    SceneDepth,       // the scene's solid draws, into a single-sample depth
+};
+
+// What a replay pass draws into, and so how ReplayDrawCommand draws each recorded draw there. Each pass says
+// what it is; nothing is set beside it for the draws to find.
+struct ReplayPass
+{
+    ReplaySelection selection = ReplaySelection::AllCommands;
+    // A single-sample target while the frame is multisampled: the draws use their single-sample twins.
+    bool singleSample = false;
+    // The HDR scene's float target, or with `uiModels` a UI model's atlas: the draws use those twins.
+    bool hdrScene = false;
+    bool uiModels = false;
+    // Moves each draw's recorded matrix: into the sun's view (the sun shadow map), or onto a UI model's atlas cell.
+    std::optional<glm::mat4> transform;
+
+    // A depth-only pass (the sun shadow map, the scene depth): its fragment shader reads a coverage mode, not fog.
+    [[nodiscard]] bool DepthOnly() const
+    {
+        return selection == ReplaySelection::SunShadowCasters || selection == ReplaySelection::SceneDepth;
+    }
+};
 
 static void BindReplayFragmentSampler(const RenderCmd& command, Render::SdlGpuReplayState& state)
 {
@@ -1233,12 +1262,11 @@ static void BindReplayVertexStorageBuffers(bool shadow, Render::SdlGpuReplayStat
 // offscreen captures and render targets, the post-RmlUi pass and FlushRenderCommands render into
 // single-sample textures. Each multisampled pipeline maps to its single-sample twin, built with
 // it (an alpha-to-coverage variant maps to its blending-off pipeline's twin); empty with one
-// sample. s_singleSamplePass makes ReplayDrawCommand use the twins.
+// sample. A pass with ReplayPass::singleSample makes ReplayDrawCommand use the twins.
 static std::unordered_map<SDL_GPUGraphicsPipeline*, SDL_GPUGraphicsPipeline*> s_singleSamplePipelines;
-static bool s_singleSamplePass = false;
 // The HDR scene: with post-processing, the scene and bloom-source passes draw into float textures
 // (s_hdrSceneFormat), so additive light stacks above 1 and the composite rolls it off. Each pipeline
-// those passes use maps to its twin built for that format; s_hdrScenePass makes ReplayDrawCommand
+// those passes use maps to its twin built for that format; ReplayPass::hdrScene makes ReplayDrawCommand
 // use them. Empty when the device cannot render any of kHdrSceneFormats at the frame's sample count.
 // The packed float comes first: half the bytes per sample, and blending effects into a multisampled
 // half-float target is what made heavy spell overdraw slow on older GPUs. Nothing reads the scene's alpha;
@@ -1247,28 +1275,20 @@ static constexpr SDL_GPUTextureFormat kHdrSceneFormats[] = {SDL_GPU_TEXTUREFORMA
                                                             SDL_GPU_TEXTUREFORMAT_R16G16B16A16_FLOAT};
 static SDL_GPUTextureFormat s_hdrSceneFormat = kHdrSceneFormats[0];
 static std::unordered_map<SDL_GPUGraphicsPipeline*, SDL_GPUGraphicsPipeline*> s_hdrScenePipelines;
-static bool s_hdrScenePass = false;
 // The HDR scene's twins again, built with the frame extensions' shader variant (s_shaderVariantSlots): used in place of
 // s_hdrScenePipelines while s_frame.shaderVariant. Empty without a variant scene shader, or when they failed.
 static std::unordered_map<SDL_GPUGraphicsPipeline*, SDL_GPUGraphicsPipeline*> s_variantScenePipelines;
-// The same two sets built for mu::SdlGpuUiModelAtlasFormat, used in place of the scene's while s_uiModelPass. Empty
+// The same two sets built for mu::SdlGpuUiModelAtlasFormat, used in place of the scene's by ReplayPass::uiModels. Empty
 // when the scene's format is the atlas's: the UI models then use the scene's sets.
 static std::unordered_map<SDL_GPUGraphicsPipeline*, SDL_GPUGraphicsPipeline*> s_uiModelPipelines;
 static std::unordered_map<SDL_GPUGraphicsPipeline*, SDL_GPUGraphicsPipeline*> s_uiModelVariantPipelines;
-static bool s_uiModelPass = false;
 // The colour format CreatePipelines builds for instead of the swapchain's (INVALID: the swapchain's).
 static SDL_GPUTextureFormat s_pipelineFormatOverride = SDL_GPU_TEXTUREFORMAT_INVALID;
 // Whether the built pipelines are multisampled; set by CreatePipelinesForSampleCount.
 static bool s_pipelinesMultisampled = false;
 
-// Enhanced sun shadows: while s_sunShadowPass replays the scene into the shadow map, each draw's recorded
-// scene matrix is turned into the sun's by s_sunFromScene.
-static bool s_sunShadowPass = false;
-// While the scene's solid draws are replayed depth-only into a single-sample depth (RenderSceneDepth).
-static bool s_sceneDepthPass = false;
+// The scene's clip space to the sun's: the sun shadow map's ReplayPass::transform.
 static glm::mat4 s_sunFromScene{1.0f};
-// While set, each replayed draw's matrix is moved by it (onto a UI model's atlas cell).
-static std::optional<glm::mat4> s_replayCellFromWindow;
 
 // What the sun shadow and scene depth passes read of a recorded draw.
 [[nodiscard]] static Render::ShadowPass::DrawTraits ShadowPassTraits(const RenderCmd& command)
@@ -1313,8 +1333,8 @@ static void PushMovedVertexUniforms(const RenderCmd& command, bool skinned, cons
 // map): no pass draws then, rather than read a short or stale buffer. Set by StageDeferredGpuData.
 static bool s_drawDataStaged = true;
 
-static void ReplayDrawCommand(const RenderCmd& command, SDL_GPUGraphicsPipeline* pipeline, bool boneDataReady,
-                              const SDL_Rect& scissor, Render::SdlGpuReplayState& state)
+static void ReplayDrawCommand(const RenderCmd& command, SDL_GPUGraphicsPipeline* pipeline, const ReplayPass& pass,
+                              bool boneDataReady, const SDL_Rect& scissor, Render::SdlGpuReplayState& state)
 {
     if (!s_drawDataStaged)
     {
@@ -1323,15 +1343,15 @@ static void ReplayDrawCommand(const RenderCmd& command, SDL_GPUGraphicsPipeline*
     // With one sample the frame's own pipelines already match; with more, a pass outside the
     // main one draws only through a twin (CreateSingleSamplePipelines guarantees a complete set,
     // or turns anti-aliasing off).
-    if (s_singleSamplePass && s_pipelinesMultisampled)
+    if (pass.singleSample && s_pipelinesMultisampled)
     {
         const auto twin = s_singleSamplePipelines.find(pipeline);
         pipeline = twin != s_singleSamplePipelines.end() ? twin->second : nullptr;
     }
-    else if (s_hdrScenePass)
+    else if (pass.hdrScene)
     {
         const bool variant = s_frame.shaderVariant && !s_variantScenePipelines.empty();
-        const bool uiModels = s_uiModelPass && !s_uiModelPipelines.empty();
+        const bool uiModels = pass.uiModels && !s_uiModelPipelines.empty();
         const auto& twins = uiModels ? (variant ? s_uiModelVariantPipelines : s_uiModelPipelines)
                                      : (variant ? s_variantScenePipelines : s_hdrScenePipelines);
         const auto twin = twins.find(pipeline);
@@ -1345,10 +1365,8 @@ static void ReplayDrawCommand(const RenderCmd& command, SDL_GPUGraphicsPipeline*
         return;
     }
 
-    if (s_sunShadowPass)
-        PushMovedVertexUniforms(command, skinned, s_sunFromScene, state);
-    else if (s_replayCellFromWindow)
-        PushMovedVertexUniforms(command, skinned, *s_replayCellFromWindow, state);
+    if (pass.transform)
+        PushMovedVertexUniforms(command, skinned, *pass.transform, state);
     else if (skinned)
         PushReplayVertexUniforms(0, &s_skinningUniforms[command.skinningIndex], sizeof(SkinningVertexUniforms), state);
     else
@@ -1389,7 +1407,7 @@ static void ReplayDrawCommand(const RenderCmd& command, SDL_GPUGraphicsPipeline*
     }
 
     BindReplayFragmentSampler(command, state);
-    if (s_sunShadowPass || s_sceneDepthPass)
+    if (pass.DepthOnly())
     {
         // sun_depth.frag reads fogEnabled's slot as its coverage mode.
         FogUniform coverage = command.fogUniform;
@@ -2704,15 +2722,6 @@ public:
         SDL_Rect scissor;
     };
 
-    enum class ReplaySelection : std::uint8_t
-    {
-        AllCommands,
-        BloomSources,
-        GroundShadows,    // the ground shadows, into the ground shadow mask
-        SunShadowCasters, // solid world draws, into the sun shadow map
-        SceneDepth,       // the scene's solid draws, into a single-sample depth
-    };
-
     [[nodiscard]] static ReplayView FullFrameView()
     {
         return {{0.0f, 0.0f, static_cast<float>(s_swapW), static_cast<float>(s_swapH), 0.0f, 1.0f},
@@ -2995,9 +3004,10 @@ public:
 
     // Replays commands [begin, end) into s_renderPass, starting from `view`;
     // `view` ends as the last replayed command left it.
-    static void ReplayCommands(std::size_t begin, std::size_t end, bool boneDataReady, ReplaySelection selection,
+    static void ReplayCommands(std::size_t begin, std::size_t end, bool boneDataReady, const ReplayPass& pass,
                                ReplayView& view)
     {
+        const ReplaySelection selection = pass.selection;
         // Track explicit state. Pipeline changes re-apply the active scissor because
         // SDL GPU backends may discard it while binding a new pipeline.
         Render::SdlGpuReplayState replayState;
@@ -3061,7 +3071,7 @@ public:
                 SDL_GPUGraphicsPipeline* pipeline = GetReplayPipeline(cmd, selection);
                 if (pipeline)
                 {
-                    ReplayDrawCommand(cmd, pipeline, boneDataReady, scissor, replayState);
+                    ReplayDrawCommand(cmd, pipeline, pass, boneDataReady, scissor, replayState);
                 }
                 break;
             }
@@ -3201,7 +3211,7 @@ public:
             return;
         }
         ReplayView view = FullFrameView();
-        ReplayCommands(0u, end, boneDataReady, ReplaySelection::GroundShadows, view);
+        ReplayCommands(0u, end, boneDataReady, {.selection = ReplaySelection::GroundShadows}, view);
         EndReplayPass();
         s_groundShadowMaskReady = true;
     }
@@ -3243,9 +3253,8 @@ public:
         const int texels = static_cast<int>(s_frame.sunShadowResolution);
         const float size = static_cast<float>(texels);
         ReplayView view{{0.0f, 0.0f, size, size, 0.0f, 1.0f}, {0, 0, texels, texels}};
-        s_sunShadowPass = true;
-        ReplayCommands(0u, end, boneDataReady, ReplaySelection::SunShadowCasters, view);
-        s_sunShadowPass = false;
+        ReplayCommands(0u, end, boneDataReady,
+                       {.selection = ReplaySelection::SunShadowCasters, .transform = s_sunFromScene}, view);
         EndReplayPass();
         s_sunShadowMap.MarkReady();
     }
@@ -3269,9 +3278,7 @@ public:
             return nullptr;
         }
         ReplayView view = FullFrameView();
-        s_sceneDepthPass = true;
-        ReplayCommands(0u, end, boneDataReady, ReplaySelection::SceneDepth, view);
-        s_sceneDepthPass = false;
+        ReplayCommands(0u, end, boneDataReady, {.selection = ReplaySelection::SceneDepth}, view);
         EndReplayPass();
         return depth;
     }
@@ -3298,7 +3305,7 @@ public:
             return false;
         }
         ReplayView view = FullFrameView();
-        ReplayCommands(0u, s_renderCmds.size(), boneDataReady, ReplaySelection::AllCommands, view);
+        ReplayCommands(0u, s_renderCmds.size(), boneDataReady, {}, view);
         EndReplayPass();
         return true;
     }
@@ -3378,7 +3385,7 @@ public:
     {
         constexpr SDL_FColor noLight{0.0f, 0.0f, 0.0f, 0.0f};
         const SDL_GPUColorTargetInfo colorTarget = CycledTarget(mu::GetSdlGpuFrameColorTarget(
-            {s_postProcessing.GetBloomSourceTexture(), SceneMultisampleTexture()}, noLight));
+            {s_postProcessing.GetBloomSourceTexture(), SceneMultisampleTexture(s_frame.hdrScene)}, noLight));
         // The UI pass tests against the same depth, so it is kept.
         if (!BeginReplayPass(colorTarget,
                              MakeDepthTarget(SDL_GPU_LOADOP_LOAD, SDL_GPU_STOREOP_STORE, ScenePassDepth())))
@@ -3386,7 +3393,8 @@ public:
             return;
         }
         ReplayView view = FullFrameView();
-        ReplayCommands(0u, sceneEnd, boneDataReady, ReplaySelection::BloomSources, view);
+        ReplayCommands(0u, sceneEnd, boneDataReady,
+                       {.selection = ReplaySelection::BloomSources, .hdrScene = s_frame.hdrScene}, view);
         EndReplayPass();
         if (blur)
             s_postProcessing.RenderBloom(s_cmdBuf, CompositedLook().bloomLevelFalloff);
@@ -3395,19 +3403,19 @@ public:
     }
 
     // The multisampled colour target of the scene and bloom-source passes: the HDR one with the HDR
-    // scene; null with one sample.
-    [[nodiscard]] static SDL_GPUTexture* SceneMultisampleTexture()
+    // scene (`hdr`); null with one sample.
+    [[nodiscard]] static SDL_GPUTexture* SceneMultisampleTexture(bool hdr)
     {
         if (!IsMultisampled())
         {
             return nullptr;
         }
-        if (!s_hdrScenePass && s_frame.sceneSize == WindowSize())
+        if (!hdr && s_frame.sceneSize == WindowSize())
         {
             return s_multisampleColorTexture;
         }
         const SDL_GPUTextureFormat format =
-            s_hdrScenePass ? s_hdrSceneFormat : SDL_GetGPUSwapchainTextureFormat(s_device, s_window);
+            hdr ? s_hdrSceneFormat : SDL_GetGPUSwapchainTextureFormat(s_device, s_window);
         return EnsureSceneMultisampleColorTexture(format, s_frame.sceneSize) ? s_sceneMultisampleColorTexture : nullptr;
     }
 
@@ -3463,10 +3471,8 @@ public:
     // target must not silently pair a single-sample scene image with multisampled depth/pipelines.
     [[nodiscard]] static bool PrepareSceneAttachments(SDL_GPUTexture*& color, SDL_GPUTexture*& depth)
     {
-        s_hdrScenePass = s_frame.hdrScene;
-        color = SceneMultisampleTexture();
+        color = SceneMultisampleTexture(s_frame.hdrScene);
         depth = ScenePassDepth();
-        s_hdrScenePass = false;
         return (!IsMultisampled() || color) && depth;
     }
 
@@ -3492,7 +3498,6 @@ public:
         s_replayTargetSize = scaled ? s_frame.sceneSize : Render::PostProcessing::FrameSize{};
         RenderGroundShadowMask(sceneEnd, boneDataReady, s_frame.sceneSize);
         const bool sceneView = s_frame.view == mu::PostProcessingView::Scene;
-        s_hdrScenePass = s_frame.hdrScene;
 
         // Its depth stays for the bloom and UI passes, which test against it as
         // the UI did when it shared the scene's pass.
@@ -3501,11 +3506,10 @@ public:
         if (!BeginReplayPass(sceneTarget,
                              MakeDepthTarget(SDL_GPU_LOADOP_CLEAR, SDL_GPU_STOREOP_STORE, sceneDepthTarget)))
         {
-            s_hdrScenePass = false;
             s_replayTargetSize = {};
             return false;
         }
-        ReplayCommands(0u, sceneEnd, boneDataReady, ReplaySelection::AllCommands, view);
+        ReplayCommands(0u, sceneEnd, boneDataReady, {.hdrScene = s_frame.hdrScene}, view);
         EndReplayPass();
 
         s_postProcessing.ForgetBloom();
@@ -3513,7 +3517,6 @@ public:
         {
             RenderBloomSources(sceneEnd, boneDataReady, s_frame.bloom);
         }
-        s_hdrScenePass = false;
 
         SDL_GPUTexture* const sceneDepth =
             s_frame.ambientOcclusion ? RenderSceneDepth(sceneEnd, boneDataReady) : nullptr;
@@ -3547,7 +3550,7 @@ public:
             s_postProcessing.DrawComposite(s_cmdBuf, s_renderPass, TargetSize(WindowSize()), look, s_frame,
                                            ambientOcclusion);
         }
-        ReplayCommands(sceneEnd, s_renderCmds.size(), boneDataReady, ReplaySelection::AllCommands, view);
+        ReplayCommands(sceneEnd, s_renderCmds.size(), boneDataReady, {}, view);
         EndReplayPass();
         return true;
     }
@@ -3819,10 +3822,8 @@ public:
         // These passes render into single-sample textures (see s_singleSamplePipelines).
         PushSceneLightingUniforms();
         BindLitSamplers();
-        s_singleSamplePass = true;
         ReplayView view = FullFrameView();
-        ReplayCommands(startIdx, endIdx, boneDataReady, ReplaySelection::AllCommands, view);
-        s_singleSamplePass = false;
+        ReplayCommands(startIdx, endIdx, boneDataReady, {.singleSample = true}, view);
     }
 
     // RmlUi-behind-3D-icons seam: opens a real render pass NOW, mid-recording, instead of waiting
@@ -8585,12 +8586,11 @@ private:
         }
         PushUiModelLightingUniforms();
         BindLitSamplers();
-        s_hdrScenePass = true;
-        s_uiModelPass = true;
+        ReplayPass pass{.hdrScene = true, .uiModels = true};
         Render::SdlGpuReplayState replayState;
         for (const UiModelCell& model : s_uiModelCells)
         {
-            s_replayCellFromWindow =
+            pass.transform =
                 Render::UiModelAtlas::CellFromWindow(s_swapW, s_swapH, model.bounds, model.cell, s_uiModelAtlas.Size());
             const SDL_Rect scissor{model.cell.x, model.cell.y, static_cast<int>(model.cell.width),
                                    static_cast<int>(model.cell.height)};
@@ -8601,13 +8601,10 @@ private:
                 const RenderCmd& cmd = s_renderCmds[i];
                 if (IsDrawCommand(cmd.type))
                 {
-                    ReplayDrawCommand(cmd, cmd.pipeline, boneDataReady, scissor, replayState);
+                    ReplayDrawCommand(cmd, cmd.pipeline, pass, boneDataReady, scissor, replayState);
                 }
             }
         }
-        s_replayCellFromWindow.reset();
-        s_hdrScenePass = false;
-        s_uiModelPass = false;
         s_uiModelAtlas.MarkCoverage(s_renderPass, s_uiModelAtlas.Atlas());
         SDL_EndGPURenderPass(s_renderPass);
         s_renderPass = nullptr;
@@ -8650,19 +8647,16 @@ private:
         SDL_SetGPUScissor(s_renderPass, &scissor);
         PushUiModelLightingUniforms();
         BindLitSamplers();
-        s_hdrScenePass = true;
-        s_uiModelPass = true;
+        const ReplayPass pass{.hdrScene = true, .uiModels = true};
         Render::SdlGpuReplayState replayState;
         for (std::size_t i = capture.startCmd; i < capture.endCmd && i < s_renderCmds.size(); ++i)
         {
             const RenderCmd& cmd = s_renderCmds[i];
             if (IsDrawCommand(cmd.type))
             {
-                ReplayDrawCommand(cmd, cmd.pipeline, boneDataReady, scissor, replayState);
+                ReplayDrawCommand(cmd, cmd.pipeline, pass, boneDataReady, scissor, replayState);
             }
         }
-        s_hdrScenePass = false;
-        s_uiModelPass = false;
         s_uiModelAtlas.MarkCoverage(s_renderPass, view);
         SDL_EndGPURenderPass(s_renderPass);
         s_renderPass = nullptr;
@@ -8801,7 +8795,7 @@ private:
             PushSceneLightingUniforms();
             BindLitSamplers();
 
-            s_singleSamplePass = true;
+            const ReplayPass pass{.singleSample = true};
             Render::SdlGpuReplayState replayState;
             for (std::size_t i = capture.startCmd; i < capture.endCmd && i < s_renderCmds.size(); ++i)
             {
@@ -8818,9 +8812,8 @@ private:
                 {
                     continue; // SetViewport/SetScissor - the capture sets its own viewport
                 }
-                ReplayDrawCommand(cmd, cmd.pipeline, boneDataReady, scissor, replayState);
+                ReplayDrawCommand(cmd, cmd.pipeline, pass, boneDataReady, scissor, replayState);
             }
-            s_singleSamplePass = false;
 
             SDL_EndGPURenderPass(s_renderPass);
             s_renderPass = nullptr;
